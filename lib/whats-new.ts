@@ -6,6 +6,14 @@ export type Release = { version: string; date: string; title: string; notes: str
 
 export const RELEASES: Release[] = [
   {
+    version: '0.22.1', date: '2026-11-03', title: 'Connecting when Connect is greyed out',
+    notes: [
+      'Docs → Connect Claude explains what to do when the Connect button is greyed out, or when /mcp opens the Connectors page.',
+      'The easiest way to connect: a Local session in the Code tab. Send a message first, then /mcp.',
+      'When Claude cannot connect to Studio, it gives you these steps itself.',
+    ],
+  },
+  {
     version: '0.22.0', date: '2026-10-28', title: 'Every design delivered, and explorations that learn',
     notes: [
       'Nothing holds a design back: copy that runs long is set a little smaller and delivered, with a shorter version offered, and a detail nobody gave shows as a visible [placeholder].',

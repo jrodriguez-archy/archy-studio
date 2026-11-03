@@ -2,11 +2,14 @@
 
 Claude plugin and service for Archy's marketing team: ask for a piece ("an Instagram ad introducing Sarah, our AE in Austin") and get the finished PNG, built from templates approved by Marketing & Design.
 
-## Install the plugin (Claude app, Cowork or Code)
+## Install the plugin (Claude app, Code tab)
 
 1. **+ → Plugins → Add marketplace**, and enter `jrodriguez-archy/archy-studio`.
 2. Install **Archy - Studio**.
-3. Start a new conversation and ask for a piece.
+3. Start a **Local** Code session, send any message, then `/mcp` → **archy-studio** → **Sign in**.
+4. Ask for a piece.
+
+On a team account, Cowork and the Connectors page need an organization owner to add the connector (`https://archystudio.vercel.app/mcp`); the Code tab does not. Greyed-out **Connect** cases: Docs → Connect Claude → If Connect is greyed out.
 
 Claude Code in a terminal:
 

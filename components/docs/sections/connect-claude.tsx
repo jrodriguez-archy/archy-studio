@@ -12,15 +12,16 @@ export function ConnectClaude() {
       </p>
 
       <H2 id="claude-app">In the Claude app</H2>
-      <p>For the Claude desktop app, in <strong>Cowork</strong> or <strong>Code</strong>.</p>
+      <p>For the Claude desktop app, in the <strong>Code</strong> tab.</p>
       <Steps>
         <Step>Click <Ui>+</Ui>, then <Ui>Plugins</Ui> → <Ui>Add marketplace</Ui>, and enter <CopyText text="jrodriguez-archy/archy-studio" />.</Step>
         <Step>Install <Ui>Archy - Studio</Ui>.</Step>
-        <Step>Connect your account. In a new conversation type <CopyText text="/mcp" /> and send it. Find <strong>archy-studio</strong> (it says <em>needs auth</em>) and click <Ui>Sign in</Ui>.</Step>
+        <Step>Start a new session in <strong>Local</strong> mode (the selector at the bottom left, not a cloud environment) and send any message, so the session starts.</Step>
+        <Step>Connect your account. Type <CopyText text="/mcp" /> and send it. Find <strong>archy-studio</strong> (it says <em>needs auth</em>) and click <Ui>Sign in</Ui>.</Step>
         <Step>Your browser opens Archy Studio. Sign in with your Archy email and click <Ui>Allow</Ui>. Then go back to Claude.</Step>
         <Step>Ask for a design in your own words. That is it.</Step>
       </Steps>
-      <Callout kind="note">You can also add it from <strong>Connectors</strong> in the Claude app settings. Either way, you only sign in once.</Callout>
+      <Callout kind="note">On a team account, Cowork and the <strong>Connectors</strong> page need an organization owner to add Archy Studio first. The Code tab does not: the plugin brings its own connection. If <Ui>Connect</Ui> is greyed out, see <a href="#connect-greyed">If Connect is greyed out</a>.</Callout>
       <Callout kind="tip">Right after installing, <a href="#auto-update">turn on auto-update</a>. It is off for this marketplace until you turn it on.</Callout>
 
       <H2 id="terminal">Claude Code in a terminal</H2>
@@ -100,6 +101,36 @@ export function ConnectClaude() {
         <li>Check the plugin is installed and enabled under <Ui>Plugins</Ui>. If it is not, <a href="#reinstall">install it again</a>.</li>
         <li>Your email must be on the Studio team list. If sign-in says it is not, ask an admin (<Link href="/docs/admin">For admins</Link>).</li>
       </ul>
+
+      <H2 id="connect-greyed">If Connect is greyed out</H2>
+      <p>
+        The <Ui>Connect</Ui> button on the plugin page (Settings → Plugins → Archy - Studio) can be greyed out for two reasons. Hover
+        it to see which one.
+      </p>
+      <H3>“Contact an organization owner to add connectors”</H3>
+      <p>
+        That page is the Cowork and Chat side, where Archy Studio counts as a team connector, and on a team account only an
+        organization owner can add one. Reinstalling does not change it. Use the Code tab instead, where it works without the owner:
+      </p>
+      <Steps>
+        <Step>Open the <strong>Code</strong> tab and start a session in <strong>Local</strong> mode, in any folder on your computer.</Step>
+        <Step>Send any message so the session starts.</Step>
+        <Step>Type <CopyText text="/mcp" />, find <strong>archy-studio</strong> (<em>needs auth</em>) and click <Ui>Sign in</Ui>.</Step>
+        <Step>Sign in with your Archy email, click <Ui>Allow</Ui>, and ask for your design in that same session.</Step>
+      </Steps>
+      <Callout kind="note">For Cowork, an organization owner adds Archy Studio once for everyone, as a custom connector with the address <CopyText text="https://archystudio.vercel.app/mcp" />. After that, each person only clicks <Ui>Connect</Ui>.</Callout>
+      <H3>“Open a Code session that loads this connector, then try again”</H3>
+      <p>The connection loads when a Code session starts, so there is nothing to connect to yet. Usually one of these:</p>
+      <ul>
+        <li><strong>The session has not started.</strong> A “New session” with nothing sent does not load it. Send any message first.</li>
+        <li><strong>The session runs in the cloud.</strong> A cloud environment (a cloud icon next to its name at the bottom left, like “Default”) does not load the plugin you added on your computer. Switch it to <strong>Local</strong> and pick a folder.</li>
+      </ul>
+      <p>Then, with that session open, type <CopyText text="/mcp" /> and sign in, or go back to the plugin page and click <Ui>Connect</Ui>.</p>
+      <H3><code>/mcp</code> opens Settings → Connectors</H3>
+      <p>
+        That page lists the team’s connectors, not the ones a plugin brings, so Archy Studio is not there. It usually means the
+        session is not a started Local Code session. Follow the steps above: Code tab, <strong>Local</strong>, send a message, then <CopyText text="/mcp" />.
+      </p>
 
       <H2 id="reinstall">If the plugin is not enabled</H2>
       <p>

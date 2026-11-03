@@ -1,5 +1,12 @@
 # Changelog
 
+## archy-studio 0.22.1 (2026-11-03)
+
+Connecting
+- Docs → Connect Claude: install from a started Local session in the Code tab; new section "If Connect is greyed out" (an organization owner is needed for Cowork and Connectors; the Code session has not started or runs in the cloud; `/mcp` opens Settings → Connectors). The note that said it could be added from Connectors now says a team account needs an owner for that.
+- Skill: the same cases in "When something fails", so Claude gives the steps when it cannot connect.
+- README: install steps updated.
+
 ## archy-studio 0.22.0 (2026-10-28)
 
 Nothing holds a design back

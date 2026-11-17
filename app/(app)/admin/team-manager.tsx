@@ -11,9 +11,9 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import type { Member } from '@/lib/team';
-import { addMemberAction, removeMemberAction, resetPasswordAction, setDocAccessAction } from './actions';
+import { addMemberAction, removeMemberAction, resetPasswordAction, setDocAccessAction, setV2AccessAction } from './actions';
 
-export function TeamManager({ team, me, canDoc }: { team: Member[]; me: string; canDoc: boolean }) {
+export function TeamManager({ team, me, canDoc, canV2 }: { team: Member[]; me: string; canDoc: boolean; canV2: boolean }) {
   const [email, setEmail] = useState('');
   const [admin, setAdmin] = useState(false);
   const [pending, start] = useTransition();
@@ -51,6 +51,9 @@ export function TeamManager({ team, me, canDoc }: { team: Member[]; me: string; 
             {m.is_admin && <span className="text-foreground/40">Admin</span>}
             {canDoc && <label className="flex items-center gap-1.5 text-foreground/40">
               <Checkbox checked={!!m.doc_access} disabled={pending} onCheckedChange={(v) => act(() => setDocAccessAction(m.email, v === true), v === true ? `${m.email} sees DOC` : `DOC hidden for ${m.email}`)} /> DOC
+            </label>}
+            {canV2 && <label className="flex items-center gap-1.5 text-foreground/40">
+              <Checkbox checked={!!m.studio_v2} disabled={pending} onCheckedChange={(v) => act(() => setV2AccessAction(m.email, v === true), v === true ? `${m.email} has Studio 2.0` : `Studio 2.0 off for ${m.email}`)} /> 2.0
             </label>}
             <span className="text-foreground/40">
               {m.status === 'active' ? (m.last_sign_in ? <>Last in <LocalDate iso={m.last_sign_in} opts={DAY} /></> : 'Active') : 'Waiting for first sign-in'}

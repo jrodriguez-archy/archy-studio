@@ -16,7 +16,11 @@ export type NavSection = { label: string; items: NavItem[] };
 // The app: left rail (components/sidebar.tsx) and the page.
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const me = await currentUser();
-  const sections: NavSection[] = [
+  // Studio 2.0: the app is the person's library (the work happens in Claude); Canvas stays for hand edits.
+  const sections: NavSection[] = me?.v2 ? [
+    { label: 'Library', items: [{ href: '/', label: 'Designs', icon: 'gallery' }, { href: '/assets', label: 'Assets', icon: 'assets' }, { href: '/templates', label: 'Templates', icon: 'templates' }, { href: '/archive', label: 'Archive', icon: 'archive' }] },
+    { label: 'Edit', items: [{ href: '/canvas', label: 'Canvas', icon: 'canvas' }] },
+  ] : [
     { label: 'Library', items: [{ href: '/', label: 'Gallery', icon: 'gallery' }, { href: '/templates', label: 'Templates', icon: 'templates' }, { href: '/archive', label: 'Archive', icon: 'archive' }] },
     { label: 'Create', items: [{ href: '/canvas', label: 'Canvas', icon: 'canvas' }, { href: '/assets', label: 'Assets', icon: 'assets' }] },
   ];
@@ -25,7 +29,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   const name = me ? displayName(me.full_name, me.email) : '';
   const [list, jar] = await Promise.all([me ? listProjects(me).catch(() => []) : [], cookies()]);
   const projects: ProjectLink[] = list.map(({ id, name, shared, count, owner_id }) => ({ id, name, shared, count, owner_id }));
-  const who = me ? { id: me.id, is_admin: me.is_admin } : undefined;
+  const who = me ? { id: me.id, is_admin: me.is_admin, v2: me.v2 } : undefined;
   const collapsed = jar.get('sidebar')?.value === 'collapsed';
   const width = Number(jar.get('sidebar-w')?.value) || undefined;
   const brand = await currentBrand();

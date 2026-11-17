@@ -26,7 +26,7 @@ export default {
   agentRules: false,
   devIndicators: { position: 'bottom-right' },
   // Chromium and Playwright stay as runtime node_modules, not bundled.
-  serverExternalPackages: ['@sparticuz/chromium', 'playwright-core', 'sharp'],
+  serverExternalPackages: ['@sparticuz/chromium', 'playwright-core', 'sharp', 'pdfjs-dist'],
   outputFileTracingIncludes: {
     ...Object.fromEntries(rendering.map((r) => [r, renderFiles])),
     '/api/preview/[template]/[format]': ['./templates/*/manifest.json', './scripts/fit.js', './scripts/edits.js'],

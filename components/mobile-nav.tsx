@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import type { NavItem, NavSection } from '@/components/app-shell';
 
-export function MobileNav({ sections, admin, projects, me, email, brand, brands }: { sections: NavSection[]; admin: NavItem[] | null; projects: ProjectLink[]; me?: { id: string; is_admin: boolean }; email: string; brand: Brand; brands: Brand[] | null }) {
+export function MobileNav({ sections, admin, projects, me, email, brand, brands }: { sections: NavSection[]; admin: NavItem[] | null; projects: ProjectLink[]; me?: { id: string; is_admin: boolean; v2?: boolean }; email: string; brand: Brand; brands: Brand[] | null }) {
   const [open, setOpen] = useState(false);
   const switchTo = useSwitchBrand();
   const close = () => setOpen(false);

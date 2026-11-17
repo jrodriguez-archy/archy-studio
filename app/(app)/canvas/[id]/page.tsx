@@ -4,6 +4,7 @@ import { loadSource } from '@/lib/canvas';
 import { titleFromSlots } from '@/lib/gallery-shared';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { currentUser } from '@/lib/team';
+import { canSee } from '@/lib/visibility';
 import { OpenPiece } from '../open-piece';
 
 export const dynamic = 'force-dynamic';
@@ -27,6 +28,11 @@ export default async function CanvasPiece({ params, searchParams }: { params: Pr
       at = data.id;
     }
     redirect(`/canvas/${at}`);
+  }
+  // Someone else's private design does not open (as if it were not there).
+  if (/^[0-9a-f-]{36}$/i.test(id)) {
+    const { data } = await supabaseAdmin().from('renders').select('user_id, shared, project_id').eq('id', id).maybeSingle();
+    if (data && !(await canSee(me, { owner: data.user_id, shared: data.shared, project_id: data.project_id }))) redirect('/canvas');
   }
   await followRecord('renders', id, `/canvas/${id}`);
   return <OpenPiece pieceRef={id} me={me} />;

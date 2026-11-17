@@ -339,3 +339,42 @@ async function contrastIssues(png: Buffer, texts: SeenText[], width: number, sma
   }
   return { issues: out, calm };
 }
+
+// Paper sizes a document's pages can print at, by the page's proportions (CSS px at 96 per inch).
+const PAPER = [{ name: 'letter', w: 816, h: 1056 }, { name: 'a4', w: 794, h: 1123 }];
+
+// A document as one PDF: its pages (each an exploration page from lib/compose.ts, same size) one after
+// another, text kept as text (selectable, sharp at any zoom). Pages in letter or A4 proportions print at
+// that paper size; any other size (a 16:9 slide) keeps its own.
+export async function renderDocumentPdf(pages: { page: string; images: string[] }[], width: number, height: number): Promise<Buffer> {
+  if (!pages.length) throw new Error('The document has no pages.');
+  const paper = PAPER.find((p) => Math.abs(p.w / p.h - width / height) < 0.01);
+  const zoom = paper ? paper.w / width : 1;
+  const size = paper ? `${paper.w}px ${paper.h}px` : `${width}px ${height}px`;
+  // Every page shares the kit's head (fonts, tokens, textures): the first page's, then each page's artboard.
+  const head = pages[0].page.slice(0, pages[0].page.indexOf('<body>'));
+  const bodies = pages.map((p) => p.page.slice(p.page.indexOf('<body>') + 6, p.page.lastIndexOf('</body>')));
+  const html = `${head.replace('</head>', `<style>@page { size: ${size}; margin: 0; } .__page { zoom: ${zoom}; break-after: page; overflow: hidden; } .__page:last-child { break-after: auto; } html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }</style></head>`)}<body>${bodies.map((b) => `<div class="__page">${b}</div>`).join('')}</body></html>`;
+  const context = await newContext({ viewport: { width, height } });
+  try {
+    const page = await context.newPage();
+    const allowed = new Set(pages.flatMap((p) => p.images));
+    await page.route('**/*', async (route) => {
+      const url = route.request().url();
+      if (url === `${ORIGIN}/__document.html`) return route.fulfill({ body: html, contentType: 'text/html' });
+      if (url.startsWith(`${ORIGIN}/`)) {
+        const file = path.resolve(ROOT, decodeURIComponent(new URL(url).pathname).replace(/^\/+/, ''));
+        if (!['fonts', 'library', 'brand-kit'].some((d) => file.startsWith(path.join(ROOT, d) + path.sep))) return route.fulfill({ status: 404 });
+        try { return route.fulfill({ body: await fs.readFile(file), contentType: MIME[path.extname(file)] ?? 'application/octet-stream' }); } catch { return route.fulfill({ status: 404 }); }
+      }
+      if (allowed.has(url)) return route.continue();
+      return route.abort();
+    });
+    await page.goto(`${ORIGIN}/__document.html`, { waitUntil: 'load' });
+    await page.evaluate(imagesReady, '[data-image], [data-texture]');
+    await page.emulateMedia({ media: 'screen' });
+    return Buffer.from(await page.pdf({ printBackground: true, preferCSSPageSize: true }));
+  } finally {
+    await context.close().catch(() => {});
+  }
+}

@@ -336,7 +336,9 @@ const SAFE: Record<string, { x: number; y: number; w: number; h: number }> = {
 };
 
 /** What the brand check holds one format to (scripts/explore-check.js). */
-export async function checksFor(width: number, height: number, brand: Brand) {
+// `document`: a page of a document (lib/documents.ts) is read up close, like a printed page: body-sized
+// type, a smaller logo, and white space at the end of a page is not a hole.
+export async function checksFor(width: number, height: number, brand: Brand, document = false) {
   const m = Math.max(40, Math.round(Math.min(width, height) * 0.07));
   const safe = SAFE[`${width}x${height}`] ?? { x: m, y: m, w: width - 2 * m, h: height - 2 * m };
   const tokens = await read(kitFile(brand, 'tokens.css'));
@@ -345,6 +347,10 @@ export async function checksFor(width: number, height: number, brand: Brand) {
   // Type and logo scale with the piece: its width, but a wide, short banner is read like a post as tall as
   // it is (a 1584×396 banner holds about the type of a 500 px post).
   const s = Math.min(Math.max(Math.min(width, height * 1.25) / 1080, 0.55), 1.5);
+  if (document) {
+    const d = width / 1275; // a letter page at 150 dpi
+    return { maskW: MASK_W, maskH: MASK_H, safe: { x: Math.round(80 * d), y: Math.round(80 * d), w: width - Math.round(160 * d), h: height - Math.round(160 * d) }, palette, fonts: ['Onest', 'Inter'], minText: 16 * d, minLogo: 90 * d, minHeadline: 44 * d, roomHeadline: 64 * d, smallText: 18 * d, maxGap: 220 * d, holeWarn: 0.5, holeError: 0.8, bigPhoto: 0.4 };
+  }
   return { maskW: MASK_W, maskH: MASK_H, safe, palette, fonts: ['Onest', 'Inter'], minText: Math.max(14, 18 * s), minLogo: Math.max(110, 200 * s), minHeadline: 110 * s, roomHeadline: 160 * s, smallText: 24 * s, maxGap: 160 * s, holeWarn: 0.22, holeError: 0.3, bigPhoto: 0.25 };
 }
 

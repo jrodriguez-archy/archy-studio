@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  SquareLock02Icon, UserGroupIcon,
   DashboardSquare01Icon, Delete02Icon, Folder01Icon, FolderAddIcon, FolderExportIcon, GridIcon, ImageUploadIcon,
   MagicWand01Icon, PaintBoardIcon, PencilEdit02Icon, Scissor01Icon, UserIcon, ZoomInAreaIcon,
 } from '@hugeicons/core-free-icons';
@@ -19,8 +20,10 @@ export type Place = string | null | 'all';
 // The team's images and everything that can be done with them, shared by the Assets page and the
 // Canvas panel: one library, so what happens in one shows in the other. `target`/`onPick`: the photo
 // or logo selected on a design (Canvas), where a click places an image.
-export function useAssetLibrary({ assets, folders: baseFolders, target = null, onPick = () => {}, start = null, onUseInDesign }: {
+export function useAssetLibrary({ assets, folders: baseFolders, target = null, onPick = () => {}, start = null, onUseInDesign, canPrivate = false }: {
   assets: Lists; folders: Folder[]; target?: string | null; onPick?: (value: string) => void; start?: Place;
+  /** Studio 2.0: own images can be made private (and private ones shared). */
+  canPrivate?: boolean;
   /** The page offers "Use in a design…" (Canvas does not need it). */
   onUseInDesign?: (a: Asset) => void;
 }) {
@@ -257,6 +260,12 @@ export function useAssetLibrary({ assets, folders: baseFolders, target = null, o
     ...(mineIds.has(a.id) ? [
       { separator: true } as const,
       { label: 'Rename…', icon: PencilEdit02Icon, onSelect: () => setRenaming(a) },
+      ...(canPrivate || !a.shared ? [{ label: a.shared ? 'Make private' : 'Share with team', icon: a.shared ? SquareLock02Icon : UserGroupIcon, onSelect: async () => {
+        const res = await fetch(`/api/assets/${a.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shared: !a.shared }) });
+        if (!res.ok) { toast.error((await res.json().catch(() => ({}))).error ?? 'Could not change it.'); return; }
+        toast.success(a.shared ? 'Private' : 'Shared with the team');
+        location.reload();
+      } }] : []),
       { label: 'Remove from Assets', icon: Delete02Icon, destructive: true, onSelect: async () => {
         const res = await fetch(`/api/assets/${a.id}`, { method: 'DELETE' });
         const msg = res.ok ? null : (await res.json().catch(() => ({}))).error ?? 'Could not remove it.';

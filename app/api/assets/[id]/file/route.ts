@@ -1,13 +1,15 @@
 import { getAsset, readAsset } from '@/lib/assets';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { currentUser } from '@/lib/team';
+import { canSee } from '@/lib/visibility';
 
 // The full image, from this origin: shown large, drawn on a canvas (pixel effects), or downloaded.
 // Served as an inert file: an SVG opened on its own can never run a script in Studio.
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  if (!(await currentUser())) return new Response('Sign in again.', { status: 401 });
+  const me = await currentUser();
+  if (!me) return new Response('Sign in again.', { status: 401 });
   const asset = await getAsset((await params).id);
-  if (!asset) return new Response('Not found', { status: 404 });
+  if (!asset || !(await canSee(me, { owner: asset.ownerId, shared: asset.shared }))) return new Response('Not found', { status: 404 });
   // ?download=1: saved with its name (Assets → View large → Download).
   const download = new URL(req.url).searchParams.has('download');
   const ext = asset.path.split('.').pop();

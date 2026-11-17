@@ -5,6 +5,7 @@ import { signedUrls } from '@/lib/renders';
 import { titleOf } from '@/lib/catalog';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { currentUser } from '@/lib/team';
+import { canSee } from '@/lib/visibility';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -16,9 +17,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return new Response('Not found.', { status: 404 });
   const db = supabaseAdmin();
-  const [me, { data }] = await Promise.all([currentUser(), db.from('renders').select('id, set_id, set_title, template, format, design, theme, storage_path, width, height, scale, slots, created_at, user_id, project_id').eq('set_id', id)]);
+  const [me, { data }] = await Promise.all([currentUser(), db.from('renders').select('id, set_id, set_title, template, format, design, theme, storage_path, width, height, scale, slots, created_at, user_id, project_id, shared').eq('set_id', id)]);
   if (!me) return new Response('Sign in first.', { status: 401 });
   if (!data?.length) return new Response('Not found.', { status: 404 });
+  const r0 = data[0];
+  if (!(await canSee(me, { owner: r0.user_id, shared: data.every((r) => r.shared !== false), project_id: r0.project_id }))) return new Response('Not found.', { status: 404 });
   type Row = (typeof data)[number] & { storage_path: string };
   const rows = data as Row[];
   const titles = Object.fromEntries(await Promise.all([...new Set(rows.map((r) => r.template))].map(async (t) => [t, await titleOf(t)])));

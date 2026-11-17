@@ -13,7 +13,7 @@ import { createProject, findProject, listProjects } from '@/lib/projects';
 import { keepSet, resolveSet, saveRender } from '@/lib/renders';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { supabaseConfigured } from '@/lib/supabase/admin';
-import { DAILY, createAsset, getAsset, listAssets, listFolders, readAsset, useAi } from '@/lib/assets';
+import { DAILY, createAsset, getAsset, listAssets, listFolders, readAsset, shareAsset, useAi } from '@/lib/assets';
 import { generateForFrame, pixelTone } from '@/lib/generate';
 import { outpaintFor, type Edits, type Framing } from '@/lib/canvas-shared';
 import { directFileLink, DIRECT_DAYS } from '@/lib/file-links';
@@ -22,9 +22,20 @@ import { extendPhoto } from '@/lib/outpaint';
 import { createPhotoRequest, getPhotoRequest } from '@/lib/photo-requests';
 import { reportMissing } from '@/lib/missing-templates';
 import { comboFormats, listTemplates, loadConfig, loadManifest, resolveCombo, templateBrand } from '@/lib/templates';
-import { BRAND_IDS } from '@/lib/brands';
+import { BRAND_IDS, type Brand } from '@/lib/brands';
 import { hasDocAccess } from '@/lib/team';
 import plugin from '@/plugins/archy-studio/.claude-plugin/plugin.json';
+import { shareSet } from '@/lib/sets';
+import { canSee, hasV2, viewerOf, type Viewer } from '@/lib/visibility';
+import { DOC_SIZES, PAGE_FORMAT, directPdfLink } from '@/lib/documents';
+import { MEDIA, brandPack } from '@/lib/brand-pack';
+import { saveLink, shareLink } from '@/lib/library-links';
+import { cutout, pixelTone as pixelToneAsset, pixelsBehind, type PhotoSource } from '@/lib/photo-effects';
+import { docInput } from '@/lib/google-docs/contract';
+import { buildDoc } from '@/lib/google-docs/build';
+import { googleAccess, googleConfigured } from '@/lib/google/oauth';
+import { docIdOf, exportPdf, makeChecklists, trashDoc, uploadAsDoc } from '@/lib/google/drive';
+import { checkPages } from '@/lib/google/pages';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -102,7 +113,20 @@ function archyOnly(server: Server) {
   }) as Server['registerTool'];
 }
 
-const handlerFor = (withDoc: boolean) => createMcpHandler(
+// Studio 2.0 (Admin › Team, per person): the gallery is this person's library, private by default.
+const V2_INSTRUCTIONS = `
+
+Changes from the chat: most people never open Canvas; they ask you. When they ask to change a design they made (by its link, its name, or "the last one"), you make it: get_canvas with its Canvas id or link ("latest" for their newest design; it lists the other formats of the design with their ids), edit_canvas the change in every format of the design (formats do not follow each other outside Canvas), look at each result, then save_canvas each one and deliver the new links. A change Canvas cannot make (another template, design or layout) is a new render or compose with the same set.
+
+Their words: the requester owns what the design says. Facts and copy they give (names, dates, prices, claims, the headline they wrote) go in exactly as written; you never reword, shorten or "improve" them on your own. When you think a line could be better (it runs long, it reads unclear), deliver theirs and suggest yours next to it, for them to choose. Copy you write yourself (a headline from a brief that had none) is fair to shape.
+
+Photos: edit_photo removes a background, puts the pixel grain behind a person (pixels_behind) or turns a place into the grain (pixel_tone), and saves the result in Assets. Use it when they ask, and when a person photo they bring should be a cutout for the design. A photo attached in the chat: request_photos first, then edit_photo the asset that arrives.
+
+Beyond social pieces: Studio is the brand behind anything they need. A one-pager, a follow-up or demo recap, a guide, a proposal or a short report: compose_document (get_brand_pack with medium "document" first), and give its PDF link. A Google Doc: make_google_doc (Studio builds it from the Doc master in their Drive; the first time they connect Google). A Google Slides deck or an artifact you make with your own tools, or a Google Doc when make_google_doc is not available: get_brand_pack for that medium first and follow it (its logo links, colours, type and styles), then save_to_library so it is in their library. Their facts and words go in as given; never invent figures, prices, dates or claims.
+
+Library and sharing: what this person makes (designs, explorations, images) is private: only they see it in Studio (and the admin) until they share it. Never share on your own: when they ask to share something with the team (or make it private again), call share. Filing a design in a team project (shared) shares it too. Projects you create are private unless they ask for a team project. When you deliver, say in a few words that it is private until they share it, only the first time in a conversation.`;
+
+const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
   (server) => {
     if (!withDoc) archyOnly(server);
     server.registerTool(
@@ -343,80 +367,131 @@ const handlerFor = (withDoc: boolean) => createMcpHandler(
         }),
         annotations: { openWorldHint: false },
       },
-      async ({ title, formats, brand, project, set, reference }, ctx) => {
-        if (!EXPLORATION_BRANDS.includes(brand)) return { isError: true, content: [{ type: 'text', text: `Explorations are for Archy only for now. For ${brand.toUpperCase()}, call report_missing_template.` }] };
-        const owner = userIdOf(ctx);
-        let projectId: string | null = null;
-        if (project) {
-          const me = await whoIs(ctx);
-          const found = me ? await findProject(me, project, brand) : null;
-          if (!found) return { isError: true, content: [{ type: 'text', text: `No project "${project}" for this account. Call list_projects, or create_project first.` }] };
-          projectId = found.id;
+      async (args, ctx) => composeRun(args, ctx),
+    );
+
+    if (v2) server.registerTool(
+      'get_brand_pack',
+      {
+        title: 'Get the brand for a Doc, Slides or artifact',
+        description: 'The Archy brand for something you build with your own tools rather than as a Studio design: a Google Doc, a Google Slides deck, an artifact (an HTML page), or the page system of compose_document. Gives the logo files (public PNG and SVG links you can insert), the colours with their roles, the type (Onest and Inter) with sizes and styles for that medium, how tables, callouts and lists look, and any master file to copy. Call it before making the piece and follow it; after, save the piece to the requester\'s library with save_to_library.',
+        inputSchema: z.object({ medium: z.enum(MEDIA).describe('google_docs, google_slides, artifact (HTML page) or document (compose_document pages).') }),
+        annotations: { readOnlyHint: true },
+      },
+      async ({ medium }) => ({ content: [{ type: 'text', text: JSON.stringify(await brandPack(medium)) }] }),
+    );
+
+    if (v2) server.registerTool(
+      'save_to_library',
+      {
+        title: 'Save a Doc, Slides or artifact to the library',
+        description: 'Keep something made outside Studio\'s designs (a Google Doc, a Slides deck, a Sheet, an artifact, a PDF) in the requester\'s Studio library, as a link with its name, so all their work is in one place. Call it after making one with the brand pack. Private until they share it (share, with the same link).',
+        inputSchema: z.object({
+          title: z.string().min(2).max(120).describe('Its name, as the requester would look for it.'),
+          url: z.string().url().describe('The https link to it.'),
+          project: z.string().optional().describe('Project to file it in (name or id from list_projects). Only when the requester mentions one.'),
+          shared: z.boolean().optional().describe('true only when the requester asks to share it with the team.'),
+        }),
+      },
+      async ({ title, url, project, shared }, ctx) => {
+        const me = await whoIs(ctx);
+        if (!me) return { isError: true, content: [{ type: 'text', text: 'The library needs a signed-in Studio account.' }] };
+        try {
+          const p = project ? await findProject(me, project) : null;
+          if (project && !p) return { isError: true, content: [{ type: 'text', text: `No project "${project}" for this account. Call list_projects, or create_project first.` }] };
+          const link = await saveLink(me, { title, url, projectId: p?.id ?? null, shared: shared ?? (p?.shared || undefined) });
+          return { content: [{ type: 'text', text: `Saved in their library: "${link.title}" (${link.kind.replace('_', ' ')})${link.shared ? ', shared with the team' : ', private until they share it'}. ${publicOrigin(ctx)}/` }] };
+        } catch (e) {
+          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
         }
-        // The same brief keeps its set (this person's, or one whose formats were all refused); otherwise a new one.
-        const setId = (await keepSet(set, owner)) ?? randomUUID();
-        if (!projectId && setId === set) {
-          const { data } = await supabaseAdmin().from('renders').select('project_id').eq('set_id', setId).not('project_id', 'is', null).limit(1);
-          projectId = (data?.[0]?.project_id as string | undefined) ?? null;
-        }
-        // The reference is kept with every format (an https one in Assets first, so it outlives the link).
-        let ref: string | null = null;
-        if (reference) {
-          if (/^https:\/\//i.test(reference)) ref = await keepLinkedImage(reference, { ownerId: owner, brand, name: `${title} (reference)` }).catch(() => null);
-          else if (/^asset:/.test(reference)) ref = await findAsset(reference.slice(6)).then((a) => (a ? `upload:${a.path}` : null), () => null);
-          else if (/^upload:/.test(reference)) ref = reference;
-          if (!ref) return { isError: true, content: [{ type: 'text', text: `The reference "${reference}" is not an image Studio can open. Use asset:<id>, an upload: value from list_assets or get_photos, or an https link; when it is only in the chat, request_photos with a "Reference" item.` }] };
+      },
+    );
+
+    if (v2) server.registerTool(
+      'compose_document',
+      {
+        title: 'Compose a document',
+        description: 'A document in the brand kit, page by page: a one-pager, a follow-up or demo recap, a guide, a proposal, a short report, or a deck of 16:9 slides. You write each page as HTML in the kit (read get_brand_kit first, and get_brand_pack with medium "document" for the page system); Studio draws every page, checks it, keeps it in the gallery as one design, and gives one PDF of the whole document with real, selectable text. The requester\'s facts and words go in as they gave them. To fix one page, send only that page with its number and the same set; to redo the whole document, send every page (pages past the new last one are removed).',
+        inputSchema: z.object({
+          title: z.string().min(3).max(80).describe('The document\'s name in the gallery and of the PDF ("Senoia Dental + Archy: Demo Recap").'),
+          size: z.enum(['letter', 'a4', 'slide']).default('letter').describe('letter (US, 1275×1650 px per page), a4 (1240×1754) or slide (1920×1080, a deck).'),
+          pages: z.array(z.object({
+            page: z.number().int().min(1).max(40).optional().describe('Its page number, only when fixing single pages of a document already made.'),
+            html: z.string().min(20).max(MAX_HTML).describe('The page\'s content: HTML with inline styles in the brand kit, like compose.'),
+          })).min(1).max(12),
+          brand: z.enum(BRAND_IDS).default('archy'),
+          project: z.string().optional().describe('Project to file it in (name or id from list_projects). Only when the requester mentions one.'),
+          set: z.string().optional().describe('Set id of the document, to fix or redo pages of it.'),
+        }),
+      },
+      async ({ title, size, pages, brand, project, set }, ctx) => {
+        const { width, height } = DOC_SIZES[size];
+        const whole = pages.every((p) => !p.page);
+        const formats = pages.map((p, i) => ({ name: `page-${p.page ?? i + 1}`, width, height, html: p.html }));
+        const out = await composeRun({ title, formats, brand, project, set }, ctx, { preview: 1000, wave: 3, document: size !== 'slide' });
+        if (!out.setId || !out.saved) return out;
+        // The whole document sent again: pages past its new last one leave the document.
+        if (whole && set) {
+          const { data } = await supabaseAdmin().from('renders').select('id, format').eq('set_id', out.setId).eq('template', EXPLORATION).is('archived_at', null);
+          const extra = (data ?? []).filter((r) => { const m = String(r.format).match(PAGE_FORMAT); return m && +m[1] > pages.length; }).map((r) => r.id as string);
+          if (extra.length) await supabaseAdmin().from('renders').update({ archived_at: new Date().toISOString(), archived_by: userIdOf(ctx) }).in('id', extra);
         }
         const origin = publicOrigin(ctx);
-        const content: Content[] = [];
-        let saved = 0;
-        // Each format drawn once (at 2x when it is kept; Claude sees it at 1x), all formats side by side.
-        const hiRes = supabaseConfigured();
-        const made = await Promise.all(formats.map(async (f): Promise<Content[]> => {
-          const out: Content[] = [];
-          const label = `${f.name} (${f.width}×${f.height})`;
-          let html = f.html;
-          try {
-            // Images given as links are kept in Assets first, so the design keeps drawing once they expire.
-            for (const [, link] of [...html.matchAll(/\b(?:data-image|src)="(https:\/\/[^"]+)"/g)]) {
-              const kept = await keepLinkedImage(link.replace(/&amp;/g, '&'), { ownerId: owner, brand, name: `${title} (from a link)` });
-              if (kept !== link) html = html.split(`"${link}"`).join(`"${kept}"`);
-            }
-            const checks = await checksFor(f.width, f.height, brand);
-            const comp = await compose({ html: withStableIds(html), width: f.width, height: f.height, brand, title });
-            const drawn = await renderComposition({ page: comp.page, images: comp.images, width: f.width, height: f.height, checks, scale: hiRes ? 2 : 1 });
-            // Nothing the check finds holds a design back: the strongest notes first, then the softer ones.
-            const notes = [...comp.problems, ...drawn.report.errors.map((e) => e.message), ...drawn.report.warnings.map((w) => w.message)];
-            const preview = await previewOf(drawn.png, DESIGN);
-            out.push({ type: 'image', data: preview.toString('base64'), mimeType: 'image/jpeg' });
-            let links = '';
-            if (hiRes) {
-              const rec = await saveRender({ userId: owner, template: EXPLORATION, format: f.name, slots: ref ? { reference: ref } : {}, png: drawn.png, width: f.width, height: f.height, scale: 2, projectId, setId, setTitle: title, brand, html: withStableIds(html) });
-              if (rec) { saved++; links = ` ${linksOf(origin, rec.id)}`; }
-            }
-            out.push({ type: 'text', text: `${label}: saved in the gallery as an Exploration.${links}${notes.length ? `\nA designer would still look at (guides, never refusals; fix what serves the design, keep what the intent asks for):\n- ${notes.join('\n- ')}` : ''}` });
-          } catch (e) {
-            out.push({ type: 'text', text: `${label}: ${(e as Error).message}` });
-          }
-          return out;
-        }));
-        content.push(...made.flat());
-        // A figure that differs between formats of the set (a price, a percentage, a time) is said: one of
-        // them is wrong. Leaving one out in a shorter format is not a difference.
-        const others = supabaseConfigured()
-          ? ((await supabaseAdmin().from('renders').select('format, html').eq('set_id', setId).eq('template', EXPLORATION).is('archived_at', null).order('created_at', { ascending: false }).limit(40)).data ?? [])
-          : [];
-        const drawn = new Map(formats.map((f) => [f.name, f.html]));
-        for (const o of others) if (o.html && !drawn.has(o.format)) drawn.set(o.format, o.html);
-        const names = [...drawn.keys()], differs: string[] = [];
-        for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
-          if (!formats.some((f) => f.name === names[i] || f.name === names[j])) continue;
-          for (const d of differingFigures(drawn.get(names[i])!, drawn.get(names[j])!)) differs.push(`${names[i]} / ${names[j]}: ${d}`);
+        out.content.push({ type: 'text', text: `PDF of the whole document (real text): ${origin}/api/sets/${out.setId}/pdf (for people signed in to Studio: the one to share) · without sign-in, ${DIRECT_DAYS} days: ${directPdfLink(origin, out.setId)}. Give the PDF link first; each page also has its own links above.` });
+        return out;
+      },
+    );
+
+    if (v2) server.registerTool(
+      'make_google_doc',
+      {
+        title: 'Make a Google Doc',
+        description: 'A Google Doc in the brand, in the requester\'s own Google Drive, made by Studio from the Doc master\'s designs: you send the content and its structure (a cover, sections of blocks, a closing), never fonts, sizes or colours. Use it for any Google Doc (a demo recap, a proposal, a guide, a plan, a report) instead of building one with the Docs API yourself. Blocks are the master\'s components: paragraph, subheading, bullets, numbered, checklist, table, callout, stats, stat_band, quote, band, tip, image, page_break. Their facts and words go in as given; never invent figures, prices, dates or claims. The first time, the person connects Google (the answer gives the link); then call it again. The Doc is saved in their Studio library, private until they share it.',
+        inputSchema: docInput.extend({
+          project: z.string().optional().describe('Project to file it in (name or id from list_projects). Only when the requester mentions one.'),
+          shared: z.boolean().optional().describe('true only when the requester asks to share it with the team.'),
+          replace: z.string().optional().describe('The link of a Doc this tool made earlier in the conversation, when this call is a fixed version of it: the old one goes to their Drive trash once the new one is made.'),
+        }),
+      },
+      async (args, ctx) => {
+        const me = await whoIs(ctx);
+        if (!me) return { isError: true, content: [{ type: 'text', text: 'Google Docs need a signed-in Studio account.' }] };
+        if (!googleConfigured()) return { isError: true, content: [{ type: 'text', text: 'Google is not set up for Studio yet. Make the Doc with get_brand_pack (google_docs) and your own Google tools, then save_to_library.' }] };
+        const origin = publicOrigin(ctx);
+        const token = await googleAccess(me.id).catch(() => null);
+        if (!token) return { content: [{ type: 'text', text: `Google is not connected for this person yet (once). Give them these steps, numbered: 1) open ${origin}/google/connect in the browser where they use Studio; 2) choose their Archy Google account and click Allow (Studio only sees the files it creates); 3) come back and say they are done. Then call make_google_doc again with the same content.` }] };
+        try {
+          const { project, shared, replace, ...doc } = args;
+          const p = project ? await findProject(me, project) : null;
+          if (project && !p) return { isError: true, content: [{ type: 'text', text: `No project "${project}" for this account. Call list_projects, or create_project first.` }] };
+          const built = await buildDoc(doc);
+          const file = await uploadAsDoc(token, doc.title, built.buffer);
+          let listError = '';
+          const lists = await makeChecklists(token, file.id, built.checklists).catch((e: Error) => { listError = e.message; return 0; });
+          if (listError) console.error('make_google_doc checklist:', listError);
+          if (built.checklists.length && !lists) built.notes.push(`The checklist stayed as plain lines: ${/SERVICE_DISABLED|has not been used|is disabled/i.test(listError) ? 'the Google Docs API is not enabled in Studio\'s Google Cloud project (tell Marketing & Design)' : listError ? `Google answered: ${listError.slice(0, 160)}` : 'its lines were not found in the Doc'}.`);
+          // The page check reads Google's own layout (its PDF).
+          const pdf = await exportPdf(token, file.id);
+          const check = pdf ? await checkPages(pdf).catch(() => null) : null;
+          const oldId = replace ? docIdOf(replace) : null;
+          const replaced = oldId && oldId !== file.id ? await trashDoc(token, oldId) : false;
+          // The replaced Doc leaves their library too.
+          if (replaced) await supabaseAdmin().from('library_links').update({ archived_at: new Date().toISOString() }).eq('owner_id', me.id).like('url', `%${oldId}%`).is('archived_at', null);
+          const link = await saveLink(me, { title: doc.title, url: file.url, projectId: p?.id ?? null, shared: shared ?? (p?.shared || undefined) });
+          const lines = [
+            `Google Doc in their Drive: ${file.url}`,
+            check ? `${check.pages.length} pages: ${check.pages.map((pg) => `${pg.page} ${pg.kind === 'interior' ? `${pg.first} (${Math.round(pg.fill * 100)}%)` : pg.kind === 'cover' ? `${pg.first} (full page)` : 'blank'}`).join(' · ')}.` : '',
+            check?.issues.length
+              ? `Page check: ${check.issues.map((i) => i.text).join(' ')} Fix what the requester would notice by calling make_google_doc again with the changed content and replace: "${file.url}" (the old Doc goes to their trash); say what you changed. A short last page before a closing is fine.`
+              : check ? 'Page check: no blank pages, no heading alone at the bottom of a page, nothing spilled onto a page of its own.' : 'The page check could not read the Doc; open it and look before delivering.',
+            built.notes.length ? `Adapted: ${built.notes.join(' ')}` : '',
+            replace ? (replaced ? 'The earlier version is in their Drive trash.' : 'The earlier version could not be moved to the trash (only Docs this tool made can be); it is still in their Drive.') : '',
+            `Saved in their Studio library${link.shared ? ', shared with the team' : ', private until they share it'}.`,
+          ];
+          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }] };
+        } catch (e) {
+          return { isError: true, content: [{ type: 'text', text: `The Doc could not be made: ${(e as Error).message}` }] };
         }
-        if (differs.length) content.push({ type: 'text', text: `Figures that differ between formats (check which is right, and make them match):\n- ${differs.join('\n- ')}` });
-        if (saved) content.push({ type: 'text', text: LINKS_NOTE });
-        content.push({ type: 'text', text: `Set: ${setId} (pass it as set to every later compose of this brief).${saved ? ' Tell the requester it is an exploration that Design reviews, not an approved template. Small changes (copy, a colour, moving or scaling something) are made in Canvas (get_canvas / edit_canvas when they have it open); a new layout, ground or format is a new compose with the same set.' : ''}` });
-        return { isError: saved === 0 && !content.some((c) => c.type === 'image'), content };
       },
     );
 
@@ -459,14 +534,15 @@ const handlerFor = (withDoc: boolean) => createMcpHandler(
         }),
         annotations: { readOnlyHint: true },
       },
-      async ({ search, kind, folder, brand }) => {
+      async ({ search, kind, folder, brand }, ctx) => {
+        const viewer = await whoIs(ctx);
         const folders = await listFolders(brand);
         const folderName = new Map(folders.map((f) => [f.id, f.name]));
         const inFolder = folder ? folders.find((f) => f.name.toLowerCase() === folder.trim().toLowerCase())?.id : null;
         if (folder && !inFolder) return { content: [{ type: 'text', text: `No folder "${folder}". Folders: ${folders.map((f) => f.name).join(', ') || 'none yet'}.` }] };
         // Searched in the database (the whole library, not only the newest images).
         const MAX = 60;
-        const assets = await listAssets({ ...(inFolder ? { folderId: inFolder } : {}), search, kind, limit: MAX + 1, brand });
+        const assets = await listAssets({ ...(inFolder ? { folderId: inFolder } : {}), search, kind, limit: MAX + 1, brand, viewer: viewer ?? { id: '00000000-0000-0000-0000-000000000000', is_admin: false } });
         const items = assets.slice(0, MAX)
           .map((a) => ({ id: shortId(a.id), value: a.value, name: a.name, kind: a.kind, folder: a.folderId ? folderName.get(a.folderId) ?? null : null, by: a.author, size: a.width && a.height ? `${a.width}×${a.height}` : null, added: a.createdAt }));
         const more = assets.length > MAX ? `\nThe ${MAX} newest are listed; there are more: narrow with search, kind or folder.` : '';
@@ -544,7 +620,7 @@ const handlerFor = (withDoc: boolean) => createMcpHandler(
         description: 'Create a project folder in the Studio gallery. If one with the same name already exists, that one is returned.',
         inputSchema: z.object({
           name: z.string().min(1).max(80).describe('Project name, e.g. "Chicago Midwinter 2027"'),
-          shared: z.boolean().default(true).describe('true: the whole team sees it (default). false: only the requester.'),
+          shared: z.boolean().default(!v2).describe(v2 ? 'false: only the requester (default). true: the whole team sees it, and what is filed in it.' : 'true: the whole team sees it (default). false: only the requester.'),
           brand: z.enum(BRAND_IDS).default('archy').describe('archy (default) or doc: the brand the requester is working for. DOC = Dental Ownership Collective, a separate brand.'),
         }),
       },
@@ -556,12 +632,84 @@ const handlerFor = (withDoc: boolean) => createMcpHandler(
       },
     );
 
+    if (v2) server.registerTool(
+      'share',
+      {
+        title: 'Share with the team, or make private',
+        description: 'Share a design (every format of it) or an image with the team, or make it private again. What this person makes is private until they share it. Only when they ask.',
+        inputSchema: z.object({
+          item: z.string().describe('The design: its set id, design id or any of its links (Download, File, Edit in Canvas, gallery). An image: asset:<id>. A Doc, deck or artifact in the library: its link.'),
+          shared: z.boolean().default(true).describe('true: the team sees it. false: private again.'),
+        }),
+      },
+      async ({ item, shared }, ctx) => {
+        const me = await whoIs(ctx);
+        if (!me) return { isError: true, content: [{ type: 'text', text: 'Sharing needs a signed-in Studio account.' }] };
+        try {
+          if (/^asset:/i.test(item.trim())) {
+            const a = await findAsset(item.trim().slice(6));
+            if (!a) return { isError: true, content: [{ type: 'text', text: `No image ${item}.` }] };
+            await shareAsset(me, a.id, shared);
+            return { content: [{ type: 'text', text: shared ? 'The image is shared with the team.' : 'The image is private again.' }] };
+          }
+          // A Doc, deck or artifact saved in the library, by its link.
+          if (/^https:\/\//i.test(item.trim()) && !item.includes(publicOrigin(ctx))) {
+            const { data: l } = await supabaseAdmin().from('library_links').select('id').eq('owner_id', me.id).eq('url', new URL(item.trim()).href).is('archived_at', null).maybeSingle();
+            if (!l) return { isError: true, content: [{ type: 'text', text: 'That link is not in their library: save_to_library first.' }] };
+            await shareLink(me, l.id as string, shared);
+            return { content: [{ type: 'text', text: shared ? 'Shared with the team in Studio. (Who can open the file itself is set where it lives, e.g. Google Drive sharing.)' : 'Private again in Studio.' }] };
+          }
+          const id = item.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)?.[0];
+          if (!id) return { isError: true, content: [{ type: 'text', text: 'Give the design\'s set id or one of its links.' }] };
+          const { data } = await supabaseAdmin().from('renders').select('set_id').or(`id.eq.${id},set_id.eq.${id}`).limit(1).maybeSingle();
+          if (!data) return { isError: true, content: [{ type: 'text', text: `No design ${id}.` }] };
+          const setId = (data.set_id as string | null) ?? id;
+          await shareSet(me, setId, shared);
+          return { content: [{ type: 'text', text: shared ? `Shared with the team (every format). Set: ${setId}` : `Private again: only the requester sees it. Set: ${setId}` }] };
+        } catch (e) {
+          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+        }
+      },
+    );
+
+    if (v2) server.registerTool(
+      'edit_photo',
+      {
+        title: 'Treat a photo',
+        description: 'A photo treated the Archy way, saved as a new image in Assets (private to the requester until shared): remove_background (the person or object alone on transparency, trimmed: what person slots and explorations want), pixels_behind (the person as photographed, the place behind them redrawn as the pixel grain: a portrait made Archy without losing the person), pixel_tone (the whole photo as the grain: a place or texture, never a person as the subject). Use it when the requester asks ("quítale el fondo", "ponle píxeles atrás"), or when a person photo they bring needs a cutout for the design. Returns asset:<id> for an image slot or data-image, and a preview to look at.',
+        inputSchema: z.object({
+          photo: z.string().describe('The photo: asset:<id> (list_assets, get_photos), an upload: value, or an https link to an image. A photo only attached in the chat: request_photos first.'),
+          effect: z.enum(['remove_background', 'pixels_behind', 'pixel_tone']),
+          palette: z.enum(['navy', 'royal', 'ice', 'navy-royal']).optional().describe('The grain\'s blues (pixels_behind: navy by default; pixel_tone: royal by default). navy-royal reads from afar.'),
+          size: z.enum(['fine', 'medium', 'large']).default('fine').describe('The grain: fine (like the event covers), medium or large.'),
+        }),
+      },
+      async ({ photo, effect, palette, size }, ctx) => {
+        const me = await whoIs(ctx);
+        if (!me) return { isError: true, content: [{ type: 'text', text: 'Photos need a signed-in Studio account.' }] };
+        try {
+          const src = await photoSource(me, photo);
+          if (!src) return { isError: true, content: [{ type: 'text', text: `"${photo}" is not an image Studio can open. Use asset:<id>, an upload: value or an https link; one only in the chat: request_photos.` }] };
+          const made = effect === 'remove_background' ? await cutout(me, src)
+            : effect === 'pixels_behind' ? await pixelsBehind(me, src, palette ?? 'navy', size)
+            : await pixelToneAsset(me, src, palette ?? 'royal', size);
+          const file = await readAsset(made.value.slice('upload:'.length));
+          return { content: [
+            { type: 'image', data: (await previewOf(file.body)).toString('base64'), mimeType: 'image/jpeg' },
+            { type: 'text', text: `asset:${shortId(made.id)} · "${made.name}" in Assets${made.shared ? '' : ' (private until they share it)'}. Use it as the image slot's value or data-image="asset:${shortId(made.id)}".` },
+          ] };
+        } catch (e) {
+          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+        }
+      },
+    );
+
     server.registerTool(
       'get_canvas',
       {
         title: 'See the design open in Canvas',
         description: 'The design the person has open in Archy Studio Canvas (or the canvas id given): its components by name (texts with their copy, buttons, icons, photos, logos, groups), the theme and the brand colours, plus an image of it as it is now.',
-        inputSchema: z.object({ piece: z.string().optional().describe('Canvas id or link of the design. Omit for the one the person has open.') }),
+        inputSchema: z.object({ piece: z.string().optional().describe(`Canvas id or link of the design${v2 ? ', or "latest" for their newest' : ''}. Omit for the one the person has open.`) }),
         annotations: { readOnlyHint: true },
       },
       async ({ piece }, ctx) => {
@@ -582,7 +730,7 @@ const handlerFor = (withDoc: boolean) => createMcpHandler(
         title: 'Edit the design open in Canvas',
         description: 'Change components of the design open in Canvas, by their names from get_canvas. The person sees each change live and can undo it. Brand colours only (names from get_canvas); the Archy logo can only be moved, aligned or scaled. The answer lists the Inspector’s design suggestions (misaligned, outside the safe area, hard to read…); fix them when they come from your change.',
         inputSchema: z.object({
-          piece: z.string().optional().describe('Canvas id. Omit for the one the person has open.'),
+          piece: z.string().optional().describe(v2 ? 'Canvas id or link, or "latest". Omit for the one the person has open.' : 'Canvas id. Omit for the one the person has open.'),
           recolor: z.enum(['dark', 'blue', 'ice', 'light']).optional().describe('Recolour the whole design on a Dark (navy), Blue (royal), Ice (pale blue) or Light (white) ground. On a template with themes (get_canvas says so), prefer rendering the theme instead.'),
           changes: z.array(z.object({
             component: z.string().describe('Component id from get_canvas (best, e.g. "G5O-1"), or its name when unique; "Date (text)" picks the text over a group named the same'),
@@ -630,8 +778,8 @@ const handlerFor = (withDoc: boolean) => createMcpHandler(
       'save_canvas',
       {
         title: 'Save the Canvas design',
-        description: 'Save the design open in Canvas to the gallery as a new version (the original is kept). Only when the person asks to save it.',
-        inputSchema: z.object({ piece: z.string().optional().describe('Canvas id. Omit for the one the person has open.') }),
+        description: v2 ? 'Save a design you edited to the gallery as a new version (the original is kept), with its links. In Canvas, only when the person asks; when you changed it from the chat, save it to deliver.' : 'Save the design open in Canvas to the gallery as a new version (the original is kept). Only when the person asks to save it.',
+        inputSchema: z.object({ piece: z.string().optional().describe(v2 ? 'Canvas id or link, or "latest". Omit for the one the person has open.' : 'Canvas id. Omit for the one the person has open.') }),
       },
       async ({ piece }, ctx) => {
         const me = await whoIs(ctx);
@@ -901,11 +1049,94 @@ const handlerFor = (withDoc: boolean) => createMcpHandler(
   },
   {
     serverInfo: { name: 'archy-studio', version: plugin.version },
-    instructions: instructions(withDoc),
+    instructions: instructions(withDoc) + (v2 ? V2_INSTRUCTIONS : ''),
   },
 );
 
-const handlers = { doc: handlerFor(true), archy: handlerFor(false) };
+const handlers = { doc: handlerFor(true, false), archy: handlerFor(false, false), docV2: handlerFor(true, true), archyV2: handlerFor(false, true) };
+
+
+// An exploration drawn and saved, format by format (compose, and compose_document's pages). `preview`: how
+// large Claude sees each one; `wave`: how many are drawn at once.
+type ComposeArgs = { title: string; formats: { name: string; width: number; height: number; html: string }[]; brand: Brand; project?: string; set?: string; reference?: string };
+async function composeRun({ title, formats, brand, project, set, reference }: ComposeArgs, ctx: unknown, { preview = DESIGN, wave = 4, document = false }: { preview?: number; wave?: number; document?: boolean } = {}): Promise<{ isError: boolean; content: Content[]; setId?: string; saved?: number }> {
+    if (!EXPLORATION_BRANDS.includes(brand)) return { isError: true, content: [{ type: 'text', text: `Explorations are for Archy only for now. For ${brand.toUpperCase()}, call report_missing_template.` }] };
+    const owner = userIdOf(ctx);
+    let projectId: string | null = null;
+    if (project) {
+      const me = await whoIs(ctx);
+      const found = me ? await findProject(me, project, brand) : null;
+      if (!found) return { isError: true, content: [{ type: 'text', text: `No project "${project}" for this account. Call list_projects, or create_project first.` }] };
+      projectId = found.id;
+    }
+    // The same brief keeps its set (this person's, or one whose formats were all refused); otherwise a new one.
+    const setId = (await keepSet(set, owner)) ?? randomUUID();
+    if (!projectId && setId === set) {
+      const { data } = await supabaseAdmin().from('renders').select('project_id').eq('set_id', setId).not('project_id', 'is', null).limit(1);
+      projectId = (data?.[0]?.project_id as string | undefined) ?? null;
+    }
+    // The reference is kept with every format (an https one in Assets first, so it outlives the link).
+    let ref: string | null = null;
+    if (reference) {
+      if (/^https:\/\//i.test(reference)) ref = await keepLinkedImage(reference, { ownerId: owner, brand, name: `${title} (reference)` }).catch(() => null);
+      else if (/^asset:/.test(reference)) ref = await findAsset(reference.slice(6)).then((a) => (a ? `upload:${a.path}` : null), () => null);
+      else if (/^upload:/.test(reference)) ref = reference;
+      if (!ref) return { isError: true, content: [{ type: 'text', text: `The reference "${reference}" is not an image Studio can open. Use asset:<id>, an upload: value from list_assets or get_photos, or an https link; when it is only in the chat, request_photos with a "Reference" item.` }] };
+    }
+    const origin = publicOrigin(ctx);
+    const content: Content[] = [];
+    let saved = 0;
+    // Each format drawn once (at 2x when it is kept; Claude sees it at 1x), all formats side by side.
+    const hiRes = supabaseConfigured();
+    const drawOne = async (f: ComposeArgs['formats'][number]): Promise<Content[]> => {
+      const out: Content[] = [];
+      const label = `${f.name} (${f.width}×${f.height})`;
+      let html = f.html;
+      try {
+        // Images given as links are kept in Assets first, so the design keeps drawing once they expire.
+        for (const [, link] of [...html.matchAll(/\b(?:data-image|src)="(https:\/\/[^"]+)"/g)]) {
+          const kept = await keepLinkedImage(link.replace(/&amp;/g, '&'), { ownerId: owner, brand, name: `${title} (from a link)` });
+          if (kept !== link) html = html.split(`"${link}"`).join(`"${kept}"`);
+        }
+        const checks = await checksFor(f.width, f.height, brand, document);
+        const comp = await compose({ html: withStableIds(html), width: f.width, height: f.height, brand, title });
+        const drawn = await renderComposition({ page: comp.page, images: comp.images, width: f.width, height: f.height, checks, scale: hiRes ? 2 : 1 });
+        // Nothing the check finds holds a design back: the strongest notes first, then the softer ones.
+        const notes = [...comp.problems, ...drawn.report.errors.map((e) => e.message), ...drawn.report.warnings.map((w) => w.message)];
+        const shown = await previewOf(drawn.png, preview);
+        out.push({ type: 'image', data: shown.toString('base64'), mimeType: 'image/jpeg' });
+        let links = '';
+        if (hiRes) {
+          const rec = await saveRender({ userId: owner, template: EXPLORATION, format: f.name, slots: ref ? { reference: ref } : {}, png: drawn.png, width: f.width, height: f.height, scale: 2, projectId, setId, setTitle: title, brand, html: withStableIds(html) });
+          if (rec) { saved++; links = ` ${linksOf(origin, rec.id)}`; }
+        }
+        out.push({ type: 'text', text: `${label}: saved in the gallery as an Exploration.${links}${notes.length ? `\nA designer would still look at (guides, never refusals; fix what serves the design, keep what the intent asks for):\n- ${notes.join('\n- ')}` : ''}` });
+      } catch (e) {
+        out.push({ type: 'text', text: `${label}: ${(e as Error).message}` });
+      }
+      return out;
+    };
+    // A few at a time (a long document would otherwise open a browser page per page at once).
+    const made: Content[][] = [];
+    for (let i = 0; i < formats.length; i += wave) made.push(...(await Promise.all(formats.slice(i, i + wave).map(drawOne))));
+    content.push(...made.flat());
+    // A figure that differs between formats of the set (a price, a percentage, a time) is said: one of
+    // them is wrong. Leaving one out in a shorter format is not a difference.
+    const others = supabaseConfigured()
+      ? ((await supabaseAdmin().from('renders').select('format, html').eq('set_id', setId).eq('template', EXPLORATION).is('archived_at', null).order('created_at', { ascending: false }).limit(40)).data ?? [])
+      : [];
+    const drawn = new Map(formats.map((f) => [f.name, f.html]));
+    for (const o of others) if (o.html && !drawn.has(o.format)) drawn.set(o.format, o.html);
+    const names = [...drawn.keys()], differs: string[] = [];
+    for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
+      if (!formats.some((f) => f.name === names[i] || f.name === names[j])) continue;
+      for (const d of differingFigures(drawn.get(names[i])!, drawn.get(names[j])!)) differs.push(`${names[i]} / ${names[j]}: ${d}`);
+    }
+    if (differs.length) content.push({ type: 'text', text: `Figures that differ between formats (check which is right, and make them match):\n- ${differs.join('\n- ')}` });
+    if (saved) content.push({ type: 'text', text: LINKS_NOTE });
+    content.push({ type: 'text', text: `Set: ${setId} (pass it as set to every later compose of this brief).${saved ? ' Tell the requester it is an exploration that Design reviews, not an approved template. Small changes (copy, a colour, moving or scaling something) are made in Canvas (get_canvas / edit_canvas when they have it open); a new layout, ground or format is a new compose with the same set.' : ''}` });
+    return { isError: saved === 0 && !content.some((c) => c.type === 'image'), content, setId, saved };
+}
 
 // Signed-in user behind the MCP call (set by the auth layer once the MCP requires login).
 function userIdOf(ctx: unknown): string | null {
@@ -913,11 +1144,30 @@ function userIdOf(ctx: unknown): string | null {
   return auth?.extra?.userId ?? null;
 }
 
-async function whoIs(ctx: unknown): Promise<{ id: string; is_admin: boolean } | null> {
+async function whoIs(ctx: unknown): Promise<Viewer | null> {
   const id = userIdOf(ctx);
   if (!id || !supabaseConfigured()) return null;
-  const { data } = await supabaseAdmin().from('profiles').select('id, is_admin').eq('id', id).maybeSingle();
-  return (data as { id: string; is_admin: boolean } | null) ?? null;
+  const { data } = await supabaseAdmin().from('profiles').select('id').eq('id', id).maybeSingle();
+  return data ? viewerOf(id) : null;
+}
+
+// A photo Claude names (asset:<id>, upload:<path>, an https link kept in Assets first) as an image in
+// Assets this person may see.
+async function photoSource(me: Viewer, ref: string): Promise<PhotoSource | null> {
+  const v = ref.trim();
+  let where: { id?: string; path?: string } | null = null;
+  if (/^asset:/i.test(v)) { const a = await findAsset(v.slice(6)); where = a ? { id: a.id } : null; }
+  else if (/^upload:/i.test(v)) where = { path: v.slice(7) };
+  else if (/^https:\/\//i.test(v)) {
+    const kept = await keepLinkedImage(v, { ownerId: me.id, brand: 'archy', name: 'Photo (from a link)' }).catch(() => v);
+    where = kept.startsWith('upload:') ? { path: kept.slice(7) } : null;
+  }
+  if (!where) return null;
+  let q = supabaseAdmin().from('assets').select('id, path, name, width, height, folder_id, brand, owner_id, shared').is('deleted_at', null);
+  q = where.id ? q.eq('id', where.id) : q.eq('path', where.path!);
+  const { data } = await q.limit(1).maybeSingle();
+  if (!data || !(await canSee(me, { owner: data.owner_id, shared: data.shared }))) return null;
+  return { id: data.id, path: data.path, name: data.name, width: data.width, height: data.height, folderId: data.folder_id, brand: data.brand };
 }
 
 function publicOrigin(ctx: unknown): string {
@@ -928,8 +1178,9 @@ function publicOrigin(ctx: unknown): string {
 
 // Sign-in required: Claude gets a Supabase OAuth token (magic link + consent) before using the tools.
 const authed = withMcpAuth(async (req) => {
-  const email = (req as Request & { auth?: { extra?: { email?: string } } }).auth?.extra?.email;
-  return ((await docFor(email)) ? handlers.doc : handlers.archy)(req);
+  const extra = (req as Request & { auth?: { extra?: { email?: string; userId?: string } } }).auth?.extra;
+  const [doc, v2] = await Promise.all([docFor(extra?.email), hasV2(extra?.userId).catch(() => false)]);
+  return (doc ? (v2 ? handlers.docV2 : handlers.doc) : (v2 ? handlers.archyV2 : handlers.archy))(req);
 }, verifyMcpToken, {
   required: true,
   resourceMetadataPath: '/.well-known/oauth-protected-resource/mcp',

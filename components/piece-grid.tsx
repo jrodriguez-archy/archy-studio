@@ -20,7 +20,7 @@ const formatsOf = (s: PieceSet) => [...new Set(s.pieces.map((p) => formatLabel(p
 // With `selection` (Archive), ⌘/Shift-click picks sets, and while picking a click toggles instead of opening.
 export type Selection = { active: boolean; ids: Set<string>; toggle: (id: string, range: boolean) => void };
 
-export function PieceGrid({ sets, projects, me, showProject = true, selection }: { sets: PieceSet[]; projects: ProjectLink[]; me: { id: string; is_admin: boolean }; showProject?: boolean; selection?: Selection }) {
+export function PieceGrid({ sets, projects, me, showProject = true, selection }: { sets: PieceSet[]; projects: ProjectLink[]; me: { id: string; is_admin: boolean; v2?: boolean }; showProject?: boolean; selection?: Selection }) {
   const names = Object.fromEntries(projects.map((p) => [p.id, p.name]));
   const { openId, open, close, step } = useInspector('set', sets.map((s) => s.id));
   const current = sets.find((s) => s.id === openId);
@@ -41,7 +41,7 @@ export function PieceGrid({ sets, projects, me, showProject = true, selection }:
     <>
       <div className="columns-2 gap-4 md:columns-3 xl:columns-4">
         {sets.map((s, i) => (
-          <SetCard key={s.id} set={s} eager={i < 8} projects={projects} canManage={canManageSet(s, me, projects)} project={showProject && s.project_id ? names[s.project_id] : undefined} onOpen={onOpen}
+          <SetCard key={s.id} set={s} eager={i < 8} projects={projects} canManage={canManageSet(s, me, projects)} canShare={canManageSet(s, me, projects) && (!!me.v2 || !s.shared)} project={showProject && s.project_id ? names[s.project_id] : undefined} onOpen={onOpen}
             selected={selection ? (selection.active ? selection.ids.has(s.id) : undefined) : undefined} onToggle={selection ? onToggle : undefined} />
         ))}
       </div>
@@ -68,14 +68,14 @@ export function PieceGrid({ sets, projects, me, showProject = true, selection }:
 }
 
 // `selected` is undefined when the grid is not picking; `onToggle` is there when it can pick.
-const SetCard = memo(function SetCard({ set: s, eager, projects, canManage, project, onOpen: openSet, selected, onToggle }: { set: PieceSet; eager: boolean; projects: ProjectLink[]; canManage: boolean; project?: string; onOpen: (id: string) => void; selected?: boolean; onToggle?: (id: string, range: boolean) => void }) {
+const SetCard = memo(function SetCard({ set: s, eager, projects, canManage, canShare, project, onOpen: openSet, selected, onToggle }: { set: PieceSet; eager: boolean; projects: ProjectLink[]; canManage: boolean; canShare: boolean; project?: string; onOpen: (id: string) => void; selected?: boolean; onToggle?: (id: string, range: boolean) => void }) {
   const onOpen = () => openSet(s.id);
   const picking = selected !== undefined;
   const onClick = (e: React.MouseEvent) => {
     if (onToggle && (picking || e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); onToggle(s.id, e.shiftKey); }
     else onOpen();
   };
-  const { actions, dialogs } = useSetActions({ set: s, projects, canManage, onOpen });
+  const { actions, dialogs } = useSetActions({ set: s, projects, canManage, canShare, onOpen });
   const r = s.lead;
   const n = s.pieces.length;
   return (
@@ -111,7 +111,7 @@ const SetCard = memo(function SetCard({ set: s, eager, projects, canManage, proj
         <div className="truncate">{s.title}</div>
         <div className="truncate text-foreground/40">{s.templates.length > 1 ? `${s.templates.length} templates` : r.title} · {formatsOf(s)}</div>
         <div className="truncate text-foreground/40">
-          {s.author} · <LocalDate iso={s.archived_at ?? s.created_at} opts={DAY} />{s.archived_at ? ' · archived' : ''}
+          {s.author} · <LocalDate iso={s.archived_at ?? s.created_at} opts={DAY} />{s.archived_at ? ' · archived' : ''}{s.shared ? '' : ' · Private'}
           {project && <> · {project}</>}
         </div>
       </figcaption>

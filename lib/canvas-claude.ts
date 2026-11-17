@@ -11,6 +11,7 @@ import { supabaseAdmin } from './supabase/admin';
 import { clearDraft, getDraft, markClaude, saveDraft, type Draft } from './drafts';
 import { loadConfig, loadManifest, templateBrand } from './templates';
 import { keepLinkedImage } from './keep-image';
+import { canSee, viewerOf } from './visibility';
 
 export { clearDraft, getDraft, saveDraft };
 
@@ -28,6 +29,12 @@ const OPEN_FOR = 3 * 60_000; // Canvas says which design is open every minute wh
 // a guess from an old draft (yesterday's design, or one a teammate touched).
 async function findPiece(me: Who, ref?: string): Promise<{ piece: PieceSource; draft: Draft | null }> {
   let id = ref?.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)?.[0];
+  // "latest": the newest design this person made (editing from the chat, with no Canvas open).
+  if (!id && ref?.trim().toLowerCase() === 'latest') {
+    const { data } = await supabaseAdmin().from('renders').select('id').eq('user_id', me.id).is('archived_at', null).order('created_at', { ascending: false }).limit(1).maybeSingle();
+    if (!data) throw new Error('This person has no designs yet.');
+    id = data.id as string;
+  }
   if (!id) {
     const db = supabaseAdmin();
     const { data, error } = await db.from('profiles').select('canvas_piece, canvas_seen_at').eq('id', me.id).maybeSingle();
@@ -39,6 +46,11 @@ async function findPiece(me: Who, ref?: string): Promise<{ piece: PieceSource; d
   if (!id) throw new Error('No design open in Canvas right now. Ask the person to open it in Archy Studio → Canvas, or to paste its Canvas link.');
   const piece = await loadSource(id);
   if (!piece || (me.doc === false && brandOf(piece.brand ?? undefined) === 'doc')) throw new Error(`No design ${id}.`);
+  // Someone else's private design is not there for this person (lib/visibility.ts).
+  if (!piece.id.startsWith('new:')) {
+    const { data } = await supabaseAdmin().from('renders').select('shared').eq('id', piece.id).maybeSingle();
+    if (!(await canSee(await viewerOf(me.id), { owner: piece.user_id, shared: data?.shared, project_id: piece.project_id }))) throw new Error(`No design ${id}.`);
+  }
   return { piece, draft: await getDraft(id) };
 }
 

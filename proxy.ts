@@ -24,6 +24,8 @@ export async function proxy(req: NextRequest) {
   if (!signedIn && !PUBLIC.some((r) => r.test(path))) {
     // A direct file link from Claude (signed, checked by the route) needs no session.
     if (path.startsWith('/api/file/') && req.nextUrl.searchParams.has('sig')) return res;
+    // The same for a document's direct PDF link (/api/sets/<id>/pdf?exp=&sig=, checked by the route).
+    if (/^\/api\/sets\/[0-9a-f-]{36}\/pdf$/i.test(path) && req.nextUrl.searchParams.has('sig')) return res;
     // A download link (/api/file/<id>, shared from Claude or the gallery) goes through the login first.
     if (path.startsWith('/api/') && !path.startsWith('/api/file/')) return NextResponse.json({ error: 'Sign in required' }, { status: 401 });
     const url = req.nextUrl.clone();

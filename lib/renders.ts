@@ -4,6 +4,7 @@ import { PUBLIC, largePath, previewPath, publicUrl, removeImages, thumbPath } fr
 import { supabaseAdmin, supabaseConfigured } from './supabase/admin';
 import type { Brand } from './brands';
 import { templateBrand } from './templates';
+import { startsShared } from './visibility';
 
 export { fileLink, largePath, largeUrl, previewPath, publicUrl, removeImages, thumbPath, thumbUrl } from './images';
 
@@ -46,7 +47,9 @@ export async function saveRender(input: {
   const day = new Date().toISOString().slice(0, 10);
   const path = `${day}/${input.template}/${input.format}-${id}.png`;
   await storeFiles(path, input.png, false);
+  const shared = await sharedFor(input);
   const ins = await db.from('renders').insert({
+    shared,
     id, user_id: input.userId, template: input.template, brand: input.brand ?? await templateBrand(input.template), format: input.format, slots: await keepInlineImages(input.userId, input.slots),
     storage_path: path, width: input.width, height: input.height, scale: input.scale, source: input.source ?? 'mcp', project_id: input.projectId ?? null, set_id: input.setId ?? null,
     set_title: input.setTitle ?? null, variant: input.variant ?? null, design: input.design ?? null, theme: input.theme ?? null, smaller_text: input.smallerText ?? false, edits: input.edits ?? {}, parent_id: input.parentId ?? null, ...(input.html != null ? { html: input.html } : {}), edited_at: input.parentId ? new Date().toISOString() : null,
@@ -58,6 +61,17 @@ export async function saveRender(input: {
     throw new Error(`Could not record the render: ${ins.error.message}`);
   }
   return { id, path, url: await signedUrl(path) };
+}
+
+// Private or shared: a new version or another format of a design follows the design; anything else starts
+// as its maker's default (lib/visibility.ts).
+async function sharedFor(input: { userId: string | null; projectId?: string | null; setId?: string | null; parentId?: string | null }): Promise<boolean> {
+  const db = supabaseAdmin();
+  const same = input.parentId
+    ? await db.from('renders').select('shared').eq('id', input.parentId).maybeSingle()
+    : input.setId ? await db.from('renders').select('shared').eq('set_id', input.setId).limit(1).maybeSingle() : null;
+  if (typeof same?.data?.shared === 'boolean') return same.data.shared;
+  return startsShared(input.userId, input.projectId);
 }
 
 // Canvas "replace the original": same record (same design and link) with the new source and image.

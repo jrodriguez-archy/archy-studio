@@ -6,6 +6,7 @@ import { PUBLIC, publicUrl } from './images';
 import { displayName } from './names';
 import { storeUpload } from './renders';
 import { supabaseAdmin } from './supabase/admin';
+import { hasV2, seesAll, startsShared, type Viewer } from './visibility';
 
 // Assets: the images the team brings to Studio and what Studio makes from them (a cutout, a pixel effect,
 // a generated image). Shared with the whole team; a design keeps the file as `upload:<path>`, so a
@@ -18,10 +19,12 @@ export type Asset = {
   width: number | null; height: number | null; ownerId: string | null; author: string; prompt: string | null; createdAt: string;
   /** The team folder it is in (null: no folder). */
   folderId: string | null;
+  /** Seen by the team (false: its owner's alone, and the admin with 2.0's; lib/visibility.ts). */
+  shared: boolean;
 };
-type Row = { id: string; owner_id: string | null; path: string; name: string; kind: AssetKind; prompt: string | null; width: number | null; height: number | null; created_at: string; folder_id: string | null; profiles: { full_name: string | null; email: string } | null };
+type Row = { id: string; owner_id: string | null; path: string; name: string; kind: AssetKind; prompt: string | null; width: number | null; height: number | null; created_at: string; folder_id: string | null; shared: boolean | null; profiles: { full_name: string | null; email: string } | null };
 
-const COLUMNS = 'id, owner_id, path, name, kind, prompt, width, height, created_at, folder_id, profiles!assets_owner_id_fkey(full_name, email)';
+const COLUMNS = 'id, owner_id, path, name, kind, prompt, width, height, created_at, folder_id, shared, profiles!assets_owner_id_fkey(full_name, email)';
 const YEAR = '31536000';
 // The light thumbnail for the grid (public, unguessable path, never changes).
 const thumbOf = (path: string) => `assets/${path.replace(/\.\w+$/, '')}.webp`;
@@ -35,7 +38,7 @@ const promptOf = (p: string | null) => {
 const toAsset = (r: Row): Asset => ({
   id: r.id, name: r.name, kind: r.kind, value: `upload:${r.path}`, thumb: publicUrl(thumbOf(r.path)),
   width: r.width, height: r.height, ownerId: r.owner_id, author: r.profiles ? displayName(r.profiles.full_name, r.profiles.email) : 'Studio', prompt: promptOf(r.prompt), createdAt: r.created_at,
-  folderId: r.folder_id,
+  folderId: r.folder_id, shared: r.shared !== false,
 });
 
 // Store an image as a new asset: the file (private), its thumbnail (public) and its record.
@@ -44,7 +47,10 @@ export async function createAsset(input: { ownerId: string; body: Buffer; type: 
   // Into a folder that is no longer there (or of the other brand): kept, out of any folder.
   const folder = input.folderId && /^[0-9a-f-]{36}$/i.test(input.folderId) ? (await supabaseAdmin().from('asset_folders').select('id').eq('id', input.folderId).eq('brand', brand).maybeSingle()).data?.id ?? null : null;
   // Made from an image that is no longer there: kept, without the link to it.
-  const parent = input.parentId ? (await supabaseAdmin().from('assets').select('id').eq('id', input.parentId).maybeSingle()).data?.id ?? null : null;
+  const from = input.parentId ? (await supabaseAdmin().from('assets').select('id, shared').eq('id', input.parentId).maybeSingle()).data : null;
+  const parent = (from?.id as string | undefined) ?? null;
+  // Private or shared: an image made from another (a cutout, a pixel effect) follows it.
+  const shared = typeof from?.shared === 'boolean' ? from.shared : await startsShared(input.ownerId);
   const value = await storeUpload(input.ownerId, input.body, input.type);
   const path = value.slice('upload:'.length);
   const drop = async () => {
@@ -54,7 +60,7 @@ export async function createAsset(input: { ownerId: string; body: Buffer; type: 
   // An image Studio cannot read (damaged, or far too large) is refused, and its file goes.
   const size = await thumbnail(path, input.body).catch(async (e: Error) => { await drop(); throw new Error(`This image could not be read. ${e.message}`); });
   const { width, height } = size;
-  const row = { brand, owner_id: input.ownerId, path, name: input.name.slice(0, 120) || 'Image', kind: input.kind, parent_id: parent, folder_id: folder, prompt: input.prompt ?? null, width, height };
+  const row = { brand, owner_id: input.ownerId, path, name: input.name.slice(0, 120) || 'Image', kind: input.kind, parent_id: parent, folder_id: folder, prompt: input.prompt ?? null, width, height, shared };
   let { data, error } = await supabaseAdmin().from('assets').insert(row).select(COLUMNS).single();
   // Its folder (or source) was removed while it was being made: kept, out of it.
   if (error?.code === '23503') ({ data, error } = await supabaseAdmin().from('assets').insert({ ...row, folder_id: null, parent_id: null }).select(COLUMNS).single());
@@ -83,7 +89,8 @@ async function thumbnail(path: string, body: Buffer) {
 // The newest assets: everyone's (Team) or one person's (Mine). One person's older uploads (from before
 // assets were kept) join the list the first time they look (once per server instance).
 const adopted = new Set<string>();
-export async function listAssets(opts: { ownerId?: string; folderId?: string; search?: string; kind?: AssetKind; limit?: number; brand?: Brand } = {}): Promise<Asset[]> {
+// `viewer`: only what that person may see (shared, their own, everything for the admin with 2.0).
+export async function listAssets(opts: { ownerId?: string; folderId?: string; search?: string; kind?: AssetKind; limit?: number; brand?: Brand; viewer?: Viewer } = {}): Promise<Asset[]> {
   // In the background, after the response: never on the way of the list itself.
   if (opts.ownerId && !adopted.has(opts.ownerId)) {
     adopted.add(opts.ownerId);
@@ -93,6 +100,7 @@ export async function listAssets(opts: { ownerId?: string; folderId?: string; se
   }
   let q = supabaseAdmin().from('assets').select(COLUMNS).eq('brand', opts.brand ?? (await currentBrand())).is('deleted_at', null).order('created_at', { ascending: false }).limit(opts.limit ?? 300);
   if (opts.ownerId) q = q.eq('owner_id', opts.ownerId);
+  if (opts.viewer && !seesAll(opts.viewer)) q = q.or(`shared.eq.true,owner_id.eq.${opts.viewer.id}`);
   // By name: the LIKE wildcards are taken literally (PostgREST reads * as a wildcard and cannot escape it).
   const term = opts.search?.trim().slice(0, 80).replace(/[\\%_]/g, '\\$&').replace(/\*/g, '');
   if (term) q = q.ilike('name', `%${term}%`);
@@ -100,6 +108,15 @@ export async function listAssets(opts: { ownerId?: string; folderId?: string; se
   if (opts.folderId) q = /^[0-9a-f-]{36}$/i.test(opts.folderId) ? q.eq('folder_id', opts.folderId) : q.eq('id', '00000000-0000-0000-0000-000000000000');
   const { data } = await q;
   return ((data ?? []) as unknown as Row[]).map(toAsset);
+}
+
+// Share an image with the team, or make it private again: its owner, or an admin.
+export async function shareAsset(me: Viewer, id: string, shared: boolean) {
+  const { data } = await supabaseAdmin().from('assets').select('owner_id').eq('id', id).maybeSingle();
+  if (!data) throw new Error('Image not found.');
+  if (data.owner_id !== me.id && !me.is_admin) throw new Error('Only the person who added it or an admin can change this.');
+  const { error } = await supabaseAdmin().from('assets').update({ shared }).eq('id', id);
+  if (error) throw new Error(error.message);
 }
 
 export async function getAsset(id: string): Promise<(Asset & { path: string }) | null> {
@@ -145,13 +162,14 @@ async function adoptOldUploads(ownerId: string) {
   const { data: known } = await db.from('assets').select('path').in('path', paths);
   const have = new Set((known ?? []).map((k) => k.path as string));
   const queue = paths.filter((p) => !have.has(p)).slice(0, 24);
+  const shared = !(await hasV2(ownerId));
   // A few at a time; an unreadable file is recorded as removed, so it is never tried again.
   await Promise.all(Array.from({ length: 4 }, async () => {
     for (let path = queue.shift(); path; path = queue.shift()) {
       try {
         const { body } = await readAsset(path);
         const { width, height } = await thumbnail(path, body);
-        await db.from('assets').insert({ owner_id: ownerId, path, name: 'Upload', kind: 'upload', width, height });
+        await db.from('assets').insert({ owner_id: ownerId, path, name: 'Upload', kind: 'upload', width, height, shared });
       } catch {
         await db.from('assets').insert({ owner_id: ownerId, path, name: 'Upload', kind: 'upload', deleted_at: new Date().toISOString() });
       }

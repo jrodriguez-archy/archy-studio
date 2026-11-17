@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { currentBrand } from './brand';
 import type { Brand } from './brands';
 import { supabaseAdmin } from './supabase/admin';
+import { seesAll } from './visibility';
 
 // Projects organise pieces like folders. Shared projects are visible to the whole team; personal ones,
 // and the pieces filed in them, only to their owner. Anyone can file their own pieces into a project they can see; the owner (or an
@@ -10,18 +11,19 @@ import { supabaseAdmin } from './supabase/admin';
 // Each project belongs to one brand and only shows there; without a brand, the one the person works in.
 
 export type Project = { id: string; name: string; shared: boolean; owner_id: string; owner: string | null; count: number; brand: Brand };
-type Who = { id: string; is_admin: boolean };
+type Who = { id: string; is_admin: boolean; v2?: boolean };
 
 const clean = (name: string) => name.trim().replace(/\s+/g, ' ').slice(0, 80);
 
 // Once per request, however many parts of the page ask (layout, page, menus).
-export const listProjects = async (me: Who, brand?: Brand) => projectsOf(me.id, brand ?? (await currentBrand()));
+// The admin with 2.0 sees every project, personal ones included.
+export const listProjects = async (me: Who, brand?: Brand) => projectsOf(me.id, brand ?? (await currentBrand()), seesAll(me));
 const projectsOf = cache(loadProjects);
 
-async function loadProjects(meId: string, brand: Brand): Promise<Project[]> {
+async function loadProjects(meId: string, brand: Brand, all = false): Promise<Project[]> {
   const db = supabaseAdmin();
   const [{ data }, { data: counts }] = await Promise.all([
-    db.from('projects').select('id, name, shared, owner_id, profiles(full_name, email)').eq('brand', brand).or(`shared.eq.true,owner_id.eq.${meId}`).order('name'),
+    db.from('projects').select('id, name, shared, owner_id, profiles(full_name, email)').eq('brand', brand).or(all ? 'id.not.is.null' : `shared.eq.true,owner_id.eq.${meId}`).order('name'),
     // Live sets per project, counted in the database (not single formats, not archived).
     db.rpc('project_set_counts'),
   ]);
@@ -55,7 +57,7 @@ export async function createProject(me: Who, name: string, shared: boolean, bran
   if (same) return same; // one name, one folder
   const { data, error } = await supabaseAdmin().from('projects').insert({ name: n, shared, owner_id: me.id, brand: b }).select('id').single();
   if (error || !data) throw new Error(error?.message ?? 'Could not create the project.');
-  return (await loadProjects(me.id, b)).find((p) => p.id === data.id)!; // fresh: the cached list is from before
+  return (await loadProjects(me.id, b, seesAll(me))).find((p) => p.id === data.id)!; // fresh: the cached list is from before
 }
 
 async function owned(me: Who, id: string) {

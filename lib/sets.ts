@@ -36,7 +36,16 @@ export async function moveSet(me: Who, setId: string, projectId: string | null) 
   const rows = await manage(me, setId);
   // Only into a project of the same brand.
   if (projectId && !(await getProject(me, projectId, rows[0].brand))) throw new Error('Project not found.');
-  const { error } = await supabaseAdmin().from('renders').update({ project_id: projectId }).eq('set_id', setId);
+  // Filing it in a team project shares it with the team (lib/visibility.ts).
+  const shared = projectId ? !!(await supabaseAdmin().from('projects').select('shared').eq('id', projectId).maybeSingle()).data?.shared : false;
+  const { error } = await supabaseAdmin().from('renders').update({ project_id: projectId, ...(shared ? { shared: true } : {}) }).eq('set_id', setId);
+  if (error) throw new Error(error.message);
+}
+
+// Share a design (every format) with the team, or make it private again.
+export async function shareSet(me: Who, setId: string, shared: boolean) {
+  await manage(me, setId);
+  const { error } = await supabaseAdmin().from('renders').update({ shared }).eq('set_id', setId);
   if (error) throw new Error(error.message);
 }
 

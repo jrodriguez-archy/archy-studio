@@ -4,6 +4,7 @@ import path from 'node:path';
 import { PUBLIC, publicUrl } from './images';
 import { supabaseAdmin, supabaseConfigured } from './supabase/admin';
 import { ROOT } from './templates';
+import { layoutGuide } from './google-slides/build';
 
 // The brand for anything Claude makes outside Studio's designs: a Google Doc or Slides deck, an artifact,
 // an email, or a document drawn in Studio (compose_document). Studio holds what must not drift (the logo
@@ -98,6 +99,7 @@ const BY_MEDIUM: Record<Medium, string[]> = {
     'Coloured bands (a section band, a stat band) are one table cell each: Google draws a line between two cells of the same colour.',
   ],
   google_slides: [
+    'Make the deck with make_google_slides whenever Studio offers it: pick a layout from `layouts` below for each slide by the content in hand, and send each slot\'s words (a two-tone headline: one line per colour, split by a newline). Prefer a layout made for about as many items as the list has (an agenda of 4 on a 4-item layout); rows still fill the slide when the count differs. Keep within each slot\'s characters. Studio builds it from the master in the person\'s Drive. The rest of this pack is for when it is not available.',
     'Size: 16:9 (10 × 5.625 in). Margins 0.5 in; keep everything inside them.',
     'Grounds: white for content slides; Navy (#00004E) for the cover, section dividers and the closing slide (white wordmark there).',
     'Type: slide title Onest SemiBold 32–40 pt (cover 44–54 pt), tight; body Inter 16–20 pt, line spacing 1.2; labels and captions Inter Medium 11–12 pt, #666666 on white, Blue Tint 300 (#66BFFF) on Navy.',
@@ -137,6 +139,7 @@ export async function brandPack(medium: Medium) {
     type: { headings: 'Onest SemiBold (600), tight tracking (about -2%)', body: 'Inter Regular (400) and Medium (500)', google_fonts: 'Both are Google Fonts.' },
     rules: SHARED,
     [medium]: BY_MEDIUM[medium],
+    ...(medium === 'google_slides' ? { layouts: await layoutGuide().catch(() => 'The layout guide is not available right now.') } : {}),
     masters: MASTERS.filter((m) => m.medium === medium).length
       ? MASTERS.filter((m) => m.medium === medium)
       : 'No master file for this medium yet: build it from this pack.',

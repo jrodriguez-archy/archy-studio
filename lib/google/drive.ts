@@ -3,6 +3,7 @@ import 'server-only';
 // Drive and Docs calls with a person's access token (scope drive.file).
 
 const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 
 async function google<T>(token: string, url: string, init: RequestInit = {}): Promise<T> {
   const r = await fetch(url, { ...init, headers: { authorization: `Bearer ${token}`, ...(init.headers ?? {}) }, signal: AbortSignal.timeout(90_000) });
@@ -13,19 +14,23 @@ async function google<T>(token: string, url: string, init: RequestInit = {}): Pr
   return (r.headers.get('content-type') ?? '').includes('json') ? ((await r.json()) as T) : ((await r.arrayBuffer()) as T);
 }
 
-// The .docx becomes a Google Doc in the person's Drive (My Drive), named `name`.
-export async function uploadAsDoc(token: string, name: string, docx: Buffer): Promise<{ id: string; url: string }> {
+// An Office file becomes its Google kind in the person's Drive (My Drive), named `name`.
+async function uploadConverted(token: string, name: string, file: Buffer, from: string, to: string, edit: string): Promise<{ id: string; url: string }> {
   const boundary = `studio${Date.now()}`;
-  const meta = JSON.stringify({ name, mimeType: 'application/vnd.google-apps.document' });
+  const meta = JSON.stringify({ name, mimeType: to });
   const body = Buffer.concat([
-    Buffer.from(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: ${DOCX}\r\n\r\n`),
-    docx, Buffer.from(`\r\n--${boundary}--`),
+    Buffer.from(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: ${from}\r\n\r\n`),
+    file, Buffer.from(`\r\n--${boundary}--`),
   ]);
   const f = await google<{ id: string; webViewLink: string }>(token, 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink', {
     method: 'POST', headers: { 'content-type': `multipart/related; boundary=${boundary}` }, body,
   });
-  return { id: f.id, url: f.webViewLink ?? `https://docs.google.com/document/d/${f.id}/edit` };
+  return { id: f.id, url: f.webViewLink ?? `${edit}${f.id}/edit` };
 }
+export const uploadAsDoc = (token: string, name: string, docx: Buffer) =>
+  uploadConverted(token, name, docx, DOCX, 'application/vnd.google-apps.document', 'https://docs.google.com/document/d/');
+export const uploadAsSlides = (token: string, name: string, pptx: Buffer) =>
+  uploadConverted(token, name, pptx, PPTX, 'application/vnd.google-apps.presentation', 'https://docs.google.com/presentation/d/');
 
 type Para = { startIndex: number; endIndex: number; paragraph?: { elements?: { textRun?: { content?: string } }[] } };
 
@@ -59,7 +64,7 @@ export async function makeChecklists(token: string, id: string, items: string[])
   return ranges.length;
 }
 
-// The Doc as Google lays it out (its PDF export), for the page check.
+// The Doc or deck as Google lays it out (its PDF export), for the page or slide check.
 export async function exportPdf(token: string, id: string): Promise<Uint8Array | null> {
   try {
     return new Uint8Array(await google<ArrayBuffer>(token, `https://www.googleapis.com/drive/v3/files/${id}/export?mimeType=application/pdf`));
@@ -68,7 +73,7 @@ export async function exportPdf(token: string, id: string): Promise<Uint8Array |
   }
 }
 
-// A Doc this app made, to the person's trash (when a new version replaces it). drive.file only reaches
+// A Doc or deck this app made, to the person's trash (when a new version replaces it). drive.file only reaches
 // files Studio created, so another file id simply fails.
 export async function trashDoc(token: string, id: string): Promise<boolean> {
   try {
@@ -79,3 +84,4 @@ export async function trashDoc(token: string, id: string): Promise<boolean> {
   }
 }
 export const docIdOf = (urlOrId: string) => urlOrId.match(/\/document\/d\/([\w-]{20,})/)?.[1] ?? (/^[\w-]{20,}$/.test(urlOrId) ? urlOrId : null);
+export const slidesIdOf = (urlOrId: string) => urlOrId.match(/\/presentation\/d\/([\w-]{20,})/)?.[1] ?? (/^[\w-]{20,}$/.test(urlOrId) ? urlOrId : null);

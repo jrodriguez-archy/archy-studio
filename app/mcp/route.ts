@@ -34,8 +34,11 @@ import { cutout, pixelTone as pixelToneAsset, pixelsBehind, type PhotoSource } f
 import { docInput } from '@/lib/google-docs/contract';
 import { buildDoc } from '@/lib/google-docs/build';
 import { googleAccess, googleConfigured } from '@/lib/google/oauth';
-import { docIdOf, exportPdf, makeChecklists, trashDoc, uploadAsDoc } from '@/lib/google/drive';
+import { docIdOf, exportPdf, makeChecklists, slidesIdOf, trashDoc, uploadAsDoc, uploadAsSlides } from '@/lib/google/drive';
 import { checkPages } from '@/lib/google/pages';
+import { deckInput } from '@/lib/google-slides/contract';
+import { buildDeck } from '@/lib/google-slides/build';
+import { checkSlides } from '@/lib/google/slide-check';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -122,7 +125,7 @@ Their words: the requester owns what the design says. Facts and copy they give (
 
 Photos: edit_photo removes a background, puts the pixel grain behind a person (pixels_behind) or turns a place into the grain (pixel_tone), and saves the result in Assets. Use it when they ask, and when a person photo they bring should be a cutout for the design. A photo attached in the chat: request_photos first, then edit_photo the asset that arrives.
 
-Beyond social pieces: Studio is the brand behind anything they need. A one-pager, a follow-up or demo recap, a guide, a proposal or a short report: compose_document (get_brand_pack with medium "document" first), and give its PDF link. A Google Doc: make_google_doc (Studio builds it from the Doc master in their Drive; the first time they connect Google). A Google Slides deck or an artifact you make with your own tools, or a Google Doc when make_google_doc is not available: get_brand_pack for that medium first and follow it (its logo links, colours, type and styles), then save_to_library so it is in their library. Their facts and words go in as given; never invent figures, prices, dates or claims.
+Beyond social pieces: Studio is the brand behind anything they need. A one-pager, a follow-up or demo recap, a guide, a proposal or a short report: compose_document (get_brand_pack with medium "document" first), and give its PDF link. A Google Doc: make_google_doc (Studio builds it from the Doc master in their Drive; the first time they connect Google). A Google Slides deck: make_google_slides (Studio builds it from the Deck Master; read the layouts with get_brand_pack google_slides first). An artifact you make with your own tools, or a Google Doc or deck when those tools are not available: get_brand_pack for that medium first and follow it (its logo links, colours, type and styles), then save_to_library so it is in their library. Their facts and words go in as given; never invent figures, prices, dates or claims.
 
 Library and sharing: what this person makes (designs, explorations, images) is private: only they see it in Studio (and the admin) until they share it. Never share on your own: when they ask to share something with the team (or make it private again), call share. Filing a design in a team project (shared) shares it too. Projects you create are private unless they ask for a team project. When you deliver, say in a few words that it is private until they share it, only the first time in a conversation.`;
 
@@ -491,6 +494,59 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }] };
         } catch (e) {
           return { isError: true, content: [{ type: 'text', text: `The Doc could not be made: ${(e as Error).message}` }] };
+        }
+      },
+    );
+
+    if (v2) server.registerTool(
+      'make_google_slides',
+      {
+        title: 'Make a Google Slides deck',
+        description: 'A Google Slides deck in the brand, in the requester\'s own Google Drive, made by Studio from the Deck Master: you pick a layout for each slide by the content in hand and send the words (and photo links) for its slots; Studio copies the layouts, fills them, fits the text, removes slots left out, makes a list fill its slide when it has fewer or more items than the layout, and numbers the slides. Never fonts, sizes or colours. Read the layouts first: get_brand_pack with medium "google_slides" (its layouts: each one\'s slots and about how many characters each holds). Use it for any Google Slides deck instead of building one with the Slides API yourself. Their facts and words go in as given; never invent figures, prices, dates or claims. The first time, the person connects Google (the answer gives the link); then call it again. The deck is saved in their Studio library, private until they share it.',
+        inputSchema: deckInput.extend({
+          project: z.string().optional().describe('Project to file it in (name or id from list_projects). Only when the requester mentions one.'),
+          shared: z.boolean().optional().describe('true only when the requester asks to share it with the team.'),
+          replace: z.string().optional().describe('The link of a deck this tool made earlier in the conversation, when this call is a fixed version of it: the old one goes to their Drive trash once the new one is made.'),
+        }),
+      },
+      async (args, ctx) => {
+        const me = await whoIs(ctx);
+        if (!me) return { isError: true, content: [{ type: 'text', text: 'Google Slides need a signed-in Studio account.' }] };
+        if (!googleConfigured()) return { isError: true, content: [{ type: 'text', text: 'Google is not set up for Studio yet. Make the deck by copying the Deck Master (get_brand_pack, google_slides) with your own Google tools, then save_to_library.' }] };
+        const origin = publicOrigin(ctx);
+        const token = await googleAccess(me.id).catch(() => null);
+        if (!token) return { content: [{ type: 'text', text: `Google is not connected for this person yet (once). Give them these steps, numbered: 1) open ${origin}/google/connect in the browser where they use Studio; 2) choose their Archy Google account and click Allow (Studio only sees the files it creates); 3) come back and say they are done. Then call make_google_slides again with the same content.` }] };
+        try {
+          const { project, shared, replace, ...deck } = args;
+          const p = project ? await findProject(me, project) : null;
+          if (project && !p) return { isError: true, content: [{ type: 'text', text: `No project "${project}" for this account. Call list_projects, or create_project first.` }] };
+          const built = await buildDeck(deck);
+          const file = await uploadAsSlides(token, deck.title, built.buffer);
+          // The slide check reads Google's own layout (its PDF).
+          const pdf = await exportPdf(token, file.id);
+          const check = pdf ? await checkSlides(pdf).catch(() => null) : null;
+          const oldId = replace ? slidesIdOf(replace) : null;
+          const replaced = oldId && oldId !== file.id ? await trashDoc(token, oldId) : false;
+          if (replaced) await supabaseAdmin().from('library_links').update({ archived_at: new Date().toISOString() }).eq('owner_id', me.id).like('url', `%${oldId}%`).is('archived_at', null);
+          const link = await saveLink(me, { title: deck.title, url: file.url, projectId: p?.id ?? null, shared: shared ?? (p?.shared || undefined) });
+          const perSlide = built.slides.map((sl, i) => {
+            const said = sl.slot_notes.filter((t) => !/^Removed \(no text given\)/.test(t));
+            return said.length ? `${i + 1} ${sl.layout}: ${said.join(' ')}` : '';
+          }).filter(Boolean);
+          const lines = [
+            `Google Slides deck in their Drive: ${file.url}`,
+            `${built.slides.length} slides: ${built.slides.map((sl, i) => `${i + 1} ${sl.layout}`).join(' · ')}.`,
+            perSlide.length ? `Per slide: ${perSlide.join(' | ')}` : '',
+            check?.issues.length
+              ? `Slide check (Google's layout): ${check.issues.map((i) => i.text).join(' ')} Fix it by calling make_google_slides again with the shorter words, or a layout with more room, and replace: "${file.url}" (the old deck goes to their trash); say what you changed.`
+              : check ? 'Slide check (Google\'s layout): no text runs off a slide or into the text under it.' : 'The slide check could not read the deck; open it and look before delivering.',
+            replace ? (replaced ? 'The earlier version is in their Drive trash.' : 'The earlier version could not be moved to the trash (only decks this tool made can be); it is still in their Drive.') : '',
+            `Saved in their Studio library${link.shared ? ', shared with the team' : ', private until they share it'}.`,
+            built.slides.some((sl) => sl.slot_notes.some((t) => /placeholder picture/.test(t))) ? 'Placeholder pictures that stay are named above: tell the requester which slides to swap in Google Slides (right-click, Replace image), or call again with photo links.' : '',
+          ];
+          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }] };
+        } catch (e) {
+          return { isError: true, content: [{ type: 'text', text: `The deck could not be made: ${(e as Error).message}` }] };
         }
       },
     );

@@ -1,0 +1,18 @@
+import { z } from 'zod';
+
+// What a requester's Claude sends to make_google_slides: which Deck Master layouts, in order, and the
+// words and photos for each one's slots. Slot names and how long each may run come from the layout
+// guide (get_brand_pack, google_slides). Nothing here sets a font, size or colour.
+
+export const slideInput = z.object({
+  layout: z.string().min(2).max(60).describe('A Deck Master layout name ("Cover", "Metrics 3-up", "Comparison Table").'),
+  text: z.record(z.string(), z.string().max(1200)).describe('Slot name → its words. A slot with lines in two colours (a two-tone headline) takes its lines separated by a newline. A text slot left out is removed from the slide.'),
+  photos: z.record(z.string(), z.string().url()).optional().describe('Image slot name → an https link to a JPG or PNG (an Assets file link works). An image slot left out keeps its placeholder.'),
+});
+export type SlideInput = z.infer<typeof slideInput>;
+
+export const deckInput = z.object({
+  title: z.string().trim().min(1).max(120).describe('The deck\'s name in Drive.'),
+  slides: z.array(slideInput).min(1).max(40),
+});
+export type DeckInput = z.infer<typeof deckInput>;

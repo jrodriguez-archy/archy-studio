@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { DeckInput } from './contract';
-import { addGroups, groupOf as itemOf, joinShapes, parseShapes, reflow } from './reflow';
+import { findIcon, iconPng, inkColor } from './icons';
+import { addGroups, closeEmptyBand, groupOf as itemOf, joinShapes, parseShapes, place, reflow } from './reflow';
 
 // A Google Slides deck in the brand, built as a .pptx from the Deck Master (archy-marketing
 // slides-export, every shape named after its Paper layer) and its slot catalog (layouts.json). Each
@@ -101,6 +102,7 @@ function fillText(sp: string, text: string, k: number, style?: string): string {
 // items) share. Only the layouts listed: elsewhere a highlighted item is design (Archy's bar, the last
 // milestone, white text on a filled card). Returns the sibling to style from, or undefined.
 const colorsOf = (xml: string) => [...(xml.match(/<p:txBody>[\s\S]*?<\/p:txBody>/)?.[0] ?? '').matchAll(/(?:srgbClr|schemeClr) val="(\w+)"/g)].map((m) => m[1]).join(',');
+const OPTIONAL_PICTURES: Record<string, RegExp> = { 'Market Map': /^Logo Slot/ };
 const SAMPLE_HIGHLIGHT: Record<string, RegExp> = { 'Comparison Table': /^Row \d+ Timing$/ };
 export function rowStyle(layout: string, name: string, master: { name: string; xml: string }[]): string | undefined {
   if (!SAMPLE_HIGHLIGHT[layout]?.test(name)) return undefined;
@@ -115,6 +117,35 @@ export function rowStyle(layout: string, name: string, master: { name: string; x
   const mine = self ? colorsOf(self.xml) : top;
   if (mine === top || n * 2 <= sibs.length) return undefined;
   return sibs.find((s) => colorsOf(s.xml) === top)!.xml;
+}
+
+// The room a text box really has. Drawn wider than its column (Paper's box runs past the column's
+// rule): cut back to 40 px before the rule, so copy that wraps stays in its column (only a box still
+// 300 px wide or more; a figure or number crossing a rule by design keeps its width). Free space under
+// it, down to the next thing in its column (text, picture, rule): copy longer than its lines grows the
+// box into it (only the lines it needs), keeping its designed size before it is set smaller.
+function withinColumn(slot: Slot, sp: string, master: { name: string; x: number; y: number; w: number; h: number; text: boolean }[], text: string): { slot: Slot; xml: string } {
+  let out = slot, xml = sp;
+  const rule = slot.align && slot.align !== 'left' ? undefined : master
+    .filter((r) => r.w <= 4 && r.h > r.w && !r.text && r.x > slot.x + 8 && r.x < slot.x + slot.w - 2 && r.y < slot.y + slot.h && r.y + r.h > slot.y)
+    .sort((a, b) => a.x - b.x)[0];
+  const w = rule ? rule.x - 40 - slot.x : 0;
+  if (rule && w >= 300) { out = { ...out, w }; xml = xml.replace(/(<a:ext cx=")\d+(")/, `$1${Math.round(w * EMU)}$2`); }
+  const line = out.line ?? (out.size ?? 20) * 1.2;
+  if (out.wrap !== false && out.size && !/anchor="(ctr|b)"/.test(sp)) {
+    const below = master.filter((m) => m.name !== out.name && !/^Meta\b/.test(m.name) && m.y >= out.y + out.h - 1
+      && Math.min(m.x + m.w, out.x + out.w) - Math.max(m.x, out.x) > 20);
+    const limit = below.length ? Math.min(...below.map((m) => m.y)) : 1056;
+    const room = Math.floor((limit - 24 - out.y) / line);
+    const need = linesFor(out.upper ? text.toUpperCase() : text, out.size, out.w, out.font, out.upper);
+    const lines = Math.min(room, need);
+    if (lines > Math.max(out.lines ?? 1, text.split('\n').length)) {
+      const h = lines * line;
+      out = { ...out, lines, h };
+      xml = xml.replace(/(<a:ext cx="\d+" cy=")\d+(")/, `$1${Math.round(h * EMU)}$2`);
+    }
+  }
+  return { slot: out, xml };
 }
 
 // ------------------------------------------------------------------ trimming a grid
@@ -248,21 +279,66 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
       }
     }
 
+    // Text of one kind (every "Body N", "Description N", "Row N Title") shares one size: the smallest
+    // any of them needs, so a grid never mixes sizes.
+    // (Room is measured without the pictures that will leave: a market map's unsent logos.)
+    const roomShapes = masterShapes.filter((m) => !(OPTIONAL_PICTURES[lay.layout]?.test(m.name) && !photos[m.name]));
+    const own = new Map<string, number>();
+    for (const sh of shapes(xml)) {
+      const slot = bySlot.get(sh.name);
+      const t = text[sh.name];
+      if (slot?.kind !== 'text' || sh.kind !== 'sp' || !t) continue;
+      const fit = withinColumn(slot, sh.xml, roomShapes, t).slot;
+      own.set(sh.name, fitScale(fit, fit.upper ? t.toUpperCase() : t));
+    }
+    const kindOf = (name: string) => `${name.replace(/\s*\d+\b/g, '').trim()}@${bySlot.get(name)?.size ?? ''}`;
+    const shared = new Map<string, number>();
+    for (const [name, k] of own) shared.set(kindOf(name), Math.min(k, shared.get(kindOf(name)) ?? 1));
+    const matched = new Set<string>();
+
+    let noPartner = false;
+    let logosOut = 0;
     // From the last shape to the first, so earlier offsets stay valid.
     for (const sh of shapes(xml).reverse()) {
       // The page number (not a catalog slot: the master fills it from position too).
       if (sh.name === 'Meta Page') { xml = xml.slice(0, sh.start) + fillText(sh.xml, String(n).padStart(2, '0'), 1) + xml.slice(sh.end); continue; }
+      // An icon chosen for the item's topic takes the master icon's place, size and colour.
+      const iconName = sh.kind === 'pic' ? s.icons?.[sh.name] : undefined;
+      if (iconName) {
+        const rid = sh.xml.match(/r:embed="([^"]+)"/)?.[1];
+        const target = rid && rels.match(new RegExp(`<Relationship Id="${rid}"[^>]*Target="\\.\\./media/([^"]+)"`))?.[1];
+        const found = await findIcon(iconName);
+        if (!found.ok) { slotNotes.push(`No icon "${iconName}" in Archy's set (Hugeicons)${found.near.length ? `; close: ${found.near.join(', ')}` : ''}. "${sh.name}" keeps the master's icon.`); continue; }
+        if (!rid || !target) continue;
+        const color = files[`ppt/media/${target}`] ? await inkColor(files[`ppt/media/${target}`]) : '#1B4DFF';
+        const px = Math.round(+(sh.xml.match(/<a:ext cx="(\d+)"/)?.[1] ?? 342900) / EMU * 4);
+        const file = `studio-${n}-${++media}.png`;
+        files[`ppt/media/${file}`] = await iconPng(found.elements, color, px);
+        rels = rels.replace(new RegExp(`(<Relationship Id="${rid}"[^>]*Target=")[^"]+(")`), `$1../media/${file}$2`);
+        continue;
+      }
       const slot = bySlot.get(sh.name);
       if (!slot) continue;
       if (slot.kind === 'text' && sh.kind === 'sp') {
         const t = text[sh.name];
         // A slot left out leaves the slide, except a mark that is design, not copy (a quote mark).
         if (!t) { if (!/^[^\p{L}\p{N}]+$/u.test(slot.sample ?? '')) xml = xml.slice(0, sh.start) + xml.slice(sh.end); continue; }
-        const k = fitScale(slot, slot.upper ? t.toUpperCase() : t);
-        if (k < 1) slotNotes.push(`"${sh.name}" set at ${Math.round(k * 100)}% to fit${k <= 0.7 && linesFor(t, (slot.size ?? 20) * 0.7, slot.w, slot.font, slot.upper) > Math.max(slot.lines ?? 1, t.split('\n').length) ? ' and still runs long: shorten it' : ''}.`);
-        xml = xml.slice(0, sh.start) + fillText(sh.xml, t, k, rowStyle(lay.layout, sh.name, masterShapes)) + xml.slice(sh.end);
+        // Labels the design sets in capitals (eyebrows, categories) are written in capitals, as in the master.
+        const { slot: fit, xml: ownXml } = withinColumn(slot, sh.xml, roomShapes, t);
+        const shown = fit.upper ? t.toUpperCase() : t;
+        const mineK = own.get(sh.name) ?? 1;
+        const k = shared.get(kindOf(sh.name)) ?? mineK;
+        // Still long at the smallest size: more than a line past its box.
+        const long = mineK <= 0.7 && linesFor(shown, (fit.size ?? 20) * 0.7, fit.w, fit.font, fit.upper) * (fit.line ?? (fit.size ?? 20) * 1.2) * 0.7 > fit.h + (fit.line ?? (fit.size ?? 20) * 1.2) * 0.7;
+        if (mineK < 1) slotNotes.push(`"${sh.name}" set at ${Math.round(mineK * 100)}% to fit${long ? ' and still runs long: shorten it' : ''}.`);
+        else if (k < 1) matched.add(sh.name);
+        xml = xml.slice(0, sh.start) + fillText(ownXml, shown, k, rowStyle(lay.layout, sh.name, masterShapes)) + xml.slice(sh.end);
       } else if (slot.kind === 'image' && sh.kind === 'pic') {
         const url = photos[sh.name];
+        // No partner: the "Archy + partner" lockup becomes Archy alone (the "+" leaves with the logo).
+        if (!url && sh.name === 'Partner Logo' && bySlot.has('Plus')) { xml = xml.slice(0, sh.start) + xml.slice(sh.end); noPartner = true; continue; }
+        // Logos that only decorate a cell (a market map's vendors) leave when none are sent.
+        if (!url && OPTIONAL_PICTURES[lay.layout]?.test(sh.name)) { xml = xml.slice(0, sh.start) + xml.slice(sh.end); logosOut++; continue; }
         if (!url) { slotNotes.push(`"${sh.name}" keeps its placeholder picture.`); continue; }
         const img = await framed(url, slot);
         if (!img) { slotNotes.push(`The photo for "${sh.name}" could not be read (a JPG or PNG link is needed); its placeholder stays.`); continue; }
@@ -273,6 +349,46 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
         rels = rels.replace(new RegExp(`(<Relationship Id="${rid}"[^>]*Target=")[^"]+(")`), `$1../media/${file}$2`);
       }
     }
+    const iconSlots = new Set(shapes(strFromU8(master[`ppt/slides/slide${lay.slide}.xml`])).filter((x) => x.kind === 'pic' && /\bIcon\b/.test(x.name)).map((x) => x.name));
+    const strayIcons = Object.keys(s.icons ?? {}).filter((k) => !iconSlots.has(k));
+    if (strayIcons.length) slotNotes.push(`No icon slot ${strayIcons.map((k) => `"${k}"`).join(', ')} on ${lay.layout}${iconSlots.size ? ` (its icons: ${[...iconSlots].join(', ')})` : ''}; left out.`);
+    if (matched.size) slotNotes.push(`Set smaller to match the others of their kind: ${[...matched].reverse().join(', ')}.`);
+    // Each cell that lost its logos: its text moves down half the room they left, centred in the cell.
+    if (logosOut) {
+      const pp = parseShapes(xml);
+      const here = new Set(pp.shapes.map((x) => x.name));
+      const gone = masterShapes.filter((m) => !here.has(m.name) && OPTIONAL_PICTURES[lay.layout]?.test(m.name));
+      const cells = new Map<string, { bottom: number; top: number; members: typeof pp.shapes }>();
+      for (const t of pp.shapes) {
+        if (!t.text || /^(Meta|Ruler)\b/.test(t.name)) continue;
+        // Which cell, from where the master has the text (a box grown for its lines reaches lower).
+        const o = masterShapes.find((m) => m.name === t.name) ?? t;
+        const logos = gone.filter((g) => g.y >= o.y + o.h - 2 && g.y - (o.y + o.h) < 150 && Math.min(g.x + g.w, o.x + o.w) - Math.max(g.x, o.x) > 20);
+        if (!logos.length) continue;
+        const key = logos.map((g) => g.name).sort().join('|');
+        const c = cells.get(key) ?? { bottom: Math.max(...logos.map((g) => g.y + g.h)), top: o.y, members: [] };
+        c.members.push(t);
+        c.top = Math.min(c.top, o.y);
+        cells.set(key, c);
+      }
+      // One move per row of cells (cells that start at the same height), set by its tallest block, so
+      // the labels across a row stay on one line.
+      const moved = new Map<string, number>();
+      const rows = new Map<number, number>();
+      const rowOf = (c: { top: number }) => [...rows.keys()].find((y) => Math.abs(y - c.top) < 8) ?? c.top;
+      for (const c of cells.values()) {
+        const dy = (c.bottom - Math.max(...c.members.map((t) => t.y + t.h))) / 2;
+        const r = rowOf(c);
+        rows.set(r, Math.min(dy, rows.get(r) ?? dy));
+      }
+      for (const c of cells.values()) for (const t of c.members) moved.set(t.name, rows.get(rowOf(c))!);
+      if (moved.size) {
+        pp.shapes = pp.shapes.map((x) => (moved.has(x.name) ? place(x, x.x, x.y + moved.get(x.name)!) : x));
+        xml = joinShapes(pp);
+      }
+    }
+    if (logosOut) slotNotes.push(`${logosOut} logo slots left out (no logos sent); send logo links to show them.`);
+    if (noPartner) for (const sh of shapes(xml).reverse()) if (sh.name === 'Plus') xml = xml.slice(0, sh.start) + xml.slice(sh.end);
     // The items kept fill their container (rows share its height; a list in columns given only its
     // first column becomes one column); when the layout is not a list of rows, the empty grid is trimmed.
     {
@@ -282,6 +398,10 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
       if (res.note) slotNotes.push(res.note);
       if (res.ok && !res.note) xml = joinShapes(pp);
       else if (!res.ok) xml = trimGrid(xml, lay, (name) => !!text[name]);
+    }
+    {
+      const pp = parseShapes(xml);
+      if (closeEmptyBand(pp, masterShapes)) xml = joinShapes(pp);
     }
     const missing = lay.slots.filter((x) => x.kind === 'text' && !text[x.name] && !/^[^\p{L}\p{N}]+$/u.test(x.sample ?? '')).map((x) => x.name);
     if (missing.length) slotNotes.push(`Removed (no text given): ${missing.join(', ')}.`);
@@ -317,7 +437,8 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
 // The guide Claude reads before a deck (get_brand_pack google_slides): each layout with its text slots
 // and about how many characters each holds at its designed size, and its image slots.
 export async function layoutGuide() {
-  return (await deckLayouts()).map((l) => ({
+  const { layouts, master } = await load();
+  return layouts.map((l) => ({
     layout: l.layout, group: l.category, holds: l.holds,
     text: l.slots.filter((s) => s.kind === 'text').map((s) => {
       const per = Math.max(1, Math.floor(s.w / ((s.size ?? 20) * ADVANCE(s.font) * (s.upper ? 1.12 : 1))));
@@ -326,5 +447,9 @@ export async function layoutGuide() {
       return `${s.name} (~${per * lines} chars${lines > 1 ? `, ${lines} lines` : ''}${two ? ', two-tone: one line per colour' : ''})`;
     }),
     images: l.slots.filter((s) => s.kind === 'image').map((s) => s.name),
+    ...(() => {
+      const icons = shapes(strFromU8(master[`ppt/slides/slide${l.slide}.xml`])).filter((x) => x.kind === 'pic' && /\bIcon\b/.test(x.name)).map((x) => x.name);
+      return icons.length ? { icons } : {};
+    })(),
   }));
 }

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { strFromU8, unzipSync } from 'fflate';
 import { deckInput } from '@/lib/google-slides/contract';
+import { parseShapes } from '@/lib/google-slides/reflow';
 import { buildDeck, fitScale, layoutGuide } from '@/lib/google-slides/build';
 
 // A short sales deck through the Deck Master: cover, agenda, divider, stats, table, testimonial
@@ -80,6 +81,78 @@ describe('make_google_slides builder', () => {
     const color = (name: string) => x.slice(x.indexOf(`name="${name}"`)).match(/<p:txBody>[\s\S]*?srgbClr val="(\w+)"/)?.[1];
     expect(color('Row 3 Timing')).toBe(color('Row 1 Timing'));
     expect(color('Row 3 Timing')).toBe('666666');
+  });
+
+  it('keeps a list that is not framed by rules alone where the master puts it', async () => {
+    const text = { Headline: 'Hi, I’m\nJordan', Role: 'Account Executive at Archy', 'Point 1': 'One point of contact from day one', 'Point 2': 'Weekly check-ins during your rollout', 'Point 3': 'A clear plan for your team, your data and your go-live date' };
+    const { buffer, slides } = await buildDeck(deckInput.parse({ title: 't', slides: [{ layout: 'Presenter Intro', text }] }));
+    const x = strFromU8(unzipSync(new Uint8Array(buffer))['ppt/slides/slide1.xml']);
+    const geo = (name: string) => { const i = x.indexOf(`name="${name}"`); if (i < 0) return null; return x.slice(i).match(/<a:off x="(-?\d+)" y="(-?\d+)"\s*\/>\s*<a:ext cx="(\d+)" cy="(\d+)"/)!.slice(1).map((v) => Math.round(+v / 8572.5)); };
+    // The points stay under the role, above the logos; the role and first point stop before the
+    // column rule at 959; no partner: the logo and its "+" leave.
+    expect(geo('Point 1')![1]).toBeGreaterThan(500);
+    expect(geo('Point 3')![1]).toBeLessThan(720);
+    expect(geo('Role')![0] + geo('Role')![2]).toBeLessThanOrEqual(920);
+    expect(geo('Point 1')![0] + geo('Point 1')![2]).toBeLessThanOrEqual(920);
+    expect(geo('Partner Logo')).toBeNull();
+    expect(geo('Plus')).toBeNull();
+    expect(slides[0].slot_notes.join(' ')).not.toMatch(/Partner Logo/);
+    // No photo: the pixel ground stays in the photo's place (the master's own fill for it).
+    expect(geo('Photo Slot')).not.toBeNull();
+  });
+
+  it('swaps icons for the ones chosen per topic, in the master icon\'s colour', async () => {
+    const grid: Record<string, string> = { Headline: 'Six steps.' };
+    ['', ' 2', ' 3', ' 4', ' 5', ' 6'].forEach((n, i) => { grid[`Title${n}`] = `Step ${i + 1}`; grid[`Body${n}`] = 'A short sentence.'; });
+    const { buffer, slides } = await buildDeck(deckInput.parse({ title: 't', slides: [{ layout: 'Info Grid 2×3', text: grid, icons: { 'Icon 3': 'database-01', 'Icon 4': 'calendar-03', 'Icon 9': 'rocket-01', Icon: 'not-a-real-icon-zz' } }] }));
+    const files = unzipSync(new Uint8Array(buffer));
+    const rels = strFromU8(files['ppt/slides/_rels/slide1.xml.rels']);
+    const made = Object.keys(files).filter((f) => /ppt\/media\/studio-1-\d+\.png$/.test(f));
+    expect(made).toHaveLength(2);
+    for (const f of made) expect(rels).toContain(f.replace('ppt/', '../'));
+    const notes = slides[0].slot_notes.join(' ');
+    expect(notes).toMatch(/No icon "not-a-real-icon-zz"/);
+    expect(notes).toMatch(/No icon slot "Icon 9"/);
+    if (process.env.ICON_OUT) writeFileSync(path.join(process.env.ICON_OUT, 'icon-test.png'), files[made[0]]);
+  });
+
+  it('gives text of one kind one size, and leaves out a market map\'s unsent logos', async () => {
+    const long = 'Short live sessions for the front desk, clinical team and billing, plus recorded guides to revisit any time.';
+    const grid: Record<string, string> = { Headline: 'Six steps.' };
+    const huge = `${long} ${long} ${long} ${long}`;
+    ['', ' 2', ' 3', ' 4', ' 5', ' 6'].forEach((n, i) => { grid[`Title${n}`] = `Step ${i + 1}`; grid[`Body${n}`] = i === 3 ? huge : 'Short.'; });
+    const { buffer, slides } = await buildDeck(deckInput.parse({ title: 't', slides: [
+      { layout: 'Info Grid 2×3', text: grid },
+      { layout: 'Market Map', text: { Headline: 'The market.', Category: 'Practice management', Description: 'The system of record.' } },
+    ] }));
+    const files = unzipSync(new Uint8Array(buffer));
+    const x = strFromU8(files['ppt/slides/slide1.xml']);
+    const sz = (name: string) => x.slice(x.indexOf(`name="${name}"`)).match(/<a:rPr\b[^>]*\bsz="(\d+)"/)?.[1];
+    expect(sz('Body')).toBe(sz('Body 4'));
+    expect(sz('Body 6')).toBe(sz('Body 4'));
+    expect(slides[0].slot_notes.join(' ')).toMatch(/to match the others/);
+    expect(strFromU8(files['ppt/slides/slide2.xml'])).not.toContain('name="Logo Slot');
+    // Labels the design sets in capitals come out in capitals.
+    expect(strFromU8(files['ppt/slides/slide2.xml'])).toContain('<a:t>PRACTICE MANAGEMENT</a:t>');
+    expect(strFromU8(files['ppt/slides/slide2.xml'])).toContain('<a:t>The system of record.</a:t>');
+    // Copy a little longer than its lines takes the free room in its cell at its designed size.
+    const one = await buildDeck(deckInput.parse({ title: 't', slides: [{ layout: 'Info Grid 2×3', text: { Headline: 'One.', Title: 'Training', Body: long } }] }));
+    expect(one.slides[0].slot_notes.join(' ')).not.toMatch(/set at/);
+    expect(slides[1].slot_notes.join(' ')).not.toMatch(/placeholder picture/);
+  });
+
+  it('closes a label band left empty so the rows share its room', async () => {
+    const grid: Record<string, string> = { Headline: 'Six steps.' };
+    ['', ' 2', ' 3', ' 4', ' 5', ' 6'].forEach((n, i) => { grid[`Title${n}`] = `Step ${i + 1}`; grid[`Body${n}`] = 'A short sentence.'; });
+    const { buffer } = await buildDeck(deckInput.parse({ title: 't', slides: [{ layout: 'Info Grid 2×3', text: grid }] }));
+    const p = parseShapes(strFromU8(unzipSync(new Uint8Array(buffer))['ppt/slides/slide1.xml']));
+    const at = (n: string) => p.shapes.find((s) => s.name === n);
+    expect(at('Ruler H Label')).toBeUndefined();
+    const rows = [344, at('Ruler H Row 1')!.y, at('Ruler H Row 2')!.y, 1056];
+    expect(rows[1] - rows[0]).toBeCloseTo(rows[2] - rows[1], -1);
+    expect(rows[3] - rows[2]).toBeCloseTo(rows[2] - rows[1], -1);
+    // Each row's title sits the same distance into its row.
+    expect(at('Title')!.y - rows[0]).toBeCloseTo(at('Title 3')!.y - rows[1], -1);
   });
 
   it('refuses a layout that does not exist and names the real ones', async () => {

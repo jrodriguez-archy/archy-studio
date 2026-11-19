@@ -153,6 +153,20 @@ export function reflow(p: { head: string; shapes: Shape[]; tail: string }, maste
   const closing = rules.filter((s) => s.w > 1000 && s.y >= fam.b - 6 && (s.y >= 1050 || textBelow(s.y))).map((s) => s.y);
   const bottom = closing.length ? Math.min(...closing) : Math.min(1056, fam.b + 40);
 
+  // Only a list framed by its rules alone: anything else in that space over the items' columns (a
+  // role line above points, a logo row under them, a chart's bars and axis, a diagram's connectors)
+  // means the layout places its items itself, and they stay where the master has them. (What is on the
+  // slide now: a label band left empty is not in the way.)
+  const mine = new Set(groups);
+  const foreign = p.shapes.some((s) => {
+    if (mine.has(groupOf(s.name) ?? '') || thinH(s) || thinV(s) || /^(Ruler|Meta)\b/.test(s.name)) return false;
+    if (s.w >= (fam.r - fam.x) * 0.9 && s.h >= (bottom - top) * 0.9) return false; // a ground or card behind it all
+    const ox = Math.min(s.x + s.w, fam.r) - Math.max(s.x, fam.x);
+    const oy = Math.min(s.y + s.h, bottom - 2) - Math.max(s.y, top + 2);
+    return ox > 20 && oy > 4;
+  });
+  if (foreign) return { ok: false };
+
   // The items, in reading order (row by row; a single column top to bottom), one per new row.
   const rowsKept: string[][] = oneColumn
     ? keep.sort((a, b) => numberOf(a) - numberOf(b)).map((g) => [g])
@@ -197,4 +211,35 @@ export function reflow(p: { head: string; shapes: Shape[]; tail: string }, maste
   const at = p.shapes.reduce((k, s, i) => (thinH(s) || thinV(s) ? i : k), -1) + 1;
   p.shapes.splice(at, 0, ...fresh);
   return { ok: true };
+}
+
+// A band of its own between two rules (a grid's label strip) whose text was left out: the band's
+// lower rule leaves and the rows under it share the freed room, each row's content kept centred in
+// its row. (Lists that reflow close an empty band themselves; this is for every other layout.)
+export function closeEmptyBand(p: { head: string; shapes: Shape[]; tail: string }, master: Shape[]): boolean {
+  const ys = (ss: Shape[]) => [...new Set(ss.filter((s) => thinH(s) && s.w > 1000).map((s) => Math.round(s.y)))].sort((a, b) => a - b);
+  const now = ys(p.shapes);
+  const between = (ss: Shape[], a: number, b: number) => ss.filter((s) => !thinH(s) && !thinV(s) && s.y >= a + 2 && s.y + s.h <= b - 2);
+  for (let i = 0; i + 1 < now.length; i++) {
+    const [a, b] = [now[i], now[i + 1]];
+    if (a < 300 || b - a >= 120) continue;
+    if (between(p.shapes, a, b).length || !between(master, a, b).some((s) => s.text)) continue;
+    const rows = now.slice(i + 1).filter((y) => y > b);
+    if (!rows.length) return false;
+    const bottom = rows[rows.length - 1];
+    const k = (bottom - a) / (bottom - b);
+    const map = (y: number) => a + (y - b) * k;
+    const bounds = [b, ...rows];
+    p.shapes = p.shapes.filter((s) => !(thinH(s) && Math.abs(s.y - b) < 2)).map((s) => {
+      if (thinV(s)) return s;
+      if (thinH(s)) return s.y > b + 2 && s.y < bottom - 2 ? place(s, s.x, map(s.y)) : s;
+      const c = s.y + s.h / 2;
+      const r = bounds.findIndex((y, j) => j + 1 < bounds.length && c > y && c < bounds[j + 1]);
+      if (r < 0) return s;
+      const mid = (bounds[r] + bounds[r + 1]) / 2;
+      return place(s, s.x, s.y + (map(bounds[r]) + map(bounds[r + 1])) / 2 - mid);
+    });
+    return true;
+  }
+  return false;
 }

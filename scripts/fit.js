@@ -1248,6 +1248,14 @@ async function framePhoto(n, src, role, format, coverTone = 'royal') {
   const img = await decoded(src);
   const iw = img.naturalWidth, ih = img.naturalHeight;
   if (!iw || !ih) return;
+  // A photo made for this frame (an archyphoto crop: the frame's shape and size, faces already placed
+  // where the design shows clean) is shown as it is, never reframed.
+  if (Math.abs(iw / ih - E.width / E.height) < 0.01 && iw >= E.width * 0.95) {
+    n.style.backgroundSize = 'cover';
+    n.style.backgroundPosition = '50% 50%';
+    n.style.backgroundRepeat = 'no-repeat';
+    return;
+  }
   // Where the subject starts and where it sits across: detail (luminance edges) per row and column.
   const sw = 160, sh = Math.max(1, Math.round((ih / iw) * sw));
   const cv = document.createElement('canvas'); cv.width = sw; cv.height = sh;

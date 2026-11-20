@@ -38,6 +38,9 @@ export type RenderInput = {
   edits?: Edits;
   /** Per image slot: where its photo sits in its frame. Becomes crop edits (returned as `framed`). */
   framing?: Record<string, Framing>;
+  /** The photo map of one photo layer (archyphoto for a piece): three extra shots of the page with that
+   *  layer drawn black, white, and black with every text hidden, and where the layer sits. */
+  capture?: string;
   /** Also describe the piece's components (scripts/components.js), for the Canvas tools of the MCP. */
   inspect?: boolean;
   /** Apply the Inspector's automatic fixes in the page (several rounds) and return the fixed edits. */

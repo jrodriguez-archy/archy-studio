@@ -229,6 +229,22 @@ async function applyChanges(me: Who, piece: PieceSource, draft: Draft | null, sl
   return { piece, png: after.png, note, suggestions: tips.map((t) => `${t.title}: ${t.detail} [id ${t.id}]`) };
 }
 
+// The photo map of one photo of a design (archyphoto for a piece): which photo (by id or name from
+// get_canvas; the only photo when there is one), and the page drawn black / white / without text with it.
+// A template slot with no photo yet gets a placeholder, so the layer is there to measure.
+export async function capturePhoto(me: Who, ref?: string, photo?: string) {
+  const { piece, draft } = await findPiece(me, ref);
+  const slots = { ...(draft?.slots ?? piece.slots) }, edits = draft?.edits ?? piece.edits;
+  const d = await describe(piece, slots, edits);
+  const photos = d.comps.filter((c) => c.kind === 'photo' && !c.hidden);
+  const want = photo?.trim().toLowerCase();
+  const c = want ? photos.find((x) => x.id.toLowerCase() === want) ?? photos.find((x) => x.name.toLowerCase() === want || x.slot === want) : photos.length === 1 ? photos[0] : undefined;
+  if (!c) throw new Error(photos.length ? `Which photo? ${photos.map((x) => `${x.name} (${x.id})`).join(', ')}.` : 'This design has no photo to fill.');
+  if (c.slot && !slots[c.slot]) slots[c.slot] = 'placeholder:scene';
+  const out = await render({ template: piece.template, format: piece.format, design: piece.design, theme: piece.theme, smallerText: !!piece.smaller_text, exploration: explorationOf(piece), slots, edits: cleanEdits(edits), capture: `[data-node="${c.id.replace(/"/g, '')}"]` });
+  return { piece, photo: { id: c.id, name: c.name, slot: c.slot ?? null }, captures: out.captures!, width: out.width, height: out.height };
+}
+
 export async function saveCanvas(me: Who, ref?: string) {
   const { piece, draft } = await findPiece(me, ref);
   const saved = await saveEdited(me, piece, draft?.slots ?? piece.slots, draft?.edits ?? piece.edits, 'version');

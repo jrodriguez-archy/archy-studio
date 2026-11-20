@@ -107,7 +107,7 @@ let componentsJs: string | null = null;
 
 export type { RenderReport };
 
-export async function render({ template, format, design, theme, slots: given, scale = 1, fillDefaults = false, edits: handEdits = {}, framing, inspect = false, autofix = false, smallerText = false, exploration }: RenderInput) {
+export async function render({ template, format, design, theme, slots: given, scale = 1, fillDefaults = false, edits: handEdits = {}, framing, inspect = false, autofix = false, smallerText = false, exploration, capture }: RenderInput) {
   const plan = await prepareFill({ template, format, design, theme, slots: given, fillDefaults, edits: handEdits, smallerText, exploration });
   const { variant, slots, width, height } = plan;
   fitJs ??= await fs.readFile(path.join(ROOT, 'scripts', 'fit.js'), 'utf8');
@@ -195,7 +195,8 @@ export async function render({ template, format, design, theme, slots: given, sc
     mark('images');
     const png = await page.locator('body > [data-node]').screenshot({ animations: 'disabled', type: 'png' });
     mark('screenshot');
-    return { png, report, design: plan.design, theme: plan.theme, variant, slots, width, height, timing: t, inspected, fixed, framed, fits };
+    const captures = capture ? await photoCaptures(page, capture) : null;
+    return { png, captures, report, design: plan.design, theme: plan.theme, variant, slots, width, height, timing: t, inspected, fixed, framed, fits };
   } finally {
     await context.close();
   }
@@ -236,6 +237,34 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
 }
 
+
+// ---- The photo map of a piece (archyphoto for a piece, lib/archybot) ----
+// The page drawn three more times with the photo layer `sel` black, white, and black with every text
+// hidden; the photo service reads from them where the photo shows clean, where text and the logo sit,
+// and what covers it. Taken at the page's own size (scale 1), with `frame`: the layer's box on the page.
+export type PhotoCaptures = { black: string; white: string; black_notext: string; frame: { x: number; y: number; width: number; height: number } };
+async function photoCaptures(page: import('playwright-core').Page, sel: string): Promise<PhotoCaptures> {
+  const fill = (c: '#000' | '#fff') => `${sel} { background-image: none !important; background-color: ${c} !important; }
+img${sel}, ${sel} img, ${sel} video, ${sel} canvas, ${sel} svg image { filter: brightness(0)${c === '#fff' ? ' invert(1)' : ''} !important; opacity: 1 !important; }`;
+  const noText = `* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; }
+svg text, svg tspan { fill: transparent !important; stroke: transparent !important; }`;
+  const artboard = page.locator('body > [data-node]');
+  const shot = async (css: string) => {
+    const tag = await page.addStyleTag({ content: css });
+    await page.waitForTimeout(150);
+    const png = await artboard.screenshot({ animations: 'disabled', type: 'png' });
+    await tag.evaluate((n) => (n as Element).remove());
+    return png.toString('base64');
+  };
+  const frame = await page.evaluate((s) => {
+    const el = document.querySelector(s), root = document.querySelector('body > [data-node]');
+    if (!el || !root) return null;
+    const r = el.getBoundingClientRect(), o = root.getBoundingClientRect();
+    return { x: r.left - o.left, y: r.top - o.top, width: r.width, height: r.height };
+  }, sel);
+  if (!frame || frame.width < 10 || frame.height < 10) throw new Error('That photo layer is not on the design (or too small to fill).');
+  return { black: await shot(fill('#000')), white: await shot(fill('#fff')), black_notext: await shot(fill('#000') + '\n' + noText), frame };
+}
 
 // ---- Explorations (lib/compose.ts): a page Claude wrote in the brand kit, drawn and checked ----
 

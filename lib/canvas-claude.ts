@@ -109,6 +109,9 @@ export type CanvasChange = {
   opacity?: number;
   /** Back to the design: drop every hand edit on this component (and its copy back to the brief's). */
   reset?: boolean;
+  /** On a photo: the person lifted over the design's shade (see NodeEdit.lift); null takes it away.
+   *  A new image on the photo takes its lift away unless the same change brings one. */
+  lift?: { image: string | null; head: number } | null;
 };
 
 export async function editCanvas(me: Who, input: { piece?: string; changes: CanvasChange[]; recolor?: Preset; fix?: 'all'; note?: string }) {
@@ -201,6 +204,9 @@ async function applyChanges(me: Who, piece: PieceSource, draft: Draft | null, sl
       const image = await keepLinkedImage(ch.image, { ownerId: me.id, brand: explorationOf(piece)?.brand ?? await templateBrand(piece.template).catch(() => 'archy' as const), name: `${c.slot ? c.slot.replace(/^(image|logo)-/, '').replace(/-/g, ' ') : 'image'} (from a link)` });
       if (c.slot) slots[c.slot] = image; else edit(c.id, { image });
     }
+    if (ch.image && ch.lift === undefined && edits[c.id]?.lift) delete edits[c.id].lift;
+    if (ch.lift === null) { if (edits[c.id]) delete edits[c.id].lift; }
+    else if (ch.lift) edit(c.id, { lift: { image: ch.lift.image, head: Math.max(0, Math.min(1, ch.lift.head)) } });
     const b = edits[c.id]?.box ?? {};
     if (ch.move) edit(c.id, { box: { dx: (b.dx ?? 0) + (ch.move.x ?? 0), dy: (b.dy ?? 0) + (ch.move.y ?? 0) } });
     if (ch.align && c.alignBox) {
@@ -214,6 +220,8 @@ async function applyChanges(me: Who, piece: PieceSource, draft: Draft | null, sl
   if (input.fix === 'all') await working('Fixing the Inspector’s suggestions');
   const after = await render({ template: piece.template, format: piece.format, design: piece.design, theme: piece.theme, smallerText: !!piece.smaller_text, exploration: explorationOf(piece), slots, edits: cleanEdits(edits), inspect: true, autofix: input.fix === 'all' });
   const final = after.fixed ? after.fixed : edits;
+  // A lift without its cut-out only asked where it would go (after.lifts): never kept in the piece.
+  for (const set of [final, edits]) for (const e of Object.values(set)) if (e?.lift && !e.lift.image) delete e.lift;
   const fixedCount = after.fixed ? Object.keys(after.fixed).filter((id) => JSON.stringify(after.fixed![id]) !== JSON.stringify(edits[id])).length : 0;
   const tips = after.inspected?.review ?? [];
   // The note people see in Canvas is always in English, written here from the changes.
@@ -226,7 +234,7 @@ async function applyChanges(me: Who, piece: PieceSource, draft: Draft | null, sl
     out = mergeOnto({ slots: latest.slots, edits: latest.edits }, { slots: draft?.slots ?? piece.slots, edits: draft?.edits ?? piece.edits }, out);
   }
   await saveDraft({ pieceId: piece.id, userId: me.id, slots: out.slots, edits: out.edits, by: 'claude', note: note.charAt(0).toUpperCase() + note.slice(1) });
-  return { piece, png: after.png, note, suggestions: tips.map((t) => `${t.title}: ${t.detail} [id ${t.id}]`) };
+  return { piece, png: after.png, note, suggestions: tips.map((t) => `${t.title}: ${t.detail} [id ${t.id}]`), lifts: after.lifts };
 }
 
 // The photo map of one photo of a design (archyphoto for a piece): which photo (by id or name from
@@ -234,7 +242,9 @@ async function applyChanges(me: Who, piece: PieceSource, draft: Draft | null, sl
 // A template slot with no photo yet gets a placeholder, so the layer is there to measure.
 export async function capturePhoto(me: Who, ref?: string, photo?: string) {
   const { piece, draft } = await findPiece(me, ref);
-  const slots = { ...(draft?.slots ?? piece.slots) }, edits = draft?.edits ?? piece.edits;
+  // A person already lifted over the shade would read as part of the design: measured without it.
+  const slots = { ...(draft?.slots ?? piece.slots) }, edits: Edits = structuredClone(draft?.edits ?? piece.edits);
+  for (const e of Object.values(edits)) if (e) delete e.lift;
   const d = await describe(piece, slots, edits);
   const photos = d.comps.filter((c) => c.kind === 'photo' && !c.hidden);
   const want = photo?.trim().toLowerCase();

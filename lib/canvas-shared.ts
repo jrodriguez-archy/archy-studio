@@ -26,6 +26,10 @@ export type NodeEdit = {
   /** A photo reframed inside its frame: x, y as CSS background-position % (0–100), zoom over "fill the frame"
    * (1 = cover). `src` is the size of the photo it was made for ("1600x900"): another photo starts from the automatic framing. Per format. */
   crop?: Crop;
+  /** On a photo: the person cut out of it (archyphoto lift, asset:<id>, frame-sized and transparent around
+   * them), drawn over the last shade that crosses their head; `head` is the top of the highest head as a
+   * share of the photo's height. Without an image it only asks where it would go (scripts/edits.js). */
+  lift?: { image: string | null; head: number };
 };
 export type Crop = { x: number; y: number; zoom: number; src?: string };
 
@@ -114,6 +118,7 @@ export function cleanEdits(edits: Edits): Edits {
     if (e.text != null) n.text = e.text;
     if (e.html != null) n.html = e.html;
     if (e.image) n.image = e.image;
+    if (e.lift && typeof e.lift.head === 'number') n.lift = { image: e.lift.image ?? null, head: e.lift.head };
     if (e.icon) n.icon = e.icon;
     if (e.preset) n.preset = e.preset;
     if (e.hidden) n.hidden = true;

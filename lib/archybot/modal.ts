@@ -10,7 +10,7 @@ const TIMEOUT: Record<Endpoint, number> = {
   'plate-web': 240_000, // about 40 s warm; a cold start or a busy Comfy queue takes longer
   'map-web': 60_000,
   'fit-web': 60_000,
-  'lift-web': 120_000,
+  'lift-web': 150_000, // about 3 s warm; a cold GPU took 49 s and once more than 120 s
   'place-web': 60_000,
   'result-web': 30_000,
   'warm-web': 10_000,

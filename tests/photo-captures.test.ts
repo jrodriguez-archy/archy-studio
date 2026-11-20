@@ -60,3 +60,42 @@ describe('photo made for its frame', () => {
     expect(data[i + 1]).toBeLessThan(110);
   });
 });
+
+// The person lifted over the design's shade: drawn right after the shade that crosses the head, so the
+// shade no longer darkens them; no shade at that height, nothing drawn.
+describe('person over the shade', () => {
+  it('draws the cut-out after the shade that crosses the head, and only there', async () => {
+    const probe = await render({ template: 'photo-headline', format: 'post', design: 'full-photo', theme: 'royal', slots: { headline: 'Your front desk just got a new teammate', 'image-photo': 'placeholder:scene' }, capture: '[data-slot="image-photo"]' });
+    const f = probe.captures!.frame;
+    const w = Math.round(f.width), h = Math.round(f.height);
+    // The "person": a red block near the top of the photo, transparent around it.
+    const block = await sharp({ create: { width: 200, height: 200, channels: 4, background: { r: 255, g: 0, b: 0, alpha: 1 } } }).png().toBuffer();
+    const subject = await sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: block, left: Math.round(w / 2 - 100), top: Math.round(h * 0.2) }]).png().toBuffer();
+    const photo = await sharp({ create: { width: w, height: h, channels: 3, background: '#ff0000' } }).jpeg().toBuffer();
+    const dir = path.join(process.cwd(), 'templates/photo-headline');
+    writeFileSync(path.join(dir, '_probe-photo.jpg'), photo);
+    writeFileSync(path.join(dir, '_probe-subject.png'), subject);
+    const at = async (head: number, image: string | null) => {
+      const out = await render({ template: 'photo-headline', format: 'post', design: 'full-photo', theme: 'royal', slots: { headline: 'Your front desk just got a new teammate', 'image-photo': '_probe-photo.jpg' }, edits: { '5NT-0': { lift: { image, head } } } });
+      const img = sharp(out.png);
+      const k = (await img.metadata()).width! / out.width;
+      const { data, info } = await img.removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      const x = Math.round((f.x + f.width / 2) * k), y = Math.round((f.y + h * 0.2 + 100) * k);
+      const i = (y * info.width + x) * 3;
+      if (process.env.CAPTURE_OUT) writeFileSync(path.join(process.env.CAPTURE_OUT, `lift-${head}-${image ? 'on' : 'off'}.png`), out.png);
+      return { lifts: out.lifts, red: data[i], green: data[i + 1] };
+    };
+    try {
+      const off = await at(0.2, null);
+      const on = await at(0.2, '_probe-subject.png');
+      expect(off.lifts['5NT-0']).toBeTruthy(); // a shade crosses the head: the probe says where it would go
+      expect(on.red).toBeGreaterThan(off.red + 40); // the shade darkened the red; lifted, it shows clean
+      expect(on.red).toBeGreaterThan(230);
+      const middle = await at(0.55, null);
+      expect(middle.lifts['5NT-0']).toBeNull(); // no shade at mid-height
+    } finally {
+      rmSync(path.join(dir, '_probe-photo.jpg'), { force: true });
+      rmSync(path.join(dir, '_probe-subject.png'), { force: true });
+    }
+  });
+});

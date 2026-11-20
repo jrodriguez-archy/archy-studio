@@ -190,13 +190,16 @@ export async function render({ template, format, design, theme, slots: given, sc
       inspected = { ...seen, review };
     }
     mark('fit');
+    // People lifted over a shade: which layer each went after (null: no shade over the head there).
+    // @ts-expect-error __lifts is set by edits.js inside the page
+    const lifts = Object.values(edits).some((e) => e?.lift) ? ((await page.evaluate(() => window.__lifts ?? {})) as Record<string, string | null>) : {};
 
     await page.evaluate(imagesReady, '[style*="background-image"]');
     mark('images');
     const png = await page.locator('body > [data-node]').screenshot({ animations: 'disabled', type: 'png' });
     mark('screenshot');
     const captures = capture ? await photoCaptures(page, capture) : null;
-    return { png, captures, report, design: plan.design, theme: plan.theme, variant, slots, width, height, timing: t, inspected, fixed, framed, fits };
+    return { png, captures, report, design: plan.design, theme: plan.theme, variant, slots, width, height, timing: t, inspected, fixed, framed, fits, lifts };
   } finally {
     await context.close();
   }

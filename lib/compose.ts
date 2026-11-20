@@ -462,7 +462,7 @@ export async function explorationPlan(input: { html: string; width: number; heig
   const comp = await compose({ html: input.html, width, height, brand: input.brand ?? 'archy' }, origin);
   const imageUrls: Record<string, string> = {};
   const iconSvgs: Record<string, string> = {};
-  const images = [...new Set(Object.values(edits).map((e) => e.image).filter(Boolean) as string[])];
+  const images = [...new Set(Object.values(edits).flatMap((e) => [e.image, e.lift?.image]).filter(Boolean) as string[])];
   const icons = [...new Set(Object.values(edits).map((e) => e.icon).filter(Boolean) as string[])];
   await Promise.all([
     ...images.map(async (i) => { imageUrls[i] = await resolveImage(EXPLORATION, i, origin); }),

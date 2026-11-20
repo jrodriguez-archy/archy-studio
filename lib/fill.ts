@@ -153,7 +153,7 @@ export async function prepareFill({ template, format, design, theme, slots: give
   const limits = Object.fromEntries(Object.entries(manifest.slots).map(([k, s]) => [k, s.limits && { [format]: s.limits[limitKey] }]));
   const imageUrls: Record<string, string> = {};
   const iconSvgs: Record<string, string> = {};
-  const images = [...new Set(Object.values(edits).map((e) => e.image).filter(Boolean) as string[])];
+  const images = [...new Set(Object.values(edits).flatMap((e) => [e.image, e.lift?.image]).filter(Boolean) as string[])];
   const icons = [...new Set(Object.values(edits).map((e) => e.icon).filter(Boolean) as string[])];
   await Promise.all([
     ...images.map(async (i) => { imageUrls[i] = await resolveImage(template, i, origin); }),

@@ -5,6 +5,7 @@ import { editCanvas, saveCanvas } from '@/lib/canvas-claude';
 import { makePlate, modal, warmArchy, type ArchySpec, type ModalAnswer } from './modal';
 import { readJob, saveJob, type Job } from './jobs';
 import { jpeg, mapOf, withGrid, type Head } from './piece';
+import { bodiesFromVision, headOf, liftPeople } from './lift';
 
 // Archy in a photo (path A), and in a design's photo (path C + A). A photo is made with people and a
 // clear spot for him (the plate); for a design it is made for the design's frame and cropped by the
@@ -33,7 +34,7 @@ export type Vision = {
 };
 type Img = { asset: string; path: string; width?: number; height?: number };
 export type Decision = { kind?: string; float?: boolean; pitch?: number; h?: number; yaw?: number };
-export type Done = { decision?: Decision; asset: string; asset3d?: string; png: Buffer; saved?: string; format?: string; suggestions?: string[]; pieceId?: string };
+export type Done = { decision?: Decision; lifted?: string; asset: string; asset3d?: string; png: Buffer; saved?: string; format?: string; suggestions?: string[]; pieceId?: string };
 
 const pngB64Of = async (path: string) => (await (await import('sharp')).default((await readAsset(path)).body).png().toBuffer()).toString('base64');
 const nameOf = (s: string, n = 40) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
@@ -148,9 +149,20 @@ async function finish(me: Who, job: Job, r: ResultAnswer): Promise<Done> {
   const out: Done = { asset: asset.id, asset3d, png: body, decision: r.decision };
   if (job.piece) {
     const photo = job.photo as { id: string };
-    const edited = await editCanvas(me, { piece: job.piece as string, changes: [{ component: photo.id, image: `asset:${shortId(asset.id)}` }] });
+    // The people (not Archy) over the design's shade when it reaches their heads, read from the same crop.
+    const v = job.vision as Vision | undefined;
+    const people = v ? bodiesFromVision(v.heads, v.people) : [];
+    const probe = people.length ? { lift: { image: null, head: headOf(people) } } : {};
+    const edited = await editCanvas(me, { piece: job.piece as string, changes: [{ component: photo.id, image: `asset:${shortId(asset.id)}`, ...probe }] });
+    let shown = edited.png, suggestions = edited.suggestions;
+    if (people.length) {
+      try {
+        const l = await liftPeople(me, { piece: job.piece as string, photo: photo.id, crop: png, people, parentAsset: asset.id, name: `Archy · ${nameOf(job.request as string)}`, lifts: edited.lifts });
+        if (l.lifted) { shown = l.png; suggestions = l.suggestions; out.lifted = l.over; }
+      } catch { /* the design stays as placed, without the lift */ }
+    }
     const saved = await saveCanvas(me, job.piece as string);
-    Object.assign(out, { png: edited.png, saved: saved.id, format: edited.piece.format, suggestions: edited.suggestions, pieceId: job.piece as string });
+    Object.assign(out, { png: shown, saved: saved.id, format: edited.piece.format, suggestions, pieceId: job.piece as string });
   }
   const { png: _png, ...keep } = out;
   await saveJob(me.id, 'archybot', { ...job, done: { ...keep, path: asset.value.replace(/^upload:/, '') } }, job.id);

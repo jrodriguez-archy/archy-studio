@@ -246,6 +246,49 @@ window.__applyEdits = function applyEdits(edits, urls, icons) {
     window.__setCrop(el, e.crop);
   }
 
+  // ---- People lifted over a shade (archyphoto portraits) ----
+  // lift { image, head }: the person cut out of the photo (frame-sized, transparent around them) and the
+  // top of the highest head as a share of the photo's height. The cut-out goes in a layer the size of the
+  // photo right after the last shade that crosses the head: a gradient or translucent colour after the
+  // photo, at least half its width, with no text, logo or picture inside. That shade still darkens the
+  // room, not the person; text, logo, pixel bands and panels stay on top. No shade there: nothing to do.
+  // window.__lifts tells the renderer, per photo, which layer it went after (null: none needed).
+  for (const n of root.querySelectorAll('[data-lifted]')) n.remove();
+  window.__lifts = {};
+  for (const [id, e] of Object.entries(edits ?? {})) {
+    if (!e?.lift || id === ':theme') continue;
+    const el = root.querySelector(`[data-node="${CSS.escape(id)}"]`);
+    if (!el || getComputedStyle(el).display === 'none') continue;
+    const F = el.getBoundingClientRect();
+    const headY = F.top + Math.max(0, Math.min(1, e.lift.head)) * F.height;
+    const all = [...root.querySelectorAll('*')];
+    const after = all.slice(all.indexOf(el) + 1).filter((n) => !el.contains(n));
+    let target = null;
+    for (const n of after) {
+      const cs = getComputedStyle(n), r = n.getBoundingClientRect();
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (r.width < 0.5 * F.width || r.top > headY || r.bottom < headY) continue;
+      if ((n.innerText || '').trim() || n.querySelector('svg, img, video, canvas') || n.matches('svg, img, video, canvas')) continue;
+      const bg = cs.backgroundImage, col = cs.backgroundColor;
+      const translucent = /rgba?\([^)]*,\s*0?\.\d+\)|\/\s*0?\.\d+\)|color-mix|oklab\([^)]*\/\s*0?\.?\d*%?\)/.test(col);
+      if ((/gradient/.test(bg) && !/url\(/.test(bg)) || (translucent && bg === 'none')) target = n;
+    }
+    window.__lifts[id] = target ? (target.getAttribute('data-name') || target.tagName.toLowerCase()) : null;
+    const src = e.lift.image && urls?.[e.lift.image];
+    if (!target || !src) continue;
+    const P = target.offsetParent || root, pr = P.getBoundingClientRect();
+    const ps = getComputedStyle(el);
+    const d = document.createElement('div');
+    d.dataset.lifted = id;
+    // Framed exactly as the photo under it (its own size and position, a reframe by hand included).
+    Object.assign(d.style, {
+      position: 'absolute', left: `${F.left - pr.left - P.clientLeft}px`, top: `${F.top - pr.top - P.clientTop}px`, width: `${F.width}px`, height: `${F.height}px`,
+      backgroundImage: `url("${src}")`, backgroundSize: ps.backgroundSize, backgroundPosition: ps.backgroundPosition, backgroundRepeat: 'no-repeat',
+      pointerEvents: 'none', borderRadius: ps.borderRadius,
+    });
+    target.after(d);
+  }
+
   // ---- Themes: what the role plan cannot see ----
   function hexRgb(c) {
     if (!c) return null;

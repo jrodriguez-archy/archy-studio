@@ -2,8 +2,9 @@ import 'server-only';
 import { createAsset, readAsset } from '@/lib/assets';
 import { shortId } from '@/lib/asset-ids';
 import { capturePhoto, editCanvas, saveCanvas } from '@/lib/canvas-claude';
-import { makePlate, modal, type ModalAnswer, type PhotoSpec } from './modal';
+import { makePlate, modal, warmArchy, type ModalAnswer, type PhotoSpec } from './modal';
 import { readJob, saveJob } from './jobs';
+import { headOf, liftPeople, onCrop, type Body } from './lift';
 
 // An archyphoto photo made for one photo of a design (path C). The design is measured with its photo
 // empty (where it shows clean, where text, the logo and shades sit: the photo map), the photo is made for
@@ -12,7 +13,7 @@ import { readJob, saveJob } from './jobs';
 
 type Who = { id: string; is_admin: boolean; doc?: boolean };
 type MapAnswer = ModalAnswer & { map: { layout: string; free_box?: number[]; shares?: Record<string, number> }; maps: Record<string, string>; piece_mask?: string };
-type FitAnswer = ModalAnswer & { crop_png_b64?: string; info?: { cost?: number; faces?: unknown; crop?: number[]; scale?: number; regenerate?: boolean } };
+type FitAnswer = ModalAnswer & { crop_png_b64?: string; info?: { cost?: number; faces?: unknown; crop?: [number, number, number, number]; scale?: number; regenerate?: boolean } };
 export type Head = [number, number, number];
 
 export async function mapOf(me: Who, piece?: string, photo?: string) {
@@ -41,6 +42,7 @@ export async function withGrid(img: Buffer, max = 1200): Promise<Buffer> {
 
 // Step 1: map the design's photo, make the photo for it, keep the job; the plate goes back to Claude.
 export async function startPiecePhoto(me: Who, input: { piece?: string; photo?: string; spec: Omit<PhotoSpec, 'layout' | 'width' | 'height' | 'format' | 'ratio'> }) {
+  warmArchy(); // the person cut-out (lift) runs on the same GPU machines
   const m = await mapOf(me, input.piece, input.photo);
   const frame = m.captures.frame;
   const plate = await makePlate({ ...input.spec, layout: m.map.map.layout, width: Math.round(frame.width), height: Math.round(frame.height) });
@@ -57,7 +59,7 @@ export async function startPiecePhoto(me: Who, input: { piece?: string; photo?: 
 
 // Step 2: the faces Claude marked → the crop for the design's photo → into the design, saved. `also`:
 // the same photo in other formats of the design (each its own canvas id), fitted from the same plate.
-export async function finishPiecePhoto(me: Who, input: { job: string; heads: Head[]; also?: string[] }) {
+export async function finishPiecePhoto(me: Who, input: { job: string; heads: Head[]; also?: string[]; lift?: Body[] }) {
   const job = await readJob(me.id, input.job);
   if (!job || job.kind !== 'photo') throw new Error(`No photo job ${input.job} (it is only there for the person who started it).`);
   const plate = job.plate as { asset: string; path: string };
@@ -68,11 +70,24 @@ export async function finishPiecePhoto(me: Who, input: { job: string; heads: Hea
   const place = async (pieceId: string, maps: unknown, photoRef: string) => {
     const fit = await modal<FitAnswer>('fit-web', { plate_png_b64: plateB64, maps, heads: input.heads });
     if (fit.status !== 'ok' || !fit.crop_png_b64) return { pieceId, ok: false as const, cost: fit.info?.cost };
-    const crop = await jpeg(Buffer.from(fit.crop_png_b64, 'base64'));
+    const cropPng = Buffer.from(fit.crop_png_b64, 'base64');
+    const crop = await jpeg(cropPng);
     const asset = await createAsset({ ownerId: me.id, body: crop, type: 'image/jpeg', name: `archyphoto crop · ${photo.name}`, kind: 'generated', parentId: plate.asset, brand: 'archy' });
-    const edited = await editCanvas(me, { piece: pieceId, changes: [{ component: photoRef, image: `asset:${shortId(asset.id)}` }] });
+    // The people marked for the lift, moved onto this crop; the same render says whether a shade reaches them.
+    const people = input.lift?.length && fit.info?.crop ? onCrop(input.lift, fit.info.crop) : [];
+    const probe = people.length ? { lift: { image: null, head: headOf(people) } } : {};
+    const edited = await editCanvas(me, { piece: pieceId, changes: [{ component: photoRef, image: `asset:${shortId(asset.id)}`, ...probe }] });
+    let png = edited.png, suggestions = edited.suggestions, lift: Awaited<ReturnType<typeof liftPeople>> | null = null;
+    if (people.length) {
+      try {
+        lift = await liftPeople(me, { piece: pieceId, photo: photoRef, crop: cropPng, people, parentAsset: asset.id, name: `archyphoto · ${photo.name}`, lifts: edited.lifts });
+        if (lift.lifted) ({ png, suggestions } = lift);
+      } catch (e) {
+        lift = { lifted: false as const, why: (e as Error).message };
+      }
+    }
     const saved = await saveCanvas(me, pieceId);
-    return { pieceId, ok: true as const, asset: asset.id, png: edited.png, saved: saved.id, format: edited.piece.format, suggestions: edited.suggestions };
+    return { pieceId, ok: true as const, asset: asset.id, png, saved: saved.id, format: edited.piece.format, suggestions, lift };
   };
 
   const main = await place(job.piece as string, job.maps, photo.id);

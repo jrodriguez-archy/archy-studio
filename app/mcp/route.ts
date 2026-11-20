@@ -43,6 +43,7 @@ import { makePlate, modalConfigured } from '@/lib/archybot/modal';
 import { finishPiecePhoto, startPiecePhoto } from '@/lib/archybot/piece';
 import { cropArchy, placeArchy, startArchy, waitArchy, type Done } from '@/lib/archybot/archy';
 import { readJob } from '@/lib/archybot/jobs';
+import { longResult, longTool } from '@/lib/long-tool';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -749,6 +750,7 @@ How to write the scene (in English): one candid photograph, in a photographer's 
 - Default practice: an ordinary neighbourhood practice (look: everyday) unless they ask for premium or modern.
 - Events and anything outside the practice: outside_dental: true; people are practice owners dressed as themselves.
 - Never name objects you do not want: naming them adds them (servers, screens, plants). Few screens; when one is needed, it is softly out of focus. X-rays are dental.
+- Say what is behind the people, so the room makes sense: a front desk has the waiting room behind it (chairs, a window), an office its shelves and files; a treatment room is where the dental chair belongs. Describe the room you want there, never the chair you do not (naming it adds it).
 - Light: window (default), flash (direct, high contrast) or night (warm lamps). Pick the one that fits the moment and offer the others in one line.
 - One photograph: add "a single photograph" when the scene has several groups. No collages, frames or borders.
 - Do not write the composition (where people sit in the frame).
@@ -771,40 +773,44 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
         }),
       },
       async (args, ctx) => {
-        const owner = userIdOf(ctx);
-        if (!owner || !supabaseConfigured()) return { isError: true, content: [{ type: 'text', text: 'archyphoto needs a signed-in Studio account.' }] };
-        if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'archyphoto is not set up yet. Use generate_image for now, and say so.' }] };
-        if (args.piece) {
-          const me = await whoIs(ctx);
-          if (!me) return { isError: true, content: [{ type: 'text', text: 'archyphoto needs a signed-in Studio account.' }] };
+        const longOwner = userIdOf(ctx);
+        if (!longOwner) return { isError: true, content: [{ type: 'text', text: 'This needs a signed-in Studio account.' }] };
+        return longTool(longOwner, 'The photo', async () => {
+          const owner = userIdOf(ctx);
+          if (!owner || !supabaseConfigured()) return { isError: true, content: [{ type: 'text', text: 'archyphoto needs a signed-in Studio account.' }] };
+          if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'archyphoto is not set up yet. Use generate_image for now, and say so.' }] };
+          if (args.piece) {
+            const me = await whoIs(ctx);
+            if (!me) return { isError: true, content: [{ type: 'text', text: 'archyphoto needs a signed-in Studio account.' }] };
+            if (!(await useAi(owner, 'plate'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.plate} archyphoto photos is reached for this account. Use a team photo (list_assets), and say so.` }] };
+            try {
+              const out = await startPiecePhoto({ ...me, doc: withDoc }, { piece: args.piece, photo: args.photo, spec: { scene: args.scene, shot: args.shot, look: args.look, light: args.light, avoid: args.avoid, outside_dental: args.outside_dental, no_people: args.no_people } });
+              if (!out.ok) return { isError: true, content: [{ type: 'text', text: out.reason }] };
+              return { content: [
+                { type: 'image', data: out.preview.toString('base64'), mimeType: 'image/jpeg' },
+                { type: 'text', text: `archyphoto (AI) for ${out.photo.name} of ${out.piece.set_title ?? out.piece.template} (${out.piece.format}, frame ${Math.round(out.frame.width)}×${Math.round(out.frame.height)}), job ${out.job}. The photo's composition: ${out.layout}. Check it against the review list first (a failure: call archy_photo again, never edit it). Then call archy_photo_fit with job "${out.job}" and heads: one [x, y, weight] per visible face, at the centre of the face, in shares of this photo (0 to 1, x from the left, y from the top; the grid marks tenths); weight 1 for the people the photo is about, 0.3 for people in the background; skip faces turned fully away. With people, add lift: per person the photo is about, [[face x, face y], [chest x, chest y]] on this photo; Studio keeps them over the design's shade where it reaches their heads.` },
+              ] };
+            } catch (e) {
+              return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+            }
+          }
+          const size = args.width && args.height ? { width: args.width, height: args.height } : args.ratio ? { ratio: args.ratio } : { format: args.format ?? '4:5' };
           if (!(await useAi(owner, 'plate'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.plate} archyphoto photos is reached for this account. Use a team photo (list_assets), and say so.` }] };
           try {
-            const out = await startPiecePhoto({ ...me, doc: withDoc }, { piece: args.piece, photo: args.photo, spec: { scene: args.scene, shot: args.shot, look: args.look, light: args.light, avoid: args.avoid, outside_dental: args.outside_dental, no_people: args.no_people } });
-            if (!out.ok) return { isError: true, content: [{ type: 'text', text: out.reason }] };
+            const plate = await makePlate({ scene: args.scene, shot: args.shot, look: args.look, light: args.light, avoid: args.avoid, outside_dental: args.outside_dental, no_people: args.no_people, ...size });
+            if (plate.status !== 'ok' || !plate.plate_png_b64) return { isError: true, content: [{ type: 'text', text: 'The photo came out unusable twice (black or flat). Try again with the scene written another way.' }] };
+            const sharp = (await import('sharp')).default;
+            const jpg = await sharp(Buffer.from(plate.plate_png_b64, 'base64')).jpeg({ quality: 92, mozjpeg: true }).toBuffer();
+            const name = args.scene.length > 48 ? `${args.scene.slice(0, 47)}…` : args.scene;
+            const asset = await createAsset({ ownerId: owner, body: jpg, type: 'image/jpeg', name: `archyphoto · ${name}`, kind: 'generated', prompt: args.scene, brand: 'archy' });
             return { content: [
-              { type: 'image', data: out.preview.toString('base64'), mimeType: 'image/jpeg' },
-              { type: 'text', text: `archyphoto (AI) for ${out.photo.name} of ${out.piece.set_title ?? out.piece.template} (${out.piece.format}, frame ${Math.round(out.frame.width)}×${Math.round(out.frame.height)}), job ${out.job}. The photo's composition: ${out.layout}. Check it against the review list first (a failure: call archy_photo again, never edit it). Then call archy_photo_fit with job "${out.job}" and heads: one [x, y, weight] per visible face, at the centre of the face, in shares of this photo (0 to 1, x from the left, y from the top; the grid marks tenths); weight 1 for the people the photo is about, 0.3 for people in the background; skip faces turned fully away.` },
+              { type: 'image', data: (await previewOf(jpg)).toString('base64'), mimeType: 'image/jpeg' },
+              { type: 'text', text: `archyphoto (AI): asset:${shortId(asset.id)}, ${plate.width}×${plate.height}. Look at it against the checks before using it; in a slot or data-image it fills with background-size: cover.` },
             ] };
           } catch (e) {
             return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
           }
-        }
-        const size = args.width && args.height ? { width: args.width, height: args.height } : args.ratio ? { ratio: args.ratio } : { format: args.format ?? '4:5' };
-        if (!(await useAi(owner, 'plate'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.plate} archyphoto photos is reached for this account. Use a team photo (list_assets), and say so.` }] };
-        try {
-          const plate = await makePlate({ scene: args.scene, shot: args.shot, look: args.look, light: args.light, avoid: args.avoid, outside_dental: args.outside_dental, no_people: args.no_people, ...size });
-          if (plate.status !== 'ok' || !plate.plate_png_b64) return { isError: true, content: [{ type: 'text', text: 'The photo came out unusable twice (black or flat). Try again with the scene written another way.' }] };
-          const sharp = (await import('sharp')).default;
-          const jpg = await sharp(Buffer.from(plate.plate_png_b64, 'base64')).jpeg({ quality: 92, mozjpeg: true }).toBuffer();
-          const name = args.scene.length > 48 ? `${args.scene.slice(0, 47)}…` : args.scene;
-          const asset = await createAsset({ ownerId: owner, body: jpg, type: 'image/jpeg', name: `archyphoto · ${name}`, kind: 'generated', prompt: args.scene, brand: 'archy' });
-          return { content: [
-            { type: 'image', data: (await previewOf(jpg)).toString('base64'), mimeType: 'image/jpeg' },
-            { type: 'text', text: `archyphoto (AI): asset:${shortId(asset.id)}, ${plate.width}×${plate.height}. Look at it against the checks before using it; in a slot or data-image it fills with background-size: cover.` },
-          ] };
-        } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
-        }
+        });
       },
     );
 
@@ -817,38 +823,60 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
           job: z.string().min(6).max(40).describe('The job id archy_photo gave.'),
           heads: z.array(z.tuple([z.number().min(0).max(1), z.number().min(0).max(1), z.number().min(0).max(1)])).min(1).max(20).describe('One [x, y, weight] per visible face, in shares of the photo.'),
           also: z.array(z.string()).max(6).optional().describe('Canvas ids of the design\'s other formats to fill with the same photo.'),
+          lift: z.array(z.tuple([z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]), z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)])])).max(6).optional()
+            .describe('The people the photo is about, to keep over the design\'s shade: per person [[face x, face y], [chest x, chest y]], on the same photo as heads (face at the centre of the face, chest straight under it, on their clothes). Give it whenever there are people; Studio lifts them only where a shade reaches their heads.'),
         }),
       },
-      async ({ job, heads, also }, ctx) => {
-        const me = await whoIs(ctx);
-        if (!me) return { isError: true, content: [{ type: 'text', text: 'archyphoto needs a signed-in Studio account.' }] };
-        if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'archyphoto is not set up yet.' }] };
-        try {
-          if ((await readJob(me.id, job))?.kind === 'archybot') {
-            const out = await cropArchy({ ...me, doc: withDoc }, { job, heads });
-            if (!out.ok) return { isError: true, content: [{ type: 'text', text: 'The faces cannot sit well in this design with this photo (cut by an edge, or under the text, the logo or a shade). Make another with archybot_plate for the same design (at most 2 more tries); then propose another scene (people standing at a high table, room between two of them).' }] };
-            return { content: [
-              { type: 'image', data: out.preview.toString('base64'), mimeType: 'image/jpeg' },
-              { type: 'text', text: `The photo cropped to the design's frame (job ${out.job}). Now read this crop (not the earlier photo) and call archybot_place with job "${out.job}" and the vision, coordinates in shares of this crop. ${ARCHY_READING}` },
-            ] };
+      async ({ job, heads, also, lift }, ctx) => {
+        const longOwner = userIdOf(ctx);
+        if (!longOwner) return { isError: true, content: [{ type: 'text', text: 'This needs a signed-in Studio account.' }] };
+        return longTool(longOwner, 'Putting the photo in the design', async () => {
+          const me = await whoIs(ctx);
+          if (!me) return { isError: true, content: [{ type: 'text', text: 'archyphoto needs a signed-in Studio account.' }] };
+          if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'archyphoto is not set up yet.' }] };
+          try {
+            if ((await readJob(me.id, job))?.kind === 'archybot') {
+              const out = await cropArchy({ ...me, doc: withDoc }, { job, heads });
+              if (!out.ok) return { isError: true, content: [{ type: 'text', text: 'The faces cannot sit well in this design with this photo (cut by an edge, or under the text, the logo or a shade). Make another with archybot_plate for the same design (at most 2 more tries); then propose another scene (people standing at a high table, room between two of them).' }] };
+              return { content: [
+                { type: 'image', data: out.preview.toString('base64'), mimeType: 'image/jpeg' },
+                { type: 'text', text: `The photo cropped to the design's frame (job ${out.job}). Now read this crop (not the earlier photo) and call archybot_place with job "${out.job}" and the vision, coordinates in shares of this crop. ${ARCHY_READING}` },
+              ] };
+            }
+            const out = await finishPiecePhoto({ ...me, doc: withDoc }, { job, heads, also, lift });
+            if (!out.main.ok) return { isError: true, content: [{ type: 'text', text: 'The faces cannot sit well in this design with this photo (cut by an edge, or under the text, the logo or a shade). Make another photo with archy_photo for the same design (at most 2 more tries); then propose another scene (people standing, room between them).' }] };
+            const content: Content[] = [{ type: 'image', data: (await previewOf(out.main.png, DESIGN)).toString('base64'), mimeType: 'image/jpeg' }];
+            const liftLine = (l: typeof out.main.lift) => (!l ? '' : l.lifted ? ` The people are drawn over the design's shade (after ${l.over}), so it darkens the room and not them.` : ` Not lifted: ${l.why}.`);
+            const lines = [`In the design and saved (${out.main.format}).${liftLine(out.main.lift)} ${linksOf(publicOrigin(ctx), out.main.saved)}`];
+            for (const o of out.others) {
+              if (o.ok) {
+                content.push({ type: 'image', data: (await previewOf(o.png, DESIGN)).toString('base64'), mimeType: 'image/jpeg' });
+                lines.push(`${o.format}: in the design and saved.${liftLine(o.lift)} ${linksOf(publicOrigin(ctx), o.saved)}`);
+              } else lines.push(`${o.pieceId}: ${'error' in o && o.error ? o.error : 'faces cannot sit well in this format with this photo; make one for it with archy_photo (piece: this id)'}.`);
+            }
+            if (out.main.suggestions.length) lines.push(`The Inspector suggests: ${out.main.suggestions.join(' | ')}.`);
+            lines.push(LINKS_NOTE, 'Tell the requester the photo is AI-generated.');
+            content.push({ type: 'text', text: lines.join('\n') });
+            return { content };
+          } catch (e) {
+            return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
           }
-          const out = await finishPiecePhoto({ ...me, doc: withDoc }, { job, heads, also });
-          if (!out.main.ok) return { isError: true, content: [{ type: 'text', text: 'The faces cannot sit well in this design with this photo (cut by an edge, or under the text, the logo or a shade). Make another photo with archy_photo for the same design (at most 2 more tries); then propose another scene (people standing, room between them).' }] };
-          const content: Content[] = [{ type: 'image', data: (await previewOf(out.main.png, DESIGN)).toString('base64'), mimeType: 'image/jpeg' }];
-          const lines = [`In the design and saved (${out.main.format}). ${linksOf(publicOrigin(ctx), out.main.saved)}`];
-          for (const o of out.others) {
-            if (o.ok) {
-              content.push({ type: 'image', data: (await previewOf(o.png, DESIGN)).toString('base64'), mimeType: 'image/jpeg' });
-              lines.push(`${o.format}: in the design and saved. ${linksOf(publicOrigin(ctx), o.saved)}`);
-            } else lines.push(`${o.pieceId}: ${'error' in o && o.error ? o.error : 'faces cannot sit well in this format with this photo; make one for it with archy_photo (piece: this id)'}.`);
-          }
-          if (out.main.suggestions.length) lines.push(`The Inspector suggests: ${out.main.suggestions.join(' | ')}.`);
-          lines.push(LINKS_NOTE, 'Tell the requester the photo is AI-generated.');
-          content.push({ type: 'text', text: lines.join('\n') });
-          return { content };
-        } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
-        }
+        });
+      },
+    );
+
+    if (v2) server.registerTool(
+      'studio_result',
+      {
+        title: 'The answer of a step that is still working',
+        description: 'A photo, Archy or another long step that answered "still working" with an id: this waits about 45 s for it and returns its whole answer, as the step would have. Still working: call it again. Never start the step again while it works.',
+        inputSchema: z.object({ id: z.string().min(6).max(40).describe('The id the step gave.') }),
+      },
+      async ({ id }, ctx) => {
+        const owner = userIdOf(ctx);
+        if (!owner) return { isError: true, content: [{ type: 'text', text: 'This needs a signed-in Studio account.' }] };
+        const out = await longResult(owner, id);
+        return out ?? { content: [{ type: 'text', text: `Still working. Call studio_result with id "${id}" again.` }] };
       },
     );
 
@@ -856,6 +884,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
       const lines = [d.saved
         ? `Archy is in the design and it is saved (${d.format}). ${linksOf(publicOrigin(ctx), d.saved)}`
         : `Archy in the photo: asset:${shortId(d.asset)}${d.asset3d ? ` (the 3D version, to compare: asset:${shortId(d.asset3d)})` : ''}.`];
+      if (d.lifted) lines.push(`The people are drawn over the design's shade (after ${d.lifted}); Archy stays in the photo.`);
       if (again) lines.push('(This job was already done; this is its result.)');
       if (d.decision?.float) {
         const pitch = Math.abs(d.decision.pitch ?? 0);
@@ -870,7 +899,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
       return [{ type: 'text', text: lines.join('\n') }];
     };
     const archyAnswer = async (ctx: unknown, r: Awaited<ReturnType<typeof waitArchy>>) => {
-      if (r.state === 'running') return { content: [{ type: 'text' as const, text: `Archy is still being placed (it takes 1 to 4 minutes). Call archybot_result with job "${r.job}" (each call waits about 45 s; call it again until it is done).` }] };
+      if (r.state === 'running') return { content: [{ type: 'text' as const, text: `Archy is still being placed (it takes 1 to 4 minutes). Call archybot_result with job "${r.job}" until it is done.` }] };
       if (r.state === 'regenerate') return { isError: true, content: [{ type: 'text' as const, text: `There is no place for Archy in this photo that keeps the rules${r.reason ? ` (${r.reason})` : ''}. Make another photo with archybot_plate: people standing (at a high table or a counter), room between two of them, a clear spot on the surface. At most 2 more tries; then propose another scene.` }] };
       return { content: [{ type: 'image' as const, data: (await previewOf(r.done.png, r.done.saved ? DESIGN : undefined)).toString('base64'), mimeType: 'image/jpeg' }, ...archyDone(ctx, r.done, r.again)] };
     };
@@ -881,7 +910,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
         title: 'Make a photo for Archy',
         description: `First step of Archy (the mascot) in a photo: a new archyphoto photo with the people and a clear spot for him. About a minute. Then you read it and call archybot_place, which puts him in, in 3D (or 2D), at real scale (about 30 cm), with the photo's light and shadow.
 How to write it (in English), from what they asked:
-- place: where ("a bright front desk", "a treatment room"). people: who, with what they wear and look like ("a receptionist in a navy cardigan and an older patient leaning on the counter"); office roles wear office clothes, scrubs only for hygienists and assistants, a coat only for the dentist.
+- place: where, with what is behind them ("a bright front desk with the waiting room behind it", "a treatment room"); a front desk never shows a dental chair, and naming the chair would add it. people: who, with what they wear and look like ("a receptionist in a navy cardigan and an older patient leaning on the counter"); office roles wear office clothes, scrubs only for hygienists and assistants, a coat only for the dentist.
 - mode: look (they look at Archy and react) or busy (they do their own work while he quietly watches). action: what they do, written so it leads to the spot when there is one ("smile and glance at", "laugh, both lean toward"; busy: "type and talk on the phone").
 - surface and where: the clear spot he will stand on ("white front counter", "right half of the frame, beside them"). Without one he floats near the people, at their depth.
 - look: everyday (default), modern or premium. light: window (default), flash or night. style: 3d (default) or 2d (flat cel colours).
@@ -909,27 +938,31 @@ Look at the photo before going on and make a new one if it fails: natural (no de
         }),
       },
       async (args, ctx) => {
-        const me = await whoIs(ctx);
-        if (!me || !supabaseConfigured()) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo needs a signed-in Studio account.' }] };
-        if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo is not set up yet, and say so.' }] };
-        if (!(await useAi(me.id, 'plate'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.plate} archyphoto photos is reached for this account.` }] };
-        const size = args.width && args.height ? { width: args.width, height: args.height } : args.ratio ? { ratio: args.ratio } : { format: args.format ?? '4:5' };
-        try {
-          const out = await startArchy({ ...me, doc: withDoc }, {
-            request: args.request, piece: args.piece, photo: args.photo,
-            spec: { place: args.place, people: args.people, action: args.action, mode: args.mode, light: args.light, surface: args.surface, where: args.where, look: args.look, style: args.style, ...size },
-          });
-          if (!out.ok) return { isError: true, content: [{ type: 'text', text: out.reason }] };
-          const next = out.piece
-            ? `Made for ${out.photo!.name} of ${out.piece.set_title ?? out.piece.template} (${out.piece.format}, frame ${Math.round(out.frame!.width)}×${Math.round(out.frame!.height)}); its composition: ${out.layout}. Check it, then call archy_photo_fit with job "${out.job}" and heads: one [x, y, weight] per visible face, at the centre of the face, in shares of this photo (the grid marks tenths); weight 1 for the people the photo is about, 0.3 for the background.`
-            : `Check it, then read it and call archybot_place with job "${out.job}" and the vision. ${ARCHY_READING}`;
-          return { content: [
-            { type: 'image', data: out.preview.toString('base64'), mimeType: 'image/jpeg' },
-            { type: 'text', text: `archyphoto (AI) for Archy, ${out.plate.width}×${out.plate.height}, job ${out.job}. ${next}` },
-          ] };
-        } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
-        }
+        const longOwner = userIdOf(ctx);
+        if (!longOwner) return { isError: true, content: [{ type: 'text', text: 'This needs a signed-in Studio account.' }] };
+        return longTool(longOwner, 'The photo for Archy', async () => {
+          const me = await whoIs(ctx);
+          if (!me || !supabaseConfigured()) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo needs a signed-in Studio account.' }] };
+          if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo is not set up yet, and say so.' }] };
+          if (!(await useAi(me.id, 'plate'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.plate} archyphoto photos is reached for this account.` }] };
+          const size = args.width && args.height ? { width: args.width, height: args.height } : args.ratio ? { ratio: args.ratio } : { format: args.format ?? '4:5' };
+          try {
+            const out = await startArchy({ ...me, doc: withDoc }, {
+              request: args.request, piece: args.piece, photo: args.photo,
+              spec: { place: args.place, people: args.people, action: args.action, mode: args.mode, light: args.light, surface: args.surface, where: args.where, look: args.look, style: args.style, ...size },
+            });
+            if (!out.ok) return { isError: true, content: [{ type: 'text', text: out.reason }] };
+            const next = out.piece
+              ? `Made for ${out.photo!.name} of ${out.piece.set_title ?? out.piece.template} (${out.piece.format}, frame ${Math.round(out.frame!.width)}×${Math.round(out.frame!.height)}); its composition: ${out.layout}. Check it, then call archy_photo_fit with job "${out.job}" and heads: one [x, y, weight] per visible face, at the centre of the face, in shares of this photo (the grid marks tenths); weight 1 for the people the photo is about, 0.3 for the background.`
+              : `Check it, then read it and call archybot_place with job "${out.job}" and the vision. ${ARCHY_READING}`;
+            return { content: [
+              { type: 'image', data: out.preview.toString('base64'), mimeType: 'image/jpeg' },
+              { type: 'text', text: `archyphoto (AI) for Archy, ${out.plate.width}×${out.plate.height}, job ${out.job}. ${next}` },
+            ] };
+          } catch (e) {
+            return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          }
+        });
       },
     );
 
@@ -939,7 +972,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
       'archybot_place',
       {
         title: 'Put Archy in the photo',
-        description: `Second step of Archy in a photo (third for a design, after archy_photo_fit): with your reading of the photo, Studio places Archy at real scale with the photo's light and shadow, on a free surface or floating near the people, never over hands, screens, faces, or the design's text, logo and shades. It takes 1 to 4 minutes: this starts it and waits about 40 s; then call archybot_result with the job until it is done (each call waits about 45 s). On its own it joins their Assets; for a design it goes into the design's photo and the design is saved as a new version. ${ARCHY_READING}`,
+        description: `Second step of Archy in a photo (third for a design, after archy_photo_fit): with your reading of the photo, Studio places Archy at real scale with the photo's light and shadow, on a free surface or floating near the people, never over hands, screens, faces, or the design's text, logo and shades. It takes 1 to 4 minutes: this starts it and waits for it; if it is not done, call archybot_result with the job. On its own it joins their Assets; for a design it goes into the design's photo and the design is saved as a new version. ${ARCHY_READING}`,
         inputSchema: z.object({
           job: z.string().min(6).max(40).describe('The job id archybot_plate gave.'),
           vision: z.object({
@@ -955,16 +988,20 @@ Look at the photo before going on and make a new one if it fails: natural (no de
         }),
       },
       async ({ job, vision }, ctx) => {
-        const me = await whoIs(ctx);
-        if (!me) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo needs a signed-in Studio account.' }] };
-        if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo is not set up yet.' }] };
-        if (vision.heads.length !== vision.people.length) return { isError: true, content: [{ type: 'text', text: 'vision: one people box per head, in the same order.' }] };
-        if (!(await useAi(me.id, 'archybot'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.archybot} Archy placements is reached for this account.` }] };
-        try {
-          return await archyAnswer(ctx, await placeArchy({ ...me, doc: withDoc }, { job, vision, waitMs: 40_000 }));
-        } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
-        }
+        const longOwner = userIdOf(ctx);
+        if (!longOwner) return { isError: true, content: [{ type: 'text', text: 'This needs a signed-in Studio account.' }] };
+        return longTool(longOwner, 'Placing Archy', async () => {
+          const me = await whoIs(ctx);
+          if (!me) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo needs a signed-in Studio account.' }] };
+          if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo is not set up yet.' }] };
+          if (vision.heads.length !== vision.people.length) return { isError: true, content: [{ type: 'text', text: 'vision: one people box per head, in the same order.' }] };
+          if (!(await useAi(me.id, 'archybot'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.archybot} Archy placements is reached for this account.` }] };
+          try {
+            return await archyAnswer(ctx, await placeArchy({ ...me, doc: withDoc }, { job, vision, waitMs: 120_000 }));
+          } catch (e) {
+            return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          }
+        });
       },
     );
 
@@ -972,17 +1009,21 @@ Look at the photo before going on and make a new one if it fails: natural (no de
       'archybot_result',
       {
         title: 'Archy, when he is placed',
-        description: 'The result of archybot_place when it was still working: waits about 45 s and returns Archy in the photo (or in the design, saved). Call it again if it is still working.',
+        description: 'The result of archybot_place when it was still working: waits for it and returns Archy in the photo (or in the design, saved). Call it again if it is still working.',
         inputSchema: z.object({ job: z.string().min(6).max(40).describe('The job id.') }),
       },
       async ({ job }, ctx) => {
-        const me = await whoIs(ctx);
-        if (!me) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo needs a signed-in Studio account.' }] };
-        try {
-          return await archyAnswer(ctx, await waitArchy({ ...me, doc: withDoc }, job, 45_000));
-        } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
-        }
+        const longOwner = userIdOf(ctx);
+        if (!longOwner) return { isError: true, content: [{ type: 'text', text: 'This needs a signed-in Studio account.' }] };
+        return longTool(longOwner, 'Placing Archy', async () => {
+          const me = await whoIs(ctx);
+          if (!me) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo needs a signed-in Studio account.' }] };
+          try {
+            return await archyAnswer(ctx, await waitArchy({ ...me, doc: withDoc }, job, 120_000));
+          } catch (e) {
+            return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          }
+        });
       },
     );
 

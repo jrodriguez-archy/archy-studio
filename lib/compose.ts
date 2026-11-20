@@ -240,12 +240,22 @@ export async function compose(input: { html: string; width: number; height: numb
     const cropRef = attrs.match(/\bdata-crop="([^"]+)"/i)?.[1];
     const crop = cropRef ? (sc.crops?.[cropRef]?.box ?? (/^[\d.]+(,[\d.]+){3}$/.test(cropRef) ? cropRef.split(',').map(Number) : null)) : [0, 0, sc.width, sc.height];
     if (!crop) { problems.push(`Unknown crop "${cropRef}" of ${id}. Crops: ${Object.keys(sc.crops ?? {}).join(', ') || 'none'} (or x,y,w,h in screen px).`); html = html.replace(whole, missing(tag)); continue; }
-    const [cx, cy, cw, ch] = crop, k = w / cw;
+    const [cx, cy, cw, ch] = crop;
     const url = `${origin}/brand-kit/${brand}/product/${sc.file}`;
     images.add(url);
     const hasHeight = /(?:^|;)\s*height\s*:/i.test(style);
     const radius = Math.round(Math.max(12, 24 * Math.min(width, height) / 1080));
-    const look = [`background-color: var(--color-white)`, `background-image: url(&quot;${esc(url)}&quot;)`, `background-size: ${(sc.width * k).toFixed(1)}px auto`, `background-position: ${(-cx * k).toFixed(1)}px ${(-cy * k).toFixed(1)}px`, `background-repeat: no-repeat`, `border-radius: ${radius}px`, `overflow: hidden`, ...(hasHeight ? [] : [`height: ${(ch * k).toFixed(1)}px`])].join('; ');
+    // A crop is a card: white around the piece of the product, as wide as the corner's curve, so the
+    // rounded corners never cut into it (a crop drawn edge to edge lost its bubble's corners) and nothing
+    // around the crop shows. A whole screen is a window: drawn to its edges.
+    const pad = cropRef ? radius : 0;
+    const k = (w - 2 * pad) / cw;
+    const size = `${(sc.width * k).toFixed(1)}px auto`, at = `${(-cx * k).toFixed(1)}px ${(-cy * k).toFixed(1)}px`;
+    const look = (pad
+      // Two layers: the screen, painted only inside the margin, and white across the whole card.
+      ? [`box-sizing: border-box`, `padding: ${pad}px`, `background-color: var(--color-white)`, `background-image: url(&quot;${esc(url)}&quot;), linear-gradient(var(--color-white), var(--color-white))`, `background-size: ${size}, auto`, `background-position: ${at}, 0 0`, `background-repeat: no-repeat, no-repeat`, `background-origin: content-box, border-box`, `background-clip: content-box, border-box`]
+      : [`background-color: var(--color-white)`, `background-image: url(&quot;${esc(url)}&quot;)`, `background-size: ${size}`, `background-position: ${at}`, `background-repeat: no-repeat`])
+      .concat([`border-radius: ${radius}px`, `overflow: hidden`, ...(hasHeight ? [] : [`height: ${(ch * k + 2 * pad).toFixed(1)}px`])]).join('; ');
     const named = /\bdata-name=/.test(attrs) ? '' : ` data-name="Product ${id}${cropRef ? ` · ${cropRef}` : ''}"`;
     html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="product" data-scale="${k.toFixed(3)}" style="${style}; ${look}"></${tag}>`);
   }

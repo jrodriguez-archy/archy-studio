@@ -23,6 +23,20 @@ export function kindOf(url: string): LinkKind {
   return 'link';
 }
 
+// A Google file is the same file whatever its link says after its id (/edit, ?usp=drivesdk, #slide=…):
+// kept as one canonical link and found by its id.
+const GOOGLE = /^https:\/\/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]{20,})/;
+export function canonicalLink(href: string): string {
+  const g = href.match(GOOGLE);
+  return g ? `https://docs.google.com/${g[1]}/d/${g[2]}/edit` : href;
+}
+export async function findOwnLink(ownerId: string, href: string): Promise<{ id: string } | null> {
+  const g = href.match(GOOGLE);
+  const q = supabaseAdmin().from('library_links').select('id').eq('owner_id', ownerId).is('archived_at', null).order('created_at', { ascending: false }).limit(1);
+  const { data } = await (g ? q.like('url', `https://docs.google.com/${g[1]}/d/${g[2]}%`) : q.eq('url', href)).maybeSingle();
+  return (data as { id: string } | null) ?? null;
+}
+
 export async function saveLink(me: Viewer, input: { title: string; url: string; projectId?: string | null; brand?: Brand; shared?: boolean }): Promise<LibraryLink> {
   const title = input.title.trim().replace(/\s+/g, ' ').slice(0, 120);
   if (!title) throw new Error('Give it a name.');
@@ -30,9 +44,10 @@ export async function saveLink(me: Viewer, input: { title: string; url: string; 
   try { url = new URL(input.url.trim()); } catch { throw new Error('That is not a link.'); }
   if (url.protocol !== 'https:') throw new Error('Use an https link.');
   const db = supabaseAdmin();
+  const href = canonicalLink(url.href);
   // The same link again: renamed, not doubled.
-  const { data: same } = await db.from('library_links').select('id').eq('owner_id', me.id).eq('url', url.href).is('archived_at', null).maybeSingle();
-  const row = { owner_id: me.id, title, url: url.href, kind: kindOf(url.href), project_id: input.projectId ?? null, brand: input.brand ?? 'archy', ...(input.shared != null ? { shared: input.shared } : {}) };
+  const same = await findOwnLink(me.id, href);
+  const row = { owner_id: me.id, title, url: href, kind: kindOf(href), project_id: input.projectId ?? null, brand: input.brand ?? 'archy', ...(input.shared != null ? { shared: input.shared } : {}) };
   const q = same ? db.from('library_links').update(row).eq('id', same.id) : db.from('library_links').insert(row);
   const { data, error } = await q.select('id, title, url, kind, owner_id, shared, project_id, created_at').single();
   if (error || !data) throw new Error(`Could not save it: ${error?.message}`);

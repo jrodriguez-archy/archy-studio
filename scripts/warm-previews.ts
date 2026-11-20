@@ -1,7 +1,9 @@
 // Renders every catalog preview that is not stored yet (each template format, and each design × theme, current version), so
 // nobody waits for one in /templates or Canvas. Run after changing or adding templates:
 //
-//   set -a; source .env.local; set +a; NODE_OPTIONS="--conditions=react-server --import ./scripts/next-stubs.mjs" npx tsx scripts/warm-previews.ts
+//   set -a; source .env.local; set +a; npx tsx --conditions=react-server --import ./scripts/next-stubs.mjs scripts/warm-previews.ts
+//
+// (The flags go to tsx, not NODE_OPTIONS: npx would get them too and exit 1 without a word.)
 import { catalog } from '../lib/catalog';
 import { previewKey } from '../lib/previews';
 import { render } from '../lib/renderer';

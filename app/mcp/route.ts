@@ -29,7 +29,7 @@ import { shareSet } from '@/lib/sets';
 import { canSee, hasV2, viewerOf, type Viewer } from '@/lib/visibility';
 import { DOC_SIZES, PAGE_FORMAT, directPdfLink } from '@/lib/documents';
 import { MEDIA, brandPack } from '@/lib/brand-pack';
-import { saveLink, shareLink } from '@/lib/library-links';
+import { canonicalLink, findOwnLink, saveLink, shareLink } from '@/lib/library-links';
 import { cutout, pixelTone as pixelToneAsset, pixelsBehind, type PhotoSource } from '@/lib/photo-effects';
 import { docInput } from '@/lib/google-docs/contract';
 import { buildDoc } from '@/lib/google-docs/build';
@@ -44,6 +44,7 @@ import { finishPiecePhoto, startPiecePhoto } from '@/lib/archybot/piece';
 import { cropArchy, placeArchy, startArchy, waitArchy, type Done } from '@/lib/archybot/archy';
 import { readJob } from '@/lib/archybot/jobs';
 import { longResult, longTool } from '@/lib/long-tool';
+import { findDesigns } from '@/lib/find-designs';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -54,7 +55,7 @@ const instructions = (withDoc: boolean) => `Archy Studio turns a marketing brief
 Core steps:
 1. A template ID ("booth-icon-list", copied from the Studio app) or a /templates?t=<id> link: use that template (no match_templates), get_template, ask once only for its missing essential facts, render. "Keep it in set <id>" renders in that set.
 2. Otherwise read the whole brief, list the facts it brings (event name, city, venue, date, time, booth, photos, logos, speaker...; match_templates' fact names) and call match_templates (with the purpose when clear).
-3. Ask once, in one short message, for what is missing or would unlock a better template (the partner logo, the time). Never invent facts. Photos never hold a design back: templates with photos are made with placeholders close to the brief, and the real photos are asked for in that same message (photos_to_ask_for).
+3. Ask once, in one short message, for what is missing or would unlock a better template (the partner logo, the time). Never invent facts. A date without a year is the next time it comes: say which year you used when you deliver. Photos never hold a design back: templates with photos are made with placeholders close to the brief, and the real photos are asked for in that same message (photos_to_ask_for).
 4. With the answers, match_templates again and pick the best eligible template (offer two when equally good). Options are different templates, designs or themes, never the same design with other copy. None eligible: say what is missing; never force one.
 5. get_template for slots and limits, then render. Essential content is always filled; an optional detail you lack is left out.
 6. Copy that does not fit at the normal size is set smaller and delivered: say so and offer a shorter version you write (same facts, their wording) that keeps the normal size.
@@ -702,7 +703,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
       'share',
       {
         title: 'Share with the team, or make private',
-        description: 'Share a design (every format of it) or an image with the team, or make it private again. What this person makes is private until they share it. Only when they ask.',
+        description: 'Share a design (every format of it) or an image with the team, or make it private again. What this person makes is private until they share it. Only when they ask. A design made before this conversation: find it with find_designs first (by what it says or shows), and ask which one when two match.',
         inputSchema: z.object({
           item: z.string().describe('The design: its set id, design id or any of its links (Download, File, Edit in Canvas, gallery). An image: asset:<id>. A Doc, deck or artifact in the library: its link.'),
           shared: z.boolean().default(true).describe('true: the team sees it. false: private again.'),
@@ -720,9 +721,9 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           }
           // A Doc, deck or artifact saved in the library, by its link.
           if (/^https:\/\//i.test(item.trim()) && !item.includes(publicOrigin(ctx))) {
-            const { data: l } = await supabaseAdmin().from('library_links').select('id').eq('owner_id', me.id).eq('url', new URL(item.trim()).href).is('archived_at', null).maybeSingle();
+            const l = await findOwnLink(me.id, canonicalLink(new URL(item.trim()).href));
             if (!l) return { isError: true, content: [{ type: 'text', text: 'That link is not in their library: save_to_library first.' }] };
-            await shareLink(me, l.id as string, shared);
+            await shareLink(me, l.id, shared);
             return { content: [{ type: 'text', text: shared ? 'Shared with the team in Studio. (Who can open the file itself is set where it lives, e.g. Google Drive sharing.)' : 'Private again in Studio.' }] };
           }
           const id = item.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)?.[0];
@@ -739,6 +740,34 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
     );
 
     if (v2) server.registerTool(
+      'find_designs',
+      {
+        title: 'Find their designs',
+        description: 'The requester\'s own designs (templates and explorations), newest first, found by what they say: words of the headline or copy, the set\'s title, the template ("photo headline", "booth"). Use it when they refer to a design made before this conversation ("the office manager Photo Headline", "yesterday\'s booth post") and you need its set or links: to share it, change it in Canvas, or add a format. Without words, their latest designs. When two match, ask which one (show their headlines, when each was made and what its photo shows), never guess; the newest is usually the one they mean.',
+        inputSchema: z.object({
+          words: z.string().max(200).optional().describe('What the design says or is: "office manager hold", "Chicago booth". Empty: the latest.'),
+          limit: z.number().int().min(1).max(20).default(8),
+        }),
+      },
+      async ({ words, limit }, ctx) => {
+        const me = await whoIs(ctx);
+        if (!me) return { isError: true, content: [{ type: 'text', text: 'This needs a signed-in Studio account.' }] };
+        let hits;
+        try { hits = await findDesigns(me.id, { words, withDoc, limit }); } catch (e) { return { isError: true, content: [{ type: 'text', text: (e as Error).message }] }; }
+        const terms = (words ?? '').trim();
+        if (!hits.length) return { content: [{ type: 'text', text: terms ? `None of their designs says "${words}". Try fewer or other words, or no words for the latest.` : 'They have no designs yet.' }] };
+        const origin = publicOrigin(ctx);
+        const lines = hits.map(({ setId, rows, photo }) => {
+          const r = rows[0];
+          const head = typeof r.slots?.headline === 'string' ? `"${r.slots.headline}"` : r.set_title ? `"${r.set_title}"` : '';
+          const what = r.template === EXPLORATION ? 'exploration' : `${r.template}${r.design ? ` · ${r.design}` : ''}${r.theme ? ` · ${r.theme}` : ''}`;
+          return `- ${head} ${what}, ${new Date(r.created_at).toISOString().replace('T', ' ').slice(0, 16)} UTC.${photo ? ` Its photo: ${photo}.` : ''} Set: ${setId}. Formats: ${rows.map((x) => `${x.format} (Canvas ${origin}/canvas/${x.id})`).join(', ')}.`;
+        });
+        return { content: [{ type: 'text', text: `${hits.length} of their designs:\n${lines.join('\n')}\nShare one with share and its set id; change one with get_canvas / edit_canvas and its Canvas id.` }] };
+      },
+    );
+
+    if (v2) server.registerTool(
       'archy_photo',
       {
         title: 'Make an archyphoto photo',
@@ -747,10 +776,12 @@ How to write the scene (in English): one candid photograph, in a photographer's 
 - If they said what the photo shows, follow it. If not, take the scene from the piece's message: what moment tells the headline? Be specific and real (a relieved office manager in a tidy storeroom for "What your closet looks like after the cloud"; bored, annoyed patients and a stressed receptionist for a frozen-server headline).
 - Name what people wear when it is not a clinical role: an office manager or front desk in their own office clothes (a sweater, a blouse), never scrubs or a white coat; scrubs only for hygienists and assistants, a coat only when it is the dentist.
 - Name the expressions. For a moment that is not happy, avoid: ["smiling", "laughing"].
+- One person alone: shot close (the room stays soft behind them, and nobody else shows up); say they are alone, and Studio keeps others out.
+- Real, varied people: Studio varies ages, skin, hair and builds by itself. When you describe how people look, make them differ from each other (age, skin tone, hair), never two alike; only family members resemble each other.
 - Default practice: an ordinary neighbourhood practice (look: everyday) unless they ask for premium or modern.
 - Events and anything outside the practice: outside_dental: true; people are practice owners dressed as themselves.
 - Never name objects you do not want: naming them adds them (servers, screens, plants). Few screens; when one is needed, it is softly out of focus. X-rays are dental.
-- Say what is behind the people, so the room makes sense: a front desk has the waiting room behind it (chairs, a window), an office its shelves and files; a treatment room is where the dental chair belongs. Describe the room you want there, never the chair you do not (naming it adds it).
+- Say what is behind the people, so the room makes sense: a front desk has the waiting room behind it (chairs, a window), an office its shelves and files; a treatment room is where the dental chair belongs. Describe the room you want there, never the chair you do not (naming it adds it); for a room without treatment Studio keeps the dental chair out by itself.
 - Light: window (default), flash (direct, high contrast) or night (warm lamps). Pick the one that fits the moment and offer the others in one line.
 - One photograph: add "a single photograph" when the scene has several groups. No collages, frames or borders.
 - Do not write the composition (where people sit in the frame).
@@ -910,7 +941,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
         title: 'Make a photo for Archy',
         description: `First step of Archy (the mascot) in a photo: a new archyphoto photo with the people and a clear spot for him. About a minute. Then you read it and call archybot_place, which puts him in, in 3D (or 2D), at real scale (about 30 cm), with the photo's light and shadow.
 How to write it (in English), from what they asked:
-- place: where, with what is behind them ("a bright front desk with the waiting room behind it", "a treatment room"); a front desk never shows a dental chair, and naming the chair would add it. people: who, with what they wear and look like ("a receptionist in a navy cardigan and an older patient leaning on the counter"); office roles wear office clothes, scrubs only for hygienists and assistants, a coat only for the dentist.
+- place: where, with what is behind them ("a bright front desk with the waiting room behind it", "a treatment room"); a front desk never shows a dental chair, and naming the chair would add it. people: who, with what they wear and look like ("a receptionist in a navy cardigan and an older patient leaning on the counter"); office roles wear office clothes, scrubs only for hygienists and assistants, a coat only for the dentist. People differ from each other (age, skin tone, hair) unless they are family.
 - mode: look (they look at Archy and react) or busy (they do their own work while he quietly watches). action: what they do, written so it leads to the spot when there is one ("smile and glance at", "laugh, both lean toward"; busy: "type and talk on the phone").
 - surface and where: the clear spot he will stand on ("white front counter", "right half of the frame, beside them"). Without one he floats near the people, at their depth.
 - look: everyday (default), modern or premium. light: window (default), flash or night. style: 3d (default) or 2d (flat cel colours).

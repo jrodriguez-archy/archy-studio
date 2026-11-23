@@ -89,6 +89,8 @@
     const warn = (el, code, message) => warnings.push({ layer: el ? nameOf(el) : null, code, message });
     const safe = { left: R.left + opts.safe.x, top: R.top + opts.safe.y, right: R.left + opts.safe.x + opts.safe.w, bottom: R.top + opts.safe.y + opts.safe.h };
     const runs = textRuns();
+    // Runs with letters or digits: a decorative quotation mark or a bullet never counts as the biggest copy.
+    const wordy = runs.filter((t) => /[\p{L}\p{N}]/u.test(t.text));
     if (!runs.length) warn(null, 'no-text', 'The design has no text.');
 
     for (const t of runs) {
@@ -227,8 +229,8 @@
     }
 
     // The headline (the biggest text) runs big: bigger than feels safe, and bigger still when it has room.
-    if (runs.length) {
-      const head = runs.reduce((a, t) => (parseFloat(t.cs.fontSize) > parseFloat(a.cs.fontSize) ? t : a));
+    if (wordy.length) {
+      const head = wordy.reduce((a, t) => (parseFloat(t.cs.fontSize) > parseFloat(a.cs.fontSize) ? t : a));
       const size = parseFloat(head.cs.fontSize);
       const wide = Math.max(...head.lines.map((ln) => ln.width));
       // A quiet headline is a choice (a paragraph or a quote as the hero): said, never refused.
@@ -242,13 +244,13 @@
 
     // Hierarchy (feed pieces, not document pages): the Headline leads, few sizes, a CTA that reads with
     // nothing small beside it, copy short enough for a feed, and copy that reads finished.
-    if (!opts.document && runs.length) {
+    if (!opts.document && wordy.length) {
       const sizeOf = (t) => parseFloat(t.cs.fontSize);
       const level = (t) => (t.el.closest('[data-name]')?.getAttribute('data-name') || '').toLowerCase();
       const isCta = (t) => /\bcta\b|button/.test(level(t));
-      const copy = runs.filter((t) => !isCta(t));
-      const headline = runs.find((t) => /^headline\b/.test(level(t)));
-      const biggest = copy.reduce((a, t) => (sizeOf(t) > sizeOf(a) ? t : a), copy[0] || runs[0]);
+      const copy = wordy.filter((t) => !isCta(t));
+      const headline = wordy.find((t) => /^headline\b/.test(level(t)));
+      const biggest = copy.reduce((a, t) => (sizeOf(t) > sizeOf(a) ? t : a), copy[0] || wordy[0]);
       // A quote or a tweet may be the hero and run larger, but the Headline (the Archy message) still reads
       // almost as one: at least about two thirds of it.
       if (headline && biggest !== headline && sizeOf(headline) < sizeOf(biggest) * 0.66)
@@ -288,6 +290,17 @@
       // A quote reads as said by someone: quotation marks on a layer named as a quote, tweet or testimonial.
       const unquoted = [...blocks].filter(([b, txt]) => /quote|tweet|testimonial/i.test(b.getAttribute?.('data-name') || '') && txt.split(' ').length >= 4 && !/["“”«»]/.test(txt) && !b.querySelector('[data-name*="mark" i]'));
       if (unquoted.length) warn(unquoted[0][0], 'quote-marks', `${nameOf(unquoted[0][0])} reads as a quote but has no quotation marks: open and close it with them (or frame it as the post it imitates, with who said it), so it reads as someone speaking.`);
+      // The two quotation marks of a quote are one pair: the same glyph family (typographic “ ”), size and colour.
+      const marks = runs.filter((t) => /^[\s"“”„‟″〃«»]+$/.test(t.text));
+      const straight = runs.find((t) => /["″]/.test(t.text) && /[\p{L}]/u.test(t.text)) || marks.find((t) => /["″]/.test(t.text));
+      if (straight) warn(straight.el, 'quote-pair', `${nameOf(straight.el)} uses a straight quotation mark (" or ″): use the typographic pair “ ”.`);
+      else if (marks.length === 1) {
+        const other = wordy.find((t) => /[“”]/.test(t.text));
+        if (other && other.cs.color !== marks[0].cs.color) warn(marks[0].el, 'quote-pair', `The hanging quotation mark and the one inside the text are different colours: set the pair alike, both hanging or both in the text.`);
+      } else if (marks.length >= 2) {
+        const [a, b] = [marks[0], marks[marks.length - 1]];
+        if (a.cs.color !== b.cs.color || Math.abs(sizeOf(a) - sizeOf(b)) > sizeOf(a) * 0.1) warn(b.el, 'quote-pair', `The opening and closing quotation marks differ (${Math.round(sizeOf(a))} px and ${Math.round(sizeOf(b))} px${a.cs.color !== b.cs.color ? ', different colours' : ''}): set them as one pair, same size and colour.`);
+      }
       // Content centred in its container: a chip, a pill or a row with its own fill or border.
       const boxes = [...r.querySelectorAll('*')].filter((e) => {
         if (e === r || e.closest('svg') || e.closest('[data-kind]')) return false;

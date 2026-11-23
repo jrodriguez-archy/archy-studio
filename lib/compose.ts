@@ -303,7 +303,7 @@ export async function compose(input: { html: string; width: number; height: numb
   });
 
   const tokens = await read(kitFile(brand, 'tokens.css'));
-  const textures = TEXTURES.map((t) => `[data-texture="${t}"] { background-image: url("${origin}/brand-kit/${brand}/textures/${t}.png"); background-size: 2000px 2000px; background-position: center; background-repeat: no-repeat; }`).join('\n');
+  const textures = TEXTURES.map((t) => `[data-texture="${t}"] { background-image: url("${origin}/brand-kit/${brand}/textures/${t}.png") !important; background-size: 2000px 2000px !important; background-position: center !important; background-repeat: no-repeat !important; }`).join('\n');
   const root = `width: ${width}px; height: ${height}px; position: relative; overflow: clip; background: var(--color-white)`;
   const page = `<!doctype html>
 <html>

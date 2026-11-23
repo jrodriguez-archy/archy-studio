@@ -284,7 +284,7 @@
       const blocks = new Map();
       for (const t of runs) { const b = t.el.closest('[data-name]') || t.el; if (!blocks.has(b)) blocks.set(b, b.textContent.replace(/\s+/g, ' ').trim()); }
       const lower = [...blocks].filter(([, txt]) => txt.split(' ').length >= 3 && (/^[a-z]/.test(txt) || /[.!?]\s+[a-z]/.test(txt) || /(^|\s)i(\s|['’])/.test(txt)));
-      if (lower.length) warn(lower[0][0], 'case', `${lower.length === 1 ? `${nameOf(lower[0][0])} starts` : `${lower.length} blocks (${lower.slice(0, 3).map(([b]) => nameOf(b)).join(', ')}) start`} sentences in lowercase ("${lower[0][1].slice(0, 36)}"): capitalise the start of every sentence and I, keeping every word, also when the brief wrote it in lowercase.`);
+      if (lower.length) warn(lower[0][0], 'case', `${lower.length === 1 ? `${nameOf(lower[0][0])} starts` : `${lower.length} blocks (${lower.slice(0, 3).map(([b]) => nameOf(b)).join(', ')}) start`} sentences in lowercase ("${lower[0][1].slice(0, 36)}"): capitalise the start of every sentence and I, keeping every word, also when the brief wrote it in lowercase or asked for lowercase on purpose (all-lowercase is not an Archy voice; say you fixed it).`);
       // A quote reads as said by someone: quotation marks on a layer named as a quote, tweet or testimonial.
       const unquoted = [...blocks].filter(([b, txt]) => /quote|tweet|testimonial/i.test(b.getAttribute?.('data-name') || '') && txt.split(' ').length >= 4 && !/["“”«»]/.test(txt) && !b.querySelector('[data-name*="mark" i]'));
       if (unquoted.length) warn(unquoted[0][0], 'quote-marks', `${nameOf(unquoted[0][0])} reads as a quote but has no quotation marks: open and close it with them (or frame it as the post it imitates, with who said it), so it reads as someone speaking.`);

@@ -33,7 +33,8 @@ export type Vision = {
   mode: 'look' | 'busy';
 };
 type Img = { asset: string; path: string; width?: number; height?: number };
-export type Decision = { kind?: string; float?: boolean; pitch?: number; h?: number; yaw?: number };
+import type { Decision } from './why';
+export type { Decision };
 export type Done = { decision?: Decision; lifted?: string; asset: string; asset3d?: string; png: Buffer; saved?: string; format?: string; suggestions?: string[]; pieceId?: string };
 
 const pngB64Of = async (path: string) => (await (await import('sharp')).default((await readAsset(path)).body).png().toBuffer()).toString('base64');
@@ -50,9 +51,10 @@ export async function startArchy(me: Who, input: { spec: ArchySpec; request: str
   warmArchy();
   const m = input.piece ? await mapOf(me, input.piece, input.photo) : null;
   // The placer needs the surface seen from above (about 8° or more); at the counter's own height it sees
-  // only its edge and Archy floats. The plate prompt reads "... on the <surface> in the <where>".
+  // only its edge and Archy floats. It also needs the free spot at least 1.1 m from the camera (he looks
+  // big closer), so the camera stands a few steps back. The plate prompt reads "... on the <surface> in the <where>".
   const where = input.spec.surface
-    ? `${input.spec.where ?? 'centre of the frame'}, the photo taken from standing eye height looking down onto the ${input.spec.surface} so its top is clearly visible`
+    ? `${input.spec.where ?? 'centre of the frame'}, the photo taken from a few steps back (about two metres) at standing eye height, looking down onto the ${input.spec.surface} so its top is clearly visible`
     : input.spec.where;
   const base: ArchySpec = { ...input.spec, where };
   const spec: ArchySpec = m
@@ -102,7 +104,7 @@ export async function placeArchy(me: Who, input: { job: string; vision: Vision; 
 // Asks about a started placement every 10 s until it is done or `waitMs` runs out.
 export async function waitArchy(me: Who, id: string, waitMs: number): Promise<
   | { state: 'running'; job: string }
-  | { state: 'regenerate'; job: string; reason?: string }
+  | { state: 'regenerate'; job: string; reason?: string; decision?: Decision }
   | { state: 'done'; job: string; done: Done; again: boolean }
 > {
   const job = await loadJob(me, id);
@@ -129,7 +131,7 @@ export async function waitArchy(me: Who, id: string, waitMs: number): Promise<
       const done = await p;
       return { state: 'done', job: id, again: !fromHere, done };
     }
-    if (r.status === 'regenerate') return { state: 'regenerate', job: id, reason: r.reason };
+    if (r.status === 'regenerate') return { state: 'regenerate', job: id, reason: r.reason, decision: r.decision };
     if (r.status !== 'running') throw new Error(`Placing Archy failed: ${String(r.reason ?? r.status).slice(0, 300)}`);
     if (Date.now() + 10_000 > end) return { state: 'running', job: id };
     await new Promise((ok) => setTimeout(ok, 10_000));

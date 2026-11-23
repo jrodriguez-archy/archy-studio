@@ -42,6 +42,7 @@ import { checkSlides } from '@/lib/google/slide-check';
 import { makePlate, modalConfigured } from '@/lib/archybot/modal';
 import { finishPiecePhoto, startPiecePhoto } from '@/lib/archybot/piece';
 import { cropArchy, placeArchy, startArchy, waitArchy, type Done } from '@/lib/archybot/archy';
+import { placeNote, rejectNote } from '@/lib/archybot/why';
 import { readJob } from '@/lib/archybot/jobs';
 import { longResult, longTool } from '@/lib/long-tool';
 import { findDesigns } from '@/lib/find-designs';
@@ -778,7 +779,7 @@ How to write the scene (in English): one candid photograph, in a photographer's 
 - Name the expressions. For a moment that is not happy, avoid: ["smiling", "laughing"].
 - One person alone: shot close (the room stays soft behind them, and nobody else shows up); say they are alone, and Studio keeps others out.
 - Real, varied people: Studio varies ages, skin, hair and builds by itself. When you describe how people look, make them differ from each other (age, skin tone, hair), never two alike; only family members resemble each other.
-- Default practice: an ordinary neighbourhood practice (look: everyday) unless they ask for premium or modern.
+- Default practice: an ordinary neighbourhood practice (look: everyday) unless they ask for premium or modern. office: the administrative side (front desk, office) with no clinical equipment; Studio picks it by itself for those rooms.
 - Events and anything outside the practice: outside_dental: true; people are practice owners dressed as themselves.
 - Never name objects you do not want: naming them adds them (servers, screens, plants). Few screens; when one is needed, it is softly out of focus. X-rays are dental.
 - Say what is behind the people, so the room makes sense: a front desk has the waiting room behind it (chairs, a window), an office its shelves and files; a treatment room is where the dental chair belongs. Describe the room you want there, never the chair you do not (naming it adds it); for a room without treatment Studio keeps the dental chair out by itself.
@@ -790,7 +791,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
         inputSchema: z.object({
           scene: z.string().min(20).max(1200).describe('What the photo shows, in a photographer\'s words (see the guide). In English.'),
           shot: z.enum(['close', 'medium', 'wide']).default('medium'),
-          look: z.enum(['everyday', 'modern', 'premium']).default('everyday'),
+          look: z.enum(['everyday', 'modern', 'premium', 'office']).default('everyday'),
           light: z.enum(['window', 'flash', 'night']).default('window'),
           avoid: z.array(z.string().min(2).max(40)).max(3).optional().describe('Up to 3 things that must not appear (["smiling", "laughing"] for a moment that is not happy).'),
           outside_dental: z.boolean().optional().describe('true when the scene is not in a practice (a restaurant, an event).'),
@@ -917,12 +918,8 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
         : `Archy in the photo: asset:${shortId(d.asset)}${d.asset3d ? ` (the 3D version, to compare: asset:${shortId(d.asset3d)})` : ''}.`];
       if (d.lifted) lines.push(`The people are drawn over the design's shade (after ${d.lifted}); Archy stays in the photo.`);
       if (again) lines.push('(This job was already done; this is its result.)');
-      if (d.decision?.float) {
-        const pitch = Math.abs(d.decision.pitch ?? 0);
-        lines.push(pitch < 8
-          ? `Archy floats here (${d.decision.kind ?? 'near the people'}): the camera looks down only ${pitch.toFixed(0)}° and sees the surface almost edge on (he needs about 8° or more to stand on it). If they asked for him on a surface, make a new photo with archybot_plate where the camera looks down onto it (a desk or table at hip height, seen from standing eye level), not another reading of this one.`
-          : `Archy floats here (${d.decision.kind ?? 'near the people'}): the surface is seen well (${pitch.toFixed(0)}° from above), but no free spot on it kept the rules (clear of hands and objects, at least 1.1 m from the camera, close to the people). If they asked for him on the surface, read it again with a target on a clearly empty part of it, near the people and away from their hands; if there is none, make a photo with more free surface between them.`);
-      }
+      const note = placeNote(d.decision);
+      if (note) lines.push(note);
       if (d.suggestions?.length) lines.push(`The Inspector suggests: ${d.suggestions.join(' | ')}.`);
       lines.push(`Review it before you deliver: ${ARCHY_REVIEW} A failure: place him again with another reading (archybot_place, same job), or a new photo (archybot_plate); at most 2 tries each, then say what did not work.`);
       if (d.saved) lines.push(LINKS_NOTE);
@@ -931,7 +928,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
     };
     const archyAnswer = async (ctx: unknown, r: Awaited<ReturnType<typeof waitArchy>>) => {
       if (r.state === 'running') return { content: [{ type: 'text' as const, text: `Archy is still being placed (it takes 1 to 4 minutes). Call archybot_result with job "${r.job}" until it is done.` }] };
-      if (r.state === 'regenerate') return { isError: true, content: [{ type: 'text' as const, text: `There is no place for Archy in this photo that keeps the rules${r.reason ? ` (${r.reason})` : ''}. Make another photo with archybot_plate: people standing (at a high table or a counter), room between two of them, a clear spot on the surface. At most 2 more tries; then propose another scene.` }] };
+      if (r.state === 'regenerate') return { isError: true, content: [{ type: 'text' as const, text: rejectNote(r.decision) }] };
       return { content: [{ type: 'image' as const, data: (await previewOf(r.done.png, r.done.saved ? DESIGN : undefined)).toString('base64'), mimeType: 'image/jpeg' }, ...archyDone(ctx, r.done, r.again)] };
     };
 
@@ -941,10 +938,11 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
         title: 'Make a photo for Archy',
         description: `First step of Archy (the mascot) in a photo: a new archyphoto photo with the people and a clear spot for him. About a minute. Then you read it and call archybot_place, which puts him in, in 3D (or 2D), at real scale (about 30 cm), with the photo's light and shadow.
 How to write it (in English), from what they asked:
-- place: where, with what is behind them ("a bright front desk with the waiting room behind it", "a treatment room"); a front desk never shows a dental chair, and naming the chair would add it. people: who, with what they wear and look like ("a receptionist in a navy cardigan and an older patient leaning on the counter"); office roles wear office clothes, scrubs only for hygienists and assistants, a coat only for the dentist. People differ from each other (age, skin tone, hair) unless they are family.
+- place: where, with what is behind them ("a bright front desk with the waiting room behind it", "a treatment room"); a front desk never shows a dental chair, and naming the chair would add it. Do not add "dental" to a front desk or an office ("a dental practice front desk" brings the chair back); Studio already sets it in a practice. people: who, with what they wear and look like ("a receptionist in a navy cardigan and an older patient leaning on the counter"); office roles wear office clothes, scrubs only for hygienists and assistants, a coat only for the dentist. People differ from each other (age, skin tone, hair) unless they are family.
+- Never name Archy (or a robot, a mascot) in place, people or action: the photo is made without him and the words would add a stranger or a toy; he is placed afterwards.
 - mode: look (they look at Archy and react) or busy (they do their own work while he quietly watches). action: what they do, written so it leads to the spot when there is one ("smile and glance at", "laugh, both lean toward"; busy: "type and talk on the phone").
 - surface and where: the clear spot he will stand on ("white front counter", "right half of the frame, beside them"). Without one he floats near the people, at their depth.
-- look: everyday (default), modern or premium. light: window (default), flash or night. style: 3d (default) or 2d (flat cel colours).
+- look: everyday (default), modern or premium; office (front desk, office, no clinical equipment) Studio picks by itself for those rooms. light: window (default), flash or night. style: 3d (default) or 2d (flat cel colours).
 - Archy needs room: people standing or sitting a little apart, a surface with free space in reach of their attention. Tight groups leaning on a table leave him no place.
 - He stands only on a surface the camera looks down onto. A desk or table at hip height (the receptionist seated at a low desk, people around a table) works; a tall front counter seen at its own height shows only its edge, and he ends up floating. Studio asks for the view from above by itself; you pick the surface.
 For a design's photo (a Canvas id or "latest", and which photo when it has more than one): the photo is made for that frame. Mark the faces on it and call archy_photo_fit with the job: it crops the photo to the design and gives you the crop to read. Then archybot_place.
@@ -958,7 +956,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           light: z.enum(['window', 'flash', 'night']).default('window'),
           surface: z.string().max(120).optional(),
           where: z.string().max(120).optional(),
-          look: z.enum(['everyday', 'modern', 'premium']).default('everyday'),
+          look: z.enum(['everyday', 'modern', 'premium', 'office']).default('everyday'),
           style: z.enum(['3d', '2d']).default('3d'),
           format: z.enum(['4:5', '1:1', '16:9', '9:16']).optional().describe('The photo\'s shape (4:5 by default). Or ratio, or width and height.'),
           ratio: z.string().regex(/^\d+(\.\d+)?:\d+(\.\d+)?$/).optional(),

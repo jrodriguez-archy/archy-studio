@@ -62,21 +62,27 @@ describe('waking the Archy machines', () => {
 });
 
 describe('rooms without treatment', () => {
-  it('keeps the dental chair out of an office or front desk, not out of a treatment room', async () => {
+  it('gives an office or front desk the office look and keeps the dental chair out, not out of a treatment room', async () => {
     const { roomRules } = await import('@/lib/archybot/modal');
+    const pick = (s: { look?: string; avoid?: string[] }) => ({ look: s.look, avoid: s.avoid });
     const CHAIR = 'dental chair, dental unit with hoses, dental light, dental instruments';
-    expect(roomRules({ scene: 'An office manager at her desk on the phone, shelves of binders behind her' }).avoid).toEqual([CHAIR]);
-    expect(roomRules({ scene: 'A receptionist at the front desk greets a patient', avoid: ['smiling'] }).avoid).toEqual(['smiling', CHAIR]);
-    expect(roomRules({ scene: 'A hygienist shows a teen patient how to floss in the treatment room' }).avoid).toBeUndefined();
-    expect(roomRules({ scene: 'Practice owners at a dinner, an office party', outside_dental: true }).avoid).toBeUndefined();
+    expect(pick(roomRules({ scene: 'An office manager at her desk on the phone, shelves of binders behind her' }))).toEqual({ look: 'office', avoid: [CHAIR] });
+    expect(roomRules({ scene: 'A receptionist at the front desk greets a patient', look: 'everyday', avoid: ['smiling'] })).toMatchObject({ look: 'office', avoid: ['smiling', CHAIR] });
+    // A look Claude chose stays; the chair is kept out with avoid.
+    expect(roomRules({ scene: 'A receptionist at the front desk greets a patient', look: 'premium', avoid: ['smiling'] })).toMatchObject({ look: 'premium', avoid: ['smiling', CHAIR] });
+    expect(roomRules({ scene: 'An office manager at her desk', look: 'office' }).avoid).toEqual([CHAIR]);
+    // A treatment room and anything outside the practice keep their look.
+    expect(pick(roomRules({ scene: 'A hygienist shows a teen patient how to floss in the treatment room' }))).toEqual({ look: undefined, avoid: undefined });
+    expect(pick(roomRules({ scene: 'Practice owners at a dinner, an office party', outside_dental: true }))).toEqual({ look: undefined, avoid: undefined });
     // Claude used all three: Studio's words join the last one, never take its place.
-    expect(roomRules({ scene: 'An office manager alone at her desk', avoid: ['smiling', 'laughing', 'other people'] }).avoid)
+    expect(roomRules({ scene: 'An office manager alone at her desk', look: 'modern', avoid: ['smiling', 'laughing', 'other people'] }).avoid)
       .toEqual(['smiling', 'laughing', `other people, ${CHAIR}, other people, people in the background`]);
+    expect(roomRules({ scene: 'An office manager alone at her desk', avoid: ['smiling'] })).toMatchObject({ look: 'office', avoid: ['smiling', CHAIR, 'other people, people in the background'] });
     // An empty place: the no-people switch.
-    expect(roomRules({ scene: 'An empty, bright office interior, nobody in the room' })).toMatchObject({ no_people: true, avoid: [CHAIR] });
+    expect(roomRules({ scene: 'An empty, bright office interior, nobody in the room' })).toMatchObject({ no_people: true, look: 'office', avoid: [CHAIR] });
     expect(roomRules({ scene: 'A hygienist with a patient in the treatment room' }).no_people).toBeUndefined();
     // A photo for Archy at the front desk too.
-    expect(roomRules({ place: 'a bright front desk with the waiting room behind it', people: 'a receptionist and a patient', action: 'both look at', light: 'window', mode: 'look' }).avoid).toEqual([CHAIR]);
-    expect(roomRules({ place: 'a treatment room', people: 'a hygienist and a patient in the dental chair', action: 'smile at', light: 'window', mode: 'look' }).avoid).toBeUndefined();
+    expect(pick(roomRules({ place: 'a bright front desk with the waiting room behind it', people: 'a receptionist and a patient', action: 'both look at', light: 'window', mode: 'look' }))).toEqual({ look: 'office', avoid: [CHAIR] });
+    expect(pick(roomRules({ place: 'a treatment room', people: 'a hygienist and a patient in the dental chair', action: 'smile at', light: 'window', mode: 'look' }))).toEqual({ look: undefined, avoid: undefined });
   });
 });

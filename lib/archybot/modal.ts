@@ -44,7 +44,7 @@ export async function modal<T extends ModalAnswer = ModalAnswer>(name: Endpoint,
 export type PhotoSpec = {
   scene: string;
   shot?: 'close' | 'medium' | 'wide';
-  look?: 'everyday' | 'modern' | 'premium';
+  look?: 'everyday' | 'modern' | 'premium' | 'office';
   light?: 'window' | 'flash' | 'night';
   avoid?: string[];
   outside_dental?: boolean;
@@ -64,7 +64,7 @@ export type ArchySpec = {
   mode: 'look' | 'busy';
   surface?: string;
   where?: string;
-  look?: 'everyday' | 'modern' | 'premium';
+  look?: 'everyday' | 'modern' | 'premium' | 'office';
   style?: '3d' | '2d';
   /** Things kept out of the photo (the negative prompt); Studio adds its own room rules. */
   avoid?: string[];
@@ -77,8 +77,10 @@ export type ArchySpec = {
 export type Plate = { status: 'ok' | 'regenerate'; run: string; seed: number; width: number; height: number; plate_png_b64?: string; reason?: string };
 
 // The plate service sets every photo in "an ordinary neighbourhood dental practice", so the model puts a
-// dental chair even in an office or at the front desk. A room without treatment keeps it out through the
-// negative prompt (avoid), never by naming it in the scene (that would add it).
+// dental chair even in an office or at the front desk. A room without treatment gets the service's office
+// look (the administrative side of a small practice) unless Claude asked for modern or premium, and the
+// chair is kept out through the negative prompt (avoid) as well, never by naming it in the scene (that
+// would add it).
 const NO_TREATMENT = /\b(office|front desk|reception|waiting room|front counter|check-?in|desk|break ?room|storeroom|closet|hallway|parking)\b/i;
 const TREATMENT = /dental chair|treatment|operatory|exam(ination)? room|cleaning|check-?up|x-?ray|in the chair/i;
 // The service joins avoid (its first 3) into one negative phrase, so Studio's own words go into the last one
@@ -92,13 +94,16 @@ export function roomRules(spec: PhotoSpec | ArchySpec): PhotoSpec | ArchySpec {
   const text = 'scene' in spec ? spec.scene : `${spec.place} ${spec.people} ${spec.action}`;
   if ('scene' in spec && spec.outside_dental) return spec;
   const add: string[] = [];
+  const office = NO_TREATMENT.test(text) && !TREATMENT.test(text) && (!spec.look || spec.look === 'everyday');
+  // The office look alone still let a dental chair into a front desk (test of 2026-11-23), so the chair
+  // stays in the negative prompt too.
   if (NO_TREATMENT.test(text) && !TREATMENT.test(text) && !(spec.avoid ?? []).some((a) => /dental chair/i.test(a))) add.push('dental chair, dental unit with hoses, dental light, dental instruments');
   if (ALONE.test(text)) add.push('other people, people in the background');
   // An empty place ("nobody in the room"): the service's own no-people switch, which keeps faces and hands out.
   const empty = 'scene' in spec && !spec.no_people && EMPTY.test(spec.scene) && !ALONE.test(spec.scene);
-  if (!add.length && !empty) return spec;
+  if (!add.length && !empty && !office) return spec;
   const avoid = [...(spec.avoid ?? []), ...add];
-  return { ...spec, ...(empty ? { no_people: true } : {}), ...(add.length ? { avoid: avoid.length <= 3 ? avoid : [...avoid.slice(0, 2), avoid.slice(2).join(', ')] } : {}) };
+  return { ...spec, ...(office ? { look: 'office' as const } : {}), ...(empty ? { no_people: true } : {}), ...(add.length ? { avoid: avoid.length <= 3 ? avoid : [...avoid.slice(0, 2), avoid.slice(2).join(', ')] } : {}) };
 }
 
 // One photo; a black or flat result ("regenerate") is tried once more by itself.

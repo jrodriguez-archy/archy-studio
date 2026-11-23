@@ -1,6 +1,6 @@
 // Lessons from review, Claude's side: what Design corrected on explorations (Canvas versions saved by an
-// admin, each change named by its layer; review comments on exploration items when the board has them),
-// and proposing lessons from it for an admin to approve in Admin › Lessons.
+// admin, each change named by its layer), and proposing lessons. Explorations are now reviewed on an
+// Artifact page; Claude proposes the lessons and approves them once Juan agrees (Admin › Lessons also works).
 //
 //   … npx tsx scripts/explore-feedback.ts [--since 2026-10-01] [--brand archy]   list the corrections
 //   … npx tsx scripts/explore-feedback.ts --propose lessons.json                    propose lessons
@@ -61,17 +61,6 @@ async function main() {
     const lines = describe((v.edits ?? {}) as Edits, (parents.get(v.parent_id)?.edits ?? {}) as Edits, layerNames(v.html ?? ''));
     if (!lines.length) continue;
     console.log(`## ${v.set_title ?? 'Exploration'} · ${v.format} (before ${v.parent_id} → after ${v.id})\n- ${lines.join('\n- ')}\n`);
-  }
-  // Review comments on exploration items (the review board's exploration rounds), when there are any.
-  const { data: items, error } = await db.from('review_items').select('id, render_id, format, case').eq('kind', 'exploration').gte('created_at', since);
-  if (!error && items?.length) {
-    const { data: comments } = await db.from('review_comments').select('id, item_id, body, x, y').in('item_id', items.map((i) => i.id)).order('created_at');
-    const byId = new Map(items.map((i) => [i.id, i]));
-    console.log(`# Review comments (${comments?.length ?? 0})\n`);
-    for (const c of comments ?? []) {
-      const it = byId.get(c.item_id)!;
-      console.log(`- ${c.body}\n    on: ${it.case} · ${it.format} (render ${it.render_id})${c.x != null ? ` @ (${Math.round(c.x * 100)}%, ${Math.round(c.y! * 100)}%)` : ''}`);
-    }
   }
   process.exit(0);
 }

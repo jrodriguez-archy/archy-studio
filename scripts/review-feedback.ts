@@ -2,13 +2,12 @@
 // marked), and resolving them once fixed.
 //
 //   … npx tsx scripts/review-feedback.ts                      list open comments (latest round)
-//   … npx tsx scripts/review-feedback.ts --kind exploration   the latest exploration round
 //   … npx tsx scripts/review-feedback.ts --pins <dir>         also save each commented image with its pins drawn
 //   … npx tsx scripts/review-feedback.ts --resolve <id,id> --note "fit.js: …"
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { missingColumn } from '../lib/explore-round';
+import { missingColumn } from '../lib/review-columns';
 import { supabaseAdmin } from '../lib/supabase/admin';
 
 const arg = (name: string) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -23,11 +22,9 @@ async function main() {
     console.log(`Resolved ${ids.length}.`);
     process.exit(0);
   }
-  // --kind exploration: the latest exploration round (default: templates).
-  const kind = arg('kind') ?? 'template';
-  const latest = (byKind: boolean) => { const q = db.from('review_rounds').select('id, number'); return (byKind ? q.eq('kind', kind) : q).order('number', { ascending: false }).limit(1).single(); };
+  const latest = (byKind: boolean) => { const q = db.from('review_rounds').select('id, number'); return (byKind ? q.eq('kind', 'template') : q).order('number', { ascending: false }).limit(1).single(); };
   let { data: round, error: roundError } = await latest(true);
-  if (missingColumn(roundError) && kind === 'template') ({ data: round } = await latest(false));
+  if (missingColumn(roundError)) ({ data: round } = await latest(false));
   const { data: items } = await db.from('review_items').select('id, template, format, case, status, storage_path, width, height').eq('round_id', round!.id);
   const byId = new Map((items ?? []).map((i) => [i.id, i]));
   const { data: comments } = await db.from('review_comments').select('id, item_id, body, x, y, created_at').in('item_id', [...byId.keys()]).is('resolved_at', null).order('created_at');
@@ -36,7 +33,7 @@ async function main() {
   const pins = arg('pins');
   if (pins) await mkdir(pins, { recursive: true });
   const groups = new Map<string, NonNullable<typeof comments>>();
-  for (const c of comments ?? []) { const it = byId.get(c.item_id)!; const k = it.template === 'exploration' ? it.case : it.template; groups.set(k, [...(groups.get(k) ?? []), c]); }
+  for (const c of comments ?? []) { const it = byId.get(c.item_id)!; groups.set(it.template, [...(groups.get(it.template) ?? []), c]); }
   for (const [template, list] of groups) {
     console.log(`## ${template}`);
     // The same comment on several formats (written once with "Same for…", or pasted) is one finding.

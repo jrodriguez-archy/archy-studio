@@ -5,7 +5,7 @@ import { renderComposition } from '@/lib/renderer';
 // The hierarchy notes of the exploration check (scripts/explore-check.js), in Chromium as compose runs it.
 // Needs Chromium: `npx playwright install chromium`.
 
-const HIERARCHY = new Set(['hierarchy', 'hierarchy-flat', 'levels', 'cta-small', 'cta-crowd', 'long-copy', 'placeholder', 'case', 'off-centre']);
+const HIERARCHY = new Set(['hierarchy', 'hierarchy-flat', 'levels', 'cta-small', 'cta-crowd', 'long-copy', 'placeholder', 'case', 'off-centre', 'quote-marks']);
 
 async function notes(html: string, width = 1080, height = 1350) {
   const checks = await checksFor(width, height, 'archy');
@@ -33,11 +33,21 @@ describe('exploration hierarchy notes', () => {
     expect(await notes(html)).toEqual([]);
   }, 60_000);
 
+  it('let a quote be the hero when the Headline still reads as one', async () => {
+    const html = `${ground}
+<div data-name="Content" style="position:absolute; left:105px; top:140px; right:105px; bottom:140px; display:flex; flex-direction:column; justify-content:space-between">
+  <p data-name="Quote" style="margin:0; font: 400 72px/1.2 var(--font-body); color: var(--color-white)">“Weave went up. Dentrix went up. Since when?”</p>
+  <p data-name="Headline" style="margin:0; font: 600 56px/1.1 var(--font-heading); color: var(--color-white)">One platform. One bill.</p>
+  ${logo}
+</div>`;
+    expect(await notes(html)).not.toContain('hierarchy');
+  }, 60_000);
+
   it('name a quote over the headline, small print by the CTA, a placeholder and lowercase copy', async () => {
     const html = `${ground}
 <div data-name="Content" style="position:absolute; left:105px; top:140px; right:105px; bottom:140px; display:flex; flex-direction:column; justify-content:space-between">
   <div style="display:flex; flex-direction:column; gap:32px">
-    <p data-name="Headline" style="margin:0; font: 600 60px/1.1 var(--font-heading); color: var(--color-white)">One platform. One bill.</p>
+    <p data-name="Headline" style="margin:0; font: 600 40px/1.1 var(--font-heading); color: var(--color-white)">One platform. One bill.</p>
     <p data-name="Quote" style="margin:0; font: 400 72px/1.2 var(--font-body); color: var(--color-white)">weave went up. the backup thing renewed. we pay for that?</p>
     <p data-name="Offer" style="margin:0; font: 400 40px/1.3 var(--font-body); color: var(--color-white)">Plus [Black Friday offer]</p>
   </div>
@@ -48,6 +58,6 @@ describe('exploration hierarchy notes', () => {
   ${logo}
 </div>`;
     const got = await notes(html);
-    for (const code of ['hierarchy', 'placeholder', 'case', 'cta-crowd']) expect(got).toContain(code);
+    for (const code of ['hierarchy', 'placeholder', 'case', 'cta-crowd', 'quote-marks']) expect(got).toContain(code);
   }, 60_000);
 });

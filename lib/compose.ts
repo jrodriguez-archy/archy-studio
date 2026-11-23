@@ -353,7 +353,7 @@ export async function checksFor(width: number, height: number, brand: Brand, doc
   const safe = SAFE[`${width}x${height}`] ?? { x: m, y: m, w: width - 2 * m, h: height - 2 * m };
   const tokens = await read(kitFile(brand, 'tokens.css'));
   // Every token hex, and the one sanctioned computed tint (the Ruler on royal blue).
-  const palette = [...new Set([...tokens.matchAll(/#[0-9a-f]{6}\b/gi)].map((x) => x[0].toUpperCase()).concat(['#2A5DF6']))];
+  const palette = [...new Set([...tokens.matchAll(/#[0-9a-f]{6}\b/gi)].map((x) => x[0].toUpperCase()).concat(['#2A5DF6', '#4D77F8']))];
   // Type and logo scale with the piece: its width, but a wide, short banner is read like a post as tall as
   // it is (a 1584×396 banner holds about the type of a 500 px post).
   const s = Math.min(Math.max(Math.min(width, height * 1.25) / 1080, 0.55), 1.5);

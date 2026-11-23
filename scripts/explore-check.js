@@ -240,6 +240,67 @@
       }
     }
 
+    // Hierarchy (feed pieces, not document pages): the Headline leads, few sizes, a CTA that reads with
+    // nothing small beside it, copy short enough for a feed, and copy that reads finished.
+    if (!opts.document && runs.length) {
+      const sizeOf = (t) => parseFloat(t.cs.fontSize);
+      const level = (t) => (t.el.closest('[data-name]')?.getAttribute('data-name') || '').toLowerCase();
+      const isCta = (t) => /\bcta\b|button/.test(level(t));
+      const copy = runs.filter((t) => !isCta(t));
+      const headline = runs.find((t) => /^headline\b/.test(level(t)));
+      const biggest = copy.reduce((a, t) => (sizeOf(t) > sizeOf(a) ? t : a), copy[0] || runs[0]);
+      if (headline && biggest !== headline && sizeOf(biggest) > sizeOf(headline) * 1.05)
+        warn(biggest.el, 'hierarchy', `${nameOf(biggest.el)} ("${biggest.text.slice(0, 30)}") is set larger than the Headline: decide which one carries the message and make it lead; the other supports it.`);
+      const lead = headline && sizeOf(headline) >= sizeOf(biggest) ? headline : biggest;
+      const second = copy.filter((t) => t !== lead && sizeOf(t) < sizeOf(lead) && t.text.split(/\s+/).length > 2).reduce((a, t) => (!a || sizeOf(t) > sizeOf(a) ? t : a), null);
+      if (second && sizeOf(lead) < sizeOf(second) * 1.35)
+        warn(second.el, 'hierarchy-flat', `The headline (${Math.round(sizeOf(lead))} px) is barely bigger than ${nameOf(second.el)} (${Math.round(sizeOf(second))} px): make the headline clearly lead, or the supporting line clearly quieter.`);
+      // Distinct sizes, sizes within 8% counted as one.
+      const sizes = [...new Set(copy.map(sizeOf))].sort((a, b) => b - a).filter((v, i, a) => i === 0 || v < a[i - 1] * 0.92);
+      if (sizes.length > 4) warn(null, 'levels', `The copy uses ${sizes.length} type sizes (${sizes.map((v) => Math.round(v)).join(', ')} px): a feed piece reads best with three or four levels (headline, support, body, CTA).`);
+      // The CTA: legible, and no small print beside it.
+      const ctas = [...r.querySelectorAll('[data-name]')].filter((e) => /\bcta\b|button/i.test(e.getAttribute('data-name')));
+      for (const c of ctas) {
+        const cb = c.getBoundingClientRect();
+        if (!cb.width) continue;
+        const own = runs.filter((t) => c.contains(t.el));
+        if (own.length && Math.max(...own.map(sizeOf)) < opts.smallText) warn(c, 'cta-small', `The CTA label is ${Math.round(Math.max(...own.map(sizeOf)))} px: give it at least ${Math.ceil(opts.smallText)} px so it reads at phone size.`);
+        const reach = Math.max(cb.height * 1.5, 40);
+        for (const t of copy) {
+          if (c.contains(t.el) || sizeOf(t) >= opts.smallText * 0.95) continue;
+          const b = t.box;
+          const dx = Math.max(0, cb.left - b.right, b.left - cb.right), dy = Math.max(0, cb.top - b.bottom, b.top - cb.bottom);
+          if (dx < reach && dy < reach) { warn(t.el, 'cta-crowd', `Small print ("${t.text.slice(0, 30)}") beside the CTA reads as a fourth level: cut it, or move what matters into the subline.`); break; }
+        }
+      }
+      // Length.
+      const words = copy.reduce((n, t) => n + t.text.split(/\s+/).filter(Boolean).length, 0);
+      if (opts.maxWords && words > opts.maxWords) warn(null, 'long-copy', `About ${words} words of copy: a feed piece carries about ${opts.maxWords}. Shorten it (same facts, fewer words) so the headline and the visual get the room.`);
+      // Copy that reads finished.
+      for (const t of runs) if (/\[[^\]]{2,}\]/.test(t.text)) err(t.el, 'placeholder', `"${t.text.slice(0, 40)}" shows a bracketed placeholder: leave the line out or ask for the fact.`);
+      // Read by named block, so the second colour of a two-tone headline is not a sentence of its own.
+      const blocks = new Map();
+      for (const t of runs) { const b = t.el.closest('[data-name]') || t.el; if (!blocks.has(b)) blocks.set(b, b.textContent.replace(/\s+/g, ' ').trim()); }
+      const lower = [...blocks].filter(([, txt]) => txt.split(' ').length >= 3 && (/^[a-z]/.test(txt) || /[.!?]\s+[a-z]/.test(txt) || /(^|\s)i(\s|['’])/.test(txt)));
+      if (lower.length) warn(lower[0][0], 'case', `${lower.length === 1 ? `${nameOf(lower[0][0])} starts` : `${lower.length} blocks (${lower.slice(0, 3).map(([b]) => nameOf(b)).join(', ')}) start`} sentences in lowercase ("${lower[0][1].slice(0, 36)}"): use normal capitalisation unless the brief asks for an all-lowercase voice.`);
+      // Content centred in its container: a chip, a pill or a row with its own fill or border.
+      const boxes = [...r.querySelectorAll('*')].filter((e) => {
+        if (e === r || e.closest('svg') || e.closest('[data-kind]')) return false;
+        const s = getComputedStyle(e), b = e.getBoundingClientRect();
+        const filled = (rgb(s.backgroundColor) || [0, 0, 0, 0])[3] > 0.05 || parseFloat(s.borderTopWidth) > 0;
+        return filled && b.height > 0 && b.height < 260 * (opts.smallText / 24) && runs.some((t) => e.contains(t.el));
+      });
+      for (const e of boxes.slice(0, 40)) {
+        const b = e.getBoundingClientRect();
+        let top = Infinity, bottom = -Infinity;
+        for (const t of runs) if (e.contains(t.el)) for (const ln of t.lines) { const k = body(ln, t.cs); top = Math.min(top, k.top); bottom = Math.max(bottom, k.bottom); }
+        for (const g of e.querySelectorAll('svg')) { const k = g.getBoundingClientRect(); if (k.height) { top = Math.min(top, k.top); bottom = Math.max(bottom, k.bottom); } }
+        if (!(bottom > top) || bottom - top > b.height * 0.7) continue;
+        const above = top - b.top, below = b.bottom - bottom;
+        if (Math.abs(above - below) > Math.max(4, b.height * 0.15)) { warn(e, 'off-centre', `The content of ${nameOf(e)} is not centred in it (${Math.round(above)} px above, ${Math.round(below)} px below): centre it vertically.`); }
+      }
+    }
+
     // A person (a cut-out) is the subject: big, and bleeding off the bottom edge, never floating; the copy
     // never sits on them, keeps a little air above their head, and the logo keeps its own air from them.
     for (const p of r.querySelectorAll('[data-kind="cutout"]')) {

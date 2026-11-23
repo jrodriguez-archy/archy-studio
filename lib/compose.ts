@@ -359,9 +359,9 @@ export async function checksFor(width: number, height: number, brand: Brand, doc
   const s = Math.min(Math.max(Math.min(width, height * 1.25) / 1080, 0.55), 1.5);
   if (document) {
     const d = width / 1275; // a letter page at 150 dpi
-    return { maskW: MASK_W, maskH: MASK_H, safe: { x: Math.round(80 * d), y: Math.round(80 * d), w: width - Math.round(160 * d), h: height - Math.round(160 * d) }, palette, fonts: ['Onest', 'Inter'], minText: 16 * d, minLogo: 90 * d, minHeadline: 44 * d, roomHeadline: 64 * d, smallText: 18 * d, maxGap: 220 * d, holeWarn: 0.5, holeError: 0.8, bigPhoto: 0.4 };
+    return { maskW: MASK_W, maskH: MASK_H, safe: { x: Math.round(80 * d), y: Math.round(80 * d), w: width - Math.round(160 * d), h: height - Math.round(160 * d) }, palette, fonts: ['Onest', 'Inter'], minText: 16 * d, minLogo: 90 * d, minHeadline: 44 * d, roomHeadline: 64 * d, smallText: 18 * d, maxGap: 220 * d, holeWarn: 0.5, holeError: 0.8, bigPhoto: 0.4, document: true };
   }
-  return { maskW: MASK_W, maskH: MASK_H, safe, palette, fonts: ['Onest', 'Inter'], minText: Math.max(14, 18 * s), minLogo: Math.max(110, 200 * s), minHeadline: 110 * s, roomHeadline: 160 * s, smallText: 24 * s, maxGap: 160 * s, holeWarn: 0.22, holeError: 0.3, bigPhoto: 0.25 };
+  return { maskW: MASK_W, maskH: MASK_H, safe, palette, fonts: ['Onest', 'Inter'], minText: Math.max(14, 18 * s), minLogo: Math.max(110, 200 * s), minHeadline: 110 * s, roomHeadline: 160 * s, smallText: 24 * s, maxGap: 160 * s, holeWarn: 0.22, holeError: 0.3, bigPhoto: 0.25, maxWords: height < 700 ? 30 : 50 };
 }
 
 // What an image is, for the checks: an AI image (generated), a Pixel Tone photo (tone) or a person

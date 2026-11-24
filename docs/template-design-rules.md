@@ -91,6 +91,8 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 39. **A product beside a stat keeps its distance.** It sits lower and smaller in its corner (top about 720 on a 1350 Post), leaving clear air under the copy; the copy column can run wider than half. *Learned: Stat Hero, Stat Product.*
 40. **A product screen never shows a square corner.** The corner that shows inside the artboard gets a small radius (about 14 px on a 1080 piece), never a big rounded card; edges that bleed off stay as they are. No border. *Learned: Stat Hero, Stat Product.*
 41. **List items breathe.** In a list of short items the gap between them is about 0.9–1.4 of their type size (36 px items 32 apart, 34 px items 46 apart), never 16–22; the line that reads with a price or figure sits about 28 px from it. Proportions, not fixed px: bigger items, bigger gaps. *Learned: Pricing, Plan Card and All In (2026-11-24).*
+42. **An eyebrow keeps its distance from the headline.** About 0.2 of the headline size (28 px over a 124–148 px headline), not 12. *Learned: Event Thanks, Numbers.*
+43. **Type size is always dynamic.** Every size in these rules follows the room: short copy grows to fill it, long copy shrinks, and the leading moves with the size. The engine grows the lead and the subline (leading kept near 1.06) and shrinks long copy in proportion. *Juan, 2026-11-24: "eso sí o sí tiene que ser dinámico".*
 
 ### Themes
 

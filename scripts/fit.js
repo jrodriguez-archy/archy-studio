@@ -836,8 +836,9 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       const parts = /^headline-\d$/.test(lead.role)
         ? texts.filter((x) => /^headline-\d$/.test(x.role)).map((x) => [x.el, baseline.get(x.role), x.role, parseFloat(getComputedStyle(x.el).fontSize) / baseline.get(x.role).fontSize])
         : [[lead.el, base, lead.role, st.scale]];
-      // A headline grown big reads as one block: its leading closes in (to about the type size).
-      const lhAt = (b, kk) => { const lh = b.lineHeight * kk, fs = b.fontSize * kk; return kk > 1.2 ? Math.min(lh, fs * (kk > 1.6 ? 0.98 : 1.02)) : lh; };
+      // A headline grown big keeps its leading in proportion (about 1.06 of the size, the kit's 1.03–1.1);
+      // only a giant one (past 160%) closes to the type size.
+      const lhAt = (b, kk) => { const lh = b.lineHeight * kk, fs = b.fontSize * kk; return kk > 1.2 ? Math.min(lh, fs * (kk > 1.6 ? 1.0 : 1.06)) : lh; };
       const at = (k) => { for (const [el, b, , s0] of parts) { const kk = (k / st.scale) * s0; el.style.fontSize = `${(b.fontSize * kk).toFixed(2)}px`; el.style.lineHeight = `${Math.round(lhAt(b, kk))}px`; } };
       const partsOk = () => parts.every(([el, , role]) => el === lead.el || (overflow(role, rules.slots[role], el) === 0 && wordsWhole(el) && noOrphan(el)));
       const ok = () => partsOk() && overflow(lead.role, r, lead.el) === 0 && wordsWhole(lead.el) && noOrphan(lead.el) && lines(lead.el) <= had && spill() <= before + 0.5 && othersFit() && (spreads ? box.scrollHeight - box.clientHeight <= Math.max(1, sh0) + 1 : used() <= target + 0.5) && !near(apart).length && close.every(([x, h0]) => halo(x) >= Math.min(h0, 24) - 1);
@@ -872,7 +873,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     }
     // 1b. Still a lot of room: the event's data (location, date, time) and the subhead grow, together.
     if (spreads || used() < target * 0.82) {
-      const data = ['city', 'date', 'time', 'datetime', 'venue', 'location', 'subhead']
+      const data = ['city', 'date', 'time', 'datetime', 'venue', 'location', 'subhead', 'subline']
         .map((role) => [role, root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`), baseline.get(role)])
         .filter(([role, el, b]) => el?.isConnected && box.contains(el) && b && report.slots[role]?.status === 'fit');
       if (data.length) {

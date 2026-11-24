@@ -55,7 +55,9 @@ async function productScreens(brand: Brand): Promise<Record<string, Screen>> {
 }
 // Elements: single pieces of the product (a card, a message, a table) cut out on transparency, drawn as
 // they are, with no frame of their own. Width and height in CSS px.
-type Element = { file: string; width: number; height: number; about: string };
+// `tone`: light (the product's own light surfaces: wants a darker ground), text (dark text on transparency:
+// wants a light ground or panel), dark (an x-ray viewer: either).
+type Element = { file: string; width: number; height: number; about: string; tone?: 'light' | 'text' | 'dark' };
 async function productElements(brand: Brand): Promise<Record<string, Element>> {
   try { return JSON.parse(await read(kitFile(brand, 'product.json'))).elements ?? {}; } catch { return {}; }
 }
@@ -252,7 +254,7 @@ export async function compose(input: { html: string; width: number; height: numb
       const k = w / el.width;
       const look = [`background-image: url(&quot;${esc(url)}&quot;)`, `background-size: 100% 100%`, `background-repeat: no-repeat`, `height: ${(el.height * k).toFixed(1)}px`].join('; ');
       const named = /\bdata-name=/.test(attrs) ? '' : ` data-name="Product ${elementId}"`;
-      html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="product" data-scale="${k.toFixed(3)}" style="${style.replace(/(?:^|;)\s*height\s*:[^;]*/i, '')}; ${look}"></${tag}>`);
+      html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="product" data-tone="${el.tone ?? 'light'}" data-scale="${k.toFixed(3)}" style="${style.replace(/(?:^|;)\s*height\s*:[^;]*/i, '')}; ${look}"></${tag}>`);
       continue;
     }
     const id = attrs.match(/\bdata-screen="([a-z0-9-]+)"/i)?.[1] ?? '';
@@ -274,7 +276,7 @@ export async function compose(input: { html: string; width: number; height: numb
       const radius = Math.round(Math.max(12, 24 * Math.min(width, height) / 1080));
       const look = [`background-color: var(--color-white)`, `background-image: url(&quot;${esc(url)}&quot;)`, `background-size: ${(sc.width * k).toFixed(1)}px auto`, `background-position: ${(-box[0] * k).toFixed(1)}px ${(-box[1] * k).toFixed(1)}px`, `background-repeat: no-repeat`, `border-radius: ${radius}px`, `overflow: hidden`, ...(/(?:^|;)\s*height\s*:/i.test(style) ? [] : [`height: ${((sc.height - box[1]) * k).toFixed(1)}px`])].join('; ');
       const named = /\bdata-name=/.test(attrs) ? '' : ` data-name="Product ${id} · ${startRef}"`;
-      html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="product" data-scale="${k.toFixed(3)}" style="${style}; ${look}"></${tag}>`);
+      html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="product" data-tone="light" data-scale="${k.toFixed(3)}" style="${style}; ${look}"></${tag}>`);
       continue;
     }
     const cropRef = attrs.match(/\bdata-crop="([^"]+)"/i)?.[1];

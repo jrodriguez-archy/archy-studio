@@ -239,331 +239,386 @@
    "file": "elements/appointment-card-pink.webp",
    "width": 379,
    "height": 95,
-   "about": "One appointment card on the schedule (Brynn Pelerin, X-ray, 08:00 to 09:00 AM), pink."
+   "about": "One appointment card on the schedule (Brynn Pelerin, X-ray, 08:00 to 09:00 AM), pink.",
+   "tone": "light"
   },
   "appointment-card-blue": {
    "file": "elements/appointment-card-blue.webp",
    "width": 379,
    "height": 95,
-   "about": "One appointment card (Tomás Quintero, Perio, 01:00 to 02:00 PM), blue."
+   "about": "One appointment card (Tomás Quintero, Perio, 01:00 to 02:00 PM), blue.",
+   "tone": "light"
   },
   "appointment-card-lime": {
    "file": "elements/appointment-card-lime.webp",
    "width": 379,
    "height": 95,
-   "about": "One appointment card (Grant Nakamura, Crowns, 03:00 to 04:00 PM), lime."
+   "about": "One appointment card (Grant Nakamura, Crowns, 03:00 to 04:00 PM), lime.",
+   "tone": "light"
   },
   "appointment-card-green": {
    "file": "elements/appointment-card-green.webp",
    "width": 379,
    "height": 95,
-   "about": "One hygiene appointment card (Naomi Achterberg, Posterior Composite, 08:00 to 09:00 AM), green."
+   "about": "One hygiene appointment card (Naomi Achterberg, Posterior Composite, 08:00 to 09:00 AM), green.",
+   "tone": "light"
   },
   "appointment-card-orange": {
    "file": "elements/appointment-card-orange.webp",
    "width": 379,
    "height": 95,
-   "about": "One appointment card (Dmitri Sokolov, Oral surgery, 02:30 to 03:30 PM), orange."
+   "about": "One appointment card (Dmitri Sokolov, Oral surgery, 02:30 to 03:30 PM), orange.",
+   "tone": "light"
   },
   "block-card-welcome": {
    "file": "elements/block-card-welcome.webp",
    "width": 379,
    "height": 95,
-   "about": "A schedule block (Welcome Dr. Hartley, 11 to 12 PM), violet."
+   "about": "A schedule block (Welcome Dr. Hartley, 11 to 12 PM), violet.",
+   "tone": "light"
   },
   "day-column-room-2": {
    "file": "elements/day-column-room-2.webp",
    "width": 395,
    "height": 863,
-   "about": "A full day column of appointment cards, 8 AM to 5 PM with the lunch break (pink, blue, lime)."
+   "about": "A full day column of appointment cards, 8 AM to 5 PM with the lunch break (pink, blue, lime).",
+   "tone": "light"
   },
   "day-column-hygiene": {
    "file": "elements/day-column-hygiene.webp",
    "width": 395,
    "height": 863,
-   "about": "A full hygiene day column, eight green appointment cards back to back."
+   "about": "A full hygiene day column, eight green appointment cards back to back.",
+   "tone": "light"
   },
   "production-metrics": {
    "file": "elements/production-metrics.webp",
    "width": 1702,
    "height": 81,
-   "about": "The day's production bar: Net Production $5,850, Goal $6,700, 87% to goal, Scheduled $5,850 (wide and short)."
+   "about": "The day's production bar: Net Production $5,850, Goal $6,700, 87% to goal, Scheduled $5,850 (wide and short). Dark text on transparency: set it on white or a light panel.",
+   "tone": "text"
   },
   "appointment-popover": {
    "file": "elements/appointment-popover.webp",
    "width": 344,
    "height": 556,
-   "about": "An appointment's detail popover: patient, Unconfirmed status, time, provider, procedure, notes, forms, insurance chips."
+   "about": "An appointment's detail popover: patient, Unconfirmed status, time, provider, procedure, notes, forms, insurance chips.",
+   "tone": "light"
   },
   "status-menu": {
    "file": "elements/status-menu.webp",
    "width": 272,
    "height": 568,
-   "about": "The appointment status menu, a floating menu of statuses."
+   "about": "The appointment status menu, a floating menu of statuses.",
+   "tone": "light"
   },
   "block-popover": {
    "file": "elements/block-popover.webp",
    "width": 344,
    "height": 344,
-   "about": "A schedule block's popover: block name, days and time, provider, booking rules."
+   "about": "A schedule block's popover: block name, days and time, provider, booking rules.",
+   "tone": "light"
   },
   "patient-snapshot": {
    "file": "elements/patient-snapshot.webp",
    "width": 297,
    "height": 1160,
-   "about": "The patient sidebar (Brynn Pelerin): balances, nav tiles, next appointment, Scribe, note, tasks, forms, insurance. Tall and narrow."
+   "about": "The patient sidebar (Brynn Pelerin): balances, nav tiles, next appointment, Scribe, note, tasks, forms, insurance. Tall and narrow.",
+   "tone": "light"
   },
   "patient-nav-tiles": {
    "file": "elements/patient-nav-tiles.webp",
    "width": 248,
    "height": 220,
-   "about": "The patient's 12 module tiles (Overview, Insurance, Medical Hx, Images, Charting, Billing, Claims, Labs, Comms, Forms, Docs, Notes): everything in one place."
+   "about": "The patient's 12 module tiles (Overview, Insurance, Medical Hx, Images, Charting, Billing, Claims, Labs, Comms, Forms, Docs, Notes): everything in one place.",
+   "tone": "light"
   },
   "scribe-card": {
    "file": "elements/scribe-card.webp",
    "width": 248,
    "height": 74,
-   "about": "The Archy Scribe card with the Start Visit button."
+   "about": "The Archy Scribe card with the Start Visit button.",
+   "tone": "light"
   },
   "next-appointment": {
    "file": "elements/next-appointment.webp",
    "width": 248,
    "height": 76,
-   "about": "The patient's next appointment: date and time, provider and room, Confirmed and X-ray pills."
+   "about": "The patient's next appointment: date and time, provider and room, Confirmed and X-ray pills.",
+   "tone": "light"
   },
   "side-nav": {
    "file": "elements/side-nav.webp",
    "width": 57,
    "height": 1160,
-   "about": "The product's left navigation rail with all module icons (very tall and narrow)."
+   "about": "The product's left navigation rail with all module icons (very tall and narrow).",
+   "tone": "light"
   },
   "message-reminder": {
    "file": "elements/message-reminder.webp",
    "width": 330,
    "height": 116,
-   "about": "An automated appointment reminder text sent by Archy (outbound bubble with Archy and Text pills)."
+   "about": "An automated appointment reminder text sent by Archy (outbound bubble with Archy and Text pills).",
+   "tone": "light"
   },
   "message-opening-offered": {
    "file": "elements/message-opening-offered.webp",
    "width": 330,
    "height": 84,
-   "about": "An outbound text offering an opening to a patient (Hi Mari, we have an opening on Monday…)."
+   "about": "An outbound text offering an opening to a patient (Hi Mari, we have an opening on Monday…).",
+   "tone": "light"
   },
   "message-patient-confirms": {
    "file": "elements/message-patient-confirms.webp",
    "width": 330,
    "height": 68,
-   "about": "The patient's reply 'Y' confirming (inbound bubble)."
+   "about": "The patient's reply 'Y' confirming (inbound bubble).",
+   "tone": "light"
   },
   "message-clinical-reply": {
    "file": "elements/message-clinical-reply.webp",
    "width": 330,
    "height": 116,
-   "about": "A team member's thoughtful reply to a patient's question (outbound bubble, Jenna Morales)."
+   "about": "A team member's thoughtful reply to a patient's question (outbound bubble, Jenna Morales).",
+   "tone": "light"
   },
   "inbox": {
    "file": "elements/inbox.webp",
    "width": 384,
    "height": 1160,
-   "about": "The whole patient inbox: search, tabs, 18 threads with unread dots and flags (tall)."
+   "about": "The whole patient inbox: search, tabs, 18 threads with unread dots and flags (tall).",
+   "tone": "light"
   },
   "inbox-top-threads": {
    "file": "elements/inbox-top-threads.webp",
    "width": 384,
    "height": 424,
-   "about": "The inbox cut to its top 4 threads."
+   "about": "The inbox cut to its top 4 threads.",
+   "tone": "light"
   },
   "inbox-row-unread": {
    "file": "elements/inbox-row-unread.webp",
    "width": 336,
    "height": 64,
-   "about": "One inbox row, unread with the red dot."
+   "about": "One inbox row, unread with the red dot.",
+   "tone": "light"
   },
   "inbox-row-flagged": {
    "file": "elements/inbox-row-flagged.webp",
    "width": 336,
    "height": 64,
-   "about": "One inbox row with the Needs Attention flag."
+   "about": "One inbox row with the Needs Attention flag.",
+   "tone": "light"
   },
   "inbox-row-selected": {
    "file": "elements/inbox-row-selected.webp",
    "width": 336,
    "height": 64,
-   "about": "One inbox row in the selected state."
+   "about": "One inbox row in the selected state.",
+   "tone": "light"
   },
   "conversation-confirmed": {
    "file": "elements/conversation-confirmed.webp",
    "width": 560,
    "height": 240,
-   "about": "A short thread: the automated reminder, then the patient's 'Y' confirming."
+   "about": "A short thread: the automated reminder, then the patient's 'Y' confirming.",
+   "tone": "light"
   },
   "message-scheduled": {
    "file": "elements/message-scheduled.webp",
    "width": 330,
    "height": 144,
-   "about": "A follow-up text scheduled to send tomorrow, with its divider."
+   "about": "A follow-up text scheduled to send tomorrow, with its divider.",
+   "tone": "light"
   },
   "conversation-header": {
    "file": "elements/conversation-header.webp",
    "width": 260,
    "height": 57,
-   "about": "A conversation's header bar (patient name, actions)."
+   "about": "A conversation's header bar (patient name, actions).",
+   "tone": "light"
   },
   "message-composer": {
    "file": "elements/message-composer.webp",
    "width": 512,
    "height": 56,
-   "about": "The message composer input with attach and send."
+   "about": "The message composer input with attach and send.",
+   "tone": "light"
   },
   "add-to-chart": {
    "file": "elements/add-to-chart.webp",
    "width": 649,
    "height": 566,
-   "about": "The Add to chart panel: procedure search, categories, X-ray tiles."
+   "about": "The Add to chart panel: procedure search, categories, X-ray tiles.",
+   "tone": "light"
   },
   "charting-workspace": {
    "file": "elements/charting-workspace.webp",
    "width": 1703,
    "height": 659,
-   "about": "The charting workspace: odontogram and Add to chart side by side with the Chart / Treatment plan / Perio tabs (wide)."
+   "about": "The charting workspace: odontogram and Add to chart side by side with the Chart / Treatment plan / Perio tabs (wide).",
+   "tone": "light"
   },
   "treatment-history": {
    "file": "elements/treatment-history.webp",
    "width": 1703,
    "height": 501,
-   "about": "The treatment history table with 10 procedures and conditions and their status chips (wide)."
+   "about": "The treatment history table with 10 procedures and conditions and their status chips (wide).",
+   "tone": "light"
   },
   "treatment-history-rows": {
    "file": "elements/treatment-history-rows.webp",
    "width": 1704,
    "height": 243,
-   "about": "Five treatment history rows with the header (wide and short)."
+   "about": "Five treatment history rows with the header (wide and short).",
+   "tone": "light"
   },
   "perio-exams": {
    "file": "elements/perio-exams.webp",
    "width": 1040,
    "height": 299,
-   "about": "The list of perio exams with their providers."
+   "about": "The list of perio exams with their providers.",
+   "tone": "light"
   },
   "perio-toolbar": {
    "file": "elements/perio-toolbar.webp",
    "width": 760,
    "height": 56,
-   "about": "The perio chart's toolbar with the blue 'Hey Archy' voice button."
+   "about": "The perio chart's toolbar with the blue 'Hey Archy' voice button.",
+   "tone": "light"
   },
   "clinical-note": {
    "file": "elements/clinical-note.webp",
    "width": 295,
    "height": 148,
-   "about": "A clinical note on the patient (Visit falls on her birthday…) with its pills."
+   "about": "A clinical note on the patient (Visit falls on her birthday…) with its pills.",
+   "tone": "light"
   },
   "status-chips": {
    "file": "elements/status-chips.webp",
    "width": 581,
    "height": 56,
-   "about": "The five treatment status chips: Planned, Unplanned, Existing, Resolved, Permanent."
+   "about": "The five treatment status chips: Planned, Unplanned, Existing, Resolved, Permanent.",
+   "tone": "light"
   },
   "collect-payment": {
    "file": "elements/collect-payment.webp",
    "width": 529,
    "height": 650,
-   "about": "The Collect Payment panel: wallet card, full or partial, amount, total $120.00, Process button."
+   "about": "The Collect Payment panel: wallet card, full or partial, amount, total $120.00, Process button.",
+   "tone": "light"
   },
   "patient-balances": {
    "file": "elements/patient-balances.webp",
    "width": 536,
    "height": 296,
-   "about": "The patient balances card: insurance, patient, payment plans, remaining."
+   "about": "The patient balances card: insurance, patient, payment plans, remaining.",
+   "tone": "light"
   },
   "billing-overview": {
    "file": "elements/billing-overview.webp",
    "width": 1656,
    "height": 456,
-   "about": "The billing overview grid: balances, available funds, pending claims, status, family balance, latest transaction (wide)."
+   "about": "The billing overview grid: balances, available funds, pending claims, status, family balance, latest transaction (wide).",
+   "tone": "light"
   },
   "ledger": {
    "file": "elements/ledger.webp",
    "width": 1704,
    "height": 310,
-   "about": "The ledger: five rows with patient and insurance status pills and amounts (wide)."
+   "about": "The ledger: five rows with patient and insurance status pills and amounts (wide).",
+   "tone": "light"
   },
   "billing-actions": {
    "file": "elements/billing-actions.webp",
    "width": 997,
    "height": 32,
-   "about": "The billing action buttons: Collect Payment, Request Payment, Payment Plan, Card on File, Generate Statement… (wide and thin)."
+   "about": "The billing action buttons: Collect Payment, Request Payment, Payment Plan, Card on File, Generate Statement… (wide and thin).",
+   "tone": "light"
   },
   "claims-table": {
    "file": "elements/claims-table.webp",
    "width": 1703,
    "height": 286,
-   "about": "The claims table, six claims with Sent, Draft and Completed status pills (wide)."
+   "about": "The claims table, six claims with Sent, Draft and Completed status pills (wide).",
+   "tone": "light"
   },
   "claims-compact": {
    "file": "elements/claims-compact.webp",
    "width": 1035,
    "height": 286,
-   "about": "A compact claims table: service, sent, patient, carrier, amount, payment, status."
+   "about": "A compact claims table: service, sent, patient, carrier, amount, payment, status.",
+   "tone": "light"
   },
   "insurance-eligibility": {
    "file": "elements/insurance-eligibility.webp",
    "width": 598,
    "height": 392,
-   "about": "Insurance eligibility Verified and benefits Confirmed, with carrier and plan details."
+   "about": "Insurance eligibility Verified and benefits Confirmed, with carrier and plan details.",
+   "tone": "light"
   },
   "insurance-benefits": {
    "file": "elements/insurance-benefits.webp",
    "width": 598,
    "height": 597,
-   "about": "Insurance maximums, deductible and the coverage table by category."
+   "about": "Insurance maximums, deductible and the coverage table by category.",
+   "tone": "light"
   },
   "treatment-plan": {
    "file": "elements/treatment-plan.webp",
    "width": 1127,
    "height": 232,
-   "about": "A treatment plan visit (Crown #30): procedures with negotiated, insurance and patient totals."
+   "about": "A treatment plan visit (Crown #30): procedures with negotiated, insurance and patient totals.",
+   "tone": "light"
   },
   "odontogram": {
    "file": "elements/odontogram.webp",
    "width": 1121,
    "height": 509,
-   "about": "The tooth chart, teeth 1 to 32, with conditions marked."
+   "about": "The tooth chart, teeth 1 to 32, with conditions marked.",
+   "tone": "light"
   },
   "fmx-mount": {
    "file": "elements/fmx-mount.webp",
    "width": 1117,
    "height": 677,
-   "about": "A full-mouth x-ray mount, 20 images on the dark viewer."
+   "about": "A full-mouth x-ray mount, 20 images on the dark viewer.",
+   "tone": "dark"
   },
   "family": {
    "file": "elements/family.webp",
    "width": 852,
    "height": 383,
-   "about": "The family panel: linked members with insurance and guardian roles."
+   "about": "The family panel: linked members with insurance and guardian roles.",
+   "tone": "light"
   },
   "patient-appointments": {
    "file": "elements/patient-appointments.webp",
    "width": 852,
    "height": 687,
-   "about": "A patient's appointments list with the recall banner and Confirmed / Unconfirmed pills."
+   "about": "A patient's appointments list with the recall banner and Confirmed / Unconfirmed pills.",
+   "tone": "light"
   },
   "patients-list": {
    "file": "elements/patients-list.webp",
    "width": 1704,
    "height": 400,
-   "about": "The patient list: header and 8 rows (wide)."
+   "about": "The patient list: header and 8 rows (wide).",
+   "tone": "light"
   },
   "lab-cases": {
    "file": "elements/lab-cases.webp",
    "width": 1704,
    "height": 130,
-   "about": "Lab cases table, two rows (wide and short)."
+   "about": "Lab cases table, two rows (wide and short).",
+   "tone": "light"
   },
   "perio-chart": {
    "file": "elements/perio-chart.webp",
    "width": 1262,
    "height": 821,
-   "about": "The full perio chart with probe depths and bleeding points."
+   "about": "The full perio chart with probe depths and bleeding points.",
+   "tone": "light"
   }
  }
 }

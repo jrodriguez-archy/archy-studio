@@ -48,7 +48,7 @@ A person with Pixel Dissolve or Pixels Behind (below) is image-led too: the pers
 - **A person on a colour ground**: the headline big at the top; the person large, pushed to the right (they may bleed off the right edge) and off the bottom; the logo in the corner the person leaves free (bottom left). With the logo there, no pixels under it: Pixel Dissolve and Pixels Behind are optional, and a pixel gradient ground is often enough.
 - **The copy and the person**: some air between the headline and the top of the head (about a third of the headline size or more); the copy never sits on the person.
 - **Framing a photo** (generated or real): the subjects large and central to the frame, close under the headline but never behind it. Scale the image beyond cover and anchor it to the bottom to bring them up and closer (`background-size: auto 112%; background-position: 40% 100%`), then look at the result.
-- **Leading**: in a big headline, a descender (y, g, p) must not meet a capital on the next line (the check flags it); 1.08–1.12 of the size keeps lines together without touching.
+- **Leading**: display headlines are set tight, as in the templates: about 0.92–1.0 of the size (the bigger the type, the tighter), never the loose 1.1–1.2 of body text. Only where a descender (y, g, p) would meet a capital on the next line (the check flags it) open that headline a touch, to about 1.04.
 - **The person, large**: the head comes up close to the headline (keeping the air) and the person fills the side they are on. "Pushed right" is not "stuck to the edge": bring them toward the centre as far as the face needs to breathe and the composition to balance.
 
 ## Formats and safe areas
@@ -177,7 +177,7 @@ The same piece blends a photo edge that stops inside the artboard into the groun
 
 **Two-tone headline** (from the website, on light grounds)
 ```html
-<div data-name="Headline" style="font: 600 104px/110px var(--font-heading); letter-spacing: var(--tracking-tight)">
+<div data-name="Headline" style="font: 600 104px/100px var(--font-heading); letter-spacing: var(--tracking-tight)">
   <span style="color: var(--color-blue-tint-800)">Your practice, </span><span style="color: var(--color-neutral)">in one place.</span>
 </div>
 ```
@@ -193,7 +193,7 @@ The product is Archy's real screens (Master - Product in Paper), exported to the
 
 Two ways. **Element first**: when the piece is about one thing the product does (an appointment, a reminder text, a claim, a payment), use that element on its own; it reads at a glance.
 
-**Element** (a single piece of the product cut out on transparency: an appointment card, a message bubble, a claims table, the payment panel, the odontogram; the list is under *Product elements available*): drawn exactly as it is, with no card, padding or corner radius of its own, at the width you give (the height follows its proportions). Place it on the ground, overlapping a photo or a panel, or several together (two messages, three appointment cards) with a little offset to tell a moment. Scale it up: elements are exported sharp to about 3× (cards, messages, small panels) or 2× (wide tables). Never put an element inside a card or frame of your own. Elements keep the product's own small grey details (message times, row metadata): they read on white and light grounds; on blue or Navy, set them over a light panel or a white part of the layout, or accept that those details go quiet.
+**Element** (a single piece of the product cut out on transparency: an appointment card, a message bubble, a claims table, the payment panel, the odontogram; the list is under *Product elements available*): drawn exactly as it is, with no card, padding or corner radius of its own, at the width you give (the height follows its proportions). Place it on the ground, overlapping a photo or a panel, or several together (two messages, three appointment cards) with a little offset to tell a moment. Scale it up: elements are exported sharp to about 3× (cards, messages, small panels) or 2× (wide tables). Never put an element inside a card or frame of your own. **Contrast with the ground**: product UI is light (white and pale surfaces), so it needs a ground that contrasts: Navy, Royal Blue, a deep pixel texture, or a photo; on a light ground (white, Ice, Mist) it gets lost, so either change the ground or set the product over a darker panel. Elements that are dark text on transparency (the production bar) need the opposite: white or a light panel. Choose the ground for what the piece shows, and the check flags a product lost on its ground. Elements keep the product's own small grey details (message times, row metadata): they read on white and light grounds; on blue or Navy, set them over a light panel or a white part of the layout, or accept that those details go quiet.
 ```html
 <div data-piece="product" data-element="appointment-card-green" style="position: absolute; left: 105px; top: 620px; width: 760px"></div>
 ```

@@ -61,3 +61,24 @@ describe('exploration hierarchy notes', () => {
     for (const code of ['hierarchy', 'placeholder', 'case', 'cta-crowd', 'quote-marks']) expect(got).toContain(code);
   }, 60_000);
 });
+
+describe('product and leading notes', () => {
+  const all = async (html: string) => {
+    const checks = await checksFor(1080, 1350, 'archy');
+    const comp = await compose({ html: withStableIds(html), width: 1080, height: 1350, brand: 'archy' });
+    const drawn = await renderComposition({ page: comp.page, images: comp.images, width: 1080, height: 1350, checks });
+    return [...drawn.report.errors, ...drawn.report.warnings].map((n) => n.code);
+  };
+  it('flag light product UI on a light ground and loose headline leading', async () => {
+    const got = await all(`<div data-name="Ground" data-texture="ice" style="position:absolute; inset:0"></div>
+<h1 data-name="Headline" style="position:absolute; left:105px; top:105px; width:870px; margin:0; font: 600 140px/160px var(--font-heading)">Fewer no-shows.</h1>
+<div data-piece="product" data-element="message-reminder" style="position:absolute; left:105px; top:700px; width:600px"></div>`);
+    expect(got).toContain('product-contrast');
+    expect(got).toContain('leading');
+  }, 60_000);
+  it('accept light product UI on Navy', async () => {
+    const got = await all(`<div data-name="Ground" data-texture="navy" style="position:absolute; inset:0"></div>
+<div data-piece="product" data-element="message-reminder" style="position:absolute; left:105px; top:700px; width:600px"></div>`);
+    expect(got).not.toContain('product-contrast');
+  }, 60_000);
+});

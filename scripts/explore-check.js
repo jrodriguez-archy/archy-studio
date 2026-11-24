@@ -259,6 +259,9 @@
       const second = copy.filter((t) => t !== lead && sizeOf(t) < sizeOf(lead) && t.text.split(/\s+/).length > 2).reduce((a, t) => (!a || sizeOf(t) > sizeOf(a) ? t : a), null);
       if (second && sizeOf(lead) < sizeOf(second) * 1.35)
         warn(second.el, 'hierarchy-flat', `The headline (${Math.round(sizeOf(lead))} px) is barely bigger than ${nameOf(second.el)} (${Math.round(sizeOf(second))} px): make the headline clearly lead, or the supporting line clearly quieter.`);
+      // Display headlines run tight (about 0.92–1.0 of the size, as in the templates).
+      { const lh = parseFloat(lead.cs.lineHeight), sz = sizeOf(lead);
+        if (sz >= 72 && lh && lead.lines.length > 1 && lh > sz * 1.05) warn(lead.el, 'leading', `The headline's leading is ${(lh / sz).toFixed(2)} of its size: set display headlines tight, about 0.92–1.0 (${Math.round(sz * 0.96)} px for ${Math.round(sz)} px type), as the templates do.`); }
       // Distinct sizes, sizes within 8% counted as one.
       const sizes = [...new Set(copy.map(sizeOf))].sort((a, b) => b - a).filter((v, i, a) => i === 0 || v < a[i - 1] * 0.92);
       if (sizes.length > 4) warn(null, 'levels', `The copy uses ${sizes.length} type sizes (${sizes.map((v) => Math.round(v)).join(', ')} px): a feed piece reads best with three or four levels (headline, support, body, CTA).`);
@@ -300,6 +303,30 @@
       } else if (marks.length >= 2) {
         const [a, b] = [marks[0], marks[marks.length - 1]];
         if (a.cs.color !== b.cs.color || Math.abs(sizeOf(a) - sizeOf(b)) > sizeOf(a) * 0.1) warn(b.el, 'quote-pair', `The opening and closing quotation marks differ (${Math.round(sizeOf(a))} px and ${Math.round(sizeOf(b))} px${a.cs.color !== b.cs.color ? ', different colours' : ''}): set them as one pair, same size and colour.`);
+      }
+      // The product against its ground: light product UI (white and pale surfaces) is lost on a light
+      // ground and dark text on transparency on a dark one. The ground is what lies under the piece.
+      const TEX = { ice: 0.86, 'pure-white': 0.97, white: 0.97, mist: 0.9, navy: 0.03, 'deep-blue': 0.05, primary: 0.08, 'royal-blue': 0.12 };
+      const lumOf = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+      for (const p of r.querySelectorAll('[data-kind="product"][data-tone]')) {
+        const tone = p.getAttribute('data-tone');
+        if (tone === 'dark') continue;
+        const b = p.getBoundingClientRect();
+        const cx = Math.min(Math.max(b.left + b.width / 2, R.left + 1), R.right - 1), cy = Math.min(Math.max(b.top + b.height / 2, R.top + 1), R.bottom - 1);
+        const stack = document.elementsFromPoint(cx, cy).filter((e) => e !== p && !p.contains(e));
+        let lum = null;
+        for (const e of stack) {
+          if (e.closest('[data-kind="product"]')) continue;
+          if (e.hasAttribute('data-image') || e.tagName === 'IMG') break; // a photo: not judged here
+          const t = e.getAttribute('data-texture');
+          if (t && TEX[t] != null) { lum = TEX[t]; break; }
+          const c = rgb(getComputedStyle(e).backgroundColor);
+          if (c && c[3] > 0.5) { lum = lumOf(c); break; }
+          if (e === r) { lum = 1; break; }
+        }
+        if (lum == null) continue;
+        if (tone === 'light' && lum > 0.6) warn(p, 'product-contrast', `${nameOf(p)} is light product UI on a light ground: it gets lost. Set it on a ground that contrasts (Navy, Royal Blue, a deep pixel texture or a photo), or give the piece a darker panel behind it.`);
+        if (tone === 'text' && lum < 0.3) warn(p, 'product-contrast', `${nameOf(p)} is dark text on transparency over a dark ground: set it on white or a light panel.`);
       }
       // Content centred in its container: a chip, a pill or a row with its own fill or border.
       const boxes = [...r.querySelectorAll('*')].filter((e) => {

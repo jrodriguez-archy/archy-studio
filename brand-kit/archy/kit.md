@@ -248,6 +248,16 @@ Archy, the robot (Paper › Archy - Brand › Mascot). Use him when the brief as
 <div data-piece="mascot" data-form="body" data-pose="jump" data-ground="primary" style="position: absolute; left: 440px; top: 420px; width: 560px"></div>
 ```
 
+### The 2D mascot (exploration)
+
+Archy also exists as a 2D render from the Blender model (cel shading with grain; Paper › Master - Ads, the "Mascot 2D" designs; files in Diseño › ComfyUI › Mascota 3D › Ronda 22 - Expresiones 2D). The same brand rules hold; the render already carries them, so pick the right file for the ground instead of fixing it by hand:
+
+- **One render per ground.** `plain` on pure white; `shell` on any pale tinted ground (Ice, Mist, the pale tints: the shell gets its edge); `navy` on Navy and dark grounds (the antenna light, the same blue as the ears); `royal` on Royal Blue and blue grounds (light antenna and the barely-there edge on the body, which would sink into the blue). Never a dark antenna on a blue or dark ground; never the body without its edge on Royal.
+- **Whole, inside the margins.** The 2D figure is never cut by the trim nor stuck to the bleed edge: he stands inside the 80 px margins, his base on the footer line (level with the logo) or on a clear area, 40 px clear of copy and half the logo's height clear of the logo.
+- **As big as the room allows.** When the layout leaves a whole column or the lower half free (a hiring post, a thank-you), he takes it, about 560–640 px wide on a 1080 Post; smaller only when the copy needs the room.
+- **Faces and poses** come from the same set, front or three-quarter: happy / tilt (general, hiring, welcome), joyful / laugh (celebrations, milestones, holidays), love / crush (thanks, referrals, people), wink (tips, offers, launches), neutral / listen (polls, questions, reminders). Vary them across a set.
+- Studio does not place the 2D mascot yet: it is a Paper exploration until the renders join the kit.
+
 ## Images
 
 In this order:

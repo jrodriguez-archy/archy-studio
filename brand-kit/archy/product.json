@@ -300,8 +300,8 @@
   },
   "appointment-popover": {
    "file": "elements/appointment-popover.webp",
-   "width": 344,
-   "height": 556,
+   "width": 280,
+   "height": 492,
    "about": "An appointment's detail popover: patient, Unconfirmed status, time, provider, procedure, notes, forms, insurance chips.",
    "tone": "light"
   },
@@ -314,8 +314,8 @@
   },
   "block-popover": {
    "file": "elements/block-popover.webp",
-   "width": 344,
-   "height": 344,
+   "width": 280,
+   "height": 280,
    "about": "A schedule block's popover: block name, days and time, provider, booking rules.",
    "tone": "light"
   },
@@ -489,8 +489,8 @@
   },
   "clinical-note": {
    "file": "elements/clinical-note.webp",
-   "width": 295,
-   "height": 148,
+   "width": 280,
+   "height": 136,
    "about": "A clinical note on the patient (Visit falls on her birthday…) with its pills.",
    "tone": "light"
   },
@@ -545,7 +545,7 @@
   },
   "claims-compact": {
    "file": "elements/claims-compact.webp",
-   "width": 1035,
+   "width": 989,
    "height": 286,
    "about": "A compact claims table: service, sent, patient, carrier, amount, payment, status.",
    "tone": "light"
@@ -588,7 +588,7 @@
   "family": {
    "file": "elements/family.webp",
    "width": 852,
-   "height": 383,
+   "height": 358,
    "about": "The family panel: linked members with insurance and guardian roles.",
    "tone": "light"
   },

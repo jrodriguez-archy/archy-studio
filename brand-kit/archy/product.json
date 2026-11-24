@@ -359,28 +359,28 @@
    "width": 330,
    "height": 116,
    "about": "An automated appointment reminder text sent by Archy (outbound bubble with Archy and Text pills).",
-   "tone": "light"
+   "tone": "text"
   },
   "message-opening-offered": {
    "file": "elements/message-opening-offered.webp",
    "width": 330,
    "height": 84,
    "about": "An outbound text offering an opening to a patient (Hi Mari, we have an opening on Monday…).",
-   "tone": "light"
+   "tone": "text"
   },
   "message-patient-confirms": {
    "file": "elements/message-patient-confirms.webp",
    "width": 330,
    "height": 68,
    "about": "The patient's reply 'Y' confirming (inbound bubble).",
-   "tone": "light"
+   "tone": "text"
   },
   "message-clinical-reply": {
    "file": "elements/message-clinical-reply.webp",
    "width": 330,
    "height": 116,
    "about": "A team member's thoughtful reply to a patient's question (outbound bubble, Jenna Morales).",
-   "tone": "light"
+   "tone": "text"
   },
   "inbox": {
    "file": "elements/inbox.webp",
@@ -422,14 +422,14 @@
    "width": 560,
    "height": 240,
    "about": "A short thread: the automated reminder, then the patient's 'Y' confirming.",
-   "tone": "light"
+   "tone": "text"
   },
   "message-scheduled": {
    "file": "elements/message-scheduled.webp",
    "width": 330,
    "height": 144,
    "about": "A follow-up text scheduled to send tomorrow, with its divider.",
-   "tone": "light"
+   "tone": "text"
   },
   "conversation-header": {
    "file": "elements/conversation-header.webp",

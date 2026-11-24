@@ -72,13 +72,19 @@ describe('product and leading notes', () => {
   it('flag light product UI on a light ground and loose headline leading', async () => {
     const got = await all(`<div data-name="Ground" data-texture="ice" style="position:absolute; inset:0"></div>
 <h1 data-name="Headline" style="position:absolute; left:105px; top:105px; width:870px; margin:0; font: 600 140px/160px var(--font-heading)">Fewer no-shows.</h1>
-<div data-piece="product" data-element="message-reminder" style="position:absolute; left:105px; top:700px; width:600px"></div>`);
+<div data-piece="product" data-element="appointment-popover" style="position:absolute; left:105px; top:600px; width:400px"></div>`);
     expect(got).toContain('product-contrast');
     expect(got).toContain('leading');
   }, 60_000);
   it('accept light product UI on Navy', async () => {
     const got = await all(`<div data-name="Ground" data-texture="navy" style="position:absolute; inset:0"></div>
-<div data-piece="product" data-element="message-reminder" style="position:absolute; left:105px; top:700px; width:600px"></div>`);
+<div data-piece="product" data-element="clinical-note" style="position:absolute; left:105px; top:700px; width:600px"></div>`);
     expect(got).not.toContain('product-contrast');
+  }, 60_000);
+  it('flag a message with loose grey text on a dark ground', async () => {
+    const got = await all(`<div data-name="Ground" data-texture="navy" style="position:absolute; inset:0"></div>
+<h1 data-name="Headline" style="position:absolute; left:105px; top:105px; width:870px; margin:0; color:white; font: 600 120px/126px var(--font-heading)">Text them first.</h1>
+<div data-piece="product" data-element="message-scheduled" style="position:absolute; left:105px; top:700px; width:600px"></div>`);
+    expect(got).toContain('product-contrast');
   }, 60_000);
 });

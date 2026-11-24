@@ -93,6 +93,7 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 41. **List items breathe.** In a list of short items the gap between them is about 0.9–1.4 of their type size (36 px items 32 apart, 34 px items 46 apart), never 16–22; the line that reads with a price or figure sits about 28 px from it. Proportions, not fixed px: bigger items, bigger gaps. *Learned: Pricing, Plan Card and All In (2026-11-24).*
 42. **An eyebrow keeps its distance from the headline.** About 0.2 of the headline size (28 px over a 124–148 px headline), not 12. *Learned: Event Thanks, Numbers.*
 43. **Type size is always dynamic.** Every size in these rules follows the room: short copy grows to fill it, long copy shrinks, and the leading moves with the size. The engine grows the lead and the subline (leading kept near 1.06) and shrinks long copy in proportion. *Juan, 2026-11-24: "eso sí o sí tiene que ser dinámico".*
+44. **Product first, then the ground.** Look at the element before choosing the ground: loose grey text on transparency (message times, dividers) needs white or Ice; on blue, use an element with its own solid card (clinical note, popover). The messages are marked `tone: text` in product.json so the check flags them on dark grounds. *Learned: Tip Shown (2026-11-24).*
 
 ### Themes
 

@@ -112,11 +112,11 @@ Copy these and change the copy and sizes. Studio fills in `data-piece`, `data-ic
 <div data-piece="logo" data-name="Logo Archy" style="width: 234px"></div>
 ```
 
-**Primary button** (white fill and Royal Blue label on blue or dark grounds; Royal Blue fill and white label on light)
+**Primary button** (Royal Blue fill and white label. On Royal Blue it carries a 3 px Sky outline so it reads on its own colour; on Navy, Deep Blue and light grounds it is solid, with no outline)
 ```html
-<div data-name="CTA" style="display: flex; align-items: center; gap: 16px; padding: 22px 32px; border-radius: 16px; background: var(--color-white); width: fit-content">
-  <span style="font: 500 30px/36px var(--font-body); color: var(--color-royal-blue-500)">Book a demo</span>
-  <span data-icon="ArrowRight02Icon" style="width: 28px; height: 28px; color: var(--color-royal-blue-500)"></span>
+<div data-name="CTA" style="display: flex; align-items: center; gap: 16px; padding: 22px 32px; border-radius: 16px; background: var(--color-royal-blue-500); width: fit-content">
+  <span style="font: 500 30px/36px var(--font-body); color: var(--color-white)">Book a demo</span>
+  <span data-icon="ArrowRight02Icon" style="width: 28px; height: 28px; color: var(--color-white)"></span>
 </div>
 ```
 
@@ -144,11 +144,11 @@ Copy these and change the copy and sizes. Studio fills in `data-piece`, `data-ic
 </div>
 ```
 
-**Rulers** (the hairline device from the website: a solid colour one step off the ground, 2 px at poster scale, never translucent; they separate rows, never bracket them)
+**Rulers** (the hairline device from the website: a solid colour, never translucent; they separate rows, never bracket them. 2 px between the rows of a list; 4 px for a rule that separates two sections, such as the line before the Archy message under a quote)
 ```html
 <div data-name="Ruler" style="height: 2px; background: var(--color-neutral-lightest)"></div>
 ```
-Ruler colour: `--color-neutral-lightest` on white, `--color-blue-tint-200` on light blue, `--color-primary-blue-600` on dark, `#2A5DF6` on a flat royal blue or the blue gradient, `#4D77F8` on the royal-blue pixel texture (`#2A5DF6` disappears into its lighter cells).
+Ruler colour: `--color-neutral-lightest` on white, `--color-blue-tint-200` on light blue, and Sky (`--color-sky-blue-400`) on every blue or dark ground (Royal Blue, Navy, Deep Blue, their gradients and pixel textures). **On blue and dark grounds Sky is the one accent**: rulers, the ring around a portrait, a button's outline and small marks share it, instead of mixing light blue, mid blue and translucent white.
 
 **Photo** (a team photo or a generated image as `asset:<id>`, an `upload:` value or an https link; see *Images* below)
 ```html

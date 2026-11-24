@@ -66,6 +66,12 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 19. **Secondary lines don't end on a short word** ("…apps at / Topgolf" becomes "…apps / at Topgolf"). Headlines keep the designer's breaks: "Meet Archy at / Yankee…" reads well. *Engine: `keepLinesTidy()`. Learned: Round 2 and the event cover "at" comment.*
 20. **No stars under copy; illustrations never touch it.** Copy wraps short of an illustration first. *Backs off*: never closer to it than the design keeps; copy that Paper already sets near the drawing keeps its width and lines. *Engine: `clearIllustrations()`. Learned: Night Out Illustration (the headline went from 2 to 4 lines).*
 
+21. **One accent on blue grounds: Sky.** On Royal Blue, Navy and Deep Blue, rulers, the ring around a portrait, a button's outline and small marks are all Sky (#0095FF), not a mix of light blue, mid blue and translucent white. *Learned: Juan's hand edits to Testimonial Big Quote, phase 3 (2026-11-24).*
+22. **Rulers weigh what they do.** 4 px when a rule separates two sections (the line before the Archy message); 2 px between the rows of a list. *Learned: Testimonial Big Quote.*
+23. **The button follows the ground.** On Royal Blue: Royal fill with a 3 px Sky outline. On Navy and Deep Blue: solid Royal, no outline. On light grounds: solid Royal. *Learned: Testimonial Big Quote and Photo Quote.*
+24. **Secondary lines are at least 30 px on a 1080 piece** (a person's role, a detail under a feature, a source, labels under figures). Uppercase eyebrows and badges may stay smaller. *Learned: Testimonial Photo Quote (role 26 to 30).*
+25. **An attribution has air.** About 50 px between a quote and the person who said it, the name and role close together. The quote grows to take the room before leaving a hole. *Learned: Testimonial Photo Quote.*
+
 ### Themes
 
 - **Sky:** text, icons, labels, lines and buttons in white or an extremely light blue. No dark colors.

@@ -21,7 +21,7 @@ import { keepLinkedImage } from '@/lib/keep-image';
 import { extendPhoto } from '@/lib/outpaint';
 import { createPhotoRequest, getPhotoRequest } from '@/lib/photo-requests';
 import { reportMissing } from '@/lib/missing-templates';
-import { comboFormats, listTemplates, loadConfig, loadManifest, resolveCombo, templateBrand } from '@/lib/templates';
+import { choicesOf, comboFormats, listTemplates, loadConfig, loadManifest, resolveCombo, templateBrand, type TemplateConfig } from '@/lib/templates';
 import { BRAND_IDS, type Brand } from '@/lib/brands';
 import { hasDocAccess } from '@/lib/team';
 import plugin from '@/plugins/archy-studio/.claude-plugin/plugin.json';
@@ -68,7 +68,7 @@ Templates:
 - A copy-only variation only when they ask for one, rendered without set so it stands on its own in the gallery.
 - An optional detail you lack is left out with its label (no time: the date stays alone).
 - Nothing holds a design back: an essential detail still missing after you asked prints as a visible [placeholder] (say so; render again when it comes), and copy that runs long is set smaller. Short copy needs no padding: the design fills its room by itself (the headline takes the size and lines its room allows, the logo stays at the bottom); never add words to fill space. A headline on three or four big lines is right.
-- Designs and themes: some templates (list_templates shows them) come in several designs (layouts) and themes (White, Royal Blue, Navy) with the same slots. Use the default unless asked; for options render two or three designs (and themes when they ask about colour) in the same set and say which is which. get_template with the design and theme gives that combination's limits; some slots exist only in some designs (only_in_designs). Another design or theme of a design already made is a new render with the same facts and set, not a Canvas recolour.
+- Designs and themes: some templates come in several designs (layouts) and themes (White, Royal Blue, Navy) with the same slots, each with what it is best for (list_templates, get_template, match_templates' choose_design_and_theme). Choose the design and theme that best fit the content (the photo they have, the headline, the tone), not the default by habit; the default only when nothing points elsewhere, and a design they ask for always. Say in one line which you chose and why. When two fit equally well, render both in the same set and say which is which. Within one event or campaign, every piece keeps the same theme. get_template with the design and theme gives that combination's limits; some slots exist only in some designs (only_in_designs). Another design or theme of a design already made is a new render with the same facts and set, not a Canvas recolour.
 - Event page cover (1200×900, the Webflow event page thumbnail), a format of the event templates: never part of "all formats". After the social formats, offer it in one short line; if they want it, render formats: ["cover"] with the same facts, design, theme and set. It splits the headline in two and prints "Booth" with the number by itself; its own photos (a city or venue ground, on a few covers a guest photo) come as placeholders when the brief has none (ask for the real ones); its short cover-subhead is written from the brief, never the template's sample.
 - Projects (gallery folders, one per design): only when the requester names one ("save it in Chicago Midwinter"): list_projects and pass it to render; if it does not exist, create_project (shared with the team unless only for them). Never ask about projects otherwise.
 - Sets: all designs from one brief (more formats, retries after shortening copy, other templates or options) pass the same set. A new brief starts without set.
@@ -162,8 +162,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             use_when: c.useWhen,
             not_when: c.notWhen,
             formats: Object.fromEntries(Object.entries(m.formats).map(([k, f]) => [k, f.label])),
-            designs: m.designs && Object.fromEntries(Object.entries(m.designs).map(([k, d]) => [k, d.label])),
-            themes: m.themes && Object.fromEntries(Object.entries(m.themes).map(([k, t]) => [k, t.label])),
+            ...(choicesOf(c) ?? {}),
             default: m.default,
             slots: Object.keys(m.slots),
           };
@@ -226,8 +225,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
               template, title: c.title, use_when: c.useWhen, not_when: c.notWhen,
               ...(combo ? {
                 design: combo.design, theme: combo.theme,
-                designs: Object.fromEntries(Object.entries(m.designs ?? {}).map(([k, d]) => [k, d.label])),
-                themes: Object.fromEntries(Object.entries(m.themes ?? {}).map(([k, t]) => [k, t.label])),
+                ...(choicesOf(c) ?? {}),
               } : {}),
               formats: Object.fromEntries(Object.entries(formats).map(([k, f]) => [k, `${f.width}×${f.height}`])),
               slots, guidance: c.guidance,
@@ -253,7 +251,11 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
       },
       async ({ facts, purpose, brand, formats }) => {
         const all = await matchTemplates(facts, purpose, brand, formats);
-        const eligible = all.filter((m) => m.eligible).slice(0, 6).map((m) => ({ template: m.template, title: m.title, purpose: m.purpose, shows: m.shows, not_shown: m.unused, ...(m.photos.length ? { photos_to_ask_for: m.photos } : {}) }));
+        const eligible = await Promise.all(all.filter((m) => m.eligible).slice(0, 6).map(async (m) => {
+          // Several designs or themes: what each is best for, so the choice follows the content.
+          const choose = choicesOf(await loadConfig(m.template).catch(() => ({} as TemplateConfig)));
+          return { template: m.template, title: m.title, purpose: m.purpose, shows: m.shows, not_shown: m.unused, ...(m.photos.length ? { photos_to_ask_for: m.photos } : {}), ...(choose ? { choose_design_and_theme: choose } : {}) };
+        }));
         const almost = all.filter((m) => !m.eligible && m.missing.length <= 2).slice(0, 6).map((m) => ({ template: m.template, title: m.title, needs: m.missing }));
         // No template for this purpose: the closest ones made for something else, to offer adapted.
         const closest = purpose && !eligible.length && !almost.length

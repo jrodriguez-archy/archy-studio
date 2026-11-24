@@ -127,7 +127,21 @@ export type TemplateConfig = {
   photoWith?: Record<string, string>;
   /** Image slots that take the person cut out (transparent PNG): a photo sent through a photo link is cut out. */
   cutout?: string[];
+  /** Designs and themes with what each is best for (Juan's criteria), and the rule for choosing between them. */
+  designs?: Record<string, { label: string; bestFor?: string }>;
+  themes?: Record<string, { label: string; bestFor?: string }>;
+  choosing?: string;
 };
+
+/** The designs and themes a template offers with what each is best for, for Claude to choose by the
+ *  content, not by habit. Null when the template has a single look. */
+export function choicesOf(c: TemplateConfig) {
+  const many = Object.keys(c.designs ?? {}).length > 1 || Object.keys(c.themes ?? {}).length > 1;
+  if (!many) return null;
+  const list = (r?: Record<string, { label: string; bestFor?: string }>) =>
+    r && Object.keys(r).length > 1 ? Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v.bestFor ? `${v.label}: ${v.bestFor}` : v.label])) : undefined;
+  return { designs: list(c.designs), themes: list(c.themes), choosing: c.choosing };
+}
 
 export async function loadConfig(id: string): Promise<TemplateConfig> {
   if (!SAFE_ID.test(id)) throw new Error(`Unknown template: ${id}`);

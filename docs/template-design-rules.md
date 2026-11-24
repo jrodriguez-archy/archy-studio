@@ -90,6 +90,7 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 38. **A stat's figure is giant and tight; its fact line grows to break on meaning.** Figure at about 0.9 leading (380/340, 234/212); the fact line about a fifth to a quarter of the figure at about 1.05 (74/78 so it reads "less charting every day, / per dentist."); the source about 34 px in a light tint. *Learned: Stat Hero, Big Number and Stat Product.*
 39. **A product beside a stat keeps its distance.** It sits lower and smaller in its corner (top about 720 on a 1350 Post), leaving clear air under the copy; the copy column can run wider than half. *Learned: Stat Hero, Stat Product.*
 40. **A product screen never shows a square corner.** The corner that shows inside the artboard gets a small radius (about 14 px on a 1080 piece), never a big rounded card; edges that bleed off stay as they are. No border. *Learned: Stat Hero, Stat Product.*
+41. **List items breathe.** In a list of short items the gap between them is about 0.9–1.4 of their type size (36 px items 32 apart, 34 px items 46 apart), never 16–22; the line that reads with a price or figure sits about 28 px from it. Proportions, not fixed px: bigger items, bigger gaps. *Learned: Pricing, Plan Card and All In (2026-11-24).*
 
 ### Themes
 

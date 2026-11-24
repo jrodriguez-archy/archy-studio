@@ -120,11 +120,25 @@ Copy these and change the copy and sizes. Studio fills in `data-piece`, `data-ic
 </div>
 ```
 
-**Status pill** (a kicker above the headline)
+**Labels** (a kicker above the headline). Three styles; vary them across the pieces of a set instead of repeating one, and never a round pill with a dot.
+- *Pixel marker* (an eyebrow, no box): a 2×2 pixel stair (two filled cells on the diagonal, 10 px each) in Sky on blue or dark grounds (Royal Blue on light), then the text in white (Navy on light).
 ```html
-<div data-name="Kicker" style="display: flex; align-items: center; gap: 10px; padding: 14px 28px 10px 24px; border-radius: 999px; background: var(--color-blue-tint-100); width: fit-content">
-  <span style="width: 16px; height: 16px; border-radius: 999px; background: var(--color-royal-blue-500)"></span>
-  <span style="font: 600 24px/30px var(--font-heading); letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-royal-blue-500)">Live webinar</span>
+<div data-name="Kicker" style="display: flex; align-items: center; gap: 14px">
+  <div style="display: flex; flex-wrap: wrap; width: 20px; height: 20px; flex-shrink: 0"><div style="width: 10px; height: 10px; background: var(--color-sky-blue-400)"></div><div style="width: 10px; height: 10px"></div><div style="width: 10px; height: 10px"></div><div style="width: 10px; height: 10px; background: var(--color-sky-blue-400)"></div></div>
+  <span style="font: 600 26px/32px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-white)">Archy Scribe</span>
+</div>
+```
+- *Tag* (an offer or an announcement: "For current customers", "Now hiring"): a solid block with 10 px corners, Ice (`--color-blue-tint-200`) on blue or dark grounds and white on light ones, text Navy 700.
+```html
+<div data-name="Kicker" style="display: flex; padding: 12px 20px; border-radius: 10px; background: var(--color-blue-tint-200); width: fit-content">
+  <span style="font: 700 24px/28px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-blue-tint-800)">For current customers</span>
+</div>
+```
+- *Split chip* (two parts, a status and a name: NEW · Archy Scribe): a 2 px outline with a solid first cell; white outline and cell on blue or dark grounds, Royal Blue on light.
+```html
+<div data-name="Kicker" style="display: flex; border-radius: 10px; overflow: clip; border: 2px solid var(--color-white); width: fit-content">
+  <span style="padding: 10px 16px; background: var(--color-white); font: 700 22px/28px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-royal-blue-500)">New</span>
+  <span style="padding: 10px 18px; font: 600 24px/28px var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-white)">Archy Scribe</span>
 </div>
 ```
 

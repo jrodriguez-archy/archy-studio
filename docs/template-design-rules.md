@@ -77,6 +77,8 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 28. **A quote mark beside a quote sits on the first line of text**, not above the block. *Learned: Testimonial Wall.*
 29. **Room left over goes to the headline first.** When content leaves a gap, the headline grows (never adding a line or leaving a word alone) with its leading at its size (1.0 from about 100 px), then the list opens. *Learned: Testimonial Wall (100/96 to 114/114).*
 
+30. **Labels come in three styles, varied across a set**: the pixel marker (2×2 stair, no box) for eyebrows, the tag (Ice block on blue, white on light, Navy text) for offers and announcements, and the split chip (NEW · name) for launches. No round pill with a dot. *Learned: label exploration, Juan picked B, F and G.*
+
 ### Themes
 
 - **Sky:** text, icons, labels, lines and buttons in white or an extremely light blue. No dark colors.

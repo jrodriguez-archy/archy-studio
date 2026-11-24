@@ -22,9 +22,12 @@ export const isPlaceholder = (v: string | null | undefined) => !!v && (v.startsW
 export const staticPlaceholder = (fact: string | null | undefined) => (fact && PERSON.has(fact) ? STATIC.person : STATIC.scene);
 
 // What to look for: the place and the kind of moment, from the facts the brief brought.
-function queryFor(fact: string, slots: Record<string, string | null>, purpose?: string) {
+function queryFor(fact: string, slots: Record<string, string | null>, purpose?: string, idea?: string) {
+  // What the brief says the photo shows comes first (an ad's scene, a before and after).
+  if (idea?.trim()) return idea.trim().slice(0, 120);
   const city = slots.city?.split(',')[0].trim();
   const evening = purpose === 'hosted-evening';
+  if (fact === 'ad-photo') return 'modern dental office front desk';
   if (fact === 'guest-photo') return evening ? 'friends dinner toast restaurant' : 'people networking event';
   if (fact === 'venue-photo') return evening ? 'restaurant interior evening' : 'convention center hall';
   // A city or a cover's ground: the city when known.
@@ -33,10 +36,10 @@ function queryFor(fact: string, slots: Record<string, string | null>, purpose?: 
 
 export type Placeholder = { slot: string; value: string; source: 'unsplash' | 'ai' | 'neutral'; credit?: string; query?: string };
 
-export async function photoPlaceholder(input: { slot: string; fact: string | null; slots: Record<string, string | null>; purpose?: string; userId?: string | null }): Promise<Placeholder> {
+export async function photoPlaceholder(input: { slot: string; fact: string | null; slots: Record<string, string | null>; purpose?: string; userId?: string | null; idea?: string }): Promise<Placeholder> {
   const { slot, fact } = input;
   if (!fact || PERSON.has(fact) || NEUTRAL.has(fact)) return { slot, value: staticPlaceholder(fact), source: 'neutral' };
-  const query = queryFor(fact, input.slots, input.purpose);
+  const query = queryFor(fact, input.slots, input.purpose, input.idea);
   const key = crypto.createHash('sha1').update(query).digest('hex').slice(0, 16);
   // The same search gives the same photo (stored once).
   const known = await stored(key);

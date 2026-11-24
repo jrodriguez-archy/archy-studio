@@ -142,7 +142,7 @@
   "useWhen": "The message is one product claim a photo can carry: the problem, the result, or a before and after.",
   "notWhen": "A person is the message (ae-spotlight), or the piece announces an event.",
   "guidance": [
-    "Designs: full-photo (default) puts the headline on navy over a full-frame photo; photo-bottom puts headline and subline on the gradient above the photo; split shows two photos side by side with a label on each (a before and after, or any comparison). Themes: royal (default), navy. Use the default unless the requester asks for another or for options; for options, render two or three designs in the same set.",
+    "Designs: full-photo puts the headline on navy over a full-frame photo; photo-bottom puts headline and subline on the gradient above the photo; split shows two photos side by side with a label on each (a before and after, or any comparison). Themes: royal, navy. Choose by the content (see designs and themes with their bestFor); for options, render two or three designs in the same set.",
     "headline: one claim, at most two lines (about 22 characters per line). Short copy grows to fill the column. A line break in the copy is fine (\"Full schedule.\\nFrozen server.\").",
     "subline: one line, about 48 characters. Leave it out if there is none; the column closes up.",
     "cta: the button label, about 24 characters (\"Book a demo\").",
@@ -154,12 +154,12 @@
   "essential": [
     "headline",
     "cta",
-    "image-photo"
+    "image-photo",
+    "image-left",
+    "image-right"
   ],
   "optional": [
     "subline",
-    "image-left",
-    "image-right",
     "label-left",
     "label-right"
   ],

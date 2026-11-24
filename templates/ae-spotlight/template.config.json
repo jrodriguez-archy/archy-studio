@@ -256,7 +256,7 @@
   "useWhen": "A person is the message: an AE, a speaker or a team member, with a demo or meeting CTA.",
   "notWhen": "The ad sells a product claim, or announces an event booth.",
   "guidance": [
-    "Designs: meet-name (default) puts the first name in the headline (\"Meet Sarah.\"); the-arch, grid-card, mosaic and forum use the fixed headline \"Meet your local Archy platform expert\" and show the full name and title. Themes: white (default), royal, navy. Use the default unless the requester asks for another or for options; for options, render two or three designs in the same set.",
+    "Designs: meet-name puts the first name in the headline (\"Meet Sarah.\"); the-arch, grid-card, mosaic and forum use the fixed headline \"Meet your local Archy platform expert\" and show the full name and title. Themes: white (default), royal, navy. Choose by the content (see designs and themes with their bestFor); for options, render two or three designs in the same set.",
     "ae-first-name (Meet Name only): first name followed by a period (\"Sarah.\"). \"Meet\" is fixed and scales with the name. If only the full name is given, the first name is derived from it.",
     "ae-name and ae-title: in Meet Name and The Arch they share a white plate (leave either out when unknown; the plate closes up, and disappears when both are missing); in Grid Card, Mosaic and Forum they sit in the layout on one line each.",
     "ae-location: city and state (\"Austin, TX\"), set uppercase by the design. Leave it out when unknown and the pill disappears.",

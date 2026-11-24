@@ -125,7 +125,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const el = root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
     if (!el) continue;
     const block = r.block ? byName(pick(r.block)) : el;
-    const bounds = byName(pick(r.within) ?? '@artboard');
+    const bounds = (byName(pick(r.within) ?? '@artboard') ?? root);
     const b = rectOf(block), w = rectOf(bounds);
     const cs = getComputedStyle(block);
     const anchoredRight = block.style.right !== '' && block.style.left === '';
@@ -386,7 +386,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const base = baseline.get(role);
     const block = r.block ? byName(pick(r.block)) : el;
     if (!block?.isConnected) return 0;
-    const b = rectOf(block), w = rectOf(byName(pick(r.within) ?? '@artboard'));
+    const b = rectOf(block), w = rectOf((byName(pick(r.within) ?? '@artboard') ?? root));
     let over = 0;
     const bump = (px, why, box = null) => { if (px > over) { over = px; overflow.reason = why; overflow.box = box; } };
     overflow.reason = null;
@@ -1093,7 +1093,7 @@ window.__calibrate = function calibrate({ format, formats, rules }) {
     const el = root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
     if (!el) continue;
     const block = r.block ? byName(pick(r.block)) : el;
-    const w = byName(pick(r.within) ?? '@artboard').getBoundingClientRect();
+    const w = (byName(pick(r.within) ?? '@artboard') ?? root).getBoundingClientRect();
     const b = block.getBoundingClientRect();
     const t = el.getBoundingClientRect();
     const anchoredRight = block.style.right !== '' && block.style.left === '';

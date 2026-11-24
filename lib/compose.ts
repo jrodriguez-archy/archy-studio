@@ -41,7 +41,7 @@ export async function brandKit(brand: Brand): Promise<string> {
   // The lessons approved in review (Admin › Lessons) close it: they reach every exploration at once.
   const { learnedSection } = await import('./lessons');
   const [kit, screens, elements, learned] = await Promise.all([read(kitFile(brand, 'kit.md')), productScreens(brand), productElements(brand), learnedSection(brand).catch(() => '')]);
-  const list = Object.entries(screens).filter(([, sc]) => !sc.hidden).map(([id, sc]) => `- \`${id}\` (${sc.width}×${sc.height}): ${sc.about}${Object.keys(sc.crops ?? {}).length ? ` Crops: ${Object.entries(sc.crops!).map(([c, v]) => `\`${c}\` (${v.about})`).join('; ')}.` : ''}`);
+  const list = Object.entries(screens).filter(([, sc]) => !sc.hidden).map(([id, sc]) => `- \`${id}\` (${sc.width}×${sc.height}): ${sc.about}${Object.values(sc.crops ?? {}).some((v) => v.start !== false) ? ` Window starts (data-start): ${Object.entries(sc.crops!).filter(([, v]) => v.start !== false).map(([c, v]) => `\`${c}\` (${v.about})`).join('; ')}.` : ''}`);
   const parts = Object.entries(elements).map(([id, el]) => `- \`${id}\` (${el.width}×${el.height}): ${el.about}`);
   return [kit, parts.length ? `## Product elements available (use these first)\n\n${parts.join('\n')}\n` : '', list.length ? `## Product screens available\n\n${list.join('\n')}\n` : '', learned].filter(Boolean).join('\n\n');
 }
@@ -49,7 +49,7 @@ export async function brandKit(brand: Brand): Promise<string> {
 // The product (Master - Product in Paper), exported to brand-kit/<brand>/product: whole screens and named
 // crops of them, in screen px.
 // `hidden`: kept so saved designs still draw, but not offered (an older capture with gaps a newer one fills).
-type Screen = { file: string; width: number; height: number; about: string; hidden?: boolean; crops?: Record<string, { box: number[]; about: string }> };
+type Screen = { file: string; width: number; height: number; about: string; hidden?: boolean; crops?: Record<string, { box: number[]; about: string; start?: boolean }> };
 async function productScreens(brand: Brand): Promise<Record<string, Screen>> {
   try { return JSON.parse(await read(kitFile(brand, 'product.json'))).screens ?? {}; } catch { return {}; }
 }
@@ -261,7 +261,24 @@ export async function compose(input: { html: string; width: number; height: numb
     const style = attrs.match(/\bstyle="([^"]*)"/i)?.[1] ?? '';
     const w = Number(style.match(/(?:^|;)\s*width\s*:\s*([\d.]+)px/i)?.[1]);
     if (!w) { problems.push(`The product "${id}" needs a width in px.`); html = html.replace(whole, missing(tag)); continue; }
+    // data-start: a window that begins at a named region and runs on to the screen's right and bottom
+    // edges (bleeding off the artboard), so the product is never cut at random. data-crop (a card of a
+    // region, or free x,y,w,h) stays for saved designs only.
+    const startRef = attrs.match(/\bdata-start="([a-z0-9-]+)"/i)?.[1];
+    if (startRef) {
+      const box = sc.crops?.[startRef]?.box;
+      if (!box) { problems.push(`Unknown window start "${startRef}" of ${id}. Starts: ${Object.keys(sc.crops ?? {}).join(', ') || 'none'}.`); html = html.replace(whole, missing(tag)); continue; }
+      const url = `${origin}/brand-kit/${brand}/product/${sc.file}`;
+      images.add(url);
+      const k = w / (sc.width - box[0]);
+      const radius = Math.round(Math.max(12, 24 * Math.min(width, height) / 1080));
+      const look = [`background-color: var(--color-white)`, `background-image: url(&quot;${esc(url)}&quot;)`, `background-size: ${(sc.width * k).toFixed(1)}px auto`, `background-position: ${(-box[0] * k).toFixed(1)}px ${(-box[1] * k).toFixed(1)}px`, `background-repeat: no-repeat`, `border-radius: ${radius}px`, `overflow: hidden`, ...(/(?:^|;)\s*height\s*:/i.test(style) ? [] : [`height: ${((sc.height - box[1]) * k).toFixed(1)}px`])].join('; ');
+      const named = /\bdata-name=/.test(attrs) ? '' : ` data-name="Product ${id} · ${startRef}"`;
+      html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="product" data-scale="${k.toFixed(3)}" style="${style}; ${look}"></${tag}>`);
+      continue;
+    }
     const cropRef = attrs.match(/\bdata-crop="([^"]+)"/i)?.[1];
+    if (cropRef) problems.push(`data-crop cuts a piece of a screen into a card; use an element (data-element) for one piece of the product, or a window with data-start for a region.`);
     const crop = cropRef ? (sc.crops?.[cropRef]?.box ?? (/^[\d.]+(,[\d.]+){3}$/.test(cropRef) ? cropRef.split(',').map(Number) : null)) : [0, 0, sc.width, sc.height];
     if (!crop) { problems.push(`Unknown crop "${cropRef}" of ${id}. Crops: ${Object.keys(sc.crops ?? {}).join(', ') || 'none'} (or x,y,w,h in screen px).`); html = html.replace(whole, missing(tag)); continue; }
     const [cx, cy, cw, ch] = crop;

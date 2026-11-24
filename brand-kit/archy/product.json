@@ -122,7 +122,8 @@
       628,
       532
      ],
-     "about": "adding a treatment: procedure categories and codes"
+     "about": "adding a treatment: procedure categories and codes",
+     "start": false
     },
     "perio-exams": {
      "box": [
@@ -200,7 +201,8 @@
       312,
       114
      ],
-     "about": "one reminder message bubble"
+     "about": "one reminder message bubble",
+     "start": false
     }
    }
   },
@@ -226,7 +228,8 @@
       1700,
       400
      ],
-     "about": "the morning: two columns of back-to-back appointments"
+     "about": "the morning: two columns of back-to-back appointments",
+     "start": false
     }
    }
   }

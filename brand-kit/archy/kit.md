@@ -191,28 +191,19 @@ The same piece blends a photo edge that stops inside the artboard into the groun
 
 The product is Archy's real screens (Master - Product in Paper), exported to the kit: use them in pieces about what the product does (scheduling, charting, messaging, payments), or propose them when they make the point better than a photo. Never redraw or invent product UI; it is the screens below, as they are (in Open Sans, the product's own type).
 
-Three ways. **Element first**: when the piece is about one thing the product does (an appointment, a reminder text, a claim, a payment), use that element on its own; it reads at a glance.
+Two ways. **Element first**: when the piece is about one thing the product does (an appointment, a reminder text, a claim, a payment), use that element on its own; it reads at a glance.
 
 **Element** (a single piece of the product cut out on transparency: an appointment card, a message bubble, a claims table, the payment panel, the odontogram; the list is under *Product elements available*): drawn exactly as it is, with no card, padding or corner radius of its own, at the width you give (the height follows its proportions). Place it on the ground, overlapping a photo or a panel, or several together (two messages, three appointment cards) with a little offset to tell a moment. Scale it up: elements are exported sharp to about 3× (cards, messages, small panels) or 2× (wide tables). Never put an element inside a card or frame of your own. Elements keep the product's own small grey details (message times, row metadata): they read on white and light grounds; on blue or Navy, set them over a light panel or a white part of the layout, or accept that those details go quiet.
 ```html
 <div data-piece="product" data-element="appointment-card-green" style="position: absolute; left: 105px; top: 620px; width: 760px"></div>
 ```
 
-A window or a crop must show a busy, real moment of the product, never an empty grid or blank rows; for the schedule use `schedule-full-day`, or the schedule elements (appointment cards, day columns, the production bar).
-
-The two ways of the website's hero video:
-
-**Window** (the whole screen, bleeding off the right and the bottom): headline big at the top, the window from the lower left running off the artboard.
+**Window** (the whole screen, bleeding off the right and the bottom, as in the website's hero video): when the point is the breadth of the product (a busy day, everything in one place). Headline big at the top, the window from the lower left running off the artboard. To begin at the part that matters (the day's appointments, the teeth), give a named start with `data-start`: the window begins at that region and runs on past the artboard's right and bottom edges, so the product is never cut on a side that shows.
 ```html
-<div data-piece="product" data-screen="charting" style="position: absolute; left: 105px; top: 660px; width: 2900px"></div>
+<div data-piece="product" data-screen="schedule-full-day" data-start="day" style="position: absolute; left: 105px; top: 640px; width: 2200px"></div>
 ```
 
-**Card** (a named crop of a screen, or `x,y,w,h` in screen px): one piece of the product, centred or anchored, as its own card on the ground.
-```html
-<div data-piece="product" data-screen="schedule-popovers" data-crop="appointment-details" style="position: absolute; left: 105px; top: 600px; width: 870px"></div>
-```
-
-Studio draws it white with rounded corners and the screen at the width you give (the height follows unless you set one). **The UI has to read**: draw the screen at about 1.3–1.6× its size on a 1080 piece (a window 2700–3300 px wide, most of it off the artboard), so less of it shows, bigger; the check warns when it reads small. To start the window at the part that matters (the teeth, not the side panel), give a crop whose left and top are where the window should begin, e.g. `data-crop="356,0,1700,1160"`. Copy never goes over the product; the logo keeps its air from it. The screens and crops available are listed at the end of this kit.
+Never cut a random piece out of a screen and frame it in a box: a single piece of the product is an element; a region is a window that bleeds off the artboard. A window must show a busy, real moment, never an empty grid or blank rows. Studio draws the window white with rounded corners at the width you give (the visible width from its start to the screen's right edge; the height follows). **The UI has to read**: about 1.3–1.6× its size on a 1080 piece, most of it off the artboard; the check warns when it reads small. Copy never goes over the product; the logo keeps its air from it. The elements, screens and starts available are listed at the end of this kit.
 
 ## The mascot
 

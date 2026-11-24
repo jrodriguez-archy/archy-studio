@@ -24,7 +24,7 @@ export const staticPlaceholder = (fact: string | null | undefined) => (fact && P
 // What to look for: the place and the kind of moment, from the facts the brief brought.
 function queryFor(fact: string, slots: Record<string, string | null>, purpose?: string, idea?: string) {
   // What the brief says the photo shows comes first (an ad's scene, a before and after).
-  if (idea?.trim()) return idea.trim().slice(0, 120);
+  if (idea?.trim()) return idea.trim().slice(0, 400);
   const city = slots.city?.split(',')[0].trim();
   const evening = purpose === 'hosted-evening';
   if (fact === 'ad-photo') return 'modern dental office front desk';
@@ -36,28 +36,41 @@ function queryFor(fact: string, slots: Record<string, string | null>, purpose?: 
 
 export type Placeholder = { slot: string; value: string; source: 'unsplash' | 'ai' | 'neutral'; credit?: string; query?: string };
 
-export async function photoPlaceholder(input: { slot: string; fact: string | null; slots: Record<string, string | null>; purpose?: string; userId?: string | null; idea?: string }): Promise<Placeholder> {
+export async function photoPlaceholder(input: { slot: string; fact: string | null; slots: Record<string, string | null>; purpose?: string; userId?: string | null; idea?: string; madeFrom?: Placeholder | null }): Promise<Placeholder> {
   const { slot, fact } = input;
   if (!fact || PERSON.has(fact) || NEUTRAL.has(fact)) return { slot, value: staticPlaceholder(fact), source: 'neutral' };
   const query = queryFor(fact, input.slots, input.purpose, input.idea);
-  const key = crypto.createHash('sha1').update(query).digest('hex').slice(0, 16);
+  // The second photo of a pair (Split's After) is made from the first: same place, people and camera.
+  const pairedWith = input.madeFrom?.source === 'ai' && input.madeFrom.value.startsWith('upload:') ? input.madeFrom.value.slice(7) : null;
+  const key = crypto.createHash('sha1').update(pairedWith ? `${pairedWith}|${query}` : query).digest('hex').slice(0, 16);
   // The same search gives the same photo (stored once).
   const known = await stored(key);
   if (known) return { slot, value: `upload:${known.path}`, source: known.source, credit: known.credit, query };
-  try {
+  // A scene the brief describes is made with AI first, art-directed like an exploration image (a stock
+  // search rarely finds a described moment); a short generic query tries Unsplash first.
+  const described = !!input.idea && input.idea.trim().split(/\s+/).length >= 6;
+  const ai = async () => {
+    if (!input.userId || !(await useAi(input.userId, 'generate'))) return null;
+    const source = pairedWith ? await download(pairedWith) : null;
+    const prompt = source
+      ? `The same place, the same people and the same camera as this photo, the other side of the contrast: ${query}. Keep the light and the lens; change only what the contrast changes.`
+      : described ? query : `A photo for a placeholder: ${query}.`;
+    const png = await generateImage(prompt, '4:5', source, 'archy', 45_000, described || !!source); // the design waits for it: the neutral photo after 45 s
+    const path = await store(key, 'ai', png);
+    return { slot, value: `upload:${path}`, source: 'ai' as const, query };
+  };
+  const unsplash = async () => {
     const u = await fromUnsplash(query);
-    if (u) {
-      const path = await store(key, 'unsplash', u.body);
-      return { slot, value: `upload:${path}`, source: 'unsplash', credit: u.credit, query };
-    }
-  } catch { /* next source */ }
-  try {
-    if (input.userId && (await useAi(input.userId, 'generate'))) {
-      const png = await generateImage(`A photo for a placeholder: ${query}.`, '4:5', null, 'archy', 45_000); // the design waits for it: the neutral photo after 45 s
-      const path = await store(key, 'ai', png);
-      return { slot, value: `upload:${path}`, source: 'ai', query };
-    }
-  } catch { /* neutral */ }
+    if (!u) return null;
+    const path = await store(key, 'unsplash', u.body);
+    return { slot, value: `upload:${path}`, source: 'unsplash' as const, credit: u.credit, query };
+  };
+  for (const tryOne of described || pairedWith ? [ai, unsplash] : [unsplash, ai]) {
+    try {
+      const got = await tryOne();
+      if (got) return got;
+    } catch { /* next source */ }
+  }
   return { slot, value: STATIC.scene, source: 'neutral', query };
 }
 
@@ -74,6 +87,11 @@ async function fromUnsplash(query: string): Promise<{ body: Buffer; credit: stri
   // Unsplash asks for a download to be counted when a photo is used.
   fetch(hit.links.download_location, { headers }).catch(() => {});
   return { body: Buffer.from(await img.arrayBuffer()), credit: `Photo by ${hit.user.name} on Unsplash` };
+}
+
+async function download(path: string): Promise<{ body: Buffer; type: string } | null> {
+  const { data } = await supabaseAdmin().storage.from('uploads').download(path);
+  return data ? { body: Buffer.from(await data.arrayBuffer()), type: data.type || 'image/png' } : null;
 }
 
 async function stored(key: string): Promise<{ path: string; source: 'unsplash' | 'ai'; credit?: string } | null> {

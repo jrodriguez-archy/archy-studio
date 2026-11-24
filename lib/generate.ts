@@ -19,8 +19,9 @@ const guide = (brand: Brand) => `You make images for ${WHO[brand]}, used in mark
 const AI_TIMEOUT = 90_000;
 
 // A PNG at exactly the ratio asked for (centre crop). `source`: an image to edit instead.
-export async function generateImage(prompt: string, ratio: string, source?: { body: Buffer; type: string } | null, brand: Brand = 'archy', timeout = AI_TIMEOUT): Promise<Buffer> {
-  const instruction = `${guide(brand)}\n\n${source ? 'Edit this image: ' : 'Create an image: '}${prompt}\nAspect ratio ${ratio}.`;
+export async function generateImage(prompt: string, ratio: string, source?: { body: Buffer; type: string } | null, brand: Brand = 'archy', timeout = AI_TIMEOUT, editorial = false): Promise<Buffer> {
+  // editorial: the art direction of exploration images (a placeholder photo written from the brief).
+  const instruction = `${guide(brand)}${editorial ? `\n${EXPLORE_GUIDE}` : ''}\n\n${source ? 'Edit this image: ' : 'Create an image: '}${prompt}\nAspect ratio ${ratio}.`;
   const result = await generateText({
     model: MODEL,
     messages: [{ role: 'user', content: [{ type: 'text', text: instruction }, ...(source ? [{ type: 'image' as const, image: source.body, mediaType: source.type }] : [])] }],

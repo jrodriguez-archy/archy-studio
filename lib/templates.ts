@@ -125,6 +125,8 @@ export type TemplateConfig = {
   variants?: Record<string, { label: string; when?: { empty?: string[] } }>;
   /** An optional photo that gets a placeholder when the slot it belongs to is given (photo → that slot). */
   photoWith?: Record<string, string>;
+  /** Photos that make a pair (Split's After from its Before): a placeholder for the key is made from the value's. */
+  photoPairs?: Record<string, string>;
   /** Image slots that take the person cut out (transparent PNG): a photo sent through a photo link is cut out. */
   cutout?: string[];
   /** Designs and themes with what each is best for (Juan's criteria), and the rule for choosing between them. */

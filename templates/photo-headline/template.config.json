@@ -163,6 +163,9 @@
     "label-left",
     "label-right"
   ],
+  "photoPairs": {
+    "image-right": "image-left"
+  },
   "facts": {
     "headline": null,
     "subline": null,

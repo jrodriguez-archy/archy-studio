@@ -56,7 +56,7 @@ const instructions = (withDoc: boolean) => `Archy Studio turns a marketing brief
 Core steps:
 1. A template ID ("booth-icon-list", copied from the Studio app) or a /templates?t=<id> link: use that template (no match_templates), get_template, ask once only for its missing essential facts, render. "Keep it in set <id>" renders in that set.
 2. Otherwise read the whole brief, list the facts it brings (event name, city, venue, date, time, booth, photos, logos, speaker...; match_templates' fact names) and call match_templates (with the purpose when clear).
-3. Ask once, in one short message, for what is missing or would unlock a better template (the partner logo, the time). Never invent facts. A date without a year is the next time it comes: say which year you used when you deliver. Photos never hold a design back: templates with photos are made with placeholders close to the brief (pass render photo_ideas: a few words per photo slot from the brief), and the real photos are asked for in that same message (photos_to_ask_for).
+3. Ask once, in one short message, for what is missing or would unlock a better template (the partner logo, the time). Never invent facts. A date without a year is the next time it comes: say which year you used when you deliver. Photos never hold a design back: templates with photos are made with placeholders close to the brief (pass render photo_ideas: per photo slot, the scene from the brief written as an art director), and the real photos are asked for in that same message (photos_to_ask_for).
 4. With the answers, match_templates again and pick the best eligible template (offer two when equally good). Options are different templates, designs or themes, never the same design with other copy. None eligible: say what is missing; never force one.
 5. get_template for slots and limits, then render. Essential content is always filled; an optional detail you lack is left out.
 6. Copy that does not fit at the normal size is set smaller and delivered: say so and offer a shorter version you write (same facts, their wording) that keeps the normal size.
@@ -1199,7 +1199,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
             zoom: z.number().min(0.2).max(5).optional().describe('1 = the photo covers its frame (default); above 1 closer; below 1 smaller than the frame (empty bands unless fill_around).'),
             fill_around: z.boolean().optional().describe('With zoom below 1: AI paints the rest of the scene around the photo so it fills the frame (a new image in Assets; it can invent details).'),
           })).optional().describe('Per image slot (e.g. "image-photo"): where its photo sits in its frame. Use it when a render cuts off or hides what matters in the photo.'),
-          photo_ideas: z.record(z.string(), z.string().max(120)).optional().describe('Per image slot you have no photo for: a few words for its placeholder, from the brief ("dental front desk at dusk", "old server closet with tangled cables"). Without it the placeholder is a generic scene. Never a specific real person or venue.'),
+          photo_ideas: z.record(z.string(), z.string().max(400)).optional().describe('Per image slot you have no photo for: its placeholder written from the brief as an art director (subject, action, moment, framing, light), like a generate_image prompt: "An office manager crouched in a cramped back-room closet in front of an old beige server, tangled cables, a desk fan, frustrated; warm overhead light, eye level". A described scene is made with AI in the exploration style; a pair (Split\'s Before and After) keeps the same place and people. Without it the placeholder is a generic scene. Never a specific real person or venue.'),
         }),
         // It saves designs and assets and may call Unsplash or the image models.
         annotations: { readOnlyHint: false, openWorldHint: true },
@@ -1245,13 +1245,19 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           ? Object.fromEntries(Object.entries(framing).map(([k, f]) => [k, { focusX: f.focus_x, focusY: f.focus_y, zoom: f.zoom }])) : undefined;
         const keys = wanted.map((f) => (combo?.key ? `${f}--${combo.key}` : f));
         // The missing photos' stand-ins, looked for side by side.
-        const placeholders: Placeholder[] = await Promise.all(Object.entries(m.slots).filter(([k, s]) => {
+        const needed = Object.entries(m.slots).filter(([k, s]) => {
           if (s.type !== 'image' || slots[k] || optionalSlots.has(k)) return false;
           if (s.perFormat && !keys.some((f) => f in s.perFormat!)) return false;
           // Made from another photo (the cover's ground from the city photo): that one is filled instead.
           const from = config.derive?.[k]?.from;
           return !(from && (slots[from] || m.slots[from]?.type === 'image'));
-        }).map(([k]) => photoPlaceholder({ slot: k, fact: config.facts?.[k] ?? null, slots, purpose: config.purpose, userId: userIdOf(ctx), idea: photoIdeas?.[k] })));
+        }).map(([k]) => k);
+        const placeholderFor = (k: string, madeFrom?: Placeholder | null) => photoPlaceholder({ slot: k, fact: config.facts?.[k] ?? null, slots, purpose: config.purpose, userId: userIdOf(ctx), idea: photoIdeas?.[k], madeFrom });
+        // The second photo of a pair waits for the first and is made from it (the same place and people).
+        const pairs = config.photoPairs ?? {};
+        const first: Placeholder[] = await Promise.all(needed.filter((k) => !(pairs[k] && needed.includes(pairs[k]))).map((k) => placeholderFor(k)));
+        const second: Placeholder[] = await Promise.all(needed.filter((k) => pairs[k] && needed.includes(pairs[k])).map((k) => placeholderFor(k, first.find((p) => p.slot === pairs[k]))));
+        const placeholders = [...first, ...second];
         if (placeholders.length) slots = { ...slots, ...Object.fromEntries(placeholders.map((p) => [p.slot, p.value])) };
         // Framing that cannot apply is said, never silently dropped.
         const framingNotes: string[] = [];

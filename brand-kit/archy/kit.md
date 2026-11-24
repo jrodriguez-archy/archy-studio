@@ -198,6 +198,8 @@ Three ways. **Element first**: when the piece is about one thing the product doe
 <div data-piece="product" data-element="appointment-card-green" style="position: absolute; left: 105px; top: 620px; width: 760px"></div>
 ```
 
+A window or a crop must show a busy, real moment of the product, never an empty grid or blank rows; for the schedule use `schedule-full-day`, or the schedule elements (appointment cards, day columns, the production bar).
+
 The two ways of the website's hero video:
 
 **Window** (the whole screen, bleeding off the right and the bottom): headline big at the top, the window from the lower left running off the artboard.

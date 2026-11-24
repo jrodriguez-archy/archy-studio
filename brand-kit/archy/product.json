@@ -34,7 +34,8 @@
      ],
      "about": "the patient summary: balance, quick links, next appointment, tasks"
     }
-   }
+   },
+   "hidden": true
   },
   "schedule-new-patient": {
    "file": "schedule-new-patient.webp",
@@ -51,7 +52,8 @@
      ],
      "about": "the new patient's appointment card"
     }
-   }
+   },
+   "hidden": true
   },
   "schedule-popovers": {
    "file": "schedule-popovers.webp",
@@ -95,7 +97,8 @@
      ],
      "about": "a block reserved for new patients"
     }
-   }
+   },
+   "hidden": true
   },
   "charting": {
    "file": "charting.webp",

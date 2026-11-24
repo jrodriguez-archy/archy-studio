@@ -41,14 +41,15 @@ export async function brandKit(brand: Brand): Promise<string> {
   // The lessons approved in review (Admin › Lessons) close it: they reach every exploration at once.
   const { learnedSection } = await import('./lessons');
   const [kit, screens, elements, learned] = await Promise.all([read(kitFile(brand, 'kit.md')), productScreens(brand), productElements(brand), learnedSection(brand).catch(() => '')]);
-  const list = Object.entries(screens).map(([id, sc]) => `- \`${id}\` (${sc.width}×${sc.height}): ${sc.about}${Object.keys(sc.crops ?? {}).length ? ` Crops: ${Object.entries(sc.crops!).map(([c, v]) => `\`${c}\` (${v.about})`).join('; ')}.` : ''}`);
+  const list = Object.entries(screens).filter(([, sc]) => !sc.hidden).map(([id, sc]) => `- \`${id}\` (${sc.width}×${sc.height}): ${sc.about}${Object.keys(sc.crops ?? {}).length ? ` Crops: ${Object.entries(sc.crops!).map(([c, v]) => `\`${c}\` (${v.about})`).join('; ')}.` : ''}`);
   const parts = Object.entries(elements).map(([id, el]) => `- \`${id}\` (${el.width}×${el.height}): ${el.about}`);
-  return [kit, list.length ? `## Product screens available\n\n${list.join('\n')}\n` : '', parts.length ? `## Product elements available\n\n${parts.join('\n')}\n` : '', learned].filter(Boolean).join('\n\n');
+  return [kit, parts.length ? `## Product elements available (use these first)\n\n${parts.join('\n')}\n` : '', list.length ? `## Product screens available\n\n${list.join('\n')}\n` : '', learned].filter(Boolean).join('\n\n');
 }
 
 // The product (Master - Product in Paper), exported to brand-kit/<brand>/product: whole screens and named
 // crops of them, in screen px.
-type Screen = { file: string; width: number; height: number; about: string; crops?: Record<string, { box: number[]; about: string }> };
+// `hidden`: kept so saved designs still draw, but not offered (an older capture with gaps a newer one fills).
+type Screen = { file: string; width: number; height: number; about: string; hidden?: boolean; crops?: Record<string, { box: number[]; about: string }> };
 async function productScreens(brand: Brand): Promise<Record<string, Screen>> {
   try { return JSON.parse(await read(kitFile(brand, 'product.json'))).screens ?? {}; } catch { return {}; }
 }

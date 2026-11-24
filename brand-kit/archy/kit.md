@@ -49,7 +49,7 @@ A person with Pixel Dissolve or Pixels Behind (below) is image-led too: the pers
 - **A person on a colour ground**: the headline big at the top; the person large, pushed to the right (they may bleed off the right edge) and off the bottom; the logo in the corner the person leaves free (bottom left). With the logo there, no pixels under it: Pixel Dissolve and Pixels Behind are optional, and a pixel gradient ground is often enough.
 - **The copy and the person**: some air between the headline and the top of the head (about a third of the headline size or more); the copy never sits on the person.
 - **Framing a photo** (generated or real): the subjects large and central to the frame, close under the headline but never behind it. Scale the image beyond cover and anchor it to the bottom to bring them up and closer (`background-size: auto 112%; background-position: 40% 100%`), then look at the result.
-- **Leading**: display headlines are set tight, as in the templates: about 0.92–1.0 of the size (the bigger the type, the tighter), never the loose 1.1–1.2 of body text. A descender (y, g, p) clears the capital below at these values; the check flags leading under 0.92 (lines meeting) and over 1.05 (too loose), so stay between them.
+- **Leading**: display headlines are set about 1.03–1.1 of the size, as in the templates (a two-line headline around 1.06; a very big one-word or number headline can close to 1.0), never the loose 1.2 of body text. Sublines about 1.3. The check flags leading under 0.92 (lines meeting) and over 1.12 (too loose).
 - **The person, large**: the head comes up close to the headline (keeping the air) and the person fills the side they are on. "Pushed right" is not "stuck to the edge": bring them toward the centre as far as the face needs to breathe and the composition to balance.
 
 ## Formats and safe areas
@@ -158,11 +158,15 @@ Copy these and change the copy and sizes. Studio fills in `data-piece`, `data-ic
 </div>
 ```
 
-**Rulers** (the hairline device from the website: a solid colour, never translucent; they separate rows, never bracket them. 2 px between the rows of a list; 4 px for a rule that separates two sections, such as the line before the Archy message under a quote)
+**Rulers** (the hairline device from the website: a solid colour, never translucent; they separate rows, never bracket them. between the rows of a single-column list: 3 px on blue and dark grounds, 2 px on light ones; 4 px for a rule that separates two sections, such as the line before the Archy message under a quote. A grid of two or more columns goes without rulers: air separates its rows)
 ```html
 <div data-name="Ruler" style="height: 2px; background: var(--color-neutral-lightest)"></div>
 ```
-Ruler colour: `--color-blue-tint-300` (#66BFFF) on white, Ice and other light grounds (solid, never a translucent royal), and Sky (`--color-sky-blue-400`) on every blue or dark ground (Royal Blue, Navy, Deep Blue, their gradients and pixel textures). **On blue and dark grounds Sky is the one accent**: rulers, the ring around a portrait and small marks share it, instead of mixing light blue, mid blue and translucent white. A ruler in a list has its own air: about 14 px more on each side than the rows' own padding, so it never sits tight to the text above or below.
+Ruler colour: `--color-blue-tint-300` (#66BFFF) on white, Ice and other light grounds (solid, never a translucent royal), and Sky (`--color-sky-blue-400`) on every blue or dark ground (Royal Blue, Navy, Deep Blue, their gradients and pixel textures). **On blue and dark grounds Sky is the one accent**: rulers, the ring around a portrait and small marks share it, instead of mixing light blue, mid blue and translucent white. A ruler in a list has its own air: about 30 px more on each side than the rows' own padding (about 60 px from the text), so it never sits tight to the text above or below. In a row with an icon tile beside a title and a detail, the tile is centred on the text block.
+
+**Headline, subline**: the headline grows to fill the room it has (a two-line headline on a 1080 Post at about 110–120 px) and breaks where the meaning breaks. The subline under it runs about 40–47 px (a very short one, three or four words, up to about half the headline), with about 34–36 px between them.
+
+**Feature chips** (a cloud of features): Onest 500 at about 42 px, padding 22 px × 36 px, fully round, a 3 px Sky outline on blue and dark grounds (Royal Blue on light); one chip may be solid Royal to mark the highlight.
 
 **Photo** (a team photo or a generated image as `asset:<id>`, an `upload:` value or an https link; see *Images* below)
 ```html

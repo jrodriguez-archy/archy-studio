@@ -148,7 +148,7 @@
         if (!meet) continue;
         const other = up.find((u) => u.rc.left < meet.rc.right && u.rc.right > meet.rc.left);
         // The templates set display type at 0.92–1.0 and a descender clears the capital below there; only
-        // tighter than that do they meet. One band with the loose-leading note below: 0.92 to 1.05.
+        // tighter than that do they meet. One band with the loose-leading note below: 0.92 to 1.12.
         const msg = `In "${t.text.slice(0, 30)}" the "${meet.ch}" meets the "${other.ch}" on the next line (leading ${ratio.toFixed(2)}): open the line height to about 0.96–1.0 of the size (never past 1.04).`;
         if (ratio < 0.9) err(t.el, 'leading', msg); else if (ratio < 0.92) warn(t.el, 'leading', msg);
         break;
@@ -263,7 +263,7 @@
         warn(second.el, 'hierarchy-flat', `The headline (${Math.round(sizeOf(lead))} px) is barely bigger than ${nameOf(second.el)} (${Math.round(sizeOf(second))} px): make the headline clearly lead, or the supporting line clearly quieter.`);
       // Display headlines run tight (about 0.92–1.0 of the size, as in the templates).
       { const lh = parseFloat(lead.cs.lineHeight), sz = sizeOf(lead);
-        if (sz >= 72 && lh && lead.lines.length > 1 && lh > sz * 1.05) warn(lead.el, 'leading', `The headline's leading is ${(lh / sz).toFixed(2)} of its size: set display headlines tight, about 0.92–1.0 (${Math.round(sz * 0.96)} px for ${Math.round(sz)} px type), as the templates do.`); }
+        if (sz >= 72 && lh && lead.lines.length > 1 && lh > sz * 1.12) warn(lead.el, 'leading', `The headline's leading is ${(lh / sz).toFixed(2)} of its size: set display headlines at about 1.03–1.1 (${Math.round(sz * 1.06)} px for ${Math.round(sz)} px type), as the templates do.`); }
       // Distinct sizes, sizes within 8% counted as one.
       const sizes = [...new Set(copy.map(sizeOf))].sort((a, b) => b - a).filter((v, i, a) => i === 0 || v < a[i - 1] * 0.92);
       if (sizes.length > 4) warn(null, 'levels', `The copy uses ${sizes.length} type sizes (${sizes.map((v) => Math.round(v)).join(', ')} px): a feed piece reads best with three or four levels (headline, support, body, CTA).`);

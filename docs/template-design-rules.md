@@ -67,19 +67,26 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 20. **No stars under copy; illustrations never touch it.** Copy wraps short of an illustration first. *Backs off*: never closer to it than the design keeps; copy that Paper already sets near the drawing keeps its width and lines. *Engine: `clearIllustrations()`. Learned: Night Out Illustration (the headline went from 2 to 4 lines).*
 
 21. **One accent on blue grounds: Sky.** On Royal Blue, Navy and Deep Blue, rulers, the ring around a portrait and small marks are all Sky (#0095FF), not a mix of light blue, mid blue and translucent white. *Learned: Juan's hand edits to Testimonial Big Quote, phase 3 (2026-11-24).*
-22. **Rulers weigh what they do.** 4 px when a rule separates two sections (the line before the Archy message); 2 px between the rows of a list. *Learned: Testimonial Big Quote.*
+22. **Rulers weigh what they do.** 4 px when a rule separates two sections (the line before the Archy message); between the rows of a list 3 px on blue and dark grounds, 2 px on light (see 36). *Learned: Testimonial Big Quote.*
 23. **The button follows the ground, always solid.** On Royal Blue: Navy (blue-tint-800) or white with a Royal label, never Royal on Royal; alternate the two across designs (white when the piece is already heavy in Navy). On Navy, Deep Blue and light grounds: Royal. No outlines. *Learned: Offer Product Panel and Window (2026-11-24), replacing the Sky outline tried on Big Quote.*
 24. **Secondary lines are at least 30 px on a 1080 piece** (a person's role, a detail under a feature, a source, labels under figures). Uppercase eyebrows and badges may stay smaller. *Learned: Testimonial Photo Quote (role 26 to 30).*
 25. **An attribution has air.** About 50 px between a quote and the person who said it, the name and role close together. The quote grows to take the room before leaving a hole. *Learned: Testimonial Photo Quote.*
 
 26. **Rulers on light grounds are `blue-tint-300`** (#66BFFF), solid, the same in every row of a list. *Learned: Testimonial Wall.*
-27. **A ruler has its own air.** About 14 px on each side beyond the rows' padding (a list's gap), so the line never hugs the text. *Learned: Testimonial Wall.*
+27. **A ruler has its own air.** About 30 px on each side beyond the rows' padding (about 60 px from the text), so the line never hugs the text (Feature Grid opened it from 14). *Learned: Testimonial Wall.*
 28. **A quote mark beside a quote sits on the first line of text**, not above the block. *Learned: Testimonial Wall.*
-29. **Room left over goes to the headline first.** When content leaves a gap, the headline grows (never adding a line or leaving a word alone) with its leading at its size (1.0 from about 100 px), then the list opens. *Learned: Testimonial Wall (100/96 to 114/114).*
+29. **Room left over goes to the headline first.** When content leaves a gap, the headline grows (never adding a line or leaving a word alone) with its leading at about 1.03–1.1 (see 32), then the list opens. *Learned: Testimonial Wall (100/96 to 114/114).*
 
 30. **Labels come in three styles, varied across a set**: the pixel marker (2×2 stair, no box) for eyebrows, the tag (Ice block on blue, white on light, Navy text) for offers and announcements, and the split chip (NEW · name) for launches. No round pill with a dot. *Learned: label exploration, Juan picked B, F and G.*
 
 31. **Sublines breathe: leading about 1.3** (44/58, 36/46). Headlines of three lines or more open to about 1.02 so descenders never touch. *Learned: Offer Product Panel and Window.*
+
+32. **Headlines open to about 1.03–1.1.** A two-line headline sits around 1.06 (120/127, 113/118); only a very big single word or number closes to 1.0. Replaces the 0.92–1.0 band. *Learned: Feature Grid (2026-11-24).*
+33. **The headline fills its room and breaks on meaning** ("Your front desk, / on autopilot."): 104 to 113–120 px on a two-line Post headline. *Learned: Feature Grid.*
+34. **Sublines run bigger, with air above.** About 40–47 px (a three- or four-word one up to about half the headline, "In one login." at 61), 34–36 px below the headline. *Learned: Feature Grid.*
+35. **Grids of two or more columns have no rulers**; air separates the rows. Rulers stay for single-column lists. *Learned: Feature Grid, Grid.*
+36. **List rulers weigh 3 px on blue and dark grounds** (2 px on light) and have about 60 px of air from the text; an icon tile is centred on its title and detail. *Learned: Feature Grid, List.*
+37. **Feature chips are big and Sky-outlined**: 42 px text, 22 × 36 px padding, 3 px Sky outline on dark grounds, one solid Royal chip as the highlight. *Learned: Feature Grid, Chips.*
 
 ### Themes
 

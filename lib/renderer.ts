@@ -95,6 +95,9 @@ async function imagesReady(selector: string) {
   await Promise.all(waits);
 }
 
+// The page scripts are read once in production; in dev they are read on every render, so an edit to
+// scripts/*.js shows without restarting the server.
+const DEV = process.env.NODE_ENV !== 'production';
 let fitJs: string | null = null;
 let editsJs: string | null = null;
 
@@ -110,8 +113,8 @@ export type { RenderReport };
 export async function render({ template, format, design, theme, slots: given, scale = 1, fillDefaults = false, edits: handEdits = {}, framing, inspect = false, autofix = false, smallerText = false, exploration, capture }: RenderInput) {
   const plan = await prepareFill({ template, format, design, theme, slots: given, fillDefaults, edits: handEdits, smallerText, exploration });
   const { variant, slots, width, height } = plan;
-  fitJs ??= await fs.readFile(path.join(ROOT, 'scripts', 'fit.js'), 'utf8');
-  editsJs ??= await fs.readFile(path.join(ROOT, 'scripts', 'edits.js'), 'utf8');
+  fitJs = (DEV ? null : fitJs) ?? await fs.readFile(path.join(ROOT, 'scripts', 'fit.js'), 'utf8');
+  editsJs = (DEV ? null : editsJs) ?? await fs.readFile(path.join(ROOT, 'scripts', 'edits.js'), 'utf8');
 
   const t: Record<string, number> = {};
   let t0 = Date.now();
@@ -174,7 +177,7 @@ export async function render({ template, format, design, theme, slots: given, sc
     let inspected: { comps: InspectedComp[]; tokens: Record<string, string>; review: Suggestion[] } | null = null;
     let fixed: Edits | null = null;
     if (inspect || autofix) {
-      componentsJs ??= await fs.readFile(path.join(ROOT, 'scripts', 'components.js'), 'utf8');
+      componentsJs = (DEV ? null : componentsJs) ?? await fs.readFile(path.join(ROOT, 'scripts', 'components.js'), 'utf8');
       await page.addScriptTag({ content: componentsJs });
     }
     if (autofix) {
@@ -279,7 +282,7 @@ export type ExploreChecks = { maskW: number; maskH: number; safe: { x: number; y
 
 // The page is cut off from everything but the kit, the fonts and the images it was given.
 export async function renderComposition({ page: html, images, width, height, scale = 1, checks }: { page: string; images: string[]; width: number; height: number; scale?: number; checks: ExploreChecks }) {
-  exploreJs ??= await fs.readFile(path.join(ROOT, 'scripts', 'explore-check.js'), 'utf8');
+  exploreJs = (DEV ? null : exploreJs) ?? await fs.readFile(path.join(ROOT, 'scripts', 'explore-check.js'), 'utf8');
   const context = await newContext({ viewport: { width, height }, deviceScaleFactor: Math.min(Math.max(scale, 1), 3) });
   try {
     const page = await context.newPage();

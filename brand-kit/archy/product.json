@@ -210,7 +210,7 @@
    "file": "schedule-full-day.webp",
    "width": 2056,
    "height": 1160,
-   "about": "A full day schedule: two columns (Room 2 and Hygiene) of colour-coded appointments from 8 AM to 5 PM, with the patient panel on the left.",
+   "about": "A full day schedule: four columns (Room 1, Room 2, Overflow and Hygiene) of colour-coded appointments from 8 AM to 5 PM, with the patient panel on the left.",
    "crops": {
     "day": {
      "box": [

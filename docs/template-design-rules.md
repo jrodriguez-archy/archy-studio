@@ -94,6 +94,7 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 42. **An eyebrow keeps its distance from the headline.** About 0.2 of the headline size (28 px over a 124–148 px headline), not 12. *Learned: Event Thanks, Numbers.*
 43. **Type size is always dynamic.** Every size in these rules follows the room: short copy grows to fill it, long copy shrinks, and the leading moves with the size. The engine grows the lead and the subline (leading kept near 1.06) and shrinks long copy in proportion. *Juan, 2026-11-24: "eso sí o sí tiene que ser dinámico".*
 44. **Product first, then the ground.** Look at the element before choosing the ground: loose grey text on transparency (message times, dividers) needs white or Ice; on blue, use an element with its own solid card (clinical note, popover). The messages are marked `tone: text` in product.json so the check flags them on dark grounds. *Learned: Tip Shown (2026-11-24).*
+45. **Product extractions are polished to the pixel.** A piece cut from the product (a card, a popover, a note) has its container padding just right and equal on all four sides (about 16 px at product scale for cards, proportionally less for chips and bubbles), no phantom space from a title box taller than its text, no wide gap on the right from a fixed width, and no transparent margin around it: the export hugs the element. Checked at 2x before export, in Master - Product › Studio Assets. *Learned: Tip Shown, clinical note (2026-11-24).*
 
 ### Themes
 

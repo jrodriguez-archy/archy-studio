@@ -81,12 +81,14 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 
 31. **Sublines breathe: leading about 1.3** (44/58, 36/46). Headlines of three lines or more open to about 1.02 so descenders never touch. *Learned: Offer Product Panel and Window.*
 
-32. **Headlines open to about 1.03–1.1.** A two-line headline sits around 1.06 (120/127, 113/118); only a very big single word or number closes to 1.0. Replaces the 0.92–1.0 band. *Learned: Feature Grid (2026-11-24).*
-33. **The headline fills its room and breaks on meaning** ("Your front desk, / on autopilot."): 104 to 113–120 px on a two-line Post headline. *Learned: Feature Grid.*
-34. **Sublines run bigger, with air above.** About 40–47 px (a three- or four-word one up to about half the headline, "In one login." at 61), 34–36 px below the headline. *Learned: Feature Grid.*
+32. **Headlines open to about 1.03–1.1 of their size.** A two-line headline sits around 1.06 (120/127, 113/118); a giant figure closes to about 0.9. Leading is always a ratio of the size, so it follows any size change. Replaces the 0.92–1.0 band. *Learned: Feature Grid, Stat Hero (2026-11-24).*
+33. **The headline fills its room and breaks on meaning** ("Your front desk, / on autopilot."). Sizes are not fixed: long copy runs smaller, short copy bigger, always filling the room (113–120 px is what a two-line Post headline landed on, a reference, not a rule). *Learned: Feature Grid; Juan: "si hay mucha información, reducimos el tamaño de letra y, proporcionalmente, el interlineado".*
+34. **Sublines run bigger, with air above.** About a third to two fifths of the headline (40–47 under 113–120; a three- or four-word one up to about half, "In one login." at 61 under 110), a gap of about 0.3 of the headline size. *Learned: Feature Grid.*
 35. **Grids of two or more columns have no rulers**; air separates the rows. Rulers stay for single-column lists. *Learned: Feature Grid, Grid.*
 36. **List rulers weigh 3 px on blue and dark grounds** (2 px on light) and have about 60 px of air from the text; an icon tile is centred on its title and detail. *Learned: Feature Grid, List.*
-37. **Feature chips are big and Sky-outlined**: 42 px text, 22 × 36 px padding, 3 px Sky outline on dark grounds, one solid Royal chip as the highlight. *Learned: Feature Grid, Chips.*
+37. **Feature chips are big and Sky-outlined**: about 42 px text for six to eight chips (bigger for fewer), padding about 0.5 × 0.9 of the text size, 3 px Sky outline on dark grounds, one solid Royal chip as the highlight. *Learned: Feature Grid, Chips.*
+38. **A stat's figure is giant and tight; its fact line grows to break on meaning.** Figure at about 0.9 leading (380/340, 234/212); the fact line about a fifth to a quarter of the figure at about 1.05 (74/78 so it reads "less charting every day, / per dentist."); the source about 34 px in a light tint. *Learned: Stat Hero, Big Number and Stat Product.*
+39. **A product beside a stat keeps its distance.** It sits lower and smaller in its corner (top about 720 on a 1350 Post), leaving clear air under the copy; the copy column can run wider than half. *Learned: Stat Hero, Stat Product.*
 
 ### Themes
 

@@ -16,7 +16,7 @@ const MODEL = 'google/gemini-3.5-flash-lite';
 const DIR = 'subjects';
 const memo = new Map<string, Subject | null>();
 
-const PROMPT = `Find the main subject of this photo, the part a crop must never cut: the people (whole bodies as seen) and what they are doing or holding, or, with no people, the thing the photo is about.
+const PROMPT = `Find the main subject of this photo, the part a crop must never cut: the people (whole bodies as seen) together with the object they act on or look at when it is part of the story (the machine they struggle with, the screen they point at), or, with no people, the thing the photo is about.
 Answer only JSON: {"box":[ymin,xmin,ymax,xmax],"face":[ymin,xmin,ymax,xmax] or null}, on a 0 to 1000 scale. "face" is the face of the main person (null with no people). With no clear subject: {"box":null,"face":null}.`;
 
 async function bytesOf(value: string): Promise<Buffer | null> {
@@ -59,7 +59,7 @@ async function detect(body: Buffer): Promise<Subject | null> {
 /** The subject of a photo slot's value (upload:, asset: or https), or null when it cannot be told. */
 export async function subjectOf(value: string): Promise<Subject | null> {
   if (!/^(upload:|asset:|https:\/\/)/.test(value) || !process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return null;
-  const key = crypto.createHash('sha1').update(value).digest('hex').slice(0, 20);
+  const key = crypto.createHash('sha1').update(`v2|${value}`).digest('hex').slice(0, 20);
   if (memo.has(key)) return memo.get(key)!;
   const db = supabaseAdmin().storage.from('uploads');
   try {

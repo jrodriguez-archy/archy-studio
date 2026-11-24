@@ -1263,8 +1263,14 @@ async function framePhoto(n, src, role, format, coverTone = 'royal', subject = n
   if (subject?.box && subject.face) {
     s = Math.max(vw / iw, vh / ih);
     const W = iw * s, H = ih * s, [l, t, r, b] = subject.box, f = subject.face;
-    const midX = ((r - l) * W <= vw ? (l + r) / 2 : f ? (f[0] + f[2]) / 2 : (l + r) / 2) * W;
-    ox = vw / 2 - midX;
+    // The whole subject centred when it fits; when it does not (a person and the machine beside them),
+    // centred as far as the face allows: the face always stays well inside the window.
+    ox = vw / 2 - ((l + r) / 2) * W;
+    if (f) {
+      const m = vw * 0.1;
+      ox = Math.max(ox, m - f[0] * W);
+      ox = Math.min(ox, vw - m - f[2] * W);
+    }
     oy = (b - t) * H <= vh ? vh / 2 - ((t + b) / 2) * H : f ? vh * 0.32 - ((f[1] + f[3]) / 2) * H : vh * 0.04 - t * H;
     ox = Math.min(0, Math.max(vw - W, ox));
     oy = Math.min(0, Math.max(vh - H, oy));

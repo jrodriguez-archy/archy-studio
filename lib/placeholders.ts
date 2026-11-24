@@ -53,7 +53,7 @@ export async function photoPlaceholder(input: { slot: string; fact: string | nul
     if (!input.userId || !(await useAi(input.userId, 'generate'))) return null;
     const source = pairedWith ? await download(pairedWith) : null;
     const prompt = source
-      ? `The same place, the same people and the same camera as this photo, the other side of the contrast: ${query}. Keep the light and the lens; change only what the contrast changes.`
+      ? `The same place, the same people and the same camera as this photo, the other side of the contrast: ${query}. The same person looks exactly the same: face, hairstyle, clothes and accessories unchanged. Keep the light and the lens; change only what the contrast changes.`
       : described ? query : `A photo for a placeholder: ${query}.`;
     const png = await generateImage(prompt, '4:5', source, 'archy', 45_000, described || !!source); // the design waits for it: the neutral photo after 45 s
     const path = await store(key, 'ai', png);

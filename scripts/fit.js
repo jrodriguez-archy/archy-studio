@@ -229,7 +229,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       if (type === 'image') {
         if (empty) { touched.add(n.parentElement); n.remove(); continue; }
         n.style.backgroundImage = `url("${value}")`;
-        try { await framePhoto(n, value, role, format, rules.coverTone); } catch {}
+        try { await framePhoto(n, value, role, format, rules.coverTone, rules.subjects?.[role]); } catch {}
         // A placeholder photo (lib/placeholders.ts), remembered as drawn: a Pixel Tone ground no longer shows
         // its address, and a photo swapped in later no longer matches.
         if (/\/placeholders\//.test(value)) n.dataset.placeholder = n.style.backgroundImage;
@@ -1230,7 +1230,7 @@ async function sampleInk(frame) {
 // above it, centred across, a little closer than "cover" so water and ground take less room. Photos of
 // people are left as the designer framed them. On event covers the place photo carries Pixel Tone (the
 // brand's tool, the archy plugin's pixel: the photo dithered on the Royal Blue gradient's two tones).
-async function framePhoto(n, src, role, format, coverTone = 'royal') {
+async function framePhoto(n, src, role, format, coverTone = 'royal', subject = null) {
   const root = document.querySelector('body > [data-node]');
   if (/speaker|person|portrait|ae\b|^image-ae/i.test(role)) return;
   const E = n.getBoundingClientRect(), R = root.getBoundingClientRect();
@@ -1256,13 +1256,27 @@ async function framePhoto(n, src, role, format, coverTone = 'royal') {
     n.style.backgroundRepeat = 'no-repeat';
     return;
   }
+  // Where the subject is: found once per photo by a vision model (lib/subject.ts) as boxes on 0..1;
+  // the photo covers the window and the subject sits in its middle (a tall person keeps the face in).
+  // Photos of places (no face: a skyline, a venue) keep the skyline guess below (detail per row and column).
+  let s, ox, oy;
+  if (subject?.box && subject.face) {
+    s = Math.max(vw / iw, vh / ih);
+    const W = iw * s, H = ih * s, [l, t, r, b] = subject.box, f = subject.face;
+    const midX = ((r - l) * W <= vw ? (l + r) / 2 : f ? (f[0] + f[2]) / 2 : (l + r) / 2) * W;
+    ox = vw / 2 - midX;
+    oy = (b - t) * H <= vh ? vh / 2 - ((t + b) / 2) * H : f ? vh * 0.32 - ((f[1] + f[3]) / 2) * H : vh * 0.04 - t * H;
+    ox = Math.min(0, Math.max(vw - W, ox));
+    oy = Math.min(0, Math.max(vh - H, oy));
+  } else {
+  const guess = () => {
   // Where the subject starts and where it sits across: detail (luminance edges) per row and column.
   const sw = 160, sh = Math.max(1, Math.round((ih / iw) * sw));
   const cv = document.createElement('canvas'); cv.width = sw; cv.height = sh;
   const cx = cv.getContext('2d', { willReadFrequently: true });
   cx.drawImage(img, 0, 0, sw, sh);
   let data;
-  try { data = cx.getImageData(0, 0, sw, sh).data; } catch { return; }
+  try { data = cx.getImageData(0, 0, sw, sh).data; } catch { return null; }
   const L = (x, y) => { const i = (y * sw + x) * 4; return 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]; };
   const rows = new Array(sh).fill(0), cols = new Array(sw).fill(0);
   for (let y = 1; y < sh - 1; y++) for (let x = 1; x < sw - 1; x++) {
@@ -1292,6 +1306,12 @@ async function framePhoto(n, src, role, format, coverTone = 'royal') {
   const s = Math.max(vw / iw, vh / ih, Math.min((vh * 0.8) / Math.max(1, bandH), (Math.max(vw / iw, vh / ih)) * 2.2));
   const ox = Math.min(0, Math.max(vw - iw * s, vw / 2 - (cxs / sw) * iw * s));
   const oy = Math.min(0, Math.max(vh - ih * s, vh * 0.1 - (top / sh) * ih * s));
+  return [s, ox, oy];
+  };
+  const g = guess();
+  if (!g) return;
+  [s, ox, oy] = g;
+  }
   const tone = format === 'cover' && role === 'image-venue';
   if (!tone) {
     n.style.backgroundSize = `${Math.round(iw * s)}px ${Math.round(ih * s)}px`;

@@ -8,6 +8,7 @@ import { supabaseAdmin } from './supabase/admin';
 import { findAsset } from './asset-ids';
 import { uploadLink } from './upload-links';
 import { publicFetch } from './public-fetch';
+import { subjectOf } from './subject';
 import { ROOT, comboFormats, loadConfig, loadLibrary, loadManifest, loadRules, resolveCombo, templateBrand } from './templates';
 
 // Deciding a piece before any page is opened: slot values, variant, fit rules, resolved images and
@@ -149,6 +150,10 @@ export async function prepareFill({ template, format, design, theme, slots: give
     const type = manifest.slots[k].type;
     return [k, !v ? v : type === 'logo' ? await resolveLogo(template, v) : type === 'image' ? await resolveImage(template, v, origin) : v];
   })));
+  // Where each photo's subject is, so the crop of every format keeps it (scripts/fit.js framePhoto).
+  const subjects = Object.fromEntries((await Promise.all(Object.entries(slots).map(async ([k, v]) =>
+    [k, v && manifest.slots[k].type === 'image' && slotInFormat(manifest, k, fileKey) ? await subjectOf(v) : null] as const))).filter(([, b]) => b));
+  if (Object.keys(subjects).length) (rules as { subjects?: unknown }).subjects = subjects;
   const limitKey = combo?.key ? fileKey : variant ? `${format}--${variant}` : format;
   const limits = Object.fromEntries(Object.entries(manifest.slots).map(([k, s]) => [k, s.limits && { [format]: s.limits[limitKey] }]));
   const imageUrls: Record<string, string> = {};

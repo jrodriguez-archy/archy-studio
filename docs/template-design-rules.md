@@ -72,6 +72,11 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 24. **Secondary lines are at least 30 px on a 1080 piece** (a person's role, a detail under a feature, a source, labels under figures). Uppercase eyebrows and badges may stay smaller. *Learned: Testimonial Photo Quote (role 26 to 30).*
 25. **An attribution has air.** About 50 px between a quote and the person who said it, the name and role close together. The quote grows to take the room before leaving a hole. *Learned: Testimonial Photo Quote.*
 
+26. **Rulers on light grounds are `blue-tint-300`** (#66BFFF), solid, the same in every row of a list. *Learned: Testimonial Wall.*
+27. **A ruler has its own air.** About 14 px on each side beyond the rows' padding (a list's gap), so the line never hugs the text. *Learned: Testimonial Wall.*
+28. **A quote mark beside a quote sits on the first line of text**, not above the block. *Learned: Testimonial Wall.*
+29. **Room left over goes to the headline first.** When content leaves a gap, the headline grows (never adding a line or leaving a word alone) with its leading at its size (1.0 from about 100 px), then the list opens. *Learned: Testimonial Wall (100/96 to 114/114).*
+
 ### Themes
 
 - **Sky:** text, icons, labels, lines and buttons in white or an extremely light blue. No dark colors.

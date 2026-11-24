@@ -148,7 +148,7 @@ Copy these and change the copy and sizes. Studio fills in `data-piece`, `data-ic
 ```html
 <div data-name="Ruler" style="height: 2px; background: var(--color-neutral-lightest)"></div>
 ```
-Ruler colour: `--color-neutral-lightest` on white, `--color-blue-tint-200` on light blue, and Sky (`--color-sky-blue-400`) on every blue or dark ground (Royal Blue, Navy, Deep Blue, their gradients and pixel textures). **On blue and dark grounds Sky is the one accent**: rulers, the ring around a portrait, a button's outline and small marks share it, instead of mixing light blue, mid blue and translucent white.
+Ruler colour: `--color-blue-tint-300` (#66BFFF) on white, Ice and other light grounds (solid, never a translucent royal), and Sky (`--color-sky-blue-400`) on every blue or dark ground (Royal Blue, Navy, Deep Blue, their gradients and pixel textures). **On blue and dark grounds Sky is the one accent**: rulers, the ring around a portrait, a button's outline and small marks share it, instead of mixing light blue, mid blue and translucent white. A ruler in a list has its own air: about 14 px more on each side than the rows' own padding, so it never sits tight to the text above or below.
 
 **Photo** (a team photo or a generated image as `asset:<id>`, an `upload:` value or an https link; see *Images* below)
 ```html

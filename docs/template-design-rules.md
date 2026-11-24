@@ -66,9 +66,9 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 19. **Secondary lines don't end on a short word** ("…apps at / Topgolf" becomes "…apps / at Topgolf"). Headlines keep the designer's breaks: "Meet Archy at / Yankee…" reads well. *Engine: `keepLinesTidy()`. Learned: Round 2 and the event cover "at" comment.*
 20. **No stars under copy; illustrations never touch it.** Copy wraps short of an illustration first. *Backs off*: never closer to it than the design keeps; copy that Paper already sets near the drawing keeps its width and lines. *Engine: `clearIllustrations()`. Learned: Night Out Illustration (the headline went from 2 to 4 lines).*
 
-21. **One accent on blue grounds: Sky.** On Royal Blue, Navy and Deep Blue, rulers, the ring around a portrait, a button's outline and small marks are all Sky (#0095FF), not a mix of light blue, mid blue and translucent white. *Learned: Juan's hand edits to Testimonial Big Quote, phase 3 (2026-11-24).*
+21. **One accent on blue grounds: Sky.** On Royal Blue, Navy and Deep Blue, rulers, the ring around a portrait and small marks are all Sky (#0095FF), not a mix of light blue, mid blue and translucent white. *Learned: Juan's hand edits to Testimonial Big Quote, phase 3 (2026-11-24).*
 22. **Rulers weigh what they do.** 4 px when a rule separates two sections (the line before the Archy message); 2 px between the rows of a list. *Learned: Testimonial Big Quote.*
-23. **The button follows the ground.** On Royal Blue: Royal fill with a 3 px Sky outline. On Navy and Deep Blue: solid Royal, no outline. On light grounds: solid Royal. *Learned: Testimonial Big Quote and Photo Quote.*
+23. **The button follows the ground, always solid.** On Royal Blue: Navy (blue-tint-800), never Royal on Royal (white with a Royal label when the piece is already heavy in Navy). On Navy, Deep Blue and light grounds: Royal. No outlines. *Learned: Offer Product Panel and Window (2026-11-24), replacing the Sky outline tried on Big Quote.*
 24. **Secondary lines are at least 30 px on a 1080 piece** (a person's role, a detail under a feature, a source, labels under figures). Uppercase eyebrows and badges may stay smaller. *Learned: Testimonial Photo Quote (role 26 to 30).*
 25. **An attribution has air.** About 50 px between a quote and the person who said it, the name and role close together. The quote grows to take the room before leaving a hole. *Learned: Testimonial Photo Quote.*
 
@@ -78,6 +78,8 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 29. **Room left over goes to the headline first.** When content leaves a gap, the headline grows (never adding a line or leaving a word alone) with its leading at its size (1.0 from about 100 px), then the list opens. *Learned: Testimonial Wall (100/96 to 114/114).*
 
 30. **Labels come in three styles, varied across a set**: the pixel marker (2×2 stair, no box) for eyebrows, the tag (Ice block on blue, white on light, Navy text) for offers and announcements, and the split chip (NEW · name) for launches. No round pill with a dot. *Learned: label exploration, Juan picked B, F and G.*
+
+31. **Sublines breathe: leading about 1.3** (44/58, 36/46). Headlines of three lines or more open to about 1.02 so descenders never touch. *Learned: Offer Product Panel and Window.*
 
 ### Themes
 

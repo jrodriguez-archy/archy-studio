@@ -112,7 +112,7 @@ Copy these and change the copy and sizes. Studio fills in `data-piece`, `data-ic
 <div data-piece="logo" data-name="Logo Archy" style="width: 234px"></div>
 ```
 
-**Primary button** (Royal Blue fill and white label. On Royal Blue it carries a 3 px Sky outline so it reads on its own colour; on Navy, Deep Blue and light grounds it is solid, with no outline)
+**Primary button** (solid, no outline, white label. On Royal Blue it is Navy (`--color-blue-tint-800`), never Royal on Royal; on Navy, Deep Blue and light grounds it is Royal Blue. White with a Royal label is the alternative on Royal when the piece already carries a lot of Navy)
 ```html
 <div data-name="CTA" style="display: flex; align-items: center; gap: 16px; padding: 22px 32px; border-radius: 16px; background: var(--color-royal-blue-500); width: fit-content">
   <span style="font: 500 30px/36px var(--font-body); color: var(--color-white)">Book a demo</span>
@@ -162,7 +162,7 @@ Copy these and change the copy and sizes. Studio fills in `data-piece`, `data-ic
 ```html
 <div data-name="Ruler" style="height: 2px; background: var(--color-neutral-lightest)"></div>
 ```
-Ruler colour: `--color-blue-tint-300` (#66BFFF) on white, Ice and other light grounds (solid, never a translucent royal), and Sky (`--color-sky-blue-400`) on every blue or dark ground (Royal Blue, Navy, Deep Blue, their gradients and pixel textures). **On blue and dark grounds Sky is the one accent**: rulers, the ring around a portrait, a button's outline and small marks share it, instead of mixing light blue, mid blue and translucent white. A ruler in a list has its own air: about 14 px more on each side than the rows' own padding, so it never sits tight to the text above or below.
+Ruler colour: `--color-blue-tint-300` (#66BFFF) on white, Ice and other light grounds (solid, never a translucent royal), and Sky (`--color-sky-blue-400`) on every blue or dark ground (Royal Blue, Navy, Deep Blue, their gradients and pixel textures). **On blue and dark grounds Sky is the one accent**: rulers, the ring around a portrait and small marks share it, instead of mixing light blue, mid blue and translucent white. A ruler in a list has its own air: about 14 px more on each side than the rows' own padding, so it never sits tight to the text above or below.
 
 **Photo** (a team photo or a generated image as `asset:<id>`, an `upload:` value or an https link; see *Images* below)
 ```html

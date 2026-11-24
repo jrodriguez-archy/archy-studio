@@ -13,7 +13,7 @@ const WHO: Record<Brand, string> = {
   archy: 'Archy, a dental practice software company',
   doc: 'DOC, the Dental Ownership Collective, ownership education for dentists who want their own practice',
 };
-const guide = (brand: Brand) => `You make images for ${WHO[brand]}, used in marketing designs. Photographic, natural light, clean and modern. Do not add text, logos or watermarks unless asked.`;
+const guide = (brand: Brand) => `You make images for ${WHO[brand]}, used in marketing designs. Photographic, natural light, clean and modern. Do not add text, logos or watermarks unless asked. Labels on boxes, binders or signs are blank or plain generic words, never a brand or company name (never "Archy").`;
 
 // A model that stops answering never holds a render (or the MCP call) until the function's limit.
 const AI_TIMEOUT = 90_000;

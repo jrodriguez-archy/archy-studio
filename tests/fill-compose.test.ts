@@ -86,3 +86,18 @@ describe('sanitize', () => {
     expect(sanitize(ok)).toBe(ok);
   });
 });
+
+describe('product elements', () => {
+  it('draws an element as it is, sized from its width, with no card around it', async () => {
+    const out = await compose({ html: withStableIds('<div data-piece="product" data-element="appointment-card-green" style="position: absolute; left: 100px; top: 600px; width: 758px"></div>'), width: 1080, height: 1350, brand: 'archy' });
+    expect(out.problems).toEqual([]);
+    expect(out.page).toMatch(/product\/elements\/appointment-card-green\.webp/);
+    const tag = out.page.match(/<div[^>]*data-kind="product"[^>]*>/)![0];
+    expect(tag).toMatch(/height: 190\.0px/);
+    expect(tag).not.toMatch(/border-radius|padding/);
+  });
+  it('names an unknown element', async () => {
+    const out = await compose({ html: withStableIds('<div data-piece="product" data-element="nope" style="width: 400px"></div>'), width: 1080, height: 1350, brand: 'archy' });
+    expect(out.problems.join(' ')).toMatch(/Unknown product element "nope"/);
+  });
+});

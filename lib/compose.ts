@@ -40,9 +40,10 @@ export async function brandKit(brand: Brand): Promise<string> {
   if (!EXPLORATION_BRANDS.includes(brand)) throw new Error(`Explorations are for Archy only for now. For ${brand.toUpperCase()}, report the missing template.`);
   // The lessons approved in review (Admin › Lessons) close it: they reach every exploration at once.
   const { learnedSection } = await import('./lessons');
-  const [kit, screens, learned] = await Promise.all([read(kitFile(brand, 'kit.md')), productScreens(brand), learnedSection(brand).catch(() => '')]);
+  const [kit, screens, elements, learned] = await Promise.all([read(kitFile(brand, 'kit.md')), productScreens(brand), productElements(brand), learnedSection(brand).catch(() => '')]);
   const list = Object.entries(screens).map(([id, sc]) => `- \`${id}\` (${sc.width}×${sc.height}): ${sc.about}${Object.keys(sc.crops ?? {}).length ? ` Crops: ${Object.entries(sc.crops!).map(([c, v]) => `\`${c}\` (${v.about})`).join('; ')}.` : ''}`);
-  return [kit, list.length ? `## Product screens available\n\n${list.join('\n')}\n` : '', learned].filter(Boolean).join('\n\n');
+  const parts = Object.entries(elements).map(([id, el]) => `- \`${id}\` (${el.width}×${el.height}): ${el.about}`);
+  return [kit, list.length ? `## Product screens available\n\n${list.join('\n')}\n` : '', parts.length ? `## Product elements available\n\n${parts.join('\n')}\n` : '', learned].filter(Boolean).join('\n\n');
 }
 
 // The product (Master - Product in Paper), exported to brand-kit/<brand>/product: whole screens and named
@@ -50,6 +51,12 @@ export async function brandKit(brand: Brand): Promise<string> {
 type Screen = { file: string; width: number; height: number; about: string; crops?: Record<string, { box: number[]; about: string }> };
 async function productScreens(brand: Brand): Promise<Record<string, Screen>> {
   try { return JSON.parse(await read(kitFile(brand, 'product.json'))).screens ?? {}; } catch { return {}; }
+}
+// Elements: single pieces of the product (a card, a message, a table) cut out on transparency, drawn as
+// they are, with no frame of their own. Width and height in CSS px.
+type Element = { file: string; width: number; height: number; about: string };
+async function productElements(brand: Brand): Promise<Record<string, Element>> {
+  try { return JSON.parse(await read(kitFile(brand, 'product.json'))).elements ?? {}; } catch { return {}; }
 }
 
 const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -227,10 +234,26 @@ export async function compose(input: { html: string; width: number; height: numb
 
   // The product: a whole screen as a window (it may bleed off the artboard) or a crop of it as a card.
   // Drawn from the kit's export of Master - Product, never redrawn.
-  const screens = await productScreens(brand);
+  const [screens, elements] = await Promise.all([productScreens(brand), productElements(brand)]);
   // A screen that cannot be drawn leaves an empty layer in its place (not nothing), so later ids hold.
   const missing = (tag: string) => `<${tag} data-missing="product" style="display: none"></${tag}>`;
   for (const [whole, tag, attrs] of [...html.matchAll(/<(div|span)\b([^>]*\bdata-piece="product"[^>]*)>\s*<\/\1>/gi)]) {
+    const elementId = attrs.match(/\bdata-element="([a-z0-9-]+)"/i)?.[1];
+    if (elementId) {
+      // An element: the piece as it is, on transparency, no card, padding or radius of Studio's own.
+      const el = elements[elementId];
+      if (!el) { problems.push(`Unknown product element "${elementId}". Elements: ${Object.keys(elements).join(', ') || 'none yet'}.`); html = html.replace(whole, missing(tag)); continue; }
+      const style = attrs.match(/\bstyle="([^"]*)"/i)?.[1] ?? '';
+      const w = Number(style.match(/(?:^|;)\s*width\s*:\s*([\d.]+)px/i)?.[1]);
+      if (!w) { problems.push(`The product element "${elementId}" needs a width in px.`); html = html.replace(whole, missing(tag)); continue; }
+      const url = `${origin}/brand-kit/${brand}/product/${el.file}`;
+      images.add(url);
+      const k = w / el.width;
+      const look = [`background-image: url(&quot;${esc(url)}&quot;)`, `background-size: 100% 100%`, `background-repeat: no-repeat`, `height: ${(el.height * k).toFixed(1)}px`].join('; ');
+      const named = /\bdata-name=/.test(attrs) ? '' : ` data-name="Product ${elementId}"`;
+      html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="product" data-scale="${k.toFixed(3)}" style="${style.replace(/(?:^|;)\s*height\s*:[^;]*/i, '')}; ${look}"></${tag}>`);
+      continue;
+    }
     const id = attrs.match(/\bdata-screen="([a-z0-9-]+)"/i)?.[1] ?? '';
     const sc = screens[id];
     if (!sc) { problems.push(`Unknown product screen "${id}". Screens: ${Object.keys(screens).join(', ') || 'none yet'}.`); html = html.replace(whole, missing(tag)); continue; }

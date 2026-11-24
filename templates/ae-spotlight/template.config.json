@@ -16,30 +16,38 @@
   },
   "designs": {
     "meet-name": {
-      "label": "Meet Name"
+      "label": "Meet Name",
+      "bestFor": "The person is the hook (\"Meet John.\"): a big first name and a short role; the warmest, most personal option."
     },
     "the-arch": {
-      "label": "The Arch"
+      "label": "The Arch",
+      "bestFor": "An arched portrait with a long headline about the role (\"Meet your local Archy platform expert\"); the classic choice when the headline is the role, not the name."
     },
     "grid-card": {
-      "label": "Grid Card"
+      "label": "Grid Card",
+      "bestFor": "The benefits lead, in three columns, with a small portrait; use when what is offered matters more than the face, or when the photo is weak."
     },
     "mosaic": {
-      "label": "Mosaic"
+      "label": "Mosaic",
+      "bestFor": "A large portrait with the name set on the photo and a pixel mosaic; for a strong photo with a long headline beside it."
     },
     "forum": {
-      "label": "Forum"
+      "label": "Forum",
+      "bestFor": "For portraits with a light or sky background; the name and the benefits sit together in the text column."
     }
   },
   "themes": {
     "white": {
-      "label": "White"
+      "label": "White",
+      "bestFor": "Calm and professional, like the website; good for LinkedIn."
     },
     "royal": {
-      "label": "Royal Blue"
+      "label": "Royal Blue",
+      "bestFor": "Energetic."
     },
     "navy": {
-      "label": "Navy"
+      "label": "Navy",
+      "bestFor": "Premium or evening tone."
     }
   },
   "default": {
@@ -280,5 +288,6 @@
   },
   "cutout": [
     "image-ae"
-  ]
+  ],
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit; the default only when nothing points elsewhere. Within one event or campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
 }

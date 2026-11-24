@@ -36,10 +36,12 @@
   },
   "themes": {
     "navy": {
-      "label": "Navy"
+      "label": "Navy",
+      "bestFor": "Match the theme of the event's other pieces so the campaign looks consistent."
     },
     "royal": {
-      "label": "Royal Blue"
+      "label": "Royal Blue",
+      "bestFor": "Match the theme of the event's other pieces so the campaign looks consistent."
     }
   },
   "default": {
@@ -88,5 +90,6 @@
     "city": "city",
     "venue": "venue",
     "headline": "event-name"
-  }
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit; the default only when nothing points elsewhere. Within one event or campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
 }

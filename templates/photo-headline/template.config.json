@@ -21,21 +21,26 @@
   },
   "designs": {
     "full-photo": {
-      "label": "Full Photo"
+      "label": "Full Photo",
+      "bestFor": "The photo tells the story: one strong scene (a moment, a place) with a short headline of one or two lines set over it."
     },
     "photo-bottom": {
-      "label": "Photo Bottom"
+      "label": "Photo Bottom",
+      "bestFor": "The headline leads: big type on a solid ground with the photo below as support. Use when the line is the hook, or when the interesting part of the photo is in its lower half."
     },
     "split": {
-      "label": "Split"
+      "label": "Split",
+      "bestFor": "Only for a contrast: two photos side by side labelled Before and After (before and after, old against new, the problem against the fix). Needs two images."
     }
   },
   "themes": {
     "royal": {
-      "label": "Royal Blue"
+      "label": "Royal Blue",
+      "bestFor": "The default tone: energetic, daytime; product and benefit messages."
     },
     "navy": {
-      "label": "Navy"
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when the photo is warm or very bright and reads better on dark."
     }
   },
   "default": {
@@ -167,5 +172,6 @@
     "image-photo": "ad-photo",
     "image-left": "ad-photo",
     "image-right": "ad-photo"
-  }
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit; the default only when nothing points elsewhere. Within one event or campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
 }

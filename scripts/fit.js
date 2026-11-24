@@ -223,6 +223,16 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     if (!nodes.length) continue; // slot not present in this variant
     const empty = value == null || value === '';
     const touched = new Set();
+    // A spare optional block the design keeps hidden (a fifth table row) shows when its slot is given;
+    // left empty it is pruned with the others below.
+    if (!empty) for (const n of nodes) {
+      for (let a = n.parentElement; a && a !== root; a = a.parentElement) {
+        if (a.dataset.optional && a.style.display === 'none') {
+          a.style.display = a.style.alignItems || a.style.justifyContent || a.style.flexDirection || a.style.gap ? 'flex' : '';
+          touchedParents.push(a.parentElement);
+        }
+      }
+    }
     for (const n of nodes) {
       const type = n.dataset.slotType;
       // An image left empty is removed (photo band, portrait) and the ground closes the gap.

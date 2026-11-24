@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compose, sanitize, withStableIds } from '@/lib/compose';
+import { compose, fixCase, sanitize, withStableIds } from '@/lib/compose';
 import { MissingRequired, prepareFill } from '@/lib/fill';
 
 // Template files and the brand kit are read from disk; nothing here reaches Supabase.
@@ -114,5 +114,15 @@ describe('product windows', () => {
   it('steers a crop card toward an element or a window', async () => {
     const out = await compose({ html: withStableIds('<div data-piece="product" data-screen="charting" data-crop="10,10,300,200" style="width: 600px"></div>'), width: 1080, height: 1350, brand: 'archy' });
     expect(out.problems.join(' ')).toMatch(/data-element|data-start/);
+  });
+});
+
+describe('fixCase', () => {
+  it('capitalises sentence starts and a lone i, keeping every word', () => {
+    expect(fixCase('<div data-name="Quote">“already in bed. just remembered i wanted to check.”</div>')).toEqual({ html: '<div data-name="Quote">“Already in bed. Just remembered I wanted to check.”</div>', count: 3 });
+  });
+  it('leaves the second colour of a headline, brand casing and styles alone', () => {
+    const h = '<style>p. a{}</style><div data-name="Headline">Dentists who switch to Archy <span>say it was easy.</span></div><div data-name="Note">iPhone and the i-9 form</div>';
+    expect(fixCase(h)).toEqual({ html: h, count: 0 });
   });
 });

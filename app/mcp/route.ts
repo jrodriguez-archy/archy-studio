@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { editCanvas, getCanvas, saveCanvas } from '@/lib/canvas-claude';
 import { MissingRequired, prepareFill, render, renderComposition } from '@/lib/renderer';
 import { isTextPlaceholder } from '@/lib/fill';
-import { EXPLORATION, EXPLORATION_BRANDS, MAX_HTML, SIZE, brandKit, checksFor, compose, differingFigures, withStableIds } from '@/lib/compose';
+import { EXPLORATION, EXPLORATION_BRANDS, MAX_HTML, SIZE, brandKit, checksFor, compose, differingFigures, fixCase, withStableIds } from '@/lib/compose';
 import { randomUUID } from 'node:crypto';
 import { findAsset, shortId } from '@/lib/asset-ids';
 import { photoPlaceholder, placeholderNote, type Placeholder } from '@/lib/placeholders';
@@ -1475,7 +1475,9 @@ async function composeRun({ title, formats, brand, project, set, reference }: Co
     const drawOne = async (f: ComposeArgs['formats'][number]): Promise<Content[]> => {
       const out: Content[] = [];
       const label = `${f.name} (${f.width}×${f.height})`;
-      let html = f.html;
+      // Copy is always properly capitalised (an all-lowercase voice is not Archy's), every word kept.
+      const cased = fixCase(f.html);
+      let html = cased.html;
       try {
         // Images given as links are kept in Assets first, so the design keeps drawing once they expire.
         for (const [, link] of [...html.matchAll(/\b(?:data-image|src)="(https:\/\/[^"]+)"/g)]) {
@@ -1486,7 +1488,7 @@ async function composeRun({ title, formats, brand, project, set, reference }: Co
         const comp = await compose({ html: withStableIds(html), width: f.width, height: f.height, brand, title });
         const drawn = await renderComposition({ page: comp.page, images: comp.images, width: f.width, height: f.height, checks, scale: hiRes ? 2 : 1 });
         // Nothing the check finds holds a design back: the strongest notes first, then the softer ones.
-        const notes = [...comp.problems, ...drawn.report.errors.map((e) => e.message), ...drawn.report.warnings.map((w) => w.message)];
+        const notes = [...(cased.count ? [`Studio capitalised ${cased.count} sentence start${cased.count === 1 ? '' : 's'} or "i" (all-lowercase is not an Archy voice; every word kept). Tell the requester.`] : []), ...comp.problems, ...drawn.report.errors.map((e) => e.message), ...drawn.report.warnings.map((w) => w.message)];
         const shown = await previewOf(drawn.png, preview);
         out.push({ type: 'image', data: shown.toString('base64'), mimeType: 'image/jpeg' });
         let links = '';

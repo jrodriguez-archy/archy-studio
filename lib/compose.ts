@@ -528,3 +528,30 @@ export async function explorationPlan(input: { html: string; width: number; heig
     fill: { format, formats: [format], values: {}, rules: { slots: {} }, limits: {} }, imageUrls, iconSvgs,
   };
 }
+
+/** All-lowercase is not an Archy voice: the start of every sentence and a lone "i" get their capital,
+ *  every word kept. Text is read in order across tags, so the second colour of a two-tone headline
+ *  ("…switch to Archy <span>say it was easy.</span>") is not a new sentence; a new named block is. */
+export function fixCase(html: string): { html: string; count: number } {
+  let count = 0;
+  let open = true; // at the start of a sentence
+  let raw = false; // inside <style> or <script>
+  const up = (c: string) => { count++; return c.toUpperCase(); };
+  const out = html.replace(/(<[^>]+>)|([^<]+)/g, (whole, tag: string | undefined, text: string | undefined) => {
+    if (tag) {
+      if (/^<(style|script)\b/i.test(tag)) raw = true;
+      else if (/^<\/(style|script)\b/i.test(tag)) raw = false;
+      // A named block or a paragraph starts fresh; inline spans continue the sentence. Scripts and styles are left alone.
+      if (/^<(?:div|p|h[1-6]|li)\b[^>]*\bdata-name=/i.test(tag) || /^<(?:p|h[1-6]|li)\b/i.test(tag)) open = true;
+      return tag;
+    }
+    let t = text!;
+    if (raw || !t.trim()) return t;
+    // Entities stay as they are: only letters change.
+    t = t.replace(/(^|[.!?]\s+)([“"'‘(]*)([a-z])(?=[a-z'’-]*(?![A-Za-z]))/g, (m, pre: string, q: string, c: string) => (pre || open ? `${pre}${q}${up(c)}` : m));
+    t = t.replace(/(^|[\s“"'(])i(?=[\s'’,.!?;:]|$)/g, (m, pre: string) => { count++; return `${pre}I`; });
+    open = /[.!?][”"’')]*\s*$/.test(t);
+    return t;
+  });
+  return { html: out, count };
+}

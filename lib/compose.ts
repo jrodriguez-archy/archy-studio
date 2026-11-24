@@ -273,7 +273,7 @@ export async function compose(input: { html: string; width: number; height: numb
       const url = `${origin}/brand-kit/${brand}/product/${sc.file}`;
       images.add(url);
       const k = w / (sc.width - box[0]);
-      const radius = Math.round(Math.max(12, 24 * Math.min(width, height) / 1080));
+      const radius = Math.round(Math.max(10, 14 * Math.min(width, height) / 1080));
       const look = [`background-color: var(--color-white)`, `background-image: url(&quot;${esc(url)}&quot;)`, `background-size: ${(sc.width * k).toFixed(1)}px auto`, `background-position: ${(-box[0] * k).toFixed(1)}px ${(-box[1] * k).toFixed(1)}px`, `background-repeat: no-repeat`, `border-radius: ${radius}px`, `overflow: hidden`, ...(/(?:^|;)\s*height\s*:/i.test(style) ? [] : [`height: ${((sc.height - box[1]) * k).toFixed(1)}px`])].join('; ');
       const named = /\bdata-name=/.test(attrs) ? '' : ` data-name="Product ${id} · ${startRef}"`;
       html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="product" data-tone="light" data-scale="${k.toFixed(3)}" style="${style}; ${look}"></${tag}>`);
@@ -287,7 +287,7 @@ export async function compose(input: { html: string; width: number; height: numb
     const url = `${origin}/brand-kit/${brand}/product/${sc.file}`;
     images.add(url);
     const hasHeight = /(?:^|;)\s*height\s*:/i.test(style);
-    const radius = Math.round(Math.max(12, 24 * Math.min(width, height) / 1080));
+    const radius = Math.round(Math.max(10, 14 * Math.min(width, height) / 1080));
     // A crop is a card: white around the piece of the product, as wide as the corner's curve, so the
     // rounded corners never cut into it (a crop drawn edge to edge lost its bubble's corners) and nothing
     // around the crop shows. A whole screen is a window: drawn to its edges.

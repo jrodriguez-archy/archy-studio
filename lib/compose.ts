@@ -550,7 +550,8 @@ export function fixCase(html: string): { html: string; count: number } {
     // Entities stay as they are: only letters change.
     t = t.replace(/(^|[.!?]\s+)([“"'‘(]*)([a-z])(?=[a-z'’-]*(?![A-Za-z]))/g, (m, pre: string, q: string, c: string) => (pre || open ? `${pre}${q}${up(c)}` : m));
     t = t.replace(/(^|[\s“"'(])i(?=[\s'’,.!?;:]|$)/g, (m, pre: string) => { count++; return `${pre}I`; });
-    open = /[.!?][”"’')]*\s*$/.test(t);
+    // Punctuation alone (a quotation mark in its own colour span) neither opens nor closes a sentence.
+    if (/[A-Za-z0-9]/.test(t)) open = /[.!?][”"’')]*\s*$/.test(t);
     return t;
   });
   return { html: out, count };

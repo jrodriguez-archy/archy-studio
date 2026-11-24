@@ -147,8 +147,10 @@
         const meet = down.find((d) => up.some((u) => u.rc.left < d.rc.right && u.rc.right > d.rc.left));
         if (!meet) continue;
         const other = up.find((u) => u.rc.left < meet.rc.right && u.rc.right > meet.rc.left);
-        const msg = `In "${t.text.slice(0, 30)}" the "${meet.ch}" nearly touches the "${other.ch}" on the next line (leading ${ratio.toFixed(2)}): open the line height to about 1.05–1.1 of the size.`;
-        if (ratio < 1.0) err(t.el, 'leading', msg); else if (ratio < 1.04) warn(t.el, 'leading', msg);
+        // The templates set display type at 0.92–1.0 and a descender clears the capital below there; only
+        // tighter than that do they meet. One band with the loose-leading note below: 0.92 to 1.05.
+        const msg = `In "${t.text.slice(0, 30)}" the "${meet.ch}" meets the "${other.ch}" on the next line (leading ${ratio.toFixed(2)}): open the line height to about 0.96–1.0 of the size (never past 1.04).`;
+        if (ratio < 0.9) err(t.el, 'leading', msg); else if (ratio < 0.92) warn(t.el, 'leading', msg);
         break;
       }
     }

@@ -121,6 +121,9 @@ describe('fixCase', () => {
   it('capitalises sentence starts and a lone i, keeping every word', () => {
     expect(fixCase('<div data-name="Quote">“already in bed. just remembered i wanted to check.”</div>')).toEqual({ html: '<div data-name="Quote">“Already in bed. Just remembered I wanted to check.”</div>', count: 3 });
   });
+  it('capitalises the first word after a quotation mark set in its own span', () => {
+    expect(fixCase('<div data-name="Body"><span style="color: red">“</span>already in bed. two minutes?<span>”</span></div>')).toEqual({ html: '<div data-name="Body"><span style="color: red">“</span>Already in bed. Two minutes?<span>”</span></div>', count: 2 });
+  });
   it('leaves the second colour of a headline, brand casing and styles alone', () => {
     const h = '<style>p. a{}</style><div data-name="Headline">Dentists who switch to Archy <span>say it was easy.</span></div><div data-name="Note">iPhone and the i-9 form</div>';
     expect(fixCase(h)).toEqual({ html: h, count: 0 });

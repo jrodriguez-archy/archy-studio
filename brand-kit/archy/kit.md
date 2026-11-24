@@ -112,7 +112,7 @@ Copy these and change the copy and sizes. Studio fills in `data-piece`, `data-ic
 <div data-piece="logo" data-name="Logo Archy" style="width: 234px"></div>
 ```
 
-**Primary button** (solid, no outline, white label. On Royal Blue it is Navy (`--color-blue-tint-800`), never Royal on Royal; on Navy, Deep Blue and light grounds it is Royal Blue. White with a Royal label is the alternative on Royal when the piece already carries a lot of Navy)
+**Primary button** (solid, no outline, white label. On Royal Blue it is either Navy (`--color-blue-tint-800`) or white with a Royal label, never Royal on Royal: alternate the two across pieces, white when the piece already carries a lot of Navy; on Navy, Deep Blue and light grounds it is Royal Blue)
 ```html
 <div data-name="CTA" style="display: flex; align-items: center; gap: 16px; padding: 22px 32px; border-radius: 16px; background: var(--color-royal-blue-500); width: fit-content">
   <span style="font: 500 30px/36px var(--font-body); color: var(--color-white)">Book a demo</span>

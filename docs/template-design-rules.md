@@ -68,7 +68,7 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 
 21. **One accent on blue grounds: Sky.** On Royal Blue, Navy and Deep Blue, rulers, the ring around a portrait and small marks are all Sky (#0095FF), not a mix of light blue, mid blue and translucent white. *Learned: Juan's hand edits to Testimonial Big Quote, phase 3 (2026-11-24).*
 22. **Rulers weigh what they do.** 4 px when a rule separates two sections (the line before the Archy message); 2 px between the rows of a list. *Learned: Testimonial Big Quote.*
-23. **The button follows the ground, always solid.** On Royal Blue: Navy (blue-tint-800), never Royal on Royal (white with a Royal label when the piece is already heavy in Navy). On Navy, Deep Blue and light grounds: Royal. No outlines. *Learned: Offer Product Panel and Window (2026-11-24), replacing the Sky outline tried on Big Quote.*
+23. **The button follows the ground, always solid.** On Royal Blue: Navy (blue-tint-800) or white with a Royal label, never Royal on Royal; alternate the two across designs (white when the piece is already heavy in Navy). On Navy, Deep Blue and light grounds: Royal. No outlines. *Learned: Offer Product Panel and Window (2026-11-24), replacing the Sky outline tried on Big Quote.*
 24. **Secondary lines are at least 30 px on a 1080 piece** (a person's role, a detail under a feature, a source, labels under figures). Uppercase eyebrows and badges may stay smaller. *Learned: Testimonial Photo Quote (role 26 to 30).*
 25. **An attribution has air.** About 50 px between a quote and the person who said it, the name and role close together. The quote grows to take the room before leaving a hole. *Learned: Testimonial Photo Quote.*
 

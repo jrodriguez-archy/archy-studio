@@ -28,6 +28,7 @@ You write the artboard's content as HTML with inline styles (double-quoted attri
 ## Guides
 
 - Keep text and logo inside the safe area of the format.
+- **The copy matches what the piece shows.** When a number or claim in the brief does not match the content ("Three jobs" over six tools, "5 steps" with four), keep the requester's wording, make the piece as coherent as you can without changing their facts (group the six tools under three jobs, for example), and say in one line what does not match and how you resolved it or would resolve it. Never add a line of your own that makes the mismatch more visible.
 - Colours only from the tokens below.
 - No drop shadows, glows, blurs, blend modes, blobs, meshes or decorative rotation; no outlined pill with a word in it; nothing floating without a relationship to something else.
 

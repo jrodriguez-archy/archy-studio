@@ -44,7 +44,7 @@ import { finishPiecePhoto, startPiecePhoto } from '@/lib/archybot/piece';
 import { cropArchy, placeArchy, startArchy, waitArchy, type Done } from '@/lib/archybot/archy';
 import { placeNote, rejectNote } from '@/lib/archybot/why';
 import { readJob } from '@/lib/archybot/jobs';
-import { longResult, longTool } from '@/lib/long-tool';
+import { longResult, longTool, type ToolAnswer } from '@/lib/long-tool';
 import { findDesigns } from '@/lib/find-designs';
 
 export const runtime = 'nodejs';
@@ -899,7 +899,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
       },
     );
 
-    if (v2) server.registerTool(
+    server.registerTool(
       'studio_result',
       {
         title: 'The answer of a step that is still working',
@@ -1205,6 +1205,10 @@ Look at the photo before going on and make a new one if it fails: natural (no de
         annotations: { readOnlyHint: false, openWorldHint: true },
       },
       async ({ template, formats, design, theme, slots, project, set, framing, photo_ideas: photoIdeas, smaller_text: smallerText = false }, ctx) => {
+        // Photos made for the brief, a pair and the formats can take longer than the client waits (about 60 s):
+        // past 50 s the render answers "still working" and finishes on its own (studio_result).
+        const longOwner = userIdOf(ctx);
+        const work = async (): Promise<ToolAnswer> => {
         let projectId: string | null = null;
         if (project) {
           const me = await whoIs(ctx);
@@ -1442,6 +1446,8 @@ Look at the photo before going on and make a new one if it fails: natural (no de
         if (results.some((r) => r.saved)) content.push({ type: 'text', text: LINKS_NOTE });
         content.push({ type: 'text', text: `Set: ${setId} (pass it as set to every later render of this brief so the designs stay together in the gallery).` });
         return { isError: !results.some((r) => r.content.length), content };
+        };
+        return longOwner ? longTool(longOwner, 'The design', work) : work();
       },
     );
   },

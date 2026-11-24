@@ -57,7 +57,15 @@ async function detect(body: Buffer): Promise<Subject | null> {
 }
 
 /** The subject of a photo slot's value (upload:, asset: or https), or null when it cannot be told. */
-export async function subjectOf(value: string): Promise<Subject | null> {
+// The formats of one render ask for the same photo at once: one look, shared.
+const pending = new Map<string, Promise<Subject | null>>();
+export function subjectOf(value: string): Promise<Subject | null> {
+  const p = pending.get(value) ?? lookUp(value).finally(() => pending.delete(value));
+  pending.set(value, p);
+  return p;
+}
+
+async function lookUp(value: string): Promise<Subject | null> {
   if (!/^(upload:|asset:|https:\/\/)/.test(value) || !process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return null;
   const key = crypto.createHash('sha1').update(`v2|${value}`).digest('hex').slice(0, 20);
   if (memo.has(key)) return memo.get(key)!;

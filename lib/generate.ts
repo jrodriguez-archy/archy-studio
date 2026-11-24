@@ -6,7 +6,7 @@ import type { Brand } from './brands';
 // Image generation through the Vercel AI Gateway (Nano Banana 2): Assets → Generate, and the
 // placeholder photos a design uses until the real one arrives.
 const MODEL = 'google/gemini-3.1-flash-image'; // the preview id was retired from the AI Gateway (2026-11)
-export const RATIOS: Record<string, [number, number]> = { '1:1': [1, 1], '4:5': [4, 5], '9:16': [9, 16], '16:9': [16, 9] };
+export const RATIOS: Record<string, [number, number]> = { '1:1': [1, 1], '4:5': [4, 5], '5:4': [5, 4], '3:4': [3, 4], '4:3': [4, 3], '2:3': [2, 3], '3:2': [3, 2], '9:16': [9, 16], '16:9': [16, 9] };
 // A guide for the model, not a wall: Studio is for scenes, places, objects and textures; photos of the
 // team are uploaded, never made up.
 const WHO: Record<Brand, string> = {

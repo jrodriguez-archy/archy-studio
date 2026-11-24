@@ -2,7 +2,7 @@ import { createMcpHandler, withMcpAuth } from 'mcp-handler';
 import { verifyMcpToken } from '@/lib/mcp-auth';
 import { z } from 'zod';
 import { editCanvas, getCanvas, saveCanvas } from '@/lib/canvas-claude';
-import { MissingRequired, prepareFill, render, renderComposition } from '@/lib/renderer';
+import { MissingRequired, photoSpaces, prepareFill, render, renderComposition, type PhotoSpace } from '@/lib/renderer';
 import { isTextPlaceholder } from '@/lib/fill';
 import { EXPLORATION, EXPLORATION_BRANDS, MAX_HTML, SIZE, brandKit, checksFor, compose, differingFigures, fixCase, withStableIds } from '@/lib/compose';
 import { randomUUID } from 'node:crypto';
@@ -1252,7 +1252,12 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           const from = config.derive?.[k]?.from;
           return !(from && (slots[from] || m.slots[from]?.type === 'image'));
         }).map(([k]) => k);
-        const placeholderFor = (k: string, madeFrom?: Placeholder | null) => photoPlaceholder({ slot: k, fact: config.facts?.[k] ?? null, slots, purpose: config.purpose, userId: userIdOf(ctx), idea: photoIdeas?.[k], madeFrom });
+        // A photo described from the brief is composed for its space: measured in every format asked for first.
+        const described = needed.filter((k) => photoIdeas?.[k]);
+        const spaces = described.length
+          ? await photoSpaces({ template, formats: wanted, design: combo?.design, theme: combo?.theme, slots, only: described }).catch(() => ({} as Record<string, PhotoSpace[]>))
+          : {};
+        const placeholderFor = (k: string, madeFrom?: Placeholder | null) => photoPlaceholder({ slot: k, fact: config.facts?.[k] ?? null, slots, purpose: config.purpose, userId: userIdOf(ctx), idea: photoIdeas?.[k], madeFrom, spaces: spaces[k] });
         // The second photo of a pair waits for the first and is made from it (the same place and people).
         const pairs = config.photoPairs ?? {};
         const first: Placeholder[] = await Promise.all(needed.filter((k) => !(pairs[k] && needed.includes(pairs[k]))).map((k) => placeholderFor(k)));

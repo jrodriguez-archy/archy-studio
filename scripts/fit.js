@@ -1230,6 +1230,27 @@ async function sampleInk(frame) {
 // above it, centred across, a little closer than "cover" so water and ground take less room. Photos of
 // people are left as the designer framed them. On event covers the place photo carries Pixel Tone (the
 // brand's tool, the archy plugin's pixel: the photo dithered on the Royal Blue gradient's two tones).
+// The band of a photo's window (top and bottom, px from the window's top) that nothing painted covers,
+// read down the middle of the window: a pixel fade, a headline, the logo or a CTA over the photo cut it.
+function cleanBand(n, V) {
+  const h = V.bottom - V.top, x = (V.left + V.right) / 2, N = 40;
+  const covered = (y) => {
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el === n || n.contains(el) || el.contains(n)) return false;
+      const cs = getComputedStyle(el);
+      if (cs.pointerEvents === 'none' && !el.dataset.name) continue;
+      const img = cs.backgroundImage !== 'none' && !/^(linear|radial)-gradient/.test(cs.backgroundImage);
+      const fill = !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor);
+      const text = [...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim());
+      if (img || fill || text || /^(svg|img|canvas|path|g)$/i.test(el.tagName)) return true;
+    }
+    return false;
+  };
+  const rows = Array.from({ length: N }, (_, j) => !covered(V.top + ((j + 0.5) / N) * h));
+  let best = [0, N], start = -1, len = 0;
+  rows.forEach((ok, k) => { if (ok) { if (start < 0) start = k; if (k - start + 1 > len) { len = k - start + 1; best = [start, k + 1]; } } else start = -1; });
+  return len ? [(best[0] / N) * h, (best[1] / N) * h] : [0, h];
+}
 async function framePhoto(n, src, role, format, coverTone = 'royal', subject = null) {
   const root = document.querySelector('body > [data-node]');
   if (/speaker|person|portrait|ae\b|^image-ae/i.test(role)) return;
@@ -1271,7 +1292,11 @@ async function framePhoto(n, src, role, format, coverTone = 'royal', subject = n
       ox = Math.max(ox, m - f[0] * W);
       ox = Math.min(ox, vw - m - f[2] * W);
     }
-    oy = (b - t) * H <= vh ? vh / 2 - ((t + b) / 2) * H : f ? vh * 0.32 - ((f[1] + f[3]) / 2) * H : vh * 0.04 - t * H;
+    // The part of the window nothing covers (a pixel fade, a label, the logo): the subject sits in it.
+    const [ct, cb] = cleanBand(n, V);
+    const ch = cb - ct;
+    if (f && (b - t) * H > ch) oy = ct + Math.max(ch * 0.3, (f[3] - f[1]) * H * 0.9) - ((f[1] + f[3]) / 2) * H;
+    else oy = (b - t) * H <= ch ? ct + ch / 2 - ((t + b) / 2) * H : ct + ch * 0.04 - t * H;
     ox = Math.min(0, Math.max(vw - W, ox));
     oy = Math.min(0, Math.max(vh - H, oy));
   } else {

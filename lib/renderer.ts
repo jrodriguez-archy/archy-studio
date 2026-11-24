@@ -413,3 +413,91 @@ export async function renderDocumentPdf(pages: { page: string; images: string[] 
     await context.close().catch(() => {});
   }
 }
+
+// ---- Where a photo will sit: its window in each format and the part of it left clean ----
+// Measured on the design as it will print (the copy given, sample photos), before a placeholder is made,
+// so the photo is composed for its space: what covers it (a pixel fade, a label, the logo, the CTA) and how
+// each format crops it. clean: [left, top, right, bottom] as fractions of the window.
+export type PhotoSpace = { format: string; w: number; h: number; clean: number[] };
+export async function photoSpaces(input: { template: string; formats: string[]; design?: string | null; theme?: string | null; slots: Record<string, string | null>; only: string[] }): Promise<Record<string, PhotoSpace[]>> {
+  const out: Record<string, PhotoSpace[]> = {};
+  fitJs = (DEV ? null : fitJs) ?? await fs.readFile(path.join(ROOT, 'scripts', 'fit.js'), 'utf8');
+  await Promise.all(input.formats.map(async (format) => {
+    const given = Object.fromEntries(Object.entries(input.slots).filter(([k, v]) => v && !input.only.includes(k)));
+    const plan = await prepareFill({ template: input.template, format, design: input.design ?? undefined, theme: input.theme ?? undefined, slots: given, fillDefaults: true });
+    const context = await newContext({ viewport: { width: plan.width, height: plan.height } });
+    try {
+      const page = await context.newPage();
+      await page.route(`${ORIGIN}/**`, async (route) => {
+        const file = path.resolve(ROOT, decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\/+/, ''));
+        if (!['templates', 'fonts', 'library', 'brand-kit'].some((d) => file.startsWith(path.join(ROOT, d) + path.sep))) return route.fulfill({ status: 404 });
+        try { await route.fulfill({ body: await fs.readFile(file), contentType: MIME[path.extname(file)] ?? 'application/octet-stream' }); } catch { await route.fulfill({ status: 404 }); }
+      });
+      await page.goto(`${ORIGIN}/${plan.html}`, { waitUntil: 'load' });
+      await page.addScriptTag({ content: fitJs! });
+      await page.evaluate(() => document.fonts.ready);
+      // @ts-expect-error __fill is defined by fit.js inside the page
+      await page.evaluate((a) => window.__fill(a), plan.fill);
+      const got = (await page.evaluate(`(${MEASURE})(${JSON.stringify(input.only)})`)) as Record<string, { w: number; h: number; clean: number[] }>;
+      for (const [slot, s] of Object.entries(got)) (out[slot] ??= []).push({ format, ...s });
+    } finally {
+      await context.close();
+    }
+  }));
+  return out;
+}
+
+// In the page: each photo slot's window (clipped by its frames) and the largest band of it nothing covers.
+// A string, run as written in the page (a bundled function would carry helpers the page does not have).
+const MEASURE = `(only) => {
+  const res = {};
+  const style = document.createElement('style');
+  style.textContent = '* { pointer-events: auto !important; }';
+  document.head.appendChild(style);
+  for (const slot of only) {
+    const n = document.querySelector(\`[data-slot="\${CSS.escape(slot)}"][data-slot-type="image"]\`);
+    if (!n) continue;
+    const E = n.getBoundingClientRect();
+    let V = { left: E.left, top: E.top, right: E.right, bottom: E.bottom };
+    for (let p = n.parentElement; p && p !== document.body; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY)) {
+        const b = p.getBoundingClientRect();
+        V = { left: Math.max(V.left, b.left), top: Math.max(V.top, b.top), right: Math.min(V.right, b.right), bottom: Math.min(V.bottom, b.bottom) };
+      }
+    }
+    const w = V.right - V.left, h = V.bottom - V.top;
+    if (w < 2 || h < 2) continue;
+    const N = 24;
+    const ok = [];
+    for (let j = 0; j < N; j++) {
+      ok.push([]);
+      for (let i = 0; i < N; i++) {
+        // Covered when something above the photo paints there (an image, a fill, text, a mark); a shade
+        // (a gradient) or an empty box over it leaves it seen.
+        let clean = true;
+        for (const el of document.elementsFromPoint(V.left + ((i + 0.5) / N) * w, V.top + ((j + 0.5) / N) * h)) {
+          if (el === n || n.contains(el) || el.contains(n)) break;
+          const cs = getComputedStyle(el);
+          const img = cs.backgroundImage !== 'none' && !/^(linear|radial)-gradient/.test(cs.backgroundImage);
+          const fill = !/rgba\\(0, 0, 0, 0\\)|transparent/.test(cs.backgroundColor);
+          const text = [...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim());
+          if (img || fill || text || /^(svg|img|canvas|path|g)$/i.test(el.tagName)) { clean = false; break; }
+        }
+        ok[j].push(clean);
+      }
+    }
+    const longest = (flags) => {
+      let best = [0, flags.length], start = -1, len = 0;
+      flags.forEach((f, k) => {
+        if (f) { if (start < 0) start = k; if (k - start + 1 > len) { len = k - start + 1; best = [start, k + 1]; } } else start = -1;
+      });
+      return len ? best : [0, flags.length];
+    };
+    const [t, b] = longest(ok.map((r) => r.filter(Boolean).length >= N * 0.7));
+    const [l, r] = longest(Array.from({ length: N }, (_, i) => ok.slice(t, b).filter((row) => row[i]).length >= (b - t) * 0.7));
+    res[slot] = { w: Math.round(w), h: Math.round(h), clean: [l / N, t / N, r / N, b / N].map((x) => +x.toFixed(3)) };
+  }
+  style.remove();
+  return res;
+}`;

@@ -1,7 +1,8 @@
 import 'server-only';
 import crypto from 'node:crypto';
 import { useAi } from './assets';
-import { generateImage } from './generate';
+import { RATIOS, generateImage } from './generate';
+import type { PhotoSpace } from './renderer';
 import { supabaseAdmin } from './supabase/admin';
 
 // Placeholder photos: a design never waits for a photo. A missing city, venue or guest photo is filled
@@ -36,13 +37,14 @@ function queryFor(fact: string, slots: Record<string, string | null>, purpose?: 
 
 export type Placeholder = { slot: string; value: string; source: 'unsplash' | 'ai' | 'neutral'; credit?: string; query?: string };
 
-export async function photoPlaceholder(input: { slot: string; fact: string | null; slots: Record<string, string | null>; purpose?: string; userId?: string | null; idea?: string; madeFrom?: Placeholder | null }): Promise<Placeholder> {
+export async function photoPlaceholder(input: { slot: string; fact: string | null; slots: Record<string, string | null>; purpose?: string; userId?: string | null; idea?: string; madeFrom?: Placeholder | null; spaces?: PhotoSpace[] }): Promise<Placeholder> {
   const { slot, fact } = input;
   if (!fact || PERSON.has(fact) || NEUTRAL.has(fact)) return { slot, value: staticPlaceholder(fact), source: 'neutral' };
   const query = queryFor(fact, input.slots, input.purpose, input.idea);
   // The second photo of a pair (Split's After) is made from the first: same place, people and camera.
   const pairedWith = input.madeFrom?.source === 'ai' && input.madeFrom.value.startsWith('upload:') ? input.madeFrom.value.slice(7) : null;
-  const key = crypto.createHash('sha1').update(pairedWith ? `${pairedWith}|${query}` : query).digest('hex').slice(0, 16);
+  const shape = composeFor(input.spaces);
+  const key = crypto.createHash('sha1').update(`${pairedWith ?? ''}|${query}|${shape ? `${shape.ratio}|${shape.zone}` : ''}`).digest('hex').slice(0, 16);
   // The same search gives the same photo (stored once).
   const known = await stored(key);
   if (known) return { slot, value: `upload:${known.path}`, source: known.source, credit: known.credit, query };
@@ -54,8 +56,8 @@ export async function photoPlaceholder(input: { slot: string; fact: string | nul
     const source = pairedWith ? await download(pairedWith) : null;
     const prompt = source
       ? `The same place, the same people and the same camera as this photo, the other side of the contrast: ${query}. The same person looks exactly the same: face, hairstyle, clothes and accessories unchanged. Keep the light and the lens; change only what the contrast changes.`
-      : described ? query : `A photo for a placeholder: ${query}.`;
-    const png = await generateImage(prompt, '4:5', source, 'archy', 45_000, described || !!source); // the design waits for it: the neutral photo after 45 s
+      : described ? `${query}${shape ? `\n${shape.note}` : ''}` : `A photo for a placeholder: ${query}.`;
+    const png = await generateImage(prompt, shape?.ratio ?? '4:5', source, 'archy', 45_000, described || !!source); // the design waits for it: the neutral photo after 45 s
     const path = await store(key, 'ai', png);
     return { slot, value: `upload:${path}`, source: 'ai' as const, query };
   };
@@ -114,4 +116,28 @@ export function placeholderNote(list: Placeholder[]) {
   if (!list.length) return '';
   const what = list.map((p) => `${p.slot} (${p.source === 'unsplash' ? `Unsplash, "${p.query}"` : p.source === 'ai' ? `made with AI, "${p.query}"` : 'a neutral placeholder'})`).join(', ');
   return `Placeholder photos, not the real ones: ${what}. Tell the requester and ask for the real photos: an https link, an image uploaded in Studio → Assets (give its ID), or replaced by hand in Canvas. Photos attached in the chat (Studio cannot read them) or on their computer: give them one link to send them (request_photos), then get_photos. Render again with the same set when they arrive.`;
+}
+
+// The shape and composition of a photo made for its space in the design: one image serves every format, so
+// it is drawn at a ratio between the frames' and the subject is kept inside the part every format shows
+// clean (what no crop cuts and nothing covers: a pixel fade, a label, the logo, the CTA).
+export function composeFor(spaces?: PhotoSpace[]): { ratio: string; zone: number[]; note: string } | null {
+  if (!spaces?.length) return null;
+  const rs = spaces.map((s) => s.w / s.h);
+  const want = Math.sqrt(Math.min(...rs) * Math.max(...rs));
+  const [ratio, [a, b]] = Object.entries(RATIOS).reduce((x, y) => (Math.abs(Math.log(y[1][0] / y[1][1] / want)) < Math.abs(Math.log(x[1][0] / x[1][1] / want)) ? y : x));
+  const R = a / b;
+  let zone = [0, 0, 1, 1];
+  for (const s of spaces) {
+    const r = s.w / s.h, fw = Math.min(1, r / R), fh = Math.min(1, R / r);
+    const [l, t, rr, bb] = s.clean;
+    const z = [0.5 - fw / 2 + l * fw, 0.5 - fh / 2 + t * fh, 0.5 - fw / 2 + rr * fw, 0.5 - fh / 2 + bb * fh];
+    zone = [Math.max(zone[0], z[0]), Math.max(zone[1], z[1]), Math.min(zone[2], z[2]), Math.min(zone[3], z[3])];
+  }
+  // Never a zone too small to hold anyone: at least the middle half each way.
+  if (zone[2] - zone[0] < 0.5) zone = [0.25, zone[1], 0.75, zone[3]];
+  if (zone[3] - zone[1] < 0.35) { const m = (zone[1] + zone[3]) / 2; zone = [zone[0], Math.max(0.05, m - 0.2), zone[2], Math.min(0.95, m + 0.2)]; }
+  const pct = (n: number) => `${Math.round(n * 100)}%`;
+  const note = `Composition for the design it goes in (it is cropped to several formats and partly covered by the layout): a wider shot, camera pulled back, so the whole subject (the people with what they act on, heads and hands included) fits together inside the area from ${pct(zone[0])} to ${pct(zone[2])} across and ${pct(zone[1])} to ${pct(zone[3])} down, with breathing room around it. Outside that area only calm, continuous surroundings (walls, shelves, floor), nothing that matters near the edges.`;
+  return { ratio, zone: zone.map((n) => +n.toFixed(2)), note };
 }

@@ -168,6 +168,8 @@ Ruler colour: `--color-blue-tint-300` (#66BFFF) on white, Ice and other light gr
 
 **Stat** (a big figure with its fact line): the figure as big as its room allows at about 0.9 leading; the fact line under it about a fifth to a quarter of the figure (74 under 380, 66 under 234) at about 1.05, sized so it breaks on meaning ("less charting every day, / per dentist."); the source under that reads as a secondary line, about 34 px in a light tint. When a product sits beside or under the stat, it takes the lower corner and leaves clear air between it and the copy; the copy column may run wider than half the artboard.
 
+**Scan to act** (a QR code with its call to action, for surveys, sign-ups, reviews): the call to action is a second headline, not small print, about half the headline size (60–68 px on a 1080 Post), broken on meaning ("Scan to answer / in one minute"); the QR grows with it, as big as its room allows (about 300–340 px on its own, about 230 px inside a card), never smaller than about 200 px so a phone can read it across a room. Quiet line under it ("Powered by Archy") stays small.
+
 **Feature chips** (a cloud of features): Onest 500 at about 42 px for six to eight short chips (bigger for fewer, smaller for more), padding about half and nine tenths of the text size (22 × 36 at 42 px), fully round, a 3 px Sky outline on blue and dark grounds (Royal Blue on light); one chip may be solid Royal to mark the highlight.
 
 **Photo** (a team photo or a generated image as `asset:<id>`, an `upload:` value or an https link; see *Images* below)

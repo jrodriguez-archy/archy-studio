@@ -67,6 +67,8 @@ A person with Pixel Dissolve or Pixels Behind (below) is image-led too: the pers
 
 Name each format plainly (`post`, `linkedin-banner`, `flyer-letter`). For print sizes say so to the requester: this is a screen PNG, not a print-ready file.
 
+**Stories (1080×1920):** when the content does not fill the height, keep the block compact and centre it vertically (spare air split above and below), never spread across the safe area with a hole in the middle. Only a full photo or a big product runs the whole height.
+
 ## Tokens
 
 Colours (use the variable, never the hex):

@@ -176,8 +176,12 @@ async function build(key, label, d) {
 
   function render(id, depth) {
     const n = d.nodes[id];
-    if (!n.visible) return '';
+    // A hidden layer is left out, except a spare optional block (a fifth table row, a sixth list item):
+    // it ships hidden and fit.js shows it when its slot is given.
+    const spare = !n.visible && /^optional-/.test(n.name);
+    if (!n.visible && !spare) return '';
     const st = { ...(d.styles[id] ?? {}) };
+    if (spare) st.display = 'none';
     const u = urlOf(st.backgroundImage);
     if (u) st.backgroundImage = `url(${assetMap[u]})`;
     const attrs = [`data-node="${id}"`, `data-name="${esc(n.name)}"`];

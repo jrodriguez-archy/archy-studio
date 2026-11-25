@@ -99,6 +99,7 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 47. **A QR's call to action is a second headline, and the QR grows with it.** "Scan to answer" at about half the headline size, broken on meaning; the QR about 300–340 px on its own, about 230 px inside a card, never under about 200 px. *Learned: Patient Survey (2026-11-24).*
 48. **Only the head bleeds.** The mascot is cut by the trim only as a head (no body). With his body, vector or 2D, he stands whole inside the margins, base on the footer line. *Learned: Milestone (2026-11-24).*
 49. **Product grows into its room, and may sit behind the mascot.** A window or table fills the free room (about 820 px wide on a 1080 piece, at least ×1.3 its product size), its visible corners rounded per 40. The mascot may stand in front of it and cover an edge or a few rows, never the part the piece is about. *Learned: Feature Launch, Agent Product (2026-11-25).*
+50. **Chats are drawn as layers, not pasted as images.** A text thread uses the product's own bubbles rebuilt as layers (Master - Product › Studio Assets › Messages): it fills the width it is given, keeps the product's type, colours and chips, and its day and times are semibold, light blue on dark grounds and the product's grey on light ones, never the product's 80% grey on blue. A short reply ("Y") hugs its text instead of a wide empty bubble. In Studio, `data-piece="chat"`. *Learned: Conversation Thread, Tip Shown (2026-11-25).*
 
 ### Themes
 

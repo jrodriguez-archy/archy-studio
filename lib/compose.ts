@@ -303,6 +303,41 @@ export async function compose(input: { html: string; width: number; height: numb
     html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="product" data-scale="${k.toFixed(3)}" style="${style}; ${look}"></${tag}>`);
   }
 
+  // A chat (Master - Product › Studio Assets › Messages, rebuilt as layers): the product's own bubbles,
+  // chips and type, at the scale its width gives, with the messages Claude writes. The day and the times
+  // are semibold and follow the ground (light blue on dark, the product's grey on light).
+  for (const [whole, attrs, inner] of [...html.matchAll(/<div\b([^>]*\bdata-piece="chat"[^>]*)>([\s\S]*?)<\/div>/gi)]) {
+    const style = attrs.match(/\bstyle="([^"]*)"/i)?.[1] ?? '';
+    const w = Number(style.match(/(?:^|;)\s*width\s*:\s*([\d.]+)px/i)?.[1]);
+    if (!w) { problems.push('The chat needs a width in px.'); html = html.replace(whole, missing('div')); continue; }
+    const s = Number(attrs.match(/\bdata-scale="([\d.]+)"/i)?.[1]) || w / 384;
+    const u = (n: number) => `${(n * s).toFixed(1)}px`;
+    const light = /\bdata-on="light"/i.test(attrs);
+    const meta = light ? '#334155' : 'var(--color-blue-tint-200)';
+    const font = (size: number, lead: number, weight: number, color: string) => `font-family: 'Open Sans', sans-serif; font-weight: ${weight}; font-size: ${u(size)}; line-height: ${u(lead)}; color: ${color}`;
+    const parts: string[] = [];
+    for (const [, pAttrs, text] of inner.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/gi)) {
+      const a = (k: string) => pAttrs.match(new RegExp(`\\bdata-${k}="([^"]*)"`, 'i'))?.[1];
+      // The <p>'s own attributes (its layer id, its name) stay on the text, so Canvas edits it in place.
+      const keep = pAttrs.replace(/\s(data-(message|time|actions|day)|style)(="[^"]*")?/gi, '');
+      if (/\bdata-day\b/i.test(pAttrs)) { parts.push(`<div${keep} data-name="Day" style="align-self: center; ${font(10, 14, 600, meta)}">${text}</div>`); continue; }
+      const out = a('message') !== 'in';
+      const actions = (a('actions') ?? (out ? 'archy,text' : 'text')).split(',').map((x) => x.trim().toLowerCase()).filter((x) => CHIPS[x]);
+      const time = a('time') ? `<div data-name="Time" style="${font(10, 14, 600, meta)}; padding-${out ? 'right' : 'left'}: ${u(4)}">${a('time')}</div>` : '';
+      const chips = actions.map((x) => {
+        const c = CHIPS[x];
+        return `<div data-name="Chip ${c.label}" style="display: flex; align-items: center; gap: ${u(4)}; height: ${u(24)}; padding: 0 ${u(8)} 0 ${u(6)}; border-radius: ${u(4)}; background-color: ${c.bg}"><svg viewBox="${c.box}" width="${u(c.w)}" height="${u(c.h)}" xmlns="http://www.w3.org/2000/svg">${c.path.replace(/FILL/g, c.fg)}</svg><div style="${font(12, 16, 400, c.fg)}">${c.label}</div></div>`;
+      }).join('');
+      const row = `<div data-name="Meta" style="display: flex; align-items: center; gap: ${u(4)}">${out ? time + chips : chips + time}</div>`;
+      const bubble = `<div data-name="Bubble" style="max-width: 80%; ${out ? '' : `min-width: ${u(92)}; `}padding: ${u(12)}; border-radius: ${u(4)}; background-color: ${out ? '#EFF3FF' : '#F1F5F9'}"><div${keep} data-name="Message" style="${font(12, 16, 400, out ? '#013DF5' : '#0F172A')}">${text}</div></div>`;
+      parts.push(`<div data-name="Message · ${out ? 'Outbound' : 'Inbound'}" style="display: flex; flex-direction: column; align-items: ${out ? 'flex-end' : 'flex-start'}; gap: ${u(4)}; width: 100%">${bubble}${row}</div>`);
+    }
+    if (!parts.length) { problems.push('The chat has no messages: write each one as <p data-message="out|in" data-time="10:00 AM">text</p>.'); html = html.replace(whole, missing('div')); continue; }
+    const named = /\bdata-name=/.test(attrs) ? '' : ' data-name="Chat"';
+    const rest = attrs.replace(/\bstyle="[^"]*"/i, '');
+    html = html.replace(whole, `<div${rest}${named} data-kind="product" data-tone="chat" data-scale="${s.toFixed(3)}" style="${style}; display: flex; flex-direction: column; gap: ${u(15)}">${parts.join('')}</div>`);
+  }
+
   // Images: data-image on a block (its background), or <img src>. asset:, upload: and https values.
   const resolve = async (v: string) => {
     if (v.startsWith('placeholder:')) return `${origin}/library/placeholders/${v.slice(12) === 'person' ? 'person' : 'scene'}.png`;
@@ -375,6 +410,13 @@ ${html}
 </html>`;
   return { page, images: [...images], problems };
 }
+
+// The chat's action chips, as the product draws them (Messaging: Archy, Text, Cancel), in product px.
+const CHIPS: Record<string, { label: string; bg: string; fg: string; box: string; w: number; h: number; path: string }> = {
+  archy: { label: 'Archy', bg: '#DDD6FE', fg: '#5B21B6', box: '0 0 17.46 16.67', w: 15, h: 14.3, path: '<path fill="FILL" d="M3.939 0.001C3.819 0.007 3.704 0.049 3.609 0.121C3.513 0.194 3.442 0.293 3.404 0.407L2.655 2.654L0.408 3.403C0.289 3.442 0.186 3.518 0.113 3.620C0.039 3.721 0 3.843 0 3.968C0 4.093 0.039 4.215 0.113 4.316C0.186 4.418 0.289 4.494 0.408 4.533L2.655 5.282L3.404 7.529C3.443 7.648 3.519 7.751 3.621 7.824C3.722 7.898 3.844 7.937 3.969 7.937C4.094 7.937 4.216 7.898 4.317 7.824C4.419 7.751 4.495 7.648 4.534 7.529L5.283 5.282L7.530 4.533C7.649 4.494 7.752 4.418 7.825 4.316C7.899 4.215 7.938 4.093 7.938 3.968C7.938 3.843 7.899 3.721 7.825 3.620C7.752 3.518 7.649 3.442 7.530 3.403L5.283 2.654L4.534 0.407C4.493 0.283 4.412 0.177 4.305 0.104C4.197 0.030 4.069 -0.006 3.939 0.001ZM3.969 2.478L4.247 3.313C4.276 3.401 4.326 3.481 4.391 3.546C4.456 3.611 4.536 3.661 4.624 3.690L5.459 3.968L4.624 4.246C4.536 4.275 4.456 4.325 4.391 4.390C4.326 4.455 4.276 4.535 4.247 4.623L3.969 5.458L3.691 4.623C3.662 4.535 3.612 4.455 3.547 4.390C3.482 4.325 3.402 4.275 3.314 4.246L2.479 3.968L3.314 3.690C3.402 3.661 3.482 3.611 3.547 3.546C3.612 3.481 3.662 3.401 3.691 3.313L3.969 2.478ZM11.683 3.572C11.561 3.577 11.444 3.619 11.347 3.693C11.249 3.767 11.177 3.868 11.140 3.984L9.979 7.597L6.366 8.758C6.246 8.797 6.142 8.873 6.068 8.974C5.993 9.076 5.954 9.199 5.954 9.325C5.954 9.451 5.993 9.573 6.068 9.675C6.142 9.777 6.246 9.853 6.366 9.891L9.979 11.052L11.140 14.665C11.179 14.785 11.254 14.890 11.356 14.964C11.458 15.038 11.581 15.078 11.707 15.078C11.833 15.078 11.955 15.038 12.057 14.964C12.159 14.890 12.234 14.785 12.273 14.665L13.434 11.052L17.047 9.891C17.167 9.853 17.272 9.777 17.346 9.675C17.420 9.573 17.460 9.451 17.460 9.325C17.460 9.199 17.420 9.076 17.346 8.974C17.272 8.873 17.167 8.797 17.047 8.758L13.434 7.597L12.273 3.984C12.233 3.861 12.154 3.753 12.047 3.679C11.941 3.604 11.813 3.567 11.683 3.572ZM11.707 6.111L12.395 8.252C12.424 8.342 12.474 8.424 12.541 8.491C12.607 8.558 12.689 8.608 12.779 8.637L14.921 9.325L12.779 10.013C12.689 10.042 12.607 10.092 12.541 10.159C12.474 10.226 12.424 10.307 12.395 10.397L11.707 12.539L11.018 10.397C10.989 10.307 10.940 10.226 10.873 10.159C10.806 10.092 10.724 10.042 10.634 10.013L8.493 9.325L10.634 8.637C10.724 8.608 10.806 8.558 10.873 8.491C10.940 8.424 10.989 8.342 11.018 8.252L11.707 6.111ZM3.344 9.921C3.224 9.927 3.109 9.969 3.013 10.041C2.918 10.114 2.847 10.213 2.809 10.327L2.208 12.128L0.408 12.728C0.289 12.767 0.186 12.843 0.113 12.945C0.039 13.046 0 13.168 0 13.293C0 13.418 0.039 13.540 0.113 13.641C0.186 13.743 0.289 13.818 0.408 13.858L2.208 14.458L2.809 16.259C2.848 16.378 2.924 16.481 3.025 16.554C3.127 16.627 3.249 16.667 3.374 16.667C3.499 16.667 3.621 16.627 3.722 16.554C3.824 16.481 3.899 16.378 3.939 16.259L4.539 14.458L6.340 13.858C6.458 13.818 6.562 13.743 6.635 13.641C6.708 13.540 6.748 13.418 6.748 13.293C6.748 13.168 6.708 13.046 6.635 12.945C6.562 12.843 6.458 12.767 6.340 12.728L4.539 12.127L3.939 10.327C3.898 10.204 3.817 10.097 3.710 10.024C3.602 9.950 3.473 9.914 3.344 9.921ZM3.374 12.398L3.503 12.787C3.532 12.875 3.582 12.954 3.647 13.020C3.712 13.085 3.792 13.134 3.880 13.163L4.268 13.293L3.880 13.422C3.792 13.452 3.712 13.501 3.647 13.566C3.582 13.632 3.532 13.711 3.503 13.799L3.374 14.188L3.244 13.799C3.214 13.711 3.165 13.632 3.100 13.566C3.034 13.501 2.955 13.452 2.867 13.422L2.479 13.293L2.867 13.163C2.955 13.134 3.034 13.085 3.100 13.020C3.165 12.954 3.214 12.875 3.244 12.787L3.374 12.398Z"/>' },
+  text: { label: 'Text', bg: '#BFDBFE', fg: '#1E40AF', box: '0 0 16.67 15.82', w: 14.2, h: 13.5, path: '<path fill="FILL" d="M2.708 0C1.220 0 0 1.220 0 2.708V9.792C0 11.280 1.220 12.500 2.708 12.500H3.333V14.792C3.333 15.611 4.345 16.116 5 15.625L9.167 12.500H13.958C15.447 12.500 16.667 11.280 16.667 9.792V2.708C16.667 1.220 15.447 0 13.958 0H2.708ZM2.708 1.250H13.958C14.771 1.250 15.417 1.896 15.417 2.708V9.792C15.417 10.604 14.771 11.250 13.958 11.250H8.958C8.823 11.250 8.691 11.294 8.583 11.375L4.583 14.375V11.875C4.583 11.709 4.517 11.550 4.400 11.433C4.283 11.316 4.124 11.250 3.958 11.250H2.708C1.896 11.250 1.250 10.604 1.250 9.792V2.708C1.250 1.896 1.896 1.250 2.708 1.250Z"/>' },
+  cancel: { label: 'Cancel', bg: '#FED7AA', fg: '#9A3412', box: '0 0 10 10', w: 9, h: 9, path: '<path fill="FILL" d="M9.769 1.348C10.077 1.039 10.077 0.540 9.769 0.231C9.460 -0.077 8.961 -0.077 8.652 0.231L0.231 8.652C-0.077 8.961 -0.077 9.460 0.231 9.769C0.540 10.077 1.039 10.077 1.348 9.769L9.769 1.348Z"/><path fill="FILL" d="M8.652 9.769C8.961 10.077 9.460 10.077 9.769 9.769C10.077 9.460 10.077 8.961 9.769 8.652L1.348 0.231C1.039 -0.077 0.540 -0.077 0.231 0.231C-0.077 0.540 -0.077 1.039 0.231 1.348L8.652 9.769Z"/>' },
+};
 
 // Safe areas of the formats the kit names (brand-kit/<brand>/kit.md); any other size keeps about 7% of
 // its short side.

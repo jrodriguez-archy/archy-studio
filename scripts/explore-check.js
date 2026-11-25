@@ -24,7 +24,8 @@
     for (let t = walker.nextNode(); t; t = walker.nextNode()) {
       if (!t.textContent.trim()) continue;
       const el = t.parentElement;
-      if (!el || el.closest('svg')) continue;
+      // Product drawn as layers (a chat) is the product's own type, judged as product, not as copy.
+      if (!el || el.closest('svg') || el.closest('[data-kind="product"]')) continue;
       const cs = getComputedStyle(el);
       if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
       const range = document.createRange();
@@ -173,6 +174,8 @@
         if (!eb.width || !eb.height || (!product && (eb.width * eb.height) / (R.width * R.height) > 0.5) || e.getAttribute('data-kind') === 'cutout') return false;
         const cs = getComputedStyle(e);
         if (e.getAttribute('data-kind') === 'mascot') return mascotShapes(e).some((b) => area(b, clear) > 4);
+        // A chat is its bubbles and chips (the space between them is the ground).
+        if (e.getAttribute('data-tone') === 'chat') return [...e.querySelectorAll('[data-name="Bubble"], [data-name^="Chip"]')].some((b) => area(b.getBoundingClientRect(), clear) > 4);
         const solid = (rgb(cs.backgroundColor)?.[3] ?? 0) > 0.5 || e.hasAttribute('data-image') || e.tagName === 'IMG' || e.hasAttribute('data-icon');
         return solid && area(eb, clear) > 4;
       });

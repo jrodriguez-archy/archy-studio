@@ -20,7 +20,7 @@ import { ROOT, comboFormats, loadConfig, loadLibrary, loadManifest, loadRules, r
 export const ORIGIN = 'https://templates.local';
 export const MIME: Record<string, string> = {
   '.html': 'text/html', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml',
+  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml',
 };
 
 export type RenderInput = {

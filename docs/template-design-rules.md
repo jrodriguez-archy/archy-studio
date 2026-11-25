@@ -98,6 +98,7 @@ Each guide says how it bends: its tolerance, when it backs off, and how to turn 
 46. **The 2D mascot follows the mascot rules through its render.** Use the render made for the ground: `navy` (light antenna, like the ears) on dark grounds, `royal` (light antenna and the body's edge) on Royal Blue, `shell` on pale tints, `plain` on white. He stands whole inside the margins, never cut or stuck to the bleed, and as big as the free room allows (about 620 px wide in Hiring). *Learned: Hiring One Role (2026-11-24).*
 47. **A QR's call to action is a second headline, and the QR grows with it.** "Scan to answer" at about half the headline size, broken on meaning; the QR about 300–340 px on its own, about 230 px inside a card, never under about 200 px. *Learned: Patient Survey (2026-11-24).*
 48. **Only the head bleeds.** The mascot is cut by the trim only as a head (no body). With his body, vector or 2D, he stands whole inside the margins, base on the footer line. *Learned: Milestone (2026-11-24).*
+49. **Product grows into its room, and may sit behind the mascot.** A window or table fills the free room (about 820 px wide on a 1080 piece, at least ×1.3 its product size), its visible corners rounded per 40. The mascot may stand in front of it and cover an edge or a few rows, never the part the piece is about. *Learned: Feature Launch, Agent Product (2026-11-25).*
 
 ### Themes
 

@@ -67,7 +67,7 @@ A person with Pixel Dissolve or Pixels Behind (below) is image-led too: the pers
 
 Name each format plainly (`post`, `linkedin-banner`, `flyer-letter`). For print sizes say so to the requester: this is a screen PNG, not a print-ready file.
 
-**Stories (1080×1920):** when the content does not fill the height, keep the block compact and centre it vertically (spare air split above and below), never spread across the safe area with a hole in the middle. Only a full photo or a big product runs the whole height. The block's height follows its content, never one fixed value; a product that bleeds grows to about 1.4× its Post size, clear of the CTA and logo.
+**Stories (1080×1920):** when the content does not fill the height, keep the block compact and centre it vertically (spare air split above and below), never spread across the safe area with a hole in the middle. Only a full photo or a big product runs the whole height. The block's height follows its content, never one fixed value; a product that bleeds grows to about 1.4× its Post size, clear of the CTA and logo. The gaps inside the block stay close to the Post's (headline to list or card about 80, not 110 to 140): the extra height goes above and below the block, not between its parts. A mascot grows to about 1.2 to 1.3× its Post size and may sit right beside the CTA and logo, as long as it does not cover them.
 
 ## Tokens
 

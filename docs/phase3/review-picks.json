@@ -1,0 +1,212 @@
+[
+ {
+  "template": "testimonial",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "offer-product",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "feature-grid",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "stat-hero",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "comparison",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "pricing",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "event-thanks",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "tip",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "poll",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "hiring",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "myth-vs-fact",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "whats-new",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "case-study",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "patient-survey",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "milestone",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "checklist",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "workshop",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "demo-reminder",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "referral",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "integration",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "feature-launch",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "holiday",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "conversation",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "social-quote",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "team-events",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "photo-editorial",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "photo-product",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "photo-testimonial",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "comparison",
+  "format": "stories--strike-stack--white",
+  "case": "realistic"
+ },
+ {
+  "template": "comparison",
+  "format": "post--before-after--ice",
+  "case": "realistic"
+ },
+ {
+  "template": "referral",
+  "format": "stories--give-get--ice",
+  "case": "realistic"
+ },
+ {
+  "template": "stat-hero",
+  "format": "square--stat-product--royal",
+  "case": "realistic"
+ },
+ {
+  "template": "pricing",
+  "format": "post--all-in--navy",
+  "case": "realistic"
+ },
+ {
+  "template": "conversation",
+  "format": "square",
+  "case": "realistic"
+ },
+ {
+  "template": "social-quote",
+  "format": "post--plain--navy",
+  "case": "realistic"
+ },
+ {
+  "template": "social-quote",
+  "format": "post",
+  "case": "short"
+ },
+ {
+  "template": "milestone",
+  "format": "square--thank-you--royal",
+  "case": "short"
+ },
+ {
+  "template": "integration",
+  "format": "stories",
+  "case": "short"
+ },
+ {
+  "template": "hiring",
+  "format": "post--one-role--royal",
+  "case": "realistic"
+ },
+ {
+  "template": "event-thanks",
+  "format": "post--peek-mascot-2d--navy",
+  "case": "realistic"
+ },
+ {
+  "template": "workshop",
+  "format": "post--agent--royal",
+  "case": "realistic"
+ },
+ {
+  "template": "holiday",
+  "format": "post--corner-mascot-2d--navy",
+  "case": "short"
+ }
+]

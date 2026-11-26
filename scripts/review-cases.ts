@@ -8,6 +8,8 @@
 //   short      short copy and no optional details (another event)
 //   long       the longest plausible copy (another event; review-round trims it to the template's limit)
 //   theme:*    the realistic case on each Canvas theme (main format only)
+import fs from 'node:fs';
+import path from 'node:path';
 import { RECOLOR, type Edits, type Preset } from '../lib/canvas-shared';
 import type { Manifest, TemplateConfig } from '../lib/templates';
 
@@ -112,9 +114,12 @@ const AES = {
   long: { 'ae-first-name': 'Christopher.', 'ae-name': 'Christopher Montgomery-Hayes', 'ae-title': 'Senior Enterprise Account Executive', 'ae-location': 'SAN FRANCISCO BAY AREA, CA' },
 };
 
-type Kind = 'show' | 'countdown' | 'night' | 'talk' | 'ae';
+// Phase 3 ads (Master - Ads): their own realistic, short and long copy (docs/phase3/cases.json).
+const ADS: Record<string, { realistic: Facts; short: Facts; long: Facts }> = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'docs/phase3/cases.json'), 'utf8'));
+
+type Kind = 'show' | 'countdown' | 'night' | 'talk' | 'ae' | 'ads';
 const kindOf = (id: string): Kind =>
-  id.startsWith('countdown') ? 'countdown' : /night-out/.test(id) ? 'night' : /speaker/.test(id) ? 'talk' : id.startsWith('ae-') ? 'ae' : 'show';
+  ADS[id] ? 'ads' : id.startsWith('countdown') ? 'countdown' : /night-out/.test(id) ? 'night' : /speaker/.test(id) ? 'talk' : id.startsWith('ae-') ? 'ae' : 'show';
 
 // The value of one slot for one case, in the template's own style (a booth sticker that prints BOOTH
 // takes "#412"; a line that does not, "Booth #412").
@@ -137,17 +142,25 @@ function valueFor(manifest: Manifest, kind: Kind, slot: string, facts: Facts, fo
   return v === undefined ? undefined : v;
 }
 
-export async function casesFor(manifest: Manifest, config: TemplateConfig, format: string, opts: { themes?: boolean; index?: number } = {}): Promise<ReviewCase[]> {
+export async function casesFor(manifest: Manifest, config: TemplateConfig, format: string, opts: { themes?: boolean; index?: number; design?: string | null } = {}): Promise<ReviewCase[]> {
+  // A design whose art is a head off the edge takes the flat mascot only: a 2D pick becomes the flat one.
+  const { loadRules } = await import('../lib/templates');
+  const rules = (await loadRules(manifest.id, manifest).catch(() => null)) as { art?: Record<string, { accepts?: string[] }>; designs?: Record<string, { art?: Record<string, { accepts?: string[] }> }> } | null;
+  const design = opts.design ?? manifest.default?.design ?? null;
+  const accepts = (slot: string) => (design && rules?.designs?.[design]?.art?.[slot]?.accepts) ?? rules?.art?.[slot]?.accepts ?? ['mascot', 'mascot-2d', 'image'];
   const kind = kindOf(manifest.id);
   const optional = new Set(config.optional ?? []);
   const show = SHOWS[(opts.index ?? 0) % SHOWS.length];
-  const pool = kind === 'night' ? NIGHTS : kind === 'talk' ? TALKS : kind === 'ae' ? AES : show;
+  const pool = kind === 'ads' ? ADS[manifest.id] : kind === 'night' ? NIGHTS : kind === 'talk' ? TALKS : kind === 'ae' ? AES : show;
   const build = (facts: Facts, dropOptional: boolean) => {
     const out: Record<string, string | null> = {};
     for (const slot of Object.keys(manifest.slots)) {
       if (dropOptional && optional.has(slot)) { out[slot] = null; continue; }
-      const v = valueFor(manifest, kind, slot, facts, format);
+      let v = valueFor(manifest, kind, slot, facts, format);
+      if (v && manifest.slots[slot].type === 'art' && v.startsWith('mascot-2d:') && !accepts(slot).includes('mascot-2d')) v = 'mascot:joyful';
       if (v !== undefined) out[slot] = v;
+      // An ad's case says everything it shows: copy it does not give is left out, never the sample.
+      else if (kind === 'ads' && manifest.slots[slot].type === 'text') out[slot] = null;
     }
     return out;
   };

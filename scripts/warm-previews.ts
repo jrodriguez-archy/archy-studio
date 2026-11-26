@@ -11,7 +11,7 @@ import { previewExists, previewUrl } from '../lib/renders';
 
 async function main() {
   const jobs: { template: string; format: string; design?: string; theme?: string; key: string }[] = [];
-  for (const { manifest } of await catalog()) {
+  for (const { manifest } of await catalog(undefined, true)) {
     // Every design × theme of templates that offer several (the base formats are the default one).
     const combos = [undefined, ...Object.values(manifest.combos ?? {})];
     for (const c of combos) {

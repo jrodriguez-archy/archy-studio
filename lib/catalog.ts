@@ -52,10 +52,13 @@ export type CatalogItem = { manifest: Manifest; config: TemplateConfig; formats:
 
 // What a template needs from a brief (essential facts) and what it can also show (optional facts).
 // One brand's templates (the one the person works in, by default), or 'all'.
-export async function catalog(brand?: Brand | 'all'): Promise<CatalogItem[]> {
+// `preview`: templates still in review too (scripts pass true; pages ask the signed-in person's access).
+export async function catalog(brand?: Brand | 'all', preview?: boolean): Promise<CatalogItem[]> {
   const b = brand === 'all' ? undefined : brand ?? (await currentBrand());
-  const { currentUser } = await import('./team');
-  const preview = !!(await currentUser())?.v2;
+  if (preview === undefined) {
+    const { currentUser } = await import('./team');
+    preview = !!(await currentUser())?.v2;
+  }
   const items = await Promise.all((await listTemplates(b, preview)).map(async (manifest) => {
     const config = await loadConfig(manifest.id);
     const fact = (s: string) => config.facts?.[s] ?? null;

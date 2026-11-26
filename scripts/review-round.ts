@@ -52,12 +52,12 @@ async function main() {
     for (const p of (data ?? []) as Prev[]) prev.set(`${p.template}|${p.format}|${p.case}`, p);
   }
   const number = (last?.number ?? 0) + 1;
-  if (single && !(await catalog()).some((i) => i.manifest.id === single)) throw new Error(`Unknown template: ${single}`);
+  if (single && !(await catalog(undefined, true)).some((i) => i.manifest.id === single)) throw new Error(`Unknown template: ${single}`);
   const { data: round, error } = await db.from('review_rounds').insert({ number, note: note ?? (single ? `New template: ${single}` : null) }).select('id').single();
   if (error) throw new Error(error.message);
   console.log(`Round ${number}${note ? `: ${note}` : ''}`);
 
-  const items = await catalog();
+  const items = await catalog(undefined, true);
   const jobs: (() => Promise<void>)[] = [];
   let rendered = 0, carried = 0, failed = 0;
   for (const [index, { manifest, config }] of items.entries()) {
@@ -70,7 +70,7 @@ async function main() {
       for (const plain of formats) {
         // The stored format names the design and theme (`post--the-arch--navy`) except for the default.
         const format = comboFormat(plain, combo.key);
-        for (const c of await casesFor(manifest, config, plain, { themes: !combo.key && plain === formats[0], index })) {
+        for (const c of await casesFor(manifest, config, plain, { themes: !combo.key && plain === formats[0], index, design: combo.design })) {
           if (small && !(SMALL[id]?.formats.includes(plain) && SMALL[id].cases.includes(c.case))) continue;
           if (single && (id !== single || !(['realistic', 'short'].includes(c.case) || (plain === formats[0] && ['theme:dark', 'theme:blue', 'theme:light'].includes(c.case))))) continue;
           const key = `${id}|${format}|${c.case}`;

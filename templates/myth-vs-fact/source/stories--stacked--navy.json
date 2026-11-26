@@ -370,8 +370,8 @@
       "color": "var(--color-white)"
     },
     "IUO-0": {
-      "fontSize": "120px",
-      "lineHeight": "126px",
+      "fontSize": "108px",
+      "lineHeight": "114px",
       "letterSpacing": "-0.03em",
       "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
       "fontWeight": 600,

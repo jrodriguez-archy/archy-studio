@@ -322,11 +322,11 @@
     },
     "879-0": {
       "position": "absolute",
-      "left": 833,
-      "top": 746,
-      "width": "371px",
-      "height": "560px",
-      "backgroundImage": "url(https://app.paper.design/file-assets/01M4697421B4576AVJ6RKSRGE3/6768YPG0ZE55ADZJJNM2DRCRCC.svg)",
+      "left": "620px",
+      "top": "1128px",
+      "width": "420px",
+      "height": "278px",
+      "backgroundImage": "url(https://app.paper.design/file-assets/01M4697421B4576AVJ6RKSRGE3/268Z80K0G3SHTPX3ZR66N6QN2X.svg)",
       "backgroundSize": "100% 100%",
       "backgroundPosition": "50%",
       "backgroundRepeat": "no-repeat"

@@ -368,8 +368,8 @@
       "color": "var(--color-white)"
     },
     "85T-0": {
-      "fontSize": "112px",
-      "lineHeight": "118px",
+      "fontSize": "100px",
+      "lineHeight": "106px",
       "letterSpacing": "-0.03em",
       "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
       "fontWeight": 600,

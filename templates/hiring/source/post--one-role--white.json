@@ -249,8 +249,8 @@
       "gap": "10px"
     },
     "ILB-0": {
-      "fontSize": "40px",
-      "lineHeight": "48px",
+      "fontSize": "50px",
+      "lineHeight": "58px",
       "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
       "fontWeight": 500,
       "whiteSpace": "pre-wrap",
@@ -260,8 +260,8 @@
       "display": "flex"
     },
     "ILA-0": {
-      "fontSize": "30px",
-      "lineHeight": "38px",
+      "fontSize": "36px",
+      "lineHeight": "46px",
       "width": "560px",
       "flexShrink": 0,
       "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",

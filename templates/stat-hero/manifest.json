@@ -561,13 +561,13 @@
           "roomPx": 659
         },
         "square--stat-product--royal": {
-          "maxCharsPerLine": 3,
+          "maxCharsPerLine": 6,
           "maxLines": 1,
           "fontSize": {
             "max": 200,
             "min": 120
           },
-          "roomPx": 440
+          "roomPx": 820
         },
         "stories--stat-product--royal": {
           "maxCharsPerLine": 4,
@@ -588,13 +588,13 @@
           "roomPx": 659
         },
         "square--stat-product--navy": {
-          "maxCharsPerLine": 3,
+          "maxCharsPerLine": 6,
           "maxLines": 1,
           "fontSize": {
             "max": 200,
             "min": 120
           },
-          "roomPx": 440
+          "roomPx": 820
         },
         "stories--stat-product--navy": {
           "maxCharsPerLine": 4,
@@ -615,13 +615,13 @@
           "roomPx": 659
         },
         "square--stat-product--white": {
-          "maxCharsPerLine": 3,
+          "maxCharsPerLine": 6,
           "maxLines": 1,
           "fontSize": {
             "max": 200,
             "min": 120
           },
-          "roomPx": 440
+          "roomPx": 820
         },
         "stories--stat-product--white": {
           "maxCharsPerLine": 4,
@@ -938,13 +938,13 @@
           "roomPx": 659
         },
         "square--stat-product--royal": {
-          "maxCharsPerLine": 19,
+          "maxCharsPerLine": 35,
           "maxLines": 3,
           "fontSize": {
             "max": 50,
             "min": 38
           },
-          "roomPx": 440
+          "roomPx": 820
         },
         "stories--stat-product--royal": {
           "maxCharsPerLine": 25,
@@ -965,13 +965,13 @@
           "roomPx": 659
         },
         "square--stat-product--navy": {
-          "maxCharsPerLine": 19,
+          "maxCharsPerLine": 35,
           "maxLines": 3,
           "fontSize": {
             "max": 50,
             "min": 38
           },
-          "roomPx": 440
+          "roomPx": 820
         },
         "stories--stat-product--navy": {
           "maxCharsPerLine": 25,
@@ -992,13 +992,13 @@
           "roomPx": 659
         },
         "square--stat-product--white": {
-          "maxCharsPerLine": 19,
+          "maxCharsPerLine": 35,
           "maxLines": 3,
           "fontSize": {
             "max": 50,
             "min": 38
           },
-          "roomPx": 440
+          "roomPx": 820
         },
         "stories--stat-product--white": {
           "maxCharsPerLine": 25,
@@ -1159,9 +1159,9 @@
         },
         "square--stat-product--royal": {
           "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
-          "fontSize": "30px",
+          "fontSize": "32px",
           "fontWeight": 500,
-          "lineHeight": "36px",
+          "lineHeight": "38px",
           "sample": "Median across Archy practices, 2026."
         },
         "stories--stat-product--royal": {
@@ -1180,9 +1180,9 @@
         },
         "square--stat-product--navy": {
           "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
-          "fontSize": "30px",
+          "fontSize": "32px",
           "fontWeight": 500,
-          "lineHeight": "36px",
+          "lineHeight": "38px",
           "sample": "Median across Archy practices, 2026."
         },
         "stories--stat-product--navy": {
@@ -1201,9 +1201,9 @@
         },
         "square--stat-product--white": {
           "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
-          "fontSize": "30px",
+          "fontSize": "32px",
           "fontWeight": 500,
-          "lineHeight": "36px",
+          "lineHeight": "38px",
           "sample": "Median across Archy practices, 2026."
         },
         "stories--stat-product--white": {
@@ -1306,11 +1306,11 @@
           "roomPx": 1080
         },
         "square--stat-product--royal": {
-          "maxCharsPerLine": 71,
+          "maxCharsPerLine": 67,
           "maxLines": 1,
           "fontSize": {
-            "max": 30,
-            "min": 26
+            "max": 32,
+            "min": 27
           },
           "roomPx": 1080
         },
@@ -1333,11 +1333,11 @@
           "roomPx": 1080
         },
         "square--stat-product--navy": {
-          "maxCharsPerLine": 71,
+          "maxCharsPerLine": 67,
           "maxLines": 1,
           "fontSize": {
-            "max": 30,
-            "min": 26
+            "max": 32,
+            "min": 27
           },
           "roomPx": 1080
         },
@@ -1360,11 +1360,11 @@
           "roomPx": 1080
         },
         "square--stat-product--white": {
-          "maxCharsPerLine": 71,
+          "maxCharsPerLine": 67,
           "maxLines": 1,
           "fontSize": {
-            "max": 30,
-            "min": 26
+            "max": 32,
+            "min": 27
           },
           "roomPx": 1080
         },

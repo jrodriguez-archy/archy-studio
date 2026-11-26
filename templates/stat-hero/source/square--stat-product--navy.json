@@ -223,8 +223,8 @@
     },
     "FCW-0": {
       "position": "absolute",
-      "left": "469px",
-      "top": "507px",
+      "left": "500px",
+      "top": "620px",
       "width": "822px",
       "height": "663px",
       "borderTopLeftRadius": "14px",
@@ -238,7 +238,7 @@
       "position": "absolute",
       "left": "80px",
       "top": "80px",
-      "width": "480px",
+      "width": "920px",
       "height": "920px",
       "display": "flex",
       "flexDirection": "column",
@@ -248,7 +248,7 @@
     "FCK-0": {
       "display": "flex",
       "flexDirection": "column",
-      "width": "440px",
+      "width": "820px",
       "gap": "18px"
     },
     "FCP-0": {
@@ -320,8 +320,8 @@
       "width": "100%"
     },
     "FCM-0": {
-      "fontSize": "30px",
-      "lineHeight": "36px",
+      "fontSize": "32px",
+      "lineHeight": "38px",
       "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
       "fontWeight": 500,
       "whiteSpace": "pre-wrap",

@@ -290,6 +290,14 @@ In this order:
 
 **Where a photo meets a solid block** of colour (a photo on top and the copy below, a photo half beside a colour column, a solid band over the top of a full-bleed photo), the seam dissolves in pixels instead of a straight cut: square cells of about 24 px on a 1080 piece, in the block's own colour with small variations of that same blue (never other colours or accents), sparse over the photo and closing into a full row at the block, about six rows deep. The block behind is solid colour, not a texture, so the cells and the block are one surface. Cells overlap by a fraction of a pixel so no hairline shows between them. The closing row always touches the block: no strip of photo between the last cells and the solid colour (if the band's art leaves an empty edge, slide the band into the block until it closes).
 
+Studio draws the seam:
+
+```html
+<div data-piece="pixel-seam" data-block="navy" data-side="bottom" style="position: absolute; left: 0; top: 616px; width: 1080px"></div>
+```
+
+`data-block` is the block's colour (`royal`, `navy`, `primary`, `white`, `ice`); `data-side` is where the block is (`bottom`: photo above, block below; `top`, `left`, `right`). Give its length (the width for top or bottom, the height for left or right); its depth is six cells (144 px on a 1080 piece). Put its edge on the block's side exactly on the block's edge (here the block starts at 760, so the seam's top is 760 − 144 = 616); place it after the photo and the block so it draws over both.
+
 ## Textures
 
 Archy's textures are one pixel grain, in two families (Archy - Brand › Textures):

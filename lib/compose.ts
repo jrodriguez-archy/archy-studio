@@ -190,6 +190,29 @@ export async function compose(input: { html: string; width: number; height: numb
     return `<${tag}${attrs}${name}>${cells(kind as 'pixel-dissolve' | 'pixels-behind', w, h, cell, colours)}</${tag}>`;
   });
 
+  // The pixel seam where a photo meets a solid block (kit › Images): square cells in the block's own blue,
+  // sparse over the photo and closing into a full row on the side of the block, six rows deep. The full
+  // row is the piece's edge on that side: place that edge on the block's edge so they are one surface.
+  html = html.replace(/<(div|span)\b([^>]*\bdata-piece="pixel-seam"[^>]*)>\s*<\/\1>/gi, (_m, tag: string, attrs: string) => {
+    const style = attrs.match(/\bstyle="([^"]*)"/i)?.[1] ?? '';
+    const px = (k: string) => Number(style.match(new RegExp(`(?:^|;)\\s*${k}\\s*:\\s*([\\d.]+)px`, 'i'))?.[1]);
+    const block = (attrs.match(/\bdata-block="([a-z-]+)"/i)?.[1] ?? '').toLowerCase();
+    const side = (attrs.match(/\bdata-side="([a-z]+)"/i)?.[1] ?? 'bottom').toLowerCase();
+    const tones = SEAM_TONES[block];
+    if (!tones) { problems.push(`The pixel seam needs data-block, the solid colour it closes into (${Object.keys(SEAM_TONES).join(', ')}).`); return ''; }
+    if (!['top', 'bottom', 'left', 'right'].includes(side)) { problems.push('The pixel seam\'s data-side is where its block is: top, bottom, left or right.'); return ''; }
+    const across = side === 'top' || side === 'bottom';
+    const length = across ? px('width') : px('height');
+    if (!length) { problems.push(`The pixel seam needs a ${across ? 'width' : 'height'} in px (its length along the block).`); return ''; }
+    const cell = Number(attrs.match(/\bdata-cell="([\d.]+)"/i)?.[1]) || Math.round(24 * Math.max(0.5, width / 1080));
+    const depth = 6 * cell;
+    const size = across ? `height: ${depth}px` : `width: ${depth}px`;
+    const rest = style.replace(across ? /(^|;)\s*height\s*:[^;]*/gi : /(^|;)\s*width\s*:[^;]*/gi, '');
+    const name = /\bdata-name=/.test(attrs) ? '' : ' data-name="Pixel Seam"';
+    const attrsOut = attrs.replace(/\bstyle="[^"]*"/i, '');
+    return `<${tag}${attrsOut}${name} style="${rest}; ${size}">${seam(length, cell, side as 'top' | 'bottom' | 'left' | 'right', tones)}</${tag}>`;
+  });
+
   // Archy the mascot (lib/mascot.ts): the master drawing in one of his four expressions. Off an edge he is
   // placed by Studio (rotated so the antenna points in, about two thirds showing, eyes raised and whole);
   // with data-bleed="none" he stands where the style puts him.
@@ -539,6 +562,43 @@ export async function cutoutBox(body: Buffer): Promise<{ subject: number[]; mask
   let bits = '';
   for (let i = 0; i < MASK_W * MASK_H; i += 4) bits += ((grid[i] > 64 ? 8 : 0) | (grid[i + 1] > 64 ? 4 : 0) | (grid[i + 2] > 64 ? 2 : 0) | (grid[i + 3] > 64 ? 1 : 0)).toString(16);
   return { subject: [f(l, info.width), f(t, info.height), f(r + 1, info.width), f(b + 1, info.height)], mask: bits, w: meta.width, h: meta.height };
+}
+
+// The pixel seam's tones: the block's own colour first, then small variations of that same blue (Paper's
+// Photo Testimonial · Half, Card Seam, Chat Over).
+const SEAM_TONES: Record<string, string[]> = {
+  royal: ['#013DF5', '#0A43F6', '#0037E6', '#1D52F7', '#0033D9', '#2A5DF6'],
+  navy: ['#00004E', '#04045C', '#000044', '#08086A', '#00003C', '#0C0C74'],
+  primary: ['#0000C9', '#0606D2', '#0000B8', '#1111D6', '#0000AE', '#1A1ADC'],
+  white: ['#FFFFFF', '#F6F9FD', '#FBFCFE', '#EDF3FB', '#F3F6FB', '#E6EEFA'],
+  ice: ['#E6F4FF', '#EAF6FF', '#DCEEFD', '#EEF8FF', '#D4EAFD', '#E1F1FE'],
+};
+
+// Six rows of cells along `length`, the full row on the block's side. A fixed pattern per length.
+function seam(length: number, cell: number, side: 'top' | 'bottom' | 'left' | 'right', tones: string[]): string {
+  const rand = (x: number, y: number, k: number) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const odds = [1, 0.72, 0.45, 0.25, 0.12, 0.05]; // row 0 touches the block
+  const n = Math.ceil(length / cell), depth = 6 * cell, over = 0.6;
+  const across = side === 'top' || side === 'bottom';
+  const w = across ? length : depth, h = across ? depth : length;
+  const out: string[] = [];
+  const at = (i: number, row: number) => {
+    // `row` counted from the block's side.
+    const d = side === 'bottom' || side === 'right' ? depth - (row + 1) * cell : row * cell;
+    return across ? [i * cell, d] : [d, i * cell];
+  };
+  // The closing row is solid: one rect, so no hairline shows against the block.
+  const [fx, fy] = at(0, 0);
+  out.push(across ? `<rect x="0" y="${fy}" width="${w}" height="${cell + over}" fill="${tones[0]}"/>` : `<rect x="${fx}" y="0" width="${cell + over}" height="${h}" fill="${tones[0]}"/>`);
+  for (let row = 0; row < 6; row++) {
+    for (let i = 0; i < n; i++) {
+      if (rand(i, row, 5) > odds[row]) continue;
+      const [x, y] = at(i, row);
+      const tone = row === 0 ? tones[Math.floor(rand(i, row, 6) * 4)] : tones[Math.floor(rand(i, row, 7) * tones.length)];
+      out.push(`<rect x="${x}" y="${y}" width="${cell + over}" height="${cell + over}" fill="${tone}"/>`);
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" shape-rendering="crispEdges" style="display:block">${out.join('')}</svg>`;
 }
 
 // The cell colours per ground, as in Paper. Pixel Dissolve: light blues on blue and dark grounds, darks on

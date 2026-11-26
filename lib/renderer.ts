@@ -5,6 +5,7 @@ import type { Edits, PhotoFit, RenderReport, Suggestion } from './canvas-shared'
 import { MIME, ORIGIN, prepareFill, type RenderInput } from './fill';
 import { ROOT } from './templates';
 import { fitLogosToPhotos } from './logo-on-photo';
+import { edgeScreensOnLight } from './screen-edge';
 
 export { MissingRequired, prepareFill, type RenderInput } from './fill';
 
@@ -202,6 +203,7 @@ export async function render({ template, format, design, theme, slots: given, sc
     mark('images');
     // The Archy logo over a photo takes the colour that photo needs (Royal on light, white on dark).
     const logos = await fitLogosToPhotos(page, fixed ?? edits, width);
+    if (exploration) await edgeScreensOnLight(page, width);
     const png = await page.locator('body > [data-node]').screenshot({ animations: 'disabled', type: 'png' });
     mark('screenshot');
     const captures = capture ? await photoCaptures(page, capture) : null;
@@ -305,6 +307,8 @@ export async function renderComposition({ page: html, images, width, height, sca
     await page.evaluate(imagesReady, '[data-image], [data-kind="product"], [data-figure]');
     // The logo over a photo takes the colour that photo needs, before the checks read its contrast.
     await fitLogosToPhotos(page, {}, width);
+    // A product screen on a white or Ice ground gets its subtle grey edge.
+    await edgeScreensOnLight(page, width);
     await page.addScriptTag({ content: exploreJs });
     const seen = (await page.evaluate((o) => (window as unknown as { __exploreCheck: (o: unknown) => unknown }).__exploreCheck(o), checks)) as {
       errors: ExploreIssue[]; warnings: ExploreIssue[]; texts: SeenText[];

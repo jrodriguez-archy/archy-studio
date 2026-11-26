@@ -70,3 +70,9 @@ export async function saveSet(me: Who, items: { piece: PieceSource; slots: Recor
   }
   return Promise.all(items.map(async (i) => ({ ref: i.piece.id, ...(await saveEdited(me, i.piece, i.slots, i.edits, mode, set)) })));
 }
+
+/** The colour each Archy logo that sits on a photo needs with this photo (Canvas paints it while editing). */
+export async function logoColors(piece: PieceSource, slots: Record<string, string | null>, edits: Edits) {
+  const out = await render({ template: piece.template, format: piece.format, design: piece.design, theme: piece.theme, smallerText: !!piece.smaller_text, slots: pick(piece, slots), edits: cleanEdits(edits), scale: 1, exploration: explorationOf(piece) });
+  return out.logos;
+}

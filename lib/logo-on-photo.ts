@@ -1,6 +1,7 @@
 import sharp from 'sharp';
 import type { Page } from 'playwright-core';
 import type { Edits } from './canvas-shared';
+import { logosOnPhotosIn, paintLogosIn, type LogoSpot } from './logo-paint';
 
 // The Archy wordmark over a photo follows the photo, not the theme (kit rule 1): Royal Blue where the
 // photo around it is light, white where it is dark. A template's logo colour is set for its placeholder
@@ -28,34 +29,14 @@ export function medianLuminance(raw: Buffer, channels: number): number {
   return values[Math.floor(values.length / 2)];
 }
 
-type Spot = { node: string; x: number; y: number; w: number; h: number };
-
-// In the page: the wordmarks whose box overlaps a photo slot showing a photo.
-function logosOnPhotos(skip: string[]): Spot[] {
-  const out: { node: string; x: number; y: number; w: number; h: number }[] = [];
-  const photos = [...document.querySelectorAll<HTMLElement>('[data-slot-type="image"]')].filter((p) => {
-    const cs = getComputedStyle(p);
-    return /url\(/.test(cs.backgroundImage) && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0;
-  });
-  for (const svg of document.querySelectorAll<SVGSVGElement>('svg[viewBox="0 5 252 98"]')) {
-    const node = svg.getAttribute('data-node') ?? '';
-    if (skip.includes(node)) continue;
-    const r = svg.getBoundingClientRect();
-    if (!r.width || !r.height) continue;
-    const over = photos.some((p) => {
-      const q = p.getBoundingClientRect();
-      return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top;
-    });
-    if (over) out.push({ node, x: r.left, y: r.top, w: r.width, h: r.height });
-  }
-  return out;
-}
+// The page-side parts, run in the renderer's page as source (no bundler helpers there).
+const IN_PAGE = `${logosOnPhotosIn.toString()}\n${paintLogosIn.toString()}`;
 
 /** Recolours, in the page, each wordmark that sits on a photo to suit that photo. Returns node → colour. */
 export async function fitLogosToPhotos(page: Page, edits: Edits, width: number): Promise<Record<string, string>> {
   // A colour set by hand on the logo stays.
   const skip = Object.entries(edits).filter(([, e]) => e?.style?.color).map(([id]) => id);
-  const spots = (await page.evaluate(logosOnPhotos, skip)) as Spot[];
+  const spots = (await page.evaluate(`(() => { ${IN_PAGE}; return logosOnPhotosIn(document, ${JSON.stringify(skip)}); })()`)) as LogoSpot[];
   const chosen: Record<string, string> = {};
   const vw = page.viewportSize();
   const ring = RING * (width / 1080);
@@ -67,16 +48,8 @@ export async function fitLogosToPhotos(page: Page, edits: Edits, width: number):
     const shot = await page.screenshot({ clip, type: 'png', animations: 'disabled' });
     const { data, info } = await sharp(shot).raw().toBuffer({ resolveWithObject: true });
     const colour = logoColorFor(medianLuminance(data, info.channels));
-    await page.evaluate(([q, c]) => {
-      const el = document.querySelector<SVGElement>(q);
-      if (!el) return;
-      el.style.visibility = '';
-      el.style.fill = c;
-      for (const n of el.querySelectorAll<SVGElement>('g, path, rect, circle, polygon')) {
-        if (n.getAttribute('fill') && n.getAttribute('fill') !== 'none') n.setAttribute('fill', c);
-        if (n.style.fill) n.style.fill = c;
-      }
-    }, [sel, colour] as const);
+    await page.evaluate((q) => { const el = document.querySelector<SVGElement>(q); if (el) el.style.visibility = ''; }, sel);
+    await page.evaluate(`(() => { ${IN_PAGE}; paintLogosIn(document, ${JSON.stringify({ [s.node || sel]: colour })}); })()`);
     chosen[s.node || sel] = colour;
   }
   return chosen;

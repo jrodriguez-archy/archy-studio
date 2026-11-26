@@ -201,7 +201,7 @@ export async function render({ template, format, design, theme, slots: given, sc
     await page.evaluate(imagesReady, '[style*="background-image"]');
     mark('images');
     // The Archy logo over a photo takes the colour that photo needs (Royal on light, white on dark).
-    const logos = exploration ? {} : await fitLogosToPhotos(page, fixed ?? edits, width);
+    const logos = await fitLogosToPhotos(page, fixed ?? edits, width);
     const png = await page.locator('body > [data-node]').screenshot({ animations: 'disabled', type: 'png' });
     mark('screenshot');
     const captures = capture ? await photoCaptures(page, capture) : null;
@@ -303,6 +303,8 @@ export async function renderComposition({ page: html, images, width, height, sca
     });
     await page.goto(`${ORIGIN}/__exploration.html`, { waitUntil: 'load' });
     await page.evaluate(imagesReady, '[data-image], [data-kind="product"], [data-figure]');
+    // The logo over a photo takes the colour that photo needs, before the checks read its contrast.
+    await fitLogosToPhotos(page, {}, width);
     await page.addScriptTag({ content: exploreJs });
     const seen = (await page.evaluate((o) => (window as unknown as { __exploreCheck: (o: unknown) => unknown }).__exploreCheck(o), checks)) as {
       errors: ExploreIssue[]; warnings: ExploreIssue[]; texts: SeenText[];

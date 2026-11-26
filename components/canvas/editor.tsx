@@ -824,11 +824,26 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
 
   // What the artboards call back, one stable object (the latest handlers behind it): a pan, a zoom or an
   // edit on one board never re-renders the others.
+  // The Archy logo on a photo takes the colour that photo needs (Royal on light, white on dark): Studio
+  // measures it on the photos as they are, once per change of photo, and the design on screen is painted.
+  const [logoColors, setLogoColors] = useState<Record<string, Record<string, string>>>({});
+  const logoAsked = useRef<Record<string, string>>({});
+  const askLogoColors = (ref: string) => {
+    const s = docRef.current[ref];
+    if (!s) return;
+    const key = JSON.stringify([s.slots, Object.values(s.edits).map((e) => [e.image, e.crop, e.box, e.hidden])]);
+    if (logoAsked.current[ref] === key) return;
+    logoAsked.current[ref] = key;
+    fetch('/api/canvas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logos', id: ref, slots: s.slots, edits: cleanEdits(s.edits) }) })
+      .then((r) => r.json())
+      .then((r) => { if (r.ok && logoAsked.current[ref] === key) setLogoColors((c) => (same(c[ref], r.logos) ? c : { ...c, [ref]: r.logos })); })
+      .catch(() => { if (logoAsked.current[ref] === key) delete logoAsked.current[ref]; });
+  };
   const boardApi = useRef<BoardApi>(null!);
   boardApi.current = {
     register: (ref, h) => { stages.current[ref] = h; },
     activate: (ref, id) => activate(ref, id && metaRef.current[ref]?.comps.find((c) => c.id === id)?.kind !== 'background' ? id : null),
-    ready: (ref, r) => { setMeta(ref, { comps: r.comps, safe: r.safe, tokens: r.tokens, report: r.report, keys: r.keys }); settle(); },
+    ready: (ref, r) => { setMeta(ref, { comps: r.comps, safe: r.safe, tokens: r.tokens, report: r.report, keys: r.keys }); settle(); if (r.logoOnPhoto) askLogoColors(ref); },
     edit: (ref, c, f) => editMany(c, f, ref),
     text: (ref, id, t, h) => typed(ref, id, t, h),
     review: (ref, items) => setMeta(ref, { review: items }),
@@ -992,6 +1007,7 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
                         comps={m.comps}
                         safe={m.safe}
                         panning={vp.panning}
+                        logoColors={logoColors[b.ref]}
                       />
                     </div>
                   ) : (

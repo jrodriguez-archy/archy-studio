@@ -9,6 +9,7 @@ import type { Keys } from '@/lib/canvas-sync';
 import { movingEdges, snap, type Guide } from './guides';
 import { guarded, script, templatePage, turn, withoutSamples } from './stage-pages';
 import { GESTURE_EVENT } from './viewport';
+import { logosOnPhotosIn, paintLogosIn } from '@/lib/logo-paint';
 import { componentAt, innermostAt, parentOf, readInfo, readTokens, within, type Box, type Comp, type LayerInfo, type Token } from './model';
 
 type Win = Window & {
@@ -64,7 +65,10 @@ type Props = {
   panning: boolean;
   onSelect: (ids: string[], mode: SelectMode) => void;
   onHover: (id: string | null) => void;
-  onReady: (r: { comps: Comp[]; safe: Box; tokens: Token[]; report: RenderReport; keys: Keys }) => void;
+  /** `logoOnPhoto`: an Archy logo sits on a photo (Studio then works out its colour: logoColors). */
+  onReady: (r: { comps: Comp[]; safe: Box; tokens: Token[]; report: RenderReport; keys: Keys; logoOnPhoto: boolean }) => void;
+  /** The colour each logo on a photo needs with the photos as they are (node → colour), painted over the design. */
+  logoColors?: Record<string, string>;
   /** Live changes while dragging (commit=false) and the final ones (commit=true, one history step). */
   onEdit: (changes: Record<string, NodeEdit>, commit: boolean) => void;
   /** Typed in place. False when refused: the page is drawn again as it was. */
@@ -106,7 +110,7 @@ function scaleAround(f: Fit, crop: Crop, zoom: number): Crop {
 
 // The design itself: the real template page in a same-origin iframe, filled by fit.js, edited by edits.js
 // and read by components.js exactly as on the server, under an overlay that selects, moves and resizes.
-export const Stage = memo(forwardRef<StageHandle, Props>(function Stage({ plan, slots, edits, zoom, selected, hover, comps, safe, panning, onSelect, onHover, onReady, onEdit, onText, onInfo, onReview, claude, flash = [], passive = false, onActivate }, ref) {
+export const Stage = memo(forwardRef<StageHandle, Props>(function Stage({ plan, slots, edits, zoom, selected, hover, comps, safe, panning, onSelect, onHover, onReady, onEdit, onText, onInfo, onReview, claude, flash = [], passive = false, onActivate, logoColors }, ref) {
   // Two pages, double-buffered: a new fill is drawn in the hidden one while the current one stays on
   // screen, then fades in over it. `frame` is always the one on screen.
   const frameA = useRef<HTMLIFrameElement>(null);
@@ -133,8 +137,8 @@ export const Stage = memo(forwardRef<StageHandle, Props>(function Stage({ plan, 
   const [failed, setFailed] = useState(false);
   const retried = useRef(0);
   const redraw = useCallback(() => setTick((t) => t + 1), []);
-  const live = useRef({ edits, plan, onReady, onInfo, onReview });
-  live.current = { edits, plan, onReady, onInfo, onReview };
+  const live = useRef({ edits, plan, onReady, onInfo, onReview, logoColors });
+  live.current = { edits, plan, onReady, onInfo, onReview, logoColors };
   const check = useCallback(() => {
     const w = frame.current?.contentWindow as Win | null;
     if (w?.__review) live.current.onReview(w.__review(live.current.edits, live.current.plan.fill.rules, live.current.plan.format));
@@ -311,6 +315,7 @@ export const Stage = memo(forwardRef<StageHandle, Props>(function Stage({ plan, 
       const { comps, safe } = w.__components();
       const keys = w.__keys();
       w.__applyEdits(live.current.edits, live.current.plan.imageUrls, live.current.plan.iconSvgs);
+      if (live.current.logoColors) paintLogosIn(d, live.current.logoColors);
       await d.fonts.ready;
       if (stale) return;
       const old = frontRef.current;
@@ -328,7 +333,7 @@ export const Stage = memo(forwardRef<StageHandle, Props>(function Stage({ plan, 
       setReady(true);
       retried.current = 0;
       release?.(); release = null;
-      live.current.onReady({ comps, safe, tokens, report, keys });
+      live.current.onReady({ comps, safe, tokens, report, keys, logoOnPhoto: logosOnPhotosIn(d, []).length > 0 });
       check();
       redraw();
     };
@@ -385,12 +390,14 @@ export const Stage = memo(forwardRef<StageHandle, Props>(function Stage({ plan, 
     // applied again once the typing ends (with what was typed).
     if (!ready || editing) return;
     win()?.__applyEdits(edits, plan.imageUrls, plan.iconSvgs);
+    const doc = frame.current?.contentDocument;
+    if (doc && logoColors) paintLogosIn(doc, logoColors);
     // While dragging, check once the layout settles (the next frame).
     const raf = requestAnimationFrame(check);
     redraw();
     live.current.onInfo();
     return () => cancelAnimationFrame(raf);
-  }, [edits, plan.imageUrls, plan.iconSvgs, ready, front, redraw, check, editing]);
+  }, [edits, plan.imageUrls, plan.iconSvgs, ready, front, redraw, check, editing, logoColors]);
 
   const screen = (b: Box | null): Rect | null => b && { x: b.x * zoom, y: b.y * zoom, w: b.w * zoom, h: b.h * zoom };
   const union = (bs: Box[]): Box => {

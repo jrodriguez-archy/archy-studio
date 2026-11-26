@@ -1,0 +1,41 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "month": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "day": {
+      "maxLines": 1,
+      "minScale": 0.6
+    },
+    "weekday": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "event": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "time": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "host": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "when": {
+      "maxLines": 2,
+      "minScale": 0.85
+    }
+  }
+}

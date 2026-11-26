@@ -1,0 +1,173 @@
+{
+  "id": "integration",
+  "title": "Integration",
+  "category": "ads",
+  "preview": true,
+  "description": "Integration: Archy now works with another product. 2 designs (Lockup, Connected) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Integration",
+  "formats": {
+    "post": {
+      "nodeId": "6IB-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "BFY-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "BGO-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "lockup": {
+      "label": "Lockup",
+      "bestFor": "Archy's logo and the partner's side by side, with a headline."
+    },
+    "connected": {
+      "label": "Connected",
+      "bestFor": "Archy and the partner connected, with one to three points."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "lockup",
+    "theme": "royal"
+  },
+  "combos": {
+    "lockup--navy": {
+      "design": "lockup",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "M20-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "M2Q-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "M3G-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "lockup--white": {
+      "design": "lockup",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "LZU-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "M0K-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "M1A-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "connected--navy": {
+      "design": "connected",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "6J1-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "BHE-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "BIJ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "connected--royal": {
+      "design": "connected",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "M7L-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "M8Q-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "M9V-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "connected--white": {
+      "design": "connected",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "M46-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "M5B-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "M6G-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Archy now works with another product.",
+  "guidance": [
+    "Designs: lockup (Archy's logo and the partner's side by side, with a headline.) connected (Archy and the partner connected, with one to three points.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
+    "logo-partner: the partner's logo file.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "integration",
+  "essential": [
+    "logo-partner",
+    "headline",
+    "cta"
+  ],
+  "optional": [
+    "subline",
+    "point-1",
+    "point-2",
+    "point-3",
+    "art-mascot"
+  ],
+  "facts": {
+    "logo-partner": "partner-logo",
+    "headline": null,
+    "subline": null,
+    "cta": null,
+    "point-1": null,
+    "point-2": null,
+    "point-3": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

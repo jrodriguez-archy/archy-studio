@@ -1,0 +1,525 @@
+{
+  "rootId": "6NI-0",
+  "nodes": {
+    "6NI-0": {
+      "id": "6NI-0",
+      "name": "TPL · Workshop · Agenda · Navy · Post 1080×1350",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6NJ-0",
+        "6NK-0"
+      ]
+    },
+    "6NJ-0": {
+      "id": "6NJ-0",
+      "name": "Ground Texture",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "6NK-0": {
+      "id": "6NK-0",
+      "name": "Content",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6NL-0",
+        "6NQ-0",
+        "6OD-0"
+      ]
+    },
+    "6NL-0": {
+      "id": "6NL-0",
+      "name": "Top",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6NM-0",
+        "6NP-0"
+      ]
+    },
+    "6NM-0": {
+      "id": "6NM-0",
+      "name": "optional-kicker",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "7C0-0",
+        "6NO-0"
+      ]
+    },
+    "7C0-0": {
+      "id": "7C0-0",
+      "name": "Pixel Marker",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "7C1-0",
+        "7C2-0",
+        "7C3-0",
+        "7C4-0"
+      ]
+    },
+    "7C1-0": {
+      "id": "7C1-0",
+      "name": "Rectangle",
+      "component": "Rectangle",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "7C2-0": {
+      "id": "7C2-0",
+      "name": "Rectangle",
+      "component": "Rectangle",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "7C3-0": {
+      "id": "7C3-0",
+      "name": "Rectangle",
+      "component": "Rectangle",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "7C4-0": {
+      "id": "7C4-0",
+      "name": "Rectangle",
+      "component": "Rectangle",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "6NO-0": {
+      "id": "6NO-0",
+      "name": "slot-text-kicker",
+      "component": "Text",
+      "visible": true,
+      "text": "Free workshop for practice owners",
+      "children": []
+    },
+    "6NP-0": {
+      "id": "6NP-0",
+      "name": "slot-text-headline",
+      "component": "Text",
+      "visible": true,
+      "text": "Boost your bottom line.",
+      "children": []
+    },
+    "6NQ-0": {
+      "id": "6NQ-0",
+      "name": "Details",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6NS-0",
+        "6NY-0",
+        "6NZ-0",
+        "6O4-0",
+        "6O5-0"
+      ]
+    },
+    "6NS-0": {
+      "id": "6NS-0",
+      "name": "Row Date",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6NT-0",
+        "6NX-0"
+      ]
+    },
+    "6NT-0": {
+      "id": "6NT-0",
+      "name": "SVG",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "6NX-0": {
+      "id": "6NX-0",
+      "name": "slot-text-date",
+      "component": "Text",
+      "visible": true,
+      "text": "Thursday, January 22",
+      "children": []
+    },
+    "6NY-0": {
+      "id": "6NY-0",
+      "name": "Ruler",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "6NZ-0": {
+      "id": "6NZ-0",
+      "name": "optional-time",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6O0-0",
+        "6O3-0"
+      ]
+    },
+    "6O0-0": {
+      "id": "6O0-0",
+      "name": "SVG",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "6O3-0": {
+      "id": "6O3-0",
+      "name": "slot-text-time",
+      "component": "Text",
+      "visible": true,
+      "text": "6:00 to 8:30 PM · Dinner included",
+      "children": []
+    },
+    "6O4-0": {
+      "id": "6O4-0",
+      "name": "Ruler",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "6O5-0": {
+      "id": "6O5-0",
+      "name": "optional-venue",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6O6-0",
+        "6O9-0"
+      ]
+    },
+    "6O6-0": {
+      "id": "6O6-0",
+      "name": "SVG",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "6O9-0": {
+      "id": "6O9-0",
+      "name": "Venue",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6OA-0",
+        "6OB-0"
+      ]
+    },
+    "6OA-0": {
+      "id": "6OA-0",
+      "name": "slot-text-venue",
+      "component": "Text",
+      "visible": true,
+      "text": "The Elk Room",
+      "children": []
+    },
+    "6OB-0": {
+      "id": "6OB-0",
+      "name": "slot-text-city",
+      "component": "Text",
+      "visible": true,
+      "text": "Baltimore, MD",
+      "children": []
+    },
+    "6OD-0": {
+      "id": "6OD-0",
+      "name": "Footer",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6OE-0",
+        "6OL-0"
+      ]
+    },
+    "6OE-0": {
+      "id": "6OE-0",
+      "name": "Archy Wordmark",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "6OL-0": {
+      "id": "6OL-0",
+      "name": "CTA Button",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "6OM-0",
+        "6ON-0"
+      ]
+    },
+    "6OM-0": {
+      "id": "6OM-0",
+      "name": "slot-text-cta",
+      "component": "Text",
+      "visible": true,
+      "text": "Save my seat",
+      "children": []
+    },
+    "6ON-0": {
+      "id": "6ON-0",
+      "name": "Arrow",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    }
+  },
+  "styles": {
+    "6NI-0": {
+      "display": "flex",
+      "overflow": "clip",
+      "width": "1080px",
+      "height": "1350px",
+      "position": "absolute",
+      "flexDirection": "column",
+      "left": "1160px",
+      "top": "0px",
+      "backgroundColor": "var(--color-blue-tint-800)"
+    },
+    "6NJ-0": {
+      "position": "absolute",
+      "left": "0px",
+      "top": "0px",
+      "width": "1080px",
+      "height": "1350px",
+      "backgroundImage": "url(https://app.paper.design/file-assets/01M4697421B4576AVJ6RKSRGE3/1FPKCTDTV0YN18FB7HKTHKH3BT.png)",
+      "backgroundSize": "2000px 2000px",
+      "backgroundPosition": "50%",
+      "backgroundRepeat": "no-repeat"
+    },
+    "6NK-0": {
+      "position": "absolute",
+      "left": "80px",
+      "top": "80px",
+      "width": "920px",
+      "height": "1190px",
+      "display": "flex",
+      "flexDirection": "column",
+      "justifyContent": "space-between",
+      "alignItems": "start"
+    },
+    "6NL-0": {
+      "display": "flex",
+      "flexDirection": "column",
+      "width": "100%",
+      "gap": "32px"
+    },
+    "6NM-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "gap": "14px"
+    },
+    "7C0-0": {
+      "display": "flex",
+      "flexWrap": "wrap",
+      "width": "20px",
+      "height": "20px",
+      "flexShrink": "0"
+    },
+    "7C1-0": {
+      "width": "10px",
+      "height": "10px",
+      "flexShrink": 0,
+      "backgroundColor": "var(--color-sky-blue-400)"
+    },
+    "7C2-0": {
+      "width": "10px",
+      "height": "10px",
+      "flexShrink": 0
+    },
+    "7C3-0": {
+      "width": "10px",
+      "height": "10px",
+      "flexShrink": 0
+    },
+    "7C4-0": {
+      "width": "10px",
+      "height": "10px",
+      "flexShrink": 0,
+      "backgroundColor": "var(--color-sky-blue-400)"
+    },
+    "6NO-0": {
+      "fontSize": "26px",
+      "lineHeight": "32px",
+      "letterSpacing": "0.08em",
+      "textTransform": "uppercase",
+      "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+      "fontWeight": 600,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "6NP-0": {
+      "fontSize": "166px",
+      "lineHeight": "174px",
+      "letterSpacing": "-0.03em",
+      "width": "100%",
+      "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 600,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "6NQ-0": {
+      "display": "flex",
+      "flexDirection": "column",
+      "width": "100%",
+      "gap": "32px"
+    },
+    "6NS-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "width": "100%",
+      "gap": "24px",
+      "paddingBottom": "28px"
+    },
+    "6NT-0": {
+      "display": "inline-block",
+      "height": "56px",
+      "width": "56px",
+      "flexShrink": 0
+    },
+    "6NX-0": {
+      "fontSize": "44px",
+      "lineHeight": "50px",
+      "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 500,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "6NY-0": {
+      "height": "3px",
+      "width": "100%",
+      "flexShrink": 0,
+      "backgroundColor": "var(--color-sky-blue-400)"
+    },
+    "6NZ-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "width": "100%",
+      "paddingBlock": "28px",
+      "gap": "24px"
+    },
+    "6O0-0": {
+      "display": "inline-block",
+      "height": "56px",
+      "width": "56px",
+      "flexShrink": 0
+    },
+    "6O3-0": {
+      "fontSize": "44px",
+      "lineHeight": "50px",
+      "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 500,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "6O4-0": {
+      "height": "3px",
+      "width": "100%",
+      "flexShrink": 0,
+      "backgroundColor": "var(--color-sky-blue-400)"
+    },
+    "6O5-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "width": "100%",
+      "gap": "24px",
+      "paddingTop": "28px"
+    },
+    "6O6-0": {
+      "display": "inline-block",
+      "height": "56px",
+      "width": "56px",
+      "flexShrink": 0
+    },
+    "6O9-0": {
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": 8
+    },
+    "6OA-0": {
+      "fontSize": "44px",
+      "lineHeight": "50px",
+      "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 500,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "6OB-0": {
+      "fontSize": "34px",
+      "lineHeight": "36px",
+      "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+      "fontWeight": 500,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-blue-tint-300)"
+    },
+    "6OD-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "space-between",
+      "width": "100%"
+    },
+    "6OE-0": {
+      "width": "233px",
+      "height": "92px",
+      "flexShrink": 0
+    },
+    "6OL-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "paddingBlock": "22px",
+      "paddingInline": "32px",
+      "borderRadius": "16px",
+      "gap": "16px",
+      "backgroundColor": "var(--color-royal-blue-500)"
+    },
+    "6OM-0": {
+      "fontSize": "30px",
+      "lineHeight": "36px",
+      "width": "max-content",
+      "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+      "fontWeight": 500,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "6ON-0": {
+      "display": "inline-block",
+      "flexShrink": 0
+    }
+  },
+  "svgs": {
+    "6NT-0": "(\n    <svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" id=\"6NT-0\" style={{ display: 'inline-block', height: '56px', width: '56px', flexShrink: 0 }}>\n      <path d=\"M16 2V6M8 2V6\" fill=\"none\" stroke=\"var(--color-sky-blue-400)\" strokeWidth=\"1.5\" strokeLinecap=\"round\" />\n      <path d=\"M13 4H11C7.23 4 5.34 4 4.17 5.17C3 6.34 3 8.23 3 12V14C3 17.77 3 19.66 4.17 20.83C5.34 22 7.23 22 11 22H13C16.77 22 18.66 22 19.83 20.83C21 19.66 21 17.77 21 14V12C21 8.23 21 6.34 19.83 5.17C18.66 4 16.77 4 13 4Z\" fill=\"none\" stroke=\"var(--color-sky-blue-400)\" strokeWidth=\"1.5\" />\n      <path d=\"M3 10H21\" fill=\"none\" stroke=\"var(--color-sky-blue-400)\" strokeWidth=\"1.5\" />\n    </svg>\n  )",
+    "6O0-0": "(\n    <svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" id=\"6O0-0\" style={{ display: 'inline-block', height: '56px', width: '56px', flexShrink: 0 }}>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"none\" stroke=\"var(--color-sky-blue-400)\" strokeWidth=\"1.5\" />\n      <path d=\"M12 8V12L14 14\" fill=\"none\" stroke=\"var(--color-sky-blue-400)\" strokeWidth=\"1.5\" strokeLinecap=\"round\" />\n    </svg>\n  )",
+    "6O6-0": "(\n    <svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" id=\"6O6-0\" style={{ display: 'inline-block', height: '56px', width: '56px', flexShrink: 0 }}>\n      <path d=\"M12 13.5C13.66 13.5 15 12.16 15 10.5C15 8.84 13.66 7.5 12 7.5C10.34 7.5 9 8.84 9 10.5C9 12.16 10.34 13.5 12 13.5Z\" fill=\"none\" stroke=\"var(--color-sky-blue-400)\" strokeWidth=\"1.5\" />\n      <path d=\"M12 22C16 18 20 14.42 20 10C20 5.58 16.42 2 12 2C7.58 2 4 5.58 4 10C4 14.42 8 18 12 22Z\" fill=\"none\" stroke=\"var(--color-sky-blue-400)\" strokeWidth=\"1.5\" strokeLinejoin=\"round\" />\n    </svg>\n  )",
+    "6OE-0": "(\n    <svg width=\"180\" height=\"70\" viewBox=\"0 5 252 98\" xmlns=\"http://www.w3.org/2000/svg\" id=\"6OE-0\" style={{ width: '233px', height: '92px', flexShrink: 0 }}>\n      <g transform=\"translate(0 21.752)\">\n        <path d=\"M81.301 51.629C81.301 51.629 69.056 51.629 69.056 51.629 69.056 51.629 69.056 23.733 69.056 23.733 69.056 11.492 78.938 1.531 91.085 1.531 91.085 1.531 94.726 1.531 94.726 1.531 94.726 1.531 94.726 13.873 94.726 13.873 94.726 13.873 91.085 13.873 91.085 13.873 85.688 13.873 81.301 18.296 81.301 23.733 81.301 23.733 81.301 51.629 81.301 51.629Z\" fill=\"#FFFFFF\" />\n        <path d=\"M173.905 4.314C169.558 4.314 165.48 5.526 161.948 7.639 161.948 7.639 161.948-16.752 161.948-16.752 161.948-16.752 149.682-16.752 149.682-16.752 149.682-16.752 149.682 51.629 149.682 51.629 149.682 51.629 161.948 51.629 161.948 51.629 161.948 51.629 161.948 29.727 161.948 29.727 161.948 22.533 167.315 16.678 173.905 16.678 180.496 16.678 185.862 22.533 185.862 29.727 185.862 29.727 185.862 51.629 185.862 51.629 185.862 51.629 198.13 51.629 198.13 51.629 198.13 51.629 198.13 29.727 198.13 29.727 198.13 15.717 187.264 4.317 173.905 4.317 173.905 4.317 173.905 4.314 173.905 4.314Z\" fill=\"#FFFFFF\" />\n        <path d=\"M239.734 7.748C239.734 7.748 239.734 27.015 239.734 27.015 239.734 34.482 234.367 40.554 227.776 40.554 221.185 40.554 215.819 34.482 215.819 27.015 215.819 27.015 215.819 7.748 215.819 7.748 215.819 7.748 203.552 7.748 203.552 7.748 203.552 7.748 203.552 27.015 203.552 27.015 203.552 41.293 214.418 52.91 227.776 52.91 232.124 52.91 236.202 51.672 239.734 49.52 239.734 49.52 239.734 55.856 239.734 55.856 239.734 63.045 234.367 68.896 227.776 68.896 221.185 68.896 215.819 63.05 215.819 55.856 215.819 55.856 203.552 55.856 203.552 55.856 203.552 69.858 214.418 81.248 227.776 81.248 241.134 81.248 252 69.858 252 55.856 252 55.856 252 7.748 252 7.748 252 7.748 239.734 7.748 239.734 7.748Z\" fill=\"#FFFFFF\" />\n        <path d=\"M120.418 40.305C113.428 40.305 107.737 34.308 107.737 26.942 107.737 19.574 113.428 13.577 120.418 13.577 125.88 13.577 130.549 17.239 132.328 22.358 132.328 22.358 144.982 22.358 144.982 22.358 142.88 10.324 132.667 1.166 120.418 1.166 106.649 1.166 95.449 12.729 95.449 26.945 95.449 41.163 106.649 52.726 120.418 52.726 132.667 52.726 142.88 43.567 144.982 31.534 144.982 31.534 132.328 31.534 132.328 31.534 130.549 36.653 125.88 40.315 120.418 40.315 120.418 40.315 120.418 40.305 120.418 40.305Z\" fill=\"#FFFFFF\" />\n        <path d=\"M12.283 47.429C12.283 36.978 20.72 28.478 31.093 28.478 41.466 28.478 49.903 36.978 49.903 47.429 49.903 47.429 49.903 51.629 49.903 51.629 49.903 51.629 62.186 51.629 62.186 51.629 62.186 51.629 62.186 14.569 62.186 14.569 62.186 9.389 60.905 4.249 58.474-0.285 53.027-10.441 42.538-16.752 31.088-16.752 30.508-16.752 29.923-16.735 29.342-16.704 18.848-16.115 9.439-10.281 4.165-1.096 3.808-0.476 3.468 0.166 3.154 0.811 1.063 5.12 0 9.749 0 14.569 0 14.569 0 51.629 0 51.629 0 51.629 12.283 51.629 12.283 51.629 12.283 51.629 12.283 47.429 12.283 47.429ZM12.283 14.569C12.283 11.647 12.924 8.851 14.185 6.251 14.375 5.861 14.581 5.471 14.796 5.098 17.988-0.463 23.684-3.996 30.026-4.351 30.379-4.373 30.74-4.382 31.093-4.382 38.02-4.382 44.366-0.563 47.662 5.588 49.129 8.327 49.903 11.43 49.903 14.569 49.903 14.569 49.903 22.509 49.903 22.509 44.676 18.496 38.158 16.108 31.093 16.108 24.029 16.108 17.51 18.496 12.283 22.509 12.283 22.509 12.283 14.569 12.283 14.569Z\" fill=\"#FFFFFF\" />\n      </g>\n    </svg>\n  )",
+    "6ON-0": "(\n    <svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" id=\"6ON-0\" style={{ display: 'inline-block', flexShrink: 0 }}>\n      <path d=\"M18.5 12L5 12\" fill=\"none\" stroke=\"var(--color-white)\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n      <path d=\"M13 18C13 18 19 13.581 19 12C19 10.419 13 6 13 6\" fill=\"none\" stroke=\"var(--color-white)\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n    </svg>\n  )"
+  },
+  "tokensCss": ":root {\n  --color-royal-blue-500: #013DF5;\n  --color-primary-blue-600: #0000C9;\n  --color-sky-blue-400: #0095FF;\n  --color-blue-tint-800: #00004E;\n  --color-blue-tint-700: #000484;\n  --color-blue-tint-300: #66BFFF;\n  --color-blue-tint-200: #CCEAFF;\n  --color-blue-tint-100: #E6F4FF;\n  --color-blue-tint-50: #F3F9FF;\n  --color-blue-tint-25: #F9FDFF;\n  --color-black: #000000;\n  --color-white: #FFFFFF;\n  --color-neutral-darker: #222222;\n  --color-neutral-dark: #444444;\n  --color-neutral: #666666;\n  --color-neutral-light: #AAAAAA;\n  --color-neutral-lighter: #CCCCCC;\n  --color-neutral-lightest: #EEEEEE;\n  --color-neutral-super-light: #F7F7F7;\n  --color-light-background: #FFFFFF;\n  --color-light-foreground: #F7F7F7;\n  --color-light-text: #00004E;\n  --color-light-accent: #013DF5;\n  --color-light-border: #EEEEEE;\n  --color-dark-background: #00004E;\n  --color-dark-foreground: #000484;\n  --color-dark-text: #FFFFFF;\n  --color-dark-accent: #0095FF;\n  --color-dark-border: #0000C9;\n  --font-heading: \"Onest\";\n  --font-body: \"Inter\";\n  --font-weight-regular: 400;\n  --font-weight-medium: 500;\n  --font-weight-semibold: 600;\n  --font-weight-bold: 700;\n  --tracking-tight: -0.02em;\n  --tracking-snug: -0.01em;\n  --tracking-normal: 0em;\n  --tracking-wide: 0.05em;\n  --radius-small: 3px;\n  --radius-medium: 9px;\n  --radius-large: 12px;\n  --radius-button: 8px;\n  --radius-card: 12px;\n  --radius-pill: 999px;\n}\n"
+}

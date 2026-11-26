@@ -1,0 +1,49 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "eyebrow": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "metric-1": {
+      "maxLines": 1,
+      "minScale": 0.6
+    },
+    "metric-label-1": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "metric-2": {
+      "maxLines": 1,
+      "minScale": 0.6
+    },
+    "metric-label-2": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "metric-3": {
+      "maxLines": 1,
+      "minScale": 0.6
+    },
+    "metric-label-3": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "quote": {
+      "maxLines": 5,
+      "minScale": 0.8
+    },
+    "name": {
+      "maxLines": 1,
+      "minScale": 0.85
+    }
+  }
+}

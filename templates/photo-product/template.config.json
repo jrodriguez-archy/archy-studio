@@ -1,0 +1,171 @@
+{
+  "id": "photo-product",
+  "title": "Photo Product",
+  "category": "ads",
+  "preview": true,
+  "description": "Photo Product: A photo of someone using Archy with a piece of the product over it. 2 designs (Chat Over, Card Seam) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Photo Product",
+  "formats": {
+    "post": {
+      "nodeId": "8C9-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "CC8-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "CDG-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "chat-over": {
+      "label": "Chat Over",
+      "bestFor": "A text exchange over the photo (patient messaging)."
+    },
+    "card-seam": {
+      "label": "Card Seam",
+      "bestFor": "A product card on the seam between the photo and the colour block."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "chat-over",
+    "theme": "navy"
+  },
+  "combos": {
+    "chat-over--royal": {
+      "design": "chat-over",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "P3P-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "P4X-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "P65-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "chat-over--white": {
+      "design": "chat-over",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "P01-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "P19-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "P2H-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "card-seam--royal": {
+      "design": "card-seam",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "8DI-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "CEO-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "CF8-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "card-seam--navy": {
+      "design": "card-seam",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "P91-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "P9L-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "PA5-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "card-seam--white": {
+      "design": "card-seam",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "P7D-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "P7X-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "P8H-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A photo of someone using Archy with a piece of the product over it.",
+  "guidance": [
+    "Designs: chat-over (A text exchange over the photo (patient messaging).) card-seam (A product card on the seam between the photo and the colour block.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "photo-claim",
+  "essential": [
+    "image-photo",
+    "headline",
+    "cta",
+    "message-1",
+    "time-1",
+    "message-2",
+    "time-2",
+    "image-product"
+  ],
+  "optional": [],
+  "facts": {
+    "image-photo": "ad-photo",
+    "headline": null,
+    "cta": null,
+    "message-1": null,
+    "time-1": null,
+    "message-2": null,
+    "time-2": null,
+    "image-product": "ad-photo"
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

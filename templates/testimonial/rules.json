@@ -1,0 +1,49 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "quote": {
+      "maxLines": 5,
+      "minScale": 0.8
+    },
+    "name": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "practice": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "quote-1": {
+      "maxLines": 5,
+      "minScale": 0.8
+    },
+    "name-1": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "quote-2": {
+      "maxLines": 5,
+      "minScale": 0.8
+    },
+    "name-2": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "quote-3": {
+      "maxLines": 5,
+      "minScale": 0.8
+    },
+    "name-3": {
+      "maxLines": 1,
+      "minScale": 0.85
+    }
+  }
+}

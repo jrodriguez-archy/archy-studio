@@ -181,10 +181,12 @@ async function build(key, label, d) {
     const spare = !n.visible && /^optional-/.test(n.name);
     if (!n.visible && !spare) return '';
     const st = { ...(d.styles[id] ?? {}) };
-    if (spare) st.display = 'none';
+    // Its own display is kept (flex, block), so it shows as designed when filled.
+    if (spare) { st.spareDisplay = st.display ?? 'block'; st.display = 'none'; }
     const u = urlOf(st.backgroundImage);
     if (u) st.backgroundImage = `url(${assetMap[u]})`;
     const attrs = [`data-node="${id}"`, `data-name="${esc(n.name)}"`];
+    if (st.spareDisplay) { attrs.push(`data-spare-display="${st.spareDisplay}"`); delete st.spareDisplay; }
     let m;
     if ((m = n.name.match(/^slot-text-([\w-]+)/))) {
       attrs.push(`data-slot="${m[1]}"`, 'data-slot-type="text"');
@@ -320,7 +322,8 @@ for (const [i, { key, format, variant, combo, nodeId, label }] of jobs.entries()
     // A format whose own sample differs (the cover's "Booth #1039" next to the post's "#1039") keeps it.
     if (s.type === 'text' && s.default != null && s.default !== manifest.slots[role].default) manifest.slots[role].perFormat[key].sample = s.default;
   }
-  Object.assign(manifest.optionals, r.optionals);
+  // Designs of one template may name their optional blocks alike (row-1 in two tables): what each holds adds up.
+  for (const [k, o] of Object.entries(r.optionals)) manifest.optionals[k] = { contains: [...new Set([...(manifest.optionals[k]?.contains ?? []), ...o.contains])] };
   console.log(`${key}: ${r.width}×${r.height}, slots: ${Object.keys(r.slots).join(', ')}`);
 }
 // The length limits measured by `render.mjs --calibrate` are kept for the slots and formats that are still

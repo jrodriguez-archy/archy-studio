@@ -1,0 +1,205 @@
+{
+  "id": "referral",
+  "title": "Referral",
+  "category": "ads",
+  "preview": true,
+  "description": "Referral: A referral program: refer a practice, both get something. 2 designs (Celebrate, Give Get) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Referral",
+  "formats": {
+    "post": {
+      "nodeId": "6K7-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "BBQ-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "BCE-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "celebrate": {
+      "label": "Celebrate",
+      "bestFor": "The reward big with Archy celebrating."
+    },
+    "give-get": {
+      "label": "Give Get",
+      "bestFor": "What you give and what you get, side by side, with Archy peeking in from the bottom."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "celebrate",
+    "theme": "royal"
+  },
+  "combos": {
+    "celebrate--navy": {
+      "design": "celebrate",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "LMU-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "LNI-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "LO6-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "celebrate--white": {
+      "design": "celebrate",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "LKU-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "LLI-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "LM6-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "give-get--ice": {
+      "design": "give-get",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "nodeId": "6KX-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "BEE-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "BF6-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "give-get--navy": {
+      "design": "give-get",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "LXI-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "LYA-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "LZ2-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "give-get--royal": {
+      "design": "give-get",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "LV6-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "LVY-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "LWQ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "give-get--white": {
+      "design": "give-get",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "LSU-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "LTM-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "LUE-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A referral program: refer a practice, both get something.",
+  "guidance": [
+    "Designs: celebrate (The reward big with Archy celebrating.) give-get (What you give and what you get, side by side, with Archy peeking in from the bottom.) Themes: royal, navy, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
+    "Rewards only as the requester gives them.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "referral",
+  "essential": [
+    "reward",
+    "headline",
+    "cta",
+    "subline",
+    "give-label",
+    "give",
+    "give-detail",
+    "get-label",
+    "get",
+    "get-detail"
+  ],
+  "optional": [
+    "badge",
+    "fine-print",
+    "art-mascot"
+  ],
+  "facts": {
+    "badge": null,
+    "reward": null,
+    "headline": null,
+    "fine-print": null,
+    "cta": null,
+    "subline": null,
+    "give-label": null,
+    "give": null,
+    "give-detail": null,
+    "get-label": null,
+    "get": null,
+    "get-detail": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

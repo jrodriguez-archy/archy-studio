@@ -1,0 +1,189 @@
+{
+  "id": "myth-vs-fact",
+  "title": "Myth vs Fact",
+  "category": "ads",
+  "preview": true,
+  "description": "Myth vs Fact: Correct a common belief about dental software or practice management. 2 designs (Stacked, Stamp) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Myth vs Fact",
+  "formats": {
+    "post": {
+      "nodeId": "6Y0-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "AG2-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "AGZ-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "stacked": {
+      "label": "Stacked",
+      "bestFor": "The myth on top, the fact under it. Each up to 15 words."
+    },
+    "stamp": {
+      "label": "Stamp",
+      "bestFor": "The myth struck by a stamp (\"Myth\"), the fact below. Myth up to 10 words."
+    }
+  },
+  "themes": {
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "stacked",
+    "theme": "ice"
+  },
+  "combos": {
+    "stacked--navy": {
+      "design": "stacked",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "ISD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "ITA-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IU7-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "stacked--royal": {
+      "design": "stacked",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "IPM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "IQJ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IRG-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "stacked--white": {
+      "design": "stacked",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "IMV-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "INS-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IOP-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "stamp--navy": {
+      "design": "stamp",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "6YT-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "AHW-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "AIK-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "stamp--royal": {
+      "design": "stamp",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "IX4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "IXS-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IYG-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "stamp--white": {
+      "design": "stamp",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "IV4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "IVS-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IWG-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Correct a common belief about dental software or practice management.",
+  "guidance": [
+    "Designs: stacked (The myth on top, the fact under it. Each up to 15 words.) stamp (The myth struck by a stamp (\"Myth\"), the fact below. Myth up to 10 words.) Themes: ice, navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "myth-fact",
+  "essential": [
+    "myth-label",
+    "myth",
+    "fact-label",
+    "fact",
+    "cta",
+    "stamp"
+  ],
+  "optional": [],
+  "facts": {
+    "myth-label": null,
+    "myth": null,
+    "fact-label": null,
+    "fact": null,
+    "cta": null,
+    "stamp": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

@@ -207,9 +207,10 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         const m = await loadManifest(template).catch(() => null);
         if (!m) return noTemplate(template, withDoc);
         const c = await loadConfig(template);
-        const artRules = (await loadRules(template, m).catch(() => null) as { art?: Record<string, ArtRule> } | null)?.art;
         let combo;
         try { combo = resolveCombo(m, design, theme); } catch (e) { return { isError: true, content: [{ type: 'text', text: (e as Error).message }] }; }
+        const allRules = await loadRules(template, m).catch(() => null) as { art?: Record<string, ArtRule>; designs?: Record<string, { art?: Record<string, ArtRule> }> } | null;
+        const artRules = { ...allRules?.art, ...(combo ? allRules?.designs?.[combo.design]?.art : undefined) };
         // Limits and slot presence of this design × theme, keyed by plain format.
         const keyOf = (f: string) => (combo?.key ? `${f}--${combo.key}` : f);
         const formats = comboFormats(m, combo);

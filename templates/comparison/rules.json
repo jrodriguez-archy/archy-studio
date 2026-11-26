@@ -1,0 +1,125 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "new-label": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "old-label": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "feature-1": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "feature-2": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "feature-3": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "feature-4": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "feature-5": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "old-1": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "new-1": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "old-2": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "new-2": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "old-3": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "new-3": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "old-4": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "new-4": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "old-5": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "new-5": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "then-label": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "then-1": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "then-2": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "then-3": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "tool-1": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "tool-2": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "tool-3": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "tool-4": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "tool-5": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "tool-6": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "one": {
+      "maxLines": 2,
+      "minScale": 0.85
+    }
+  }
+}

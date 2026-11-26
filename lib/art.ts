@@ -1,5 +1,7 @@
 import { mascot2dIndex, pickFigure, publicFile, renderFor, type Ask } from './mascot2d';
-import { EXPRESSIONS, POSES, mascotSvg, type Expression, type MascotGround, type Pose } from './mascot';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { AGENTS, EXPRESSIONS, POSES, mascotSvg, type Agent, type Expression, type MascotGround, type Pose } from './mascot';
 
 // The art slot (`slot-art-<role>` in Paper): where a template shows a graphic (the mascot, an illustration)
 // the graphic is chosen for the piece, not fixed by the template. Claude (or a person) picks one that suits
@@ -9,6 +11,7 @@ import { EXPRESSIONS, POSES, mascotSvg, type Expression, type MascotGround, type
 //   mascot-2d:<figure id>            a render of the 2D library, e.g. mascot-2d:body-tilt-q3r
 //   mascot-2d:pose=tilt,facing=left  or what it does, Studio picks the figure (keys: form, pose, expression, move, camera, facing)
 //   mascot:<expression>[/<pose>]     the flat (vector) mascot: neutral, happy, joyful, love; poses for a body
+//   mascot:agent-<name>[/<expression>]  the full-body agent with its objects (insight, scribe, connect, verify, revenue)
 //   asset:<id> | upload:<path> | https://…   an illustration or image (the library's illustrations are assets)
 //
 // What a slot accepts (rules.json › art.<role>.accepts) follows its place in the design: a head that bleeds
@@ -73,7 +76,16 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     return { kind: 'image', url: publicFile(index.bucket, file.path), width: file.width, height: file.height, figure: `${got.figure.id}-${render}`, anchor };
   }
   if (kind === 'mascot') {
-    const [expr, pose] = value.slice('mascot:'.length).split('/').map((s) => s.trim());
+    const parts = value.slice('mascot:'.length).split('/').map((s) => s.trim());
+    if (parts[0]?.startsWith('agent-')) {
+      const agent = parts[0].slice(6) as Agent;
+      if (!AGENTS[agent]) throw new Error(`Flat mascot: unknown agent "${agent}" (${Object.keys(AGENTS).join(', ')}).`);
+      const expression = (parts[1] || AGENTS[agent].face) as Expression;
+      const props = (await fs.readFile(path.join(process.cwd(), 'brand-kit/archy/mascot', `props-${agent}.svg`), 'utf8')).replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+      const svg = mascotSvg({ id: `art${Math.random().toString(36).slice(2, 7)}`, form: 'body', expression, ground: VECTOR_GROUND[ground] ?? 'royal', raise: false, props: `<g data-part="props">${props}</g>` });
+      return { kind: 'svg', svg, viewBox: svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 670.54 644' };
+    }
+    const [expr, pose] = parts;
     const expression = (expr || 'neutral') as Expression;
     if (!EXPRESSIONS.includes(expression)) throw new Error(`Flat mascot: unknown expression "${expr}" (${EXPRESSIONS.join(', ')}).`);
     if (pose && !(pose in POSES)) throw new Error(`Flat mascot: unknown pose "${pose}" (${Object.keys(POSES).join(', ')}).`);

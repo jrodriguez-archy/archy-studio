@@ -7,7 +7,7 @@ window.__applyEdits = function applyEdits(edits, urls, icons) {
   // The brand's logo (Archy's, or DOC's lockup): locked, it only moves and scales.
   const ARCHY = /^(Logo Archy|Archy Wordmark|Logo DOC|DOC Lockup)/;
   const BUTTON = /^(CTA|Button)$/i;
-  const DECORATION = /^(Mascot|Stars|Swoosh|Drinks Pattern|Pixel Dissolve|Rulers|BK Fade|Scrim|RIBBON|Border|Photo Panel|Cocktail|Illustration)/i;
+  const DECORATION = /^(slot-art-|Mascot|Stars|Swoosh|Drinks Pattern|Pixel Dissolve|Rulers|BK Fade|Scrim|RIBBON|Border|Photo Panel|Cocktail|Illustration)/i;
   const nameOf = (el) => el.getAttribute?.('data-name') ?? '';
   const inside = (el, test) => { for (let n = el; n && n !== root; n = n.parentElement) if (test(n)) return n; return null; };
   const inArchyLogo = (el) => !!inside(el, (n) => ARCHY.test(nameOf(n)));

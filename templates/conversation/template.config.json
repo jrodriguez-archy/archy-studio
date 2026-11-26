@@ -1,0 +1,195 @@
+{
+  "id": "conversation",
+  "title": "Conversation",
+  "category": "ads",
+  "preview": true,
+  "description": "Conversation: Patient texting: reminders, replies, the shared inbox. 2 designs (Thread, Inbox) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Conversation",
+  "formats": {
+    "post": {
+      "nodeId": "6BB-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "BTO-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "BUY-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "thread": {
+      "label": "Thread",
+      "bestFor": "A short text exchange (two messages) under the headline."
+    },
+    "inbox": {
+      "label": "Inbox",
+      "bestFor": "The inbox screen beside the headline."
+    }
+  },
+  "themes": {
+    "deep": {
+      "label": "Deep Blue",
+      "bestFor": "Deep blue: strong and focused."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "thread",
+    "theme": "deep"
+  },
+  "combos": {
+    "thread--navy": {
+      "design": "thread",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "NCX-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NE7-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NFH-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "thread--royal": {
+      "design": "thread",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "N93-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NAD-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NBN-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "thread--white": {
+      "design": "thread",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "N59-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "N6J-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "N7T-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "inbox--navy": {
+      "design": "inbox",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "6BX-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "BW8-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "BWT-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "inbox--royal": {
+      "design": "inbox",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "NII-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NJ3-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NJO-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "inbox--white": {
+      "design": "inbox",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "NGR-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NHC-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NHX-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Patient texting: reminders, replies, the shared inbox.",
+  "guidance": [
+    "Designs: thread (A short text exchange (two messages) under the headline.) inbox (The inbox screen beside the headline.) Themes: deep, navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "message-1 and message-2: short and real (a reminder, a \"Y\").",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "messaging",
+  "essential": [
+    "headline",
+    "message-1",
+    "time-1",
+    "message-2",
+    "time-2",
+    "cta",
+    "image-product"
+  ],
+  "optional": [
+    "subline"
+  ],
+  "facts": {
+    "headline": null,
+    "subline": null,
+    "message-1": null,
+    "time-1": null,
+    "message-2": null,
+    "time-2": null,
+    "cta": null,
+    "image-product": "ad-photo"
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

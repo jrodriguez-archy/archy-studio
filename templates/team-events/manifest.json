@@ -1,0 +1,732 @@
+{
+  "id": "team-events",
+  "title": "Team & Events",
+  "description": "Team & Events: The team: event recaps, team photos, culture. 2 designs (Recap Grid, Team Photo) in 4 themes.",
+  "formats": {
+    "post": {
+      "label": "Post 1080×1350",
+      "width": 1080,
+      "height": 1350,
+      "html": "post.html"
+    },
+    "square": {
+      "label": "Square 1080×1080",
+      "width": 1080,
+      "height": 1080,
+      "html": "square.html"
+    },
+    "stories": {
+      "label": "Stories 1080×1920",
+      "width": 1080,
+      "height": 1920,
+      "html": "stories.html"
+    }
+  },
+  "variants": {},
+  "slots": {
+    "eyebrow": {
+      "type": "text",
+      "default": "Chicago Midwinter Meeting",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 600,
+          "lineHeight": "32px",
+          "letterSpacing": "0.08em"
+        },
+        "square": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 600,
+          "lineHeight": "32px",
+          "letterSpacing": "0.08em"
+        },
+        "stories": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 600,
+          "lineHeight": "32px",
+          "letterSpacing": "0.08em"
+        },
+        "post--recap-grid--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 600,
+          "lineHeight": "32px",
+          "letterSpacing": "0.08em"
+        },
+        "square--recap-grid--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 600,
+          "lineHeight": "32px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--recap-grid--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 600,
+          "lineHeight": "32px",
+          "letterSpacing": "0.08em"
+        },
+        "post--recap-grid--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 600,
+          "lineHeight": "32px",
+          "letterSpacing": "0.08em"
+        },
+        "square--recap-grid--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 600,
+          "lineHeight": "32px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--recap-grid--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 600,
+          "lineHeight": "32px",
+          "letterSpacing": "0.08em"
+        }
+      }
+    },
+    "headline": {
+      "type": "text",
+      "default": "Thanks for stopping by, Chicago.",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "100px",
+          "letterSpacing": "-0.03em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--recap-grid--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "100px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--recap-grid--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--recap-grid--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--recap-grid--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "100px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--recap-grid--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--recap-grid--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--team-photo--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "square--team-photo--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "71px",
+          "fontWeight": 600,
+          "lineHeight": "88px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "stories--team-photo--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "140px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "post--team-photo--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "square--team-photo--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "71px",
+          "fontWeight": 600,
+          "lineHeight": "88px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "stories--team-photo--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "140px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "post--team-photo--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "square--team-photo--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "71px",
+          "fontWeight": 600,
+          "lineHeight": "88px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "stories--team-photo--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "140px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "post--team-photo--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "square--team-photo--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "71px",
+          "fontWeight": 600,
+          "lineHeight": "88px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        },
+        "stories--team-photo--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "140px",
+          "letterSpacing": "-0.03em",
+          "sample": "Meet the team behind Archy."
+        }
+      }
+    },
+    "image-1": {
+      "type": "image",
+      "default": "assets/01FJXNCZ9RTX14J1433S2T0ZZA.jpg",
+      "perFormat": {
+        "post": {
+          "nodes": 1
+        },
+        "square": {
+          "nodes": 1
+        },
+        "stories": {
+          "nodes": 1
+        },
+        "post--recap-grid--royal": {
+          "nodes": 1
+        },
+        "square--recap-grid--royal": {
+          "nodes": 1
+        },
+        "stories--recap-grid--royal": {
+          "nodes": 1
+        },
+        "post--recap-grid--white": {
+          "nodes": 1
+        },
+        "square--recap-grid--white": {
+          "nodes": 1
+        },
+        "stories--recap-grid--white": {
+          "nodes": 1
+        }
+      }
+    },
+    "image-2": {
+      "type": "image",
+      "default": "assets/21M29Y5HDMPYV5JY0BF9YJS3TE.jpg",
+      "perFormat": {
+        "post": {
+          "nodes": 1
+        },
+        "square": {
+          "nodes": 1
+        },
+        "stories": {
+          "nodes": 1
+        },
+        "post--recap-grid--royal": {
+          "nodes": 1
+        },
+        "square--recap-grid--royal": {
+          "nodes": 1
+        },
+        "stories--recap-grid--royal": {
+          "nodes": 1
+        },
+        "post--recap-grid--white": {
+          "nodes": 1
+        },
+        "square--recap-grid--white": {
+          "nodes": 1
+        },
+        "stories--recap-grid--white": {
+          "nodes": 1
+        }
+      }
+    },
+    "image-3": {
+      "type": "image",
+      "default": "assets/4S821W4ZC4GWV73E5VF8ASRFZE.jpg",
+      "perFormat": {
+        "post": {
+          "nodes": 1
+        },
+        "square": {
+          "nodes": 1
+        },
+        "stories": {
+          "nodes": 1
+        },
+        "post--recap-grid--royal": {
+          "nodes": 1
+        },
+        "square--recap-grid--royal": {
+          "nodes": 1
+        },
+        "stories--recap-grid--royal": {
+          "nodes": 1
+        },
+        "post--recap-grid--white": {
+          "nodes": 1
+        },
+        "square--recap-grid--white": {
+          "nodes": 1
+        },
+        "stories--recap-grid--white": {
+          "nodes": 1
+        }
+      }
+    },
+    "cta": {
+      "type": "text",
+      "default": "Learn more",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--recap-grid--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--recap-grid--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--recap-grid--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--recap-grid--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--recap-grid--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--recap-grid--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--team-photo--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "square--team-photo--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "stories--team-photo--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "post--team-photo--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "square--team-photo--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "stories--team-photo--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "post--team-photo--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "square--team-photo--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "stories--team-photo--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "post--team-photo--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "square--team-photo--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        },
+        "stories--team-photo--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "sample": "Book a demo"
+        }
+      }
+    },
+    "image-photo": {
+      "type": "image",
+      "default": "assets/1P2Y2EVMM3P2CWXVSW4NN1PJ4H.jpg",
+      "perFormat": {
+        "post--team-photo--ice": {
+          "nodes": 1
+        },
+        "square--team-photo--ice": {
+          "nodes": 1
+        },
+        "stories--team-photo--ice": {
+          "nodes": 1
+        },
+        "post--team-photo--navy": {
+          "nodes": 1
+        },
+        "square--team-photo--navy": {
+          "nodes": 1
+        },
+        "stories--team-photo--navy": {
+          "nodes": 1
+        },
+        "post--team-photo--royal": {
+          "nodes": 1
+        },
+        "square--team-photo--royal": {
+          "nodes": 1
+        },
+        "stories--team-photo--royal": {
+          "nodes": 1
+        },
+        "post--team-photo--white": {
+          "nodes": 1
+        },
+        "square--team-photo--white": {
+          "nodes": 1
+        },
+        "stories--team-photo--white": {
+          "nodes": 1
+        }
+      }
+    }
+  },
+  "optionals": {
+    "eyebrow": {
+      "contains": [
+        "eyebrow"
+      ]
+    }
+  },
+  "designs": {
+    "recap-grid": {
+      "label": "Recap Grid",
+      "bestFor": "Three photos of an event as a grid under the headline."
+    },
+    "team-photo": {
+      "label": "Team Photo",
+      "bestFor": "One team photo on top, the headline below."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "recap-grid",
+    "theme": "navy"
+  },
+  "combos": {
+    "recap-grid--royal": {
+      "design": "recap-grid",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--recap-grid--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--recap-grid--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--recap-grid--royal.html"
+        }
+      }
+    },
+    "recap-grid--white": {
+      "design": "recap-grid",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--recap-grid--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--recap-grid--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--recap-grid--white.html"
+        }
+      }
+    },
+    "team-photo--ice": {
+      "design": "team-photo",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--team-photo--ice.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--team-photo--ice.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--team-photo--ice.html"
+        }
+      }
+    },
+    "team-photo--navy": {
+      "design": "team-photo",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--team-photo--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--team-photo--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--team-photo--navy.html"
+        }
+      }
+    },
+    "team-photo--royal": {
+      "design": "team-photo",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--team-photo--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--team-photo--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--team-photo--royal.html"
+        }
+      }
+    },
+    "team-photo--white": {
+      "design": "team-photo",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--team-photo--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--team-photo--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--team-photo--white.html"
+        }
+      }
+    }
+  }
+}

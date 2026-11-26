@@ -1,0 +1,1627 @@
+{
+  "id": "testimonial",
+  "title": "Testimonial",
+  "description": "Testimonial: A customer's words carry the message: a quote from a dentist, an office manager or a practice owner. 3 designs (Big Quote, Photo Quote, Wall) in 4 themes.",
+  "formats": {
+    "post": {
+      "label": "Post 1080×1350",
+      "width": 1080,
+      "height": 1350,
+      "html": "post.html"
+    },
+    "square": {
+      "label": "Square 1080×1080",
+      "width": 1080,
+      "height": 1080,
+      "html": "square.html"
+    },
+    "stories": {
+      "label": "Stories 1080×1920",
+      "width": 1080,
+      "height": 1920,
+      "html": "stories.html"
+    }
+  },
+  "variants": {},
+  "slots": {
+    "quote": {
+      "type": "text",
+      "default": "Switching was the easy part. Now my front desk leaves on time.",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "101px",
+          "letterSpacing": "-0.02em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.02em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "124px",
+          "letterSpacing": "-0.02em"
+        },
+        "post--big-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "101px",
+          "letterSpacing": "-0.02em"
+        },
+        "square--big-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.02em"
+        },
+        "stories--big-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "124px",
+          "letterSpacing": "-0.02em"
+        },
+        "post--big-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "101px",
+          "letterSpacing": "-0.02em"
+        },
+        "square--big-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.02em"
+        },
+        "stories--big-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "124px",
+          "letterSpacing": "-0.02em"
+        },
+        "post--photo-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "82px",
+          "fontWeight": 600,
+          "lineHeight": "86px",
+          "letterSpacing": "-0.02em",
+          "sample": "“We switched in six weeks. Nobody wants to go back.”"
+        },
+        "square--photo-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "68px",
+          "fontWeight": 600,
+          "lineHeight": "72px",
+          "letterSpacing": "-0.02em",
+          "sample": "“We switched in six weeks. Nobody wants to go back.”"
+        },
+        "stories--photo-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "92px",
+          "fontWeight": 600,
+          "lineHeight": "96px",
+          "letterSpacing": "-0.02em",
+          "sample": "“We switched in six weeks. Nobody wants to go back.”"
+        },
+        "post--photo-quote--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "82px",
+          "fontWeight": 600,
+          "lineHeight": "86px",
+          "letterSpacing": "-0.02em",
+          "sample": "“We switched in six weeks. Nobody wants to go back.”"
+        },
+        "square--photo-quote--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "68px",
+          "fontWeight": 600,
+          "lineHeight": "72px",
+          "letterSpacing": "-0.02em",
+          "sample": "“We switched in six weeks. Nobody wants to go back.”"
+        },
+        "stories--photo-quote--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "92px",
+          "fontWeight": 600,
+          "lineHeight": "96px",
+          "letterSpacing": "-0.02em",
+          "sample": "“We switched in six weeks. Nobody wants to go back.”"
+        },
+        "post--photo-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "82px",
+          "fontWeight": 600,
+          "lineHeight": "86px",
+          "letterSpacing": "-0.02em",
+          "sample": "“We switched in six weeks. Nobody wants to go back.”"
+        },
+        "square--photo-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "68px",
+          "fontWeight": 600,
+          "lineHeight": "72px",
+          "letterSpacing": "-0.02em",
+          "sample": "“We switched in six weeks. Nobody wants to go back.”"
+        },
+        "stories--photo-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "92px",
+          "fontWeight": 600,
+          "lineHeight": "96px",
+          "letterSpacing": "-0.02em",
+          "sample": "“We switched in six weeks. Nobody wants to go back.”"
+        }
+      }
+    },
+    "image-person": {
+      "type": "image",
+      "default": "assets/3Z9KMGCTWR4M9CFN3HHTSY03FT.webp",
+      "perFormat": {
+        "post": {
+          "nodes": 1
+        },
+        "square": {
+          "nodes": 1
+        },
+        "stories": {
+          "nodes": 1
+        },
+        "post--big-quote--navy": {
+          "nodes": 1
+        },
+        "square--big-quote--navy": {
+          "nodes": 1
+        },
+        "stories--big-quote--navy": {
+          "nodes": 1
+        },
+        "post--big-quote--white": {
+          "nodes": 1
+        },
+        "square--big-quote--white": {
+          "nodes": 1
+        },
+        "stories--big-quote--white": {
+          "nodes": 1
+        }
+      }
+    },
+    "name": {
+      "type": "text",
+      "default": "Dr. Maria Alvarez",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 600,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 600,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 600,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--big-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 600,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--big-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 600,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--big-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 600,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--big-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 600,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--big-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 600,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--big-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 600,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--photo-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 600,
+          "lineHeight": "44px",
+          "sample": "Jenna Ruiz"
+        },
+        "square--photo-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 600,
+          "lineHeight": "44px",
+          "sample": "Jenna Ruiz"
+        },
+        "stories--photo-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 600,
+          "lineHeight": "44px",
+          "sample": "Jenna Ruiz"
+        },
+        "post--photo-quote--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 600,
+          "lineHeight": "44px",
+          "sample": "Jenna Ruiz"
+        },
+        "square--photo-quote--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 600,
+          "lineHeight": "44px",
+          "sample": "Jenna Ruiz"
+        },
+        "stories--photo-quote--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 600,
+          "lineHeight": "44px",
+          "sample": "Jenna Ruiz"
+        },
+        "post--photo-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 600,
+          "lineHeight": "44px",
+          "sample": "Jenna Ruiz"
+        },
+        "square--photo-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 600,
+          "lineHeight": "44px",
+          "sample": "Jenna Ruiz"
+        },
+        "stories--photo-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 600,
+          "lineHeight": "44px",
+          "sample": "Jenna Ruiz"
+        }
+      }
+    },
+    "practice": {
+      "type": "text",
+      "default": "Owner, Maplewood Family Dental",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--big-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--big-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--big-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--big-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--big-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--big-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--photo-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "34px",
+          "sample": "Office manager, Cedar Park Dental"
+        },
+        "square--photo-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "34px",
+          "sample": "Office manager, Cedar Park Dental"
+        },
+        "stories--photo-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "34px",
+          "sample": "Office manager, Cedar Park Dental"
+        },
+        "post--photo-quote--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "34px",
+          "sample": "Office manager, Cedar Park Dental"
+        },
+        "square--photo-quote--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "34px",
+          "sample": "Office manager, Cedar Park Dental"
+        },
+        "stories--photo-quote--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "34px",
+          "sample": "Office manager, Cedar Park Dental"
+        },
+        "post--photo-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "34px",
+          "sample": "Office manager, Cedar Park Dental"
+        },
+        "square--photo-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "34px",
+          "sample": "Office manager, Cedar Park Dental"
+        },
+        "stories--photo-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "34px",
+          "sample": "Office manager, Cedar Park Dental"
+        }
+      }
+    },
+    "headline": {
+      "type": "text",
+      "default": "One platform. Live in weeks.",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 600,
+          "lineHeight": "60px",
+          "letterSpacing": "-0.02em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "48px",
+          "fontWeight": 600,
+          "lineHeight": "52px",
+          "letterSpacing": "-0.02em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 600,
+          "lineHeight": "68px",
+          "letterSpacing": "-0.02em"
+        },
+        "post--big-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 600,
+          "lineHeight": "60px",
+          "letterSpacing": "-0.02em"
+        },
+        "square--big-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "48px",
+          "fontWeight": 600,
+          "lineHeight": "52px",
+          "letterSpacing": "-0.02em"
+        },
+        "stories--big-quote--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 600,
+          "lineHeight": "68px",
+          "letterSpacing": "-0.02em"
+        },
+        "post--big-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 600,
+          "lineHeight": "60px",
+          "letterSpacing": "-0.02em"
+        },
+        "square--big-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "48px",
+          "fontWeight": 600,
+          "lineHeight": "52px",
+          "letterSpacing": "-0.02em"
+        },
+        "stories--big-quote--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 600,
+          "lineHeight": "68px",
+          "letterSpacing": "-0.02em"
+        },
+        "post--wall--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "114px",
+          "fontWeight": 600,
+          "lineHeight": "121px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "square--wall--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "84px",
+          "fontWeight": 600,
+          "lineHeight": "88px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "stories--wall--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "140px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "post--wall--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "114px",
+          "fontWeight": 600,
+          "lineHeight": "121px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "square--wall--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "84px",
+          "fontWeight": 600,
+          "lineHeight": "88px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "stories--wall--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "140px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "post--wall--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "114px",
+          "fontWeight": 600,
+          "lineHeight": "121px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "square--wall--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "84px",
+          "fontWeight": 600,
+          "lineHeight": "88px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "stories--wall--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "140px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "post--wall--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "114px",
+          "fontWeight": 600,
+          "lineHeight": "121px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "square--wall--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "84px",
+          "fontWeight": 600,
+          "lineHeight": "88px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        },
+        "stories--wall--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "140px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switching was the easy part."
+        }
+      }
+    },
+    "cta": {
+      "type": "text",
+      "default": "Book a demo",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--big-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--big-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--big-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--big-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--big-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--big-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--photo-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--photo-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--photo-quote--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--photo-quote--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--photo-quote--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--photo-quote--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--photo-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--photo-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--photo-quote--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        }
+      }
+    },
+    "image-photo": {
+      "type": "image",
+      "default": "assets/7SHSNRGQ823W6E3XGKJ1JGMSRM.webp",
+      "perFormat": {
+        "post--photo-quote--navy": {
+          "nodes": 1
+        },
+        "square--photo-quote--navy": {
+          "nodes": 1
+        },
+        "stories--photo-quote--navy": {
+          "nodes": 1
+        },
+        "post--photo-quote--royal": {
+          "nodes": 1
+        },
+        "square--photo-quote--royal": {
+          "nodes": 1
+        },
+        "stories--photo-quote--royal": {
+          "nodes": 1
+        },
+        "post--photo-quote--white": {
+          "nodes": 1
+        },
+        "square--photo-quote--white": {
+          "nodes": 1
+        },
+        "stories--photo-quote--white": {
+          "nodes": 1
+        }
+      }
+    },
+    "quote-1": {
+      "type": "text",
+      "default": "The data came over clean. We were charting in Archy on day one.",
+      "perFormat": {
+        "post--wall--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--wall--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--wall--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--wall--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        }
+      }
+    },
+    "name-1": {
+      "type": "text",
+      "default": "Dr. Sam Okafor, Brightside Dental",
+      "perFormat": {
+        "post--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        }
+      }
+    },
+    "quote-2": {
+      "type": "text",
+      "default": "Our team learned it in a week. Support picked up every time.",
+      "perFormat": {
+        "post--wall--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--wall--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--wall--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--wall--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        }
+      }
+    },
+    "name-2": {
+      "type": "text",
+      "default": "Lauren Pike, Office manager, Elm Street Smiles",
+      "perFormat": {
+        "post--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        }
+      }
+    },
+    "quote-3": {
+      "type": "text",
+      "default": "One bill instead of six. I should have switched years ago.",
+      "perFormat": {
+        "post--wall--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--wall--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--wall--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--wall--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "49px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--wall--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--wall--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 500,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        }
+      }
+    },
+    "name-3": {
+      "type": "text",
+      "default": "Dr. Priya Nair, Nair Family Dentistry",
+      "perFormat": {
+        "post--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--wall--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        }
+      }
+    }
+  },
+  "optionals": {
+    "photo": {
+      "contains": []
+    },
+    "headline": {
+      "contains": [
+        "headline"
+      ]
+    },
+    "quote-1": {
+      "contains": [
+        "quote-1",
+        "name-1"
+      ]
+    },
+    "quote-2": {
+      "contains": [
+        "quote-2",
+        "name-2"
+      ]
+    },
+    "quote-3": {
+      "contains": [
+        "quote-3",
+        "name-3"
+      ]
+    }
+  },
+  "designs": {
+    "big-quote": {
+      "label": "Big Quote",
+      "bestFor": "The quote is the design: big type, the name and practice under it, an optional small headshot. Quotes of 8 to 25 words."
+    },
+    "photo-quote": {
+      "label": "Photo Quote",
+      "bestFor": "A quote next to a photo of the practice or the person at work. Quotes of 8 to 20 words; needs a photo."
+    },
+    "wall": {
+      "label": "Wall",
+      "bestFor": "Two or three short quotes from different practices stacked like a wall of praise. 6 to 15 words each, name under each."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "big-quote",
+    "theme": "royal"
+  },
+  "combos": {
+    "big-quote--navy": {
+      "design": "big-quote",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--big-quote--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--big-quote--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--big-quote--navy.html"
+        }
+      }
+    },
+    "big-quote--white": {
+      "design": "big-quote",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--big-quote--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--big-quote--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--big-quote--white.html"
+        }
+      }
+    },
+    "photo-quote--navy": {
+      "design": "photo-quote",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--photo-quote--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--photo-quote--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--photo-quote--navy.html"
+        }
+      }
+    },
+    "photo-quote--royal": {
+      "design": "photo-quote",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--photo-quote--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--photo-quote--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--photo-quote--royal.html"
+        }
+      }
+    },
+    "photo-quote--white": {
+      "design": "photo-quote",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--photo-quote--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--photo-quote--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--photo-quote--white.html"
+        }
+      }
+    },
+    "wall--ice": {
+      "design": "wall",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--wall--ice.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--wall--ice.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--wall--ice.html"
+        }
+      }
+    },
+    "wall--navy": {
+      "design": "wall",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--wall--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--wall--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--wall--navy.html"
+        }
+      }
+    },
+    "wall--royal": {
+      "design": "wall",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--wall--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--wall--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--wall--royal.html"
+        }
+      }
+    },
+    "wall--white": {
+      "design": "wall",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--wall--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--wall--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--wall--white.html"
+        }
+      }
+    }
+  }
+}

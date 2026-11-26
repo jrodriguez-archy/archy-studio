@@ -1,0 +1,931 @@
+{
+  "id": "holiday",
+  "title": "Holiday",
+  "description": "Holiday: A holiday greeting. 4 designs (Peek, Corner, Peek Mascot 2D, Corner Mascot 2D) in 3 themes.",
+  "formats": {
+    "post": {
+      "label": "Post 1080×1350",
+      "width": 1080,
+      "height": 1350,
+      "html": "post.html"
+    },
+    "square": {
+      "label": "Square 1080×1080",
+      "width": 1080,
+      "height": 1080,
+      "html": "square.html"
+    },
+    "stories": {
+      "label": "Stories 1080×1920",
+      "width": 1080,
+      "height": 1920,
+      "html": "stories.html"
+    }
+  },
+  "variants": {},
+  "slots": {
+    "art-mascot": {
+      "type": "art",
+      "default": null,
+      "perFormat": {
+        "post": {},
+        "square": {},
+        "stories": {},
+        "post--peek--royal": {},
+        "square--peek--royal": {},
+        "stories--peek--royal": {},
+        "post--peek--white": {},
+        "square--peek--white": {},
+        "stories--peek--white": {},
+        "post--corner--royal": {},
+        "square--corner--royal": {},
+        "stories--corner--royal": {},
+        "post--corner--navy": {},
+        "square--corner--navy": {},
+        "stories--corner--navy": {},
+        "post--corner--white": {},
+        "square--corner--white": {},
+        "stories--corner--white": {},
+        "post--peek-mascot-2d--navy": {},
+        "square--peek-mascot-2d--navy": {},
+        "stories--peek-mascot-2d--navy": {},
+        "post--peek-mascot-2d--royal": {},
+        "square--peek-mascot-2d--royal": {},
+        "stories--peek-mascot-2d--royal": {},
+        "post--peek-mascot-2d--white": {},
+        "square--peek-mascot-2d--white": {},
+        "stories--peek-mascot-2d--white": {},
+        "post--corner-mascot-2d--navy": {},
+        "square--corner-mascot-2d--navy": {},
+        "stories--corner-mascot-2d--navy": {},
+        "post--corner-mascot-2d--royal": {},
+        "square--corner-mascot-2d--royal": {},
+        "stories--corner-mascot-2d--royal": {},
+        "post--corner-mascot-2d--white": {},
+        "square--corner-mascot-2d--white": {},
+        "stories--corner-mascot-2d--white": {}
+      }
+    },
+    "headline": {
+      "type": "text",
+      "default": "Happy Thanksgiving.",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "158px",
+          "letterSpacing": "-0.04em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "126px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "146px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--peek--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "158px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--peek--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "126px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--peek--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "146px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--peek--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "158px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--peek--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "126px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--peek--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "146px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--corner--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "148px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "square--corner--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "122px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "stories--corner--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "176px",
+          "fontWeight": 600,
+          "lineHeight": "182px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "post--corner--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "148px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "square--corner--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "122px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "stories--corner--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "176px",
+          "fontWeight": 600,
+          "lineHeight": "182px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "post--corner--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "148px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "square--corner--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "122px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "stories--corner--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "176px",
+          "fontWeight": 600,
+          "lineHeight": "182px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "post--peek-mascot-2d--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "158px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--peek-mascot-2d--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "126px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--peek-mascot-2d--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "146px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--peek-mascot-2d--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "158px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--peek-mascot-2d--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "126px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--peek-mascot-2d--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "146px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--peek-mascot-2d--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "158px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--peek-mascot-2d--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "126px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--peek-mascot-2d--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "146px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--corner-mascot-2d--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "148px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "square--corner-mascot-2d--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "122px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "stories--corner-mascot-2d--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "176px",
+          "fontWeight": 600,
+          "lineHeight": "182px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "post--corner-mascot-2d--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "148px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "square--corner-mascot-2d--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "122px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "stories--corner-mascot-2d--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "176px",
+          "fontWeight": 600,
+          "lineHeight": "182px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "post--corner-mascot-2d--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "148px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "square--corner-mascot-2d--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "122px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        },
+        "stories--corner-mascot-2d--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "176px",
+          "fontWeight": 600,
+          "lineHeight": "182px",
+          "letterSpacing": "-0.04em",
+          "sample": "Happy holidays from Archy."
+        }
+      }
+    },
+    "subline": {
+      "type": "text",
+      "default": "Thankful for every practice that runs on Archy.",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "51px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "60px",
+          "fontWeight": 500,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--peek--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "51px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--peek--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--peek--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "60px",
+          "fontWeight": 500,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "51px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "60px",
+          "fontWeight": 500,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--corner--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "square--corner--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "stories--corner--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "68px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "post--corner--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "square--corner--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "stories--corner--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "68px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "post--corner--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "square--corner--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "stories--corner--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "68px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "post--peek-mascot-2d--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "51px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--peek-mascot-2d--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--peek-mascot-2d--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "60px",
+          "fontWeight": 500,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--peek-mascot-2d--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "51px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--peek-mascot-2d--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--peek-mascot-2d--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "60px",
+          "fontWeight": 500,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--peek-mascot-2d--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "51px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--peek-mascot-2d--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--peek-mascot-2d--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "60px",
+          "fontWeight": 500,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--corner-mascot-2d--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "square--corner-mascot-2d--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "stories--corner-mascot-2d--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "68px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "post--corner-mascot-2d--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "square--corner-mascot-2d--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "stories--corner-mascot-2d--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "68px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "post--corner-mascot-2d--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "square--corner-mascot-2d--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        },
+        "stories--corner-mascot-2d--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "68px",
+          "letterSpacing": "-0.01em",
+          "sample": "See you in the new year."
+        }
+      }
+    }
+  },
+  "optionals": {
+    "subline": {
+      "contains": [
+        "subline"
+      ]
+    }
+  },
+  "designs": {
+    "peek": {
+      "label": "Peek",
+      "bestFor": "Archy peeks in from the top over the greeting, centred."
+    },
+    "corner": {
+      "label": "Corner",
+      "bestFor": "Archy in the top corner over the greeting set left."
+    },
+    "peek-mascot-2d": {
+      "label": "Peek Mascot 2D",
+      "bestFor": "The greeting with Archy in 2D at the top."
+    },
+    "corner-mascot-2d": {
+      "label": "Corner Mascot 2D",
+      "bestFor": "The greeting with Archy in 2D in the corner."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "peek",
+    "theme": "navy"
+  },
+  "combos": {
+    "peek--royal": {
+      "design": "peek",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--peek--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--peek--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--peek--royal.html"
+        }
+      }
+    },
+    "peek--white": {
+      "design": "peek",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--peek--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--peek--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--peek--white.html"
+        }
+      }
+    },
+    "corner--royal": {
+      "design": "corner",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--corner--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--corner--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--corner--royal.html"
+        }
+      }
+    },
+    "corner--navy": {
+      "design": "corner",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--corner--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--corner--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--corner--navy.html"
+        }
+      }
+    },
+    "corner--white": {
+      "design": "corner",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--corner--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--corner--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--corner--white.html"
+        }
+      }
+    },
+    "peek-mascot-2d--navy": {
+      "design": "peek-mascot-2d",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--peek-mascot-2d--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--peek-mascot-2d--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--peek-mascot-2d--navy.html"
+        }
+      }
+    },
+    "peek-mascot-2d--royal": {
+      "design": "peek-mascot-2d",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--peek-mascot-2d--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--peek-mascot-2d--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--peek-mascot-2d--royal.html"
+        }
+      }
+    },
+    "peek-mascot-2d--white": {
+      "design": "peek-mascot-2d",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--peek-mascot-2d--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--peek-mascot-2d--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--peek-mascot-2d--white.html"
+        }
+      }
+    },
+    "corner-mascot-2d--navy": {
+      "design": "corner-mascot-2d",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--corner-mascot-2d--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--corner-mascot-2d--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--corner-mascot-2d--navy.html"
+        }
+      }
+    },
+    "corner-mascot-2d--royal": {
+      "design": "corner-mascot-2d",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--corner-mascot-2d--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--corner-mascot-2d--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--corner-mascot-2d--royal.html"
+        }
+      }
+    },
+    "corner-mascot-2d--white": {
+      "design": "corner-mascot-2d",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--corner-mascot-2d--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--corner-mascot-2d--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--corner-mascot-2d--white.html"
+        }
+      }
+    }
+  }
+}

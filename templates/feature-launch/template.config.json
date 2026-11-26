@@ -1,0 +1,173 @@
+{
+  "id": "feature-launch",
+  "title": "Feature Launch",
+  "category": "ads",
+  "preview": true,
+  "description": "Feature Launch: A new feature or an AI agent: one launch. 2 designs (Agent, Agent Product) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Feature Launch",
+  "formats": {
+    "post": {
+      "nodeId": "6GV-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "BJO-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "BKE-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "agent": {
+      "label": "Agent",
+      "bestFor": "The launch headline with Archy as the agent of that job."
+    },
+    "agent-product": {
+      "label": "Agent Product",
+      "bestFor": "The launch with a product screen and the agent beside it."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "agent",
+    "theme": "royal"
+  },
+  "combos": {
+    "agent--navy": {
+      "design": "agent",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "MD6-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "MDW-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "MEM-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent--white": {
+      "design": "agent",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "MB0-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "MBQ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "MCG-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent-product--navy": {
+      "design": "agent-product",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "6HK-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "BL4-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "BLV-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent-product--royal": {
+      "design": "agent-product",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "MHL-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "MIC-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "MJ3-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent-product--white": {
+      "design": "agent-product",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "MFC-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "MG3-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "MGU-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A new feature or an AI agent: one launch.",
+  "guidance": [
+    "Designs: agent (The launch headline with Archy as the agent of that job.) agent-product (The launch with a product screen and the agent beside it.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
+    "badge: \"New\" and the product name.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "feature-launch",
+  "essential": [
+    "headline",
+    "cta",
+    "image-product"
+  ],
+  "optional": [
+    "badge-tag",
+    "badge",
+    "subline",
+    "eyebrow",
+    "art-mascot"
+  ],
+  "facts": {
+    "badge-tag": null,
+    "badge": null,
+    "headline": null,
+    "subline": null,
+    "cta": null,
+    "image-product": "ad-photo",
+    "eyebrow": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

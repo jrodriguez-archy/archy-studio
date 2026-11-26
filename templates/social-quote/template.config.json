@@ -1,0 +1,170 @@
+{
+  "id": "social-quote",
+  "title": "Social Quote",
+  "category": "ads",
+  "preview": true,
+  "description": "Social Quote: Something dentists say, framed as a post or a quote (\"Dentists be like:\"). 2 designs (Post Card, Plain) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Social Quote",
+  "formats": {
+    "post": {
+      "nodeId": "69R-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "BXE-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "BY7-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "post-card": {
+      "label": "Post Card",
+      "bestFor": "The quote as a social post card with name and handle."
+    },
+    "plain": {
+      "label": "Plain",
+      "bestFor": "The quote big in quotation marks with the Archy line under it."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "post-card",
+    "theme": "royal"
+  },
+  "combos": {
+    "post-card--navy": {
+      "design": "post-card",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "NMO-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NNH-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NOA-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "post-card--white": {
+      "design": "post-card",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "NK9-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NL2-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NLV-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "plain--navy": {
+      "design": "plain",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "6AL-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "BZ0-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "BZT-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "plain--royal": {
+      "design": "plain",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "NRI-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NSB-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NT4-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "plain--white": {
+      "design": "plain",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "NP3-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NPW-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NQP-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Something dentists say, framed as a post or a quote (\"Dentists be like:\").",
+  "guidance": [
+    "Designs: post-card (The quote as a social post card with name and handle.) plain (The quote big in quotation marks with the Archy line under it.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "social-quote",
+  "essential": [
+    "initials",
+    "name",
+    "handle",
+    "quote",
+    "cta"
+  ],
+  "optional": [
+    "eyebrow",
+    "headline"
+  ],
+  "facts": {
+    "eyebrow": null,
+    "initials": null,
+    "name": null,
+    "handle": null,
+    "quote": null,
+    "headline": null,
+    "cta": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

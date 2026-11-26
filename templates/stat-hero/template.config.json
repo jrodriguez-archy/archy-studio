@@ -1,0 +1,241 @@
+{
+  "id": "stat-hero",
+  "title": "Stat Hero",
+  "category": "ads",
+  "preview": true,
+  "description": "Stat Hero: A number proves the point: a percentage, a time saved, a count. 3 designs (Big Number, Stat Product, Three Stats) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Stat Hero",
+  "formats": {
+    "post": {
+      "nodeId": "5Y8-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "98O-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "99G-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "big-number": {
+      "label": "Big Number",
+      "bestFor": "One huge number with what it means in the headline. The number up to 5 characters (\"98%\", \"3x\")."
+    },
+    "stat-product": {
+      "label": "Stat Product",
+      "bestFor": "The number next to a product screen: when the number comes from a feature people can see."
+    },
+    "three-stats": {
+      "label": "Three Stats",
+      "bestFor": "Two or three numbers side by side with a label each, under a headline."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "big-number",
+    "theme": "navy"
+  },
+  "combos": {
+    "big-number--royal": {
+      "design": "big-number",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "F5S-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "F6K-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "F7C-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "big-number--white": {
+      "design": "big-number",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "F3G-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "F48-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "F50-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "stat-product--royal": {
+      "design": "stat-product",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "644-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "9B1-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "9A8-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "stat-product--navy": {
+      "design": "stat-product",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "FAJ-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "FC5-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "FBC-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "stat-product--white": {
+      "design": "stat-product",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "F84-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "F9Q-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "F8X-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "three-stats--white": {
+      "design": "three-stats",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "64U-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "9CN-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "9BU-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "three-stats--navy": {
+      "design": "three-stats",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "FFD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "FGZ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "FG6-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "three-stats--royal": {
+      "design": "three-stats",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "FCY-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "FEK-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "FDR-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A number proves the point: a percentage, a time saved, a count.",
+  "notWhen": "The number is a company milestone (milestone) or belongs to one customer's story (case-study).",
+  "guidance": [
+    "Designs: big-number (One huge number with what it means in the headline. The number up to 5 characters (\"98%\", \"3x\").) stat-product (The number next to a product screen: when the number comes from a feature people can see.) three-stats (Two or three numbers side by side with a label each, under a headline.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "source: where the number comes from, small; leave it out if there is none.",
+    "Never invent numbers.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "stat",
+  "essential": [
+    "stat",
+    "headline",
+    "cta",
+    "image-product"
+  ],
+  "optional": [
+    "eyebrow",
+    "source",
+    "stat-1",
+    "label-1",
+    "stat-2",
+    "label-2",
+    "stat-3",
+    "label-3"
+  ],
+  "facts": {
+    "eyebrow": null,
+    "stat": null,
+    "headline": null,
+    "source": null,
+    "cta": null,
+    "image-product": "ad-photo",
+    "stat-1": null,
+    "label-1": null,
+    "stat-2": null,
+    "label-2": null,
+    "stat-3": null,
+    "label-3": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

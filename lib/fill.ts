@@ -146,7 +146,8 @@ export async function prepareFill({ template, format, design, theme, slots: give
     if (byDesign.containers) rules.containers = byDesign.containers;
     if (byDesign.fill !== undefined) (rules as { fill?: unknown }).fill = byDesign.fill;
   }
-  const artRules = (rules as { art?: Record<string, ArtRule> }).art;
+  // Art rules per design where the design places the art differently (a head off the edge, a figure standing).
+  const artRules = { ...(rules as { art?: Record<string, ArtRule> }).art, ...((combo && (rules.designs?.[combo.design] as { art?: Record<string, ArtRule> } | undefined)?.art) ?? {}) };
   // Images and logos resolve together (signed links, remote logos), not one after another.
   const values: Record<string, string | null> = Object.fromEntries(await Promise.all(Object.entries(slots).map(async ([k, v]) => {
     const type = manifest.slots[k].type;

@@ -1,0 +1,260 @@
+{
+  "id": "event-thanks",
+  "title": "Event Thanks",
+  "category": "ads",
+  "preview": true,
+  "description": "Event Thanks: After an event or trade show: thank the people who came, offer the demo to those who missed it. 3 designs (Peek, Peek Mascot 2D, Numbers) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Event Thanks",
+  "formats": {
+    "post": {
+      "nodeId": "747-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "9YM-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "9ZF-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "peek": {
+      "label": "Peek",
+      "bestFor": "Archy peeks in from the top over a warm thank-you. Headline up to 3 lines."
+    },
+    "peek-mascot-2d": {
+      "label": "Peek Mascot 2D",
+      "bestFor": "The same thank-you with Archy in 2D standing in the corner."
+    },
+    "numbers": {
+      "label": "Numbers",
+      "bestFor": "The event in numbers: one to three figures (visitors, demos) under the thank-you."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "peek",
+    "theme": "navy"
+  },
+  "combos": {
+    "peek--royal": {
+      "design": "peek",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "HHP-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HII-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "HJB-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "peek--white": {
+      "design": "peek",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "HFA-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HG3-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "HGW-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "peek-mascot-2d--navy": {
+      "design": "peek-mascot-2d",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "7Y0-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "A08-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "A0U-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "peek-mascot-2d--royal": {
+      "design": "peek-mascot-2d",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "QKI-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "QL4-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "QLQ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "peek-mascot-2d--white": {
+      "design": "peek-mascot-2d",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "QIO-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "QJA-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "QJW-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "numbers--ice": {
+      "design": "numbers",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "nodeId": "751-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "A1G-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "A29-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "numbers--navy": {
+      "design": "numbers",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "HOY-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HPR-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "HQK-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "numbers--royal": {
+      "design": "numbers",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "HMJ-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HNC-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "HO5-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "numbers--white": {
+      "design": "numbers",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "HK4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HKX-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "HLQ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "After an event or trade show: thank the people who came, offer the demo to those who missed it.",
+  "notWhen": "Before the event (booth and countdown templates).",
+  "guidance": [
+    "Designs: peek (Archy peeks in from the top over a warm thank-you. Headline up to 3 lines.) peek-mascot-2d (The same thank-you with Archy in 2D standing in the corner.) numbers (The event in numbers: one to three figures (visitors, demos) under the thank-you.) Themes: navy, royal, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
+    "event: the event's name and year, small.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "event-thanks",
+  "essential": [
+    "event",
+    "headline",
+    "cta"
+  ],
+  "optional": [
+    "subline",
+    "stat-label-1",
+    "stat-1",
+    "stat-label-2",
+    "stat-2",
+    "stat-label-3",
+    "stat-3",
+    "art-mascot"
+  ],
+  "facts": {
+    "event": null,
+    "headline": null,
+    "subline": null,
+    "cta": null,
+    "stat-label-1": null,
+    "stat-1": null,
+    "stat-label-2": null,
+    "stat-2": null,
+    "stat-label-3": null,
+    "stat-3": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

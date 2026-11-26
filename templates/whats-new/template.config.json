@@ -1,0 +1,181 @@
+{
+  "id": "whats-new",
+  "title": "What's New",
+  "category": "ads",
+  "preview": true,
+  "description": "What's New: Product updates or release notes. 2 designs (List, Spotlight) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "What's New",
+  "formats": {
+    "post": {
+      "nodeId": "6WA-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "AJ8-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "AKA-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "list": {
+      "label": "List",
+      "bestFor": "One to three updates with a short detail each."
+    },
+    "spotlight": {
+      "label": "Spotlight",
+      "bestFor": "One update with a product screen."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "list",
+    "theme": "royal"
+  },
+  "combos": {
+    "list--navy": {
+      "design": "list",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "J2A-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "J3C-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "J4E-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "list--white": {
+      "design": "list",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "IZ4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "J06-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "J18-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "spotlight--navy": {
+      "design": "spotlight",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "6XD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "ALC-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "AM0-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "spotlight--royal": {
+      "design": "spotlight",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "J7G-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "J84-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "J8S-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "spotlight--white": {
+      "design": "spotlight",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "J5G-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "J64-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "J6S-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Product updates or release notes.",
+  "notWhen": "One big launch (feature-launch).",
+  "guidance": [
+    "Designs: list (One to three updates with a short detail each.) spotlight (One update with a product screen.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "product-update",
+  "essential": [
+    "eyebrow",
+    "headline",
+    "cta",
+    "image-product"
+  ],
+  "optional": [
+    "update-1",
+    "update-detail-1",
+    "update-2",
+    "update-detail-2",
+    "update-3",
+    "update-detail-3",
+    "badge-tag",
+    "badge"
+  ],
+  "facts": {
+    "eyebrow": null,
+    "headline": null,
+    "update-1": null,
+    "update-detail-1": null,
+    "update-2": null,
+    "update-detail-2": null,
+    "update-3": null,
+    "update-detail-3": null,
+    "cta": null,
+    "image-product": "ad-photo",
+    "badge-tag": null,
+    "badge": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

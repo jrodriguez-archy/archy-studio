@@ -1,0 +1,177 @@
+{
+  "id": "poll",
+  "title": "Poll",
+  "category": "ads",
+  "preview": true,
+  "description": "Poll: A question to the audience to start a conversation. 2 designs (Options, This or That) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Poll",
+  "formats": {
+    "post": {
+      "nodeId": "714-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "A8A-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "A98-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "options": {
+      "label": "Options",
+      "bestFor": "A question with two to four options."
+    },
+    "this-or-that": {
+      "label": "This or That",
+      "bestFor": "A question with two choices side by side."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "options",
+    "theme": "navy"
+  },
+  "combos": {
+    "options--royal": {
+      "design": "options",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "I8M-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "I9K-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IAI-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "options--white": {
+      "design": "options",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "I5S-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "I6Q-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "I7O-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "this-or-that--royal": {
+      "design": "this-or-that",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "71Z-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "AA6-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "AAW-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "this-or-that--navy": {
+      "design": "this-or-that",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "IDM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "IEC-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IF2-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "this-or-that--white": {
+      "design": "this-or-that",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "IBG-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "IC6-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "ICW-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A question to the audience to start a conversation.",
+  "guidance": [
+    "Designs: options (A question with two to four options.) this-or-that (A question with two choices side by side.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "prompt (Options): how to answer (\"Vote in the comments\").",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "poll",
+  "essential": [
+    "question",
+    "prompt",
+    "choice-a",
+    "choice-b",
+    "cta"
+  ],
+  "optional": [
+    "eyebrow",
+    "option-1",
+    "option-2",
+    "option-3",
+    "option-4"
+  ],
+  "facts": {
+    "eyebrow": null,
+    "question": null,
+    "option-1": null,
+    "option-2": null,
+    "option-3": null,
+    "option-4": null,
+    "prompt": null,
+    "choice-a": null,
+    "choice-b": null,
+    "cta": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

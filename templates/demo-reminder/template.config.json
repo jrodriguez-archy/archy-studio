@@ -1,0 +1,198 @@
+{
+  "id": "demo-reminder",
+  "title": "Demo Reminder",
+  "category": "ads",
+  "preview": true,
+  "description": "Demo Reminder: Remind someone of their booked demo. 2 designs (Calendar, Host) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Demo Reminder",
+  "formats": {
+    "post": {
+      "nodeId": "6LO-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "B8A-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "B98-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "calendar": {
+      "label": "Calendar",
+      "bestFor": "A calendar card with the day, time and host."
+    },
+    "host": {
+      "label": "Host",
+      "bestFor": "The host's photo and when."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "calendar",
+    "theme": "royal"
+  },
+  "combos": {
+    "calendar--navy": {
+      "design": "calendar",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "LAS-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "LBQ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "LCO-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "calendar--white": {
+      "design": "calendar",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "L7Y-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "L8W-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "L9U-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "host--ice": {
+      "design": "host",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "nodeId": "6MN-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "BA6-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "BAY-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "host--navy": {
+      "design": "host",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "LIA-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "LJ2-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "LJU-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "host--royal": {
+      "design": "host",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "LFY-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "LGQ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "LHI-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "host--white": {
+      "design": "host",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "LDM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "LEE-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "LF6-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Remind someone of their booked demo.",
+  "guidance": [
+    "Designs: calendar (A calendar card with the day, time and host.) host (The host's photo and when.) Themes: royal, navy, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "demo-reminder",
+  "essential": [
+    "headline",
+    "month",
+    "day",
+    "weekday",
+    "event",
+    "cta",
+    "image-host",
+    "when"
+  ],
+  "optional": [
+    "time",
+    "host"
+  ],
+  "facts": {
+    "headline": null,
+    "month": null,
+    "day": null,
+    "weekday": null,
+    "event": null,
+    "time": null,
+    "host": null,
+    "cta": null,
+    "image-host": "person-photo",
+    "when": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

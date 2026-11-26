@@ -1,0 +1,183 @@
+{
+  "id": "hiring",
+  "title": "Hiring",
+  "category": "ads",
+  "preview": true,
+  "description": "Hiring: Archy is hiring. 2 designs (Roles, One Role) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Hiring",
+  "formats": {
+    "post": {
+      "nodeId": "6ZI-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "ABM-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "ACG-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "roles": {
+      "label": "Roles",
+      "bestFor": "One to three open roles with place or mode each."
+    },
+    "one-role": {
+      "label": "One Role",
+      "bestFor": "One role, big, with place and one line on the job; Archy stands beside it."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "roles",
+    "theme": "royal"
+  },
+  "combos": {
+    "roles--navy": {
+      "design": "roles",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "IIA-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "IJ4-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IJY-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "roles--white": {
+      "design": "roles",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "IFS-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "IGM-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IHG-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "one-role--royal": {
+      "design": "one-role",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "7WE-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "AEO-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "AFD-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "one-role--white": {
+      "design": "one-role",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "IKS-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "ILH-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "IM6-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "one-role--navy": {
+      "design": "one-role",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "7X5-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "ADA-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "ADZ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Archy is hiring.",
+  "guidance": [
+    "Designs: roles (One to three open roles with place or mode each.) one-role (One role, big, with place and one line on the job; Archy stands beside it.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
+    "Roles and places as the requester gives them; never invent a role.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "hiring",
+  "essential": [
+    "headline",
+    "cta",
+    "place"
+  ],
+  "optional": [
+    "subline",
+    "role-1",
+    "role-place-1",
+    "role-2",
+    "role-place-2",
+    "role-3",
+    "role-place-3",
+    "badge",
+    "detail",
+    "art-mascot"
+  ],
+  "facts": {
+    "headline": null,
+    "subline": null,
+    "role-1": null,
+    "role-place-1": null,
+    "role-2": null,
+    "role-place-2": null,
+    "role-3": null,
+    "role-place-3": null,
+    "cta": null,
+    "badge": null,
+    "place": null,
+    "detail": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

@@ -1,0 +1,29 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "message-1": {
+      "maxLines": 4,
+      "minScale": 0.85
+    },
+    "time-1": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "message-2": {
+      "maxLines": 4,
+      "minScale": 0.85
+    },
+    "time-2": {
+      "maxLines": 1,
+      "minScale": 0.85
+    }
+  }
+}

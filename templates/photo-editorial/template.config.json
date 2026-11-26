@@ -1,0 +1,222 @@
+{
+  "id": "photo-editorial",
+  "title": "Photo Editorial",
+  "category": "ads",
+  "preview": true,
+  "description": "Photo Editorial: A message told by a photo, editorial style. 3 designs (Framed, Scrim Box, Side Bleed) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Photo Editorial",
+  "formats": {
+    "post": {
+      "nodeId": "8E2-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "C92-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "C9K-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "framed": {
+      "label": "Framed",
+      "bestFor": "The photo framed under the headline."
+    },
+    "scrim-box": {
+      "label": "Scrim Box",
+      "bestFor": "The full photo with the copy in a box over it."
+    },
+    "side-bleed": {
+      "label": "Side Bleed",
+      "bestFor": "The photo bleeding off the right, copy at the left."
+    }
+  },
+  "themes": {
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    }
+  },
+  "default": {
+    "design": "framed",
+    "theme": "white"
+  },
+  "combos": {
+    "framed--navy": {
+      "design": "framed",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "OVD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "OVV-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "OWD-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "framed--royal": {
+      "design": "framed",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "OTV-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "OUD-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "OUV-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "scrim-box--white": {
+      "design": "scrim-box",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "8EL-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "CA2-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "CAM-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "scrim-box--navy": {
+      "design": "scrim-box",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "QFO-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "QGS-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "QHW-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "scrim-box--royal": {
+      "design": "scrim-box",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "QF4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "QG8-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "QHC-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "side-bleed--navy": {
+      "design": "side-bleed",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "8F5-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "CB6-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "CBP-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "side-bleed--royal": {
+      "design": "side-bleed",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "OYG-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "OYZ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "OZI-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "side-bleed--white": {
+      "design": "side-bleed",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "OWV-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "OXE-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "OXX-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A message told by a photo, editorial style.",
+  "notWhen": "Photo Headline fits (one claim on a full photo).",
+  "guidance": [
+    "Designs: framed (The photo framed under the headline.) scrim-box (The full photo with the copy in a box over it.) side-bleed (The photo bleeding off the right, copy at the left.) Themes: white, navy, royal. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "photo-claim",
+  "essential": [
+    "headline",
+    "image-photo",
+    "cta",
+    "subline"
+  ],
+  "optional": [],
+  "facts": {
+    "headline": null,
+    "image-photo": "ad-photo",
+    "cta": null,
+    "subline": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

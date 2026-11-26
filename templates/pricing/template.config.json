@@ -1,0 +1,182 @@
+{
+  "id": "pricing",
+  "title": "Pricing",
+  "category": "ads",
+  "preview": true,
+  "description": "Pricing: A price or a plan: what it costs and what it includes. 2 designs (Plan Card, All In) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Pricing",
+  "formats": {
+    "post": {
+      "nodeId": "75V-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "9DG-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "9EM-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "plan-card": {
+      "label": "Plan Card",
+      "bestFor": "One plan as a card: name, price, unit and 2 to 4 inclusions."
+    },
+    "all-in": {
+      "label": "All In",
+      "bestFor": "One price that includes everything: the price big and 3 to 6 inclusions as a list."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "plan-card",
+    "theme": "royal"
+  },
+  "combos": {
+    "plan-card--navy": {
+      "design": "plan-card",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "H3Y-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "H54-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "H6A-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "plan-card--white": {
+      "design": "plan-card",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "H0G-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "H1M-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "H2S-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "all-in--navy": {
+      "design": "all-in",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "772-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "9H3-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "9FS-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "all-in--royal": {
+      "design": "all-in",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "HBD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HDZ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "HCO-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "all-in--white": {
+      "design": "all-in",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "H7G-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HA2-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "H8R-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A price or a plan: what it costs and what it includes.",
+  "notWhen": "There is a promotion on top (offer-product).",
+  "guidance": [
+    "Designs: plan-card (One plan as a card: name, price, unit and 2 to 4 inclusions.) all-in (One price that includes everything: the price big and 3 to 6 inclusions as a list.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Never invent prices.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "pricing",
+  "essential": [
+    "headline",
+    "plan",
+    "price",
+    "unit",
+    "cta",
+    "eyebrow"
+  ],
+  "optional": [
+    "include-1",
+    "include-2",
+    "include-3",
+    "include-4",
+    "include-5",
+    "include-6"
+  ],
+  "facts": {
+    "headline": null,
+    "plan": null,
+    "price": null,
+    "unit": null,
+    "include-1": null,
+    "include-2": null,
+    "include-3": null,
+    "include-4": null,
+    "cta": null,
+    "eyebrow": null,
+    "include-5": null,
+    "include-6": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

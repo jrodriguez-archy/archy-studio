@@ -1,0 +1,187 @@
+{
+  "id": "checklist",
+  "title": "Checklist",
+  "category": "ads",
+  "preview": true,
+  "description": "Checklist: Steps or a checklist: how to do something, what to check. 2 designs (Numbered, Checked) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Checklist",
+  "formats": {
+    "post": {
+      "nodeId": "6PK-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "AY0-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "AZ4-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "numbered": {
+      "label": "Numbered",
+      "bestFor": "Three to six numbered steps; numbers fill in order."
+    },
+    "checked": {
+      "label": "Checked",
+      "bestFor": "Three to six items with checks; the last line says which Archy checks."
+    }
+  },
+  "themes": {
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    }
+  },
+  "default": {
+    "design": "numbered",
+    "theme": "white"
+  },
+  "combos": {
+    "numbered--navy": {
+      "design": "numbered",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "KGG-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "KHK-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "KIO-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "numbered--royal": {
+      "design": "numbered",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "KD4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "KE8-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "KFC-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "checked--royal": {
+      "design": "checked",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "6QI-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "B08-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "B1F-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "checked--navy": {
+      "design": "checked",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "KND-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "KOK-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "KPR-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "checked--white": {
+      "design": "checked",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "KJS-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "KKZ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "KM6-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Steps or a checklist: how to do something, what to check.",
+  "guidance": [
+    "Designs: numbered (Three to six numbered steps; numbers fill in order.) checked (Three to six items with checks; the last line says which Archy checks.) Themes: white, navy, royal. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "The sixth item is optional and shows only when filled; rows share the list's height.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "checklist",
+  "essential": [
+    "headline",
+    "cta"
+  ],
+  "optional": [
+    "step-1",
+    "step-2",
+    "step-3",
+    "step-4",
+    "step-5",
+    "step-6",
+    "item-1",
+    "item-2",
+    "item-3",
+    "item-4",
+    "item-5",
+    "item-6",
+    "answer"
+  ],
+  "facts": {
+    "headline": null,
+    "step-1": null,
+    "step-2": null,
+    "step-3": null,
+    "step-4": null,
+    "step-5": null,
+    "step-6": null,
+    "cta": null,
+    "item-1": null,
+    "item-2": null,
+    "item-3": null,
+    "item-4": null,
+    "item-5": null,
+    "item-6": null,
+    "answer": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

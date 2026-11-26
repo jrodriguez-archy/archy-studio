@@ -1,0 +1,250 @@
+{
+  "id": "photo-testimonial",
+  "title": "Photo Testimonial",
+  "category": "ads",
+  "preview": true,
+  "description": "Photo Testimonial: A customer's quote where the person's photo is the hero. 3 designs (Portrait Card, Circle, Half) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Photo Testimonial",
+  "formats": {
+    "post": {
+      "nodeId": "8A4-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "CFS-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "CGF-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "portrait-card": {
+      "label": "Portrait Card",
+      "bestFor": "A big portrait above the quote."
+    },
+    "circle": {
+      "label": "Circle",
+      "bestFor": "The quote big with a round portrait beside the name."
+    },
+    "half": {
+      "label": "Half",
+      "bestFor": "The photo on half of the piece, the quote on the other."
+    }
+  },
+  "themes": {
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "portrait-card",
+    "theme": "ice"
+  },
+  "combos": {
+    "portrait-card--navy": {
+      "design": "portrait-card",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "PEJ-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "PF6-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "PFT-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "portrait-card--royal": {
+      "design": "portrait-card",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "PCM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "PD9-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "PDW-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "portrait-card--white": {
+      "design": "portrait-card",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "PAP-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "PBC-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "PBZ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "circle--royal": {
+      "design": "circle",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "8AS-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "CH2-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "CHQ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "circle--navy": {
+      "design": "circle",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "PIG-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "PJ4-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "PJS-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "circle--white": {
+      "design": "circle",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "PGG-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "PH4-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "PHS-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "half--navy": {
+      "design": "half",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "8BI-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "CIE-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "CJ4-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "half--royal": {
+      "design": "half",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "PMM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "PNC-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "PO2-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "half--white": {
+      "design": "half",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "PKG-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "PL6-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "PLW-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A customer's quote where the person's photo is the hero.",
+  "guidance": [
+    "Designs: portrait-card (A big portrait above the quote.) circle (The quote big with a round portrait beside the name.) half (The photo on half of the piece, the quote on the other.) Themes: ice, navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Always the real person's photo; never generated.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "testimonial",
+  "essential": [
+    "image-photo",
+    "quote",
+    "name",
+    "role",
+    "cta",
+    "image-person",
+    "headline"
+  ],
+  "optional": [],
+  "facts": {
+    "image-photo": "ad-photo",
+    "quote": null,
+    "name": null,
+    "role": null,
+    "cta": null,
+    "image-person": "person-photo",
+    "headline": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

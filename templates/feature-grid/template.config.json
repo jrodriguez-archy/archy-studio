@@ -1,0 +1,251 @@
+{
+  "id": "feature-grid",
+  "title": "Feature Grid",
+  "category": "ads",
+  "preview": true,
+  "description": "Feature Grid: Several features or benefits at once: what a plan includes, what a module does. 3 designs (Grid, List, Chips) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Feature Grid",
+  "formats": {
+    "post": {
+      "nodeId": "5Z0-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "90G-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "928-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "grid": {
+      "label": "Grid",
+      "bestFor": "Two to six features as icon tiles in a grid. 2 to 4 words each; pick an icon per feature."
+    },
+    "list": {
+      "label": "List",
+      "bestFor": "One to three features with a short detail line each, as a list with icons. Feature 2 to 4 words, detail up to 10."
+    },
+    "chips": {
+      "label": "Chips",
+      "bestFor": "Three to eight short features as chips: when there are many and each is one or two words."
+    }
+  },
+  "themes": {
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    }
+  },
+  "default": {
+    "design": "grid",
+    "theme": "white"
+  },
+  "combos": {
+    "grid--navy": {
+      "design": "grid",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "EK4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "ELW-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "ENO-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "grid--royal": {
+      "design": "grid",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "EES-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "EGK-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "EIC-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "list--royal": {
+      "design": "list",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "65P-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "95B-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "940-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "list--navy": {
+      "design": "list",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "ETD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "EVZ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "EUO-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "list--white": {
+      "design": "list",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "EPG-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "ES2-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "EQR-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "chips--navy": {
+      "design": "chips",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "67C-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "97N-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "96M-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "chips--royal": {
+      "design": "chips",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "F0D-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "F2F-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "F1E-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "chips--white": {
+      "design": "chips",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "EXA-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "EZC-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "EYB-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Several features or benefits at once: what a plan includes, what a module does.",
+  "notWhen": "One feature is the news (feature-launch) or the features are compared with another product (comparison).",
+  "guidance": [
+    "Designs: grid (Two to six features as icon tiles in a grid. 2 to 4 words each; pick an icon per feature.) list (One to three features with a short detail line each, as a list with icons. Feature 2 to 4 words, detail up to 10.) chips (Three to eight short features as chips: when there are many and each is one or two words.) Themes: white, navy, royal. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "icon-1 … icon-6: a Hugeicons name that says what each feature is; empty keeps the design's icon.",
+    "Fewer features than the design shows: leave the rest out; the layout closes up.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "features",
+  "essential": [
+    "headline",
+    "cta"
+  ],
+  "optional": [
+    "subline",
+    "feature-1",
+    "feature-2",
+    "feature-3",
+    "feature-4",
+    "feature-5",
+    "feature-6",
+    "detail-1",
+    "detail-2",
+    "detail-3",
+    "feature-7",
+    "feature-8",
+    "icon-1",
+    "icon-2",
+    "icon-3",
+    "icon-4",
+    "icon-5",
+    "icon-6"
+  ],
+  "facts": {
+    "headline": null,
+    "subline": null,
+    "feature-1": null,
+    "feature-2": null,
+    "feature-3": null,
+    "feature-4": null,
+    "feature-5": null,
+    "feature-6": null,
+    "cta": null,
+    "detail-1": null,
+    "detail-2": null,
+    "detail-3": null,
+    "feature-7": null,
+    "feature-8": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

@@ -1,0 +1,278 @@
+{
+  "id": "holiday",
+  "title": "Holiday",
+  "category": "ads",
+  "preview": true,
+  "description": "Holiday: A holiday greeting. 4 designs (Peek, Corner, Peek Mascot 2D, Corner Mascot 2D) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Holiday",
+  "formats": {
+    "post": {
+      "nodeId": "6FK-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "BPK-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "BQ6-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "peek": {
+      "label": "Peek",
+      "bestFor": "Archy peeks in from the top over the greeting, centred."
+    },
+    "corner": {
+      "label": "Corner",
+      "bestFor": "Archy in the top corner over the greeting set left."
+    },
+    "peek-mascot-2d": {
+      "label": "Peek Mascot 2D",
+      "bestFor": "The greeting with Archy in 2D at the top."
+    },
+    "corner-mascot-2d": {
+      "label": "Corner Mascot 2D",
+      "bestFor": "The greeting with Archy in 2D in the corner."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "peek",
+    "theme": "navy"
+  },
+  "combos": {
+    "peek--royal": {
+      "design": "peek",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "MUI-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "MV4-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "MVQ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "peek--white": {
+      "design": "peek",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "MSO-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "MTA-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "MTW-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "corner--royal": {
+      "design": "corner",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "6G8-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "BQS-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "BRE-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "corner--navy": {
+      "design": "corner",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "MY6-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "MYS-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "MZE-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "corner--white": {
+      "design": "corner",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "MWC-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "MWY-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "MXK-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "peek-mascot-2d--navy": {
+      "design": "peek-mascot-2d",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "82P-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "BS0-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "BSF-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "peek-mascot-2d--royal": {
+      "design": "peek-mascot-2d",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "N1I-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "N1X-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "N2C-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "peek-mascot-2d--white": {
+      "design": "peek-mascot-2d",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "N00-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "N0F-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "N0U-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "corner-mascot-2d--navy": {
+      "design": "corner-mascot-2d",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "83B-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "BSU-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "BT9-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "corner-mascot-2d--royal": {
+      "design": "corner-mascot-2d",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "N40-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "N4F-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "N4U-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "corner-mascot-2d--white": {
+      "design": "corner-mascot-2d",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "N2R-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "N36-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "N3L-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A holiday greeting.",
+  "guidance": [
+    "Designs: peek (Archy peeks in from the top over the greeting, centred.) corner (Archy in the top corner over the greeting set left.) peek-mascot-2d (The greeting with Archy in 2D at the top.) corner-mascot-2d (The greeting with Archy in 2D in the corner.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "holiday",
+  "essential": [
+    "headline"
+  ],
+  "optional": [
+    "subline",
+    "art-mascot"
+  ],
+  "facts": {
+    "headline": null,
+    "subline": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

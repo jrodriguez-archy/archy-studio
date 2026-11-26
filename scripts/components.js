@@ -12,7 +12,7 @@
 (() => {
   const ARCHY = /^(Logo Archy|Archy Wordmark|Logo DOC|DOC Lockup)/;
   const BUTTON = /^(CTA|Button)$/i;
-  const DECORATION = /^(Mascot|Stars|Swoosh|Drinks Pattern|Pixel Dissolve|Rulers|BK Fade|Scrim|RIBBON|Border|Photo Panel|Cocktail|Illustration)/i;
+  const DECORATION = /^(slot-art-|Mascot|Stars|Swoosh|Drinks Pattern|Pixel Dissolve|Rulers|BK Fade|Scrim|RIBBON|Border|Photo Panel|Cocktail|Illustration)/i;
   const LINE = /^(Ruler|Divider|Dot)\b/;
   const GENERIC = /^(Label|Text|Title|Copy|Group|Vector|SVG|Frame|Info|Body|Row|Items|Hero|Mask|Wrapper)$/i;
 

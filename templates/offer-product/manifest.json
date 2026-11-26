@@ -1,0 +1,1260 @@
+{
+  "id": "offer-product",
+  "title": "Offer Product",
+  "description": "Offer Product: A time-bound offer or promotion: a discount, months free, a deadline to switch. 3 designs (Panel, Big Offer, Window) in 4 themes.",
+  "formats": {
+    "post": {
+      "label": "Post 1080×1350",
+      "width": 1080,
+      "height": 1350,
+      "html": "post.html"
+    },
+    "square": {
+      "label": "Square 1080×1080",
+      "width": 1080,
+      "height": 1080,
+      "html": "square.html"
+    },
+    "stories": {
+      "label": "Stories 1080×1920",
+      "width": 1080,
+      "height": 1920,
+      "html": "stories.html"
+    }
+  },
+  "variants": {},
+  "slots": {
+    "image-product": {
+      "type": "image",
+      "default": "assets/4TZ7T37BMXZ1VH549C9E39BW0F.webp",
+      "perFormat": {
+        "post": {
+          "nodes": 1
+        },
+        "square": {
+          "nodes": 1
+        },
+        "stories": {
+          "nodes": 1
+        },
+        "post--panel--navy": {
+          "nodes": 1
+        },
+        "square--panel--navy": {
+          "nodes": 1
+        },
+        "stories--panel--navy": {
+          "nodes": 1
+        },
+        "post--panel--white": {
+          "nodes": 1
+        },
+        "square--panel--white": {
+          "nodes": 1
+        },
+        "stories--panel--white": {
+          "nodes": 1
+        }
+      }
+    },
+    "badge": {
+      "type": "text",
+      "default": "For current customers",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--panel--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square--panel--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--panel--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--panel--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square--panel--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--panel--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--big-offer--ice": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "square--big-offer--ice": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "stories--big-offer--ice": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "post--big-offer--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "square--big-offer--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "stories--big-offer--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "post--big-offer--royal": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "square--big-offer--royal": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "stories--big-offer--royal": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "post--big-offer--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "square--big-offer--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        },
+        "stories--big-offer--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em",
+          "sample": "Holiday offer"
+        }
+      }
+    },
+    "headline": {
+      "type": "text",
+      "default": "3 months of Revenue, free.",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "124px",
+          "fontWeight": 600,
+          "lineHeight": "131px",
+          "letterSpacing": "-0.03em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "100px",
+          "fontWeight": 600,
+          "lineHeight": "106px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "142px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--panel--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "124px",
+          "fontWeight": 600,
+          "lineHeight": "131px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--panel--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "100px",
+          "fontWeight": 600,
+          "lineHeight": "106px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--panel--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "142px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--panel--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "124px",
+          "fontWeight": 600,
+          "lineHeight": "131px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--panel--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "100px",
+          "fontWeight": 600,
+          "lineHeight": "106px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--panel--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "136px",
+          "fontWeight": 600,
+          "lineHeight": "142px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--big-offer--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "52px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "square--big-offer--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "56px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "stories--big-offer--ice": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "80px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "post--big-offer--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "52px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "square--big-offer--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "56px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "stories--big-offer--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "80px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "post--big-offer--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "52px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "square--big-offer--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "56px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "stories--big-offer--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "80px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "post--big-offer--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "52px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "square--big-offer--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "56px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "stories--big-offer--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": 500,
+          "lineHeight": "80px",
+          "letterSpacing": "-0.01em",
+          "sample": "of Archy Scribe for every current customer."
+        },
+        "post--window--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "85px",
+          "fontWeight": 600,
+          "lineHeight": "102px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switch by Dec 31.\nPay nothing until March."
+        },
+        "square--window--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "82px",
+          "fontWeight": 600,
+          "lineHeight": "95px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switch by Dec 31.\nPay nothing until March."
+        },
+        "stories--window--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switch by Dec 31.\nPay nothing\nuntil March."
+        },
+        "post--window--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "85px",
+          "fontWeight": 600,
+          "lineHeight": "102px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switch by Dec 31.\nPay nothing until March."
+        },
+        "square--window--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "82px",
+          "fontWeight": 600,
+          "lineHeight": "95px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switch by Dec 31.\nPay nothing until March."
+        },
+        "stories--window--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switch by Dec 31.\nPay nothing\nuntil March."
+        },
+        "post--window--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "85px",
+          "fontWeight": 600,
+          "lineHeight": "102px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switch by Dec 31.\nPay nothing until March."
+        },
+        "square--window--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "82px",
+          "fontWeight": 600,
+          "lineHeight": "95px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switch by Dec 31.\nPay nothing until March."
+        },
+        "stories--window--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.03em",
+          "sample": "Switch by Dec 31.\nPay nothing\nuntil March."
+        }
+      }
+    },
+    "subline": {
+      "type": "text",
+      "default": "Card on file, text-to-pay and payment plans in one place.",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "58px",
+          "letterSpacing": "-0.01em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "58px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "58px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--panel--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "58px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--panel--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "58px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--panel--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "58px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--panel--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "58px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--panel--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "58px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--panel--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "58px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--window--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "sample": "Data migration and training included."
+        },
+        "square--window--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "sample": "Data migration and training included."
+        },
+        "stories--window--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "sample": "Data migration and training included."
+        },
+        "post--window--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "sample": "Data migration and training included."
+        },
+        "square--window--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "sample": "Data migration and training included."
+        },
+        "stories--window--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "sample": "Data migration and training included."
+        },
+        "post--window--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "sample": "Data migration and training included."
+        },
+        "square--window--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "sample": "Data migration and training included."
+        },
+        "stories--window--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px",
+          "sample": "Data migration and training included."
+        }
+      }
+    },
+    "cta": {
+      "type": "text",
+      "default": "Claim the offer",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--panel--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--panel--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--panel--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--panel--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--panel--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--panel--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--big-offer--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--big-offer--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--big-offer--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--big-offer--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--big-offer--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--big-offer--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--big-offer--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--big-offer--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--big-offer--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--big-offer--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--big-offer--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--big-offer--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--window--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--window--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--window--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--window--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--window--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--window--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--window--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--window--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--window--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        }
+      }
+    },
+    "offer": {
+      "type": "text",
+      "default": "3",
+      "perFormat": {
+        "post--big-offer--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "560px",
+          "fontWeight": 600,
+          "lineHeight": "460px",
+          "letterSpacing": "-0.06em"
+        },
+        "square--big-offer--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "480px",
+          "fontWeight": 600,
+          "lineHeight": "396px",
+          "letterSpacing": "-0.06em"
+        },
+        "stories--big-offer--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "780px",
+          "fontWeight": 600,
+          "lineHeight": "640px",
+          "letterSpacing": "-0.06em"
+        },
+        "post--big-offer--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "560px",
+          "fontWeight": 600,
+          "lineHeight": "460px",
+          "letterSpacing": "-0.06em"
+        },
+        "square--big-offer--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "480px",
+          "fontWeight": 600,
+          "lineHeight": "396px",
+          "letterSpacing": "-0.06em"
+        },
+        "stories--big-offer--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "780px",
+          "fontWeight": 600,
+          "lineHeight": "640px",
+          "letterSpacing": "-0.06em"
+        },
+        "post--big-offer--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "560px",
+          "fontWeight": 600,
+          "lineHeight": "460px",
+          "letterSpacing": "-0.06em"
+        },
+        "square--big-offer--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "480px",
+          "fontWeight": 600,
+          "lineHeight": "396px",
+          "letterSpacing": "-0.06em"
+        },
+        "stories--big-offer--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "780px",
+          "fontWeight": 600,
+          "lineHeight": "640px",
+          "letterSpacing": "-0.06em"
+        },
+        "post--big-offer--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "560px",
+          "fontWeight": 600,
+          "lineHeight": "460px",
+          "letterSpacing": "-0.06em"
+        },
+        "square--big-offer--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "480px",
+          "fontWeight": 600,
+          "lineHeight": "396px",
+          "letterSpacing": "-0.06em"
+        },
+        "stories--big-offer--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "780px",
+          "fontWeight": 600,
+          "lineHeight": "640px",
+          "letterSpacing": "-0.06em"
+        }
+      }
+    },
+    "offer-unit": {
+      "type": "text",
+      "default": "months free",
+      "perFormat": {
+        "post--big-offer--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "112px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--big-offer--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "92px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--big-offer--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "164px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--big-offer--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "112px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--big-offer--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "92px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--big-offer--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "164px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--big-offer--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "112px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--big-offer--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "92px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--big-offer--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "164px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--big-offer--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "120px",
+          "fontWeight": 600,
+          "lineHeight": "112px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--big-offer--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "96px",
+          "fontWeight": 600,
+          "lineHeight": "92px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--big-offer--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "164px",
+          "fontWeight": 600,
+          "lineHeight": "154px",
+          "letterSpacing": "-0.03em"
+        }
+      }
+    },
+    "image-screen": {
+      "type": "image",
+      "default": "assets/724XW6VFNKYKMTN3Y06M3FQF1H.webp",
+      "perFormat": {
+        "post--window--royal": {
+          "nodes": 1
+        },
+        "square--window--royal": {
+          "nodes": 1
+        },
+        "stories--window--royal": {
+          "nodes": 1
+        },
+        "post--window--navy": {
+          "nodes": 1
+        },
+        "square--window--navy": {
+          "nodes": 1
+        },
+        "stories--window--navy": {
+          "nodes": 1
+        },
+        "post--window--white": {
+          "nodes": 1
+        },
+        "square--window--white": {
+          "nodes": 1
+        },
+        "stories--window--white": {
+          "nodes": 1
+        }
+      }
+    }
+  },
+  "optionals": {
+    "badge": {
+      "contains": [
+        "badge"
+      ]
+    },
+    "subline": {
+      "contains": [
+        "subline"
+      ]
+    }
+  },
+  "designs": {
+    "panel": {
+      "label": "Panel",
+      "bestFor": "The offer in a headline with a product image on a panel: when the product helps sell it. Headline 2 to 3 lines."
+    },
+    "big-offer": {
+      "label": "Big Offer",
+      "bestFor": "The number is the hook (\"3 months free\", \"50% off\"): a huge offer with its unit and one headline."
+    },
+    "window": {
+      "label": "Window",
+      "bestFor": "A product screen bleeding off the corner under the offer: for software offers where seeing the app matters. Headline up to 2 lines."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "panel",
+    "theme": "royal"
+  },
+  "combos": {
+    "panel--navy": {
+      "design": "panel",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--panel--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--panel--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--panel--navy.html"
+        }
+      }
+    },
+    "panel--white": {
+      "design": "panel",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--panel--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--panel--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--panel--white.html"
+        }
+      }
+    },
+    "big-offer--ice": {
+      "design": "big-offer",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--big-offer--ice.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--big-offer--ice.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--big-offer--ice.html"
+        }
+      }
+    },
+    "big-offer--navy": {
+      "design": "big-offer",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--big-offer--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--big-offer--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--big-offer--navy.html"
+        }
+      }
+    },
+    "big-offer--royal": {
+      "design": "big-offer",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--big-offer--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--big-offer--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--big-offer--royal.html"
+        }
+      }
+    },
+    "big-offer--white": {
+      "design": "big-offer",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--big-offer--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--big-offer--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--big-offer--white.html"
+        }
+      }
+    },
+    "window--royal": {
+      "design": "window",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--window--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--window--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--window--royal.html"
+        }
+      }
+    },
+    "window--navy": {
+      "design": "window",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--window--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--window--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--window--navy.html"
+        }
+      }
+    },
+    "window--white": {
+      "design": "window",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--window--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--window--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--window--white.html"
+        }
+      }
+    }
+  }
+}

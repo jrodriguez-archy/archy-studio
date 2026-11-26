@@ -1,0 +1,53 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "plan": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "price": {
+      "maxLines": 1,
+      "minScale": 0.6
+    },
+    "unit": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "include-1": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "include-2": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "include-3": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "include-4": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "eyebrow": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "include-5": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "include-6": {
+      "maxLines": 2,
+      "minScale": 0.85
+    }
+  }
+}

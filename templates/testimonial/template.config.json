@@ -1,0 +1,265 @@
+{
+  "id": "testimonial",
+  "title": "Testimonial",
+  "category": "ads",
+  "preview": true,
+  "description": "Testimonial: A customer's words carry the message: a quote from a dentist, an office manager or a practice owner. 3 designs (Big Quote, Photo Quote, Wall) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Testimonial",
+  "formats": {
+    "post": {
+      "nodeId": "5XA-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "8RU-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "8SN-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "big-quote": {
+      "label": "Big Quote",
+      "bestFor": "The quote is the design: big type, the name and practice under it, an optional small headshot. Quotes of 8 to 25 words."
+    },
+    "photo-quote": {
+      "label": "Photo Quote",
+      "bestFor": "A quote next to a photo of the practice or the person at work. Quotes of 8 to 20 words; needs a photo."
+    },
+    "wall": {
+      "label": "Wall",
+      "bestFor": "Two or three short quotes from different practices stacked like a wall of praise. 6 to 15 words each, name under each."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "big-quote",
+    "theme": "royal"
+  },
+  "combos": {
+    "big-quote--navy": {
+      "design": "big-quote",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "DMM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "DNF-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "DO8-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "big-quote--white": {
+      "design": "big-quote",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "DK7-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "DL0-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "DLT-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "photo-quote--navy": {
+      "design": "photo-quote",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "629-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "8U5-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "8TG-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "photo-quote--royal": {
+      "design": "photo-quote",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "DR4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "DSI-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "DRT-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "photo-quote--white": {
+      "design": "photo-quote",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "DP1-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "DQF-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "DPQ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "wall--ice": {
+      "design": "wall",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "nodeId": "632-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "8VT-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "8UU-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "wall--navy": {
+      "design": "wall",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "DZ1-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "E0Z-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "E00-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "wall--royal": {
+      "design": "wall",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "DW4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "DY2-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "DX3-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "wall--white": {
+      "design": "wall",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "DT7-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "DV5-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "DU6-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A customer's words carry the message: a quote from a dentist, an office manager or a practice owner.",
+  "notWhen": "The quote is a social media post (social-quote) or the photo of the person is the hero (photo-testimonial).",
+  "guidance": [
+    "Designs: big-quote (The quote is the design: big type, the name and practice under it, an optional small headshot. Quotes of 8 to 25 words.) photo-quote (A quote next to a photo of the practice or the person at work. Quotes of 8 to 20 words; needs a photo.) wall (Two or three short quotes from different practices stacked like a wall of praise. 6 to 15 words each, name under each.) Themes: royal, navy, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "quote: the customer's own words, never invented; open and close quotation marks are in the design.",
+    "name and practice: who said it (Dr. Name; practice and city).",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "testimonial",
+  "essential": [
+    "quote",
+    "image-person",
+    "name",
+    "practice",
+    "cta",
+    "image-photo"
+  ],
+  "optional": [
+    "headline",
+    "quote-1",
+    "name-1",
+    "quote-2",
+    "name-2",
+    "quote-3",
+    "name-3"
+  ],
+  "facts": {
+    "quote": null,
+    "image-person": "person-photo",
+    "name": null,
+    "practice": null,
+    "headline": null,
+    "cta": null,
+    "image-photo": "ad-photo",
+    "quote-1": null,
+    "name-1": null,
+    "quote-2": null,
+    "name-2": null,
+    "quote-3": null,
+    "name-3": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

@@ -228,7 +228,10 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     if (!empty) for (const n of nodes) {
       for (let a = n.parentElement; a && a !== root; a = a.parentElement) {
         if (a.dataset.optional && a.style.display === 'none') {
-          a.style.display = a.style.alignItems || a.style.justifyContent || a.style.flexDirection || a.style.gap ? 'flex' : '';
+          // A spare row hidden with display:none in Paper lost its layout there: it takes its sibling row's.
+          const twin = [a.previousElementSibling, a.nextElementSibling].find((x) => x?.dataset.optional && x.style.display !== 'none');
+          if (twin) for (const k of ['alignItems', 'justifyContent', 'flexDirection', 'gap']) if (!a.style[k] && twin.style[k]) a.style[k] = twin.style[k];
+          a.style.display = (a.dataset.spareDisplay && a.dataset.spareDisplay !== 'none' ? a.dataset.spareDisplay : null) ?? twin?.style.display ?? (a.style.alignItems || a.style.justifyContent || a.style.flexDirection || a.style.gap ? 'flex' : '');
           touchedParents.push(a.parentElement);
         }
       }
@@ -269,10 +272,16 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
             const turn = n.querySelector('path, circle, rect')?.getAttribute('transform') ?? '';
             const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
             if (/^matrix\(/.test(turn)) g.setAttribute('transform', turn);
+            else {
+              // A whole figure: the new drawing's own frame, standing on the box's bottom.
+              n.setAttribute('viewBox', art.viewBox);
+              n.setAttribute('preserveAspectRatio', 'xMidYMax meet');
+            }
             g.append(...drawn.childNodes);
             n.replaceChildren(g);
           } else if (drawn) {
             drawn.setAttribute('width', '100%'); drawn.setAttribute('height', '100%');
+            drawn.setAttribute('preserveAspectRatio', 'xMidYMax meet');
             n.replaceChildren(drawn);
           }
           n.dataset.artKind = 'svg';

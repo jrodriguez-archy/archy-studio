@@ -1,0 +1,255 @@
+{
+  "id": "offer-product",
+  "title": "Offer Product",
+  "category": "ads",
+  "preview": true,
+  "description": "Offer Product: A time-bound offer or promotion: a discount, months free, a deadline to switch. 3 designs (Panel, Big Offer, Window) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Offer Product",
+  "formats": {
+    "post": {
+      "nodeId": "61I-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "8WS-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "8XF-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "panel": {
+      "label": "Panel",
+      "bestFor": "The offer in a headline with a product image on a panel: when the product helps sell it. Headline 2 to 3 lines."
+    },
+    "big-offer": {
+      "label": "Big Offer",
+      "bestFor": "The number is the hook (\"3 months free\", \"50% off\"): a huge offer with its unit and one headline."
+    },
+    "window": {
+      "label": "Window",
+      "bestFor": "A product screen bleeding off the corner under the offer: for software offers where seeing the app matters. Headline up to 2 lines."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "panel",
+    "theme": "royal"
+  },
+  "combos": {
+    "panel--navy": {
+      "design": "panel",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "E3V-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "E4I-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "E55-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "panel--white": {
+      "design": "panel",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "E1Y-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "E2L-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "E38-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "big-offer--ice": {
+      "design": "big-offer",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "nodeId": "7D5-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "8YO-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "8Y2-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "big-offer--navy": {
+      "design": "big-offer",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "E9G-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "EAO-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "EA2-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "big-offer--royal": {
+      "design": "big-offer",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "E7M-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "E8U-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "E88-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "big-offer--white": {
+      "design": "big-offer",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "E5S-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "E70-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "E6E-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "window--royal": {
+      "design": "window",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "693-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "8ZV-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "8ZA-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "window--navy": {
+      "design": "window",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "ED1-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "EE7-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "EDM-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "window--white": {
+      "design": "window",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "EBA-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "ECG-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "EBV-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A time-bound offer or promotion: a discount, months free, a deadline to switch.",
+  "notWhen": "There is no offer, only a feature (feature-launch, feature-grid).",
+  "guidance": [
+    "Designs: panel (The offer in a headline with a product image on a panel: when the product helps sell it. Headline 2 to 3 lines.) big-offer (The number is the hook (\"3 months free\", \"50% off\"): a huge offer with its unit and one headline.) window (A product screen bleeding off the corner under the offer: for software offers where seeing the app matters. Headline up to 2 lines.) Themes: royal, navy, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "badge: a short tag (\"Limited time\"), optional.",
+    "offer and offer-unit (Big Offer): the number and what it is (\"3\" and \"months free\").",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "offer",
+  "essential": [
+    "image-product",
+    "headline",
+    "cta",
+    "offer",
+    "offer-unit",
+    "image-screen"
+  ],
+  "optional": [
+    "badge",
+    "subline"
+  ],
+  "facts": {
+    "image-product": "ad-photo",
+    "badge": null,
+    "headline": null,
+    "subline": null,
+    "cta": null,
+    "offer": null,
+    "offer-unit": null,
+    "image-screen": "ad-photo"
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

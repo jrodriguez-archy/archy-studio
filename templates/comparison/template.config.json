@@ -1,0 +1,414 @@
+{
+  "id": "comparison",
+  "title": "Comparison",
+  "category": "ads",
+  "preview": true,
+  "description": "Comparison: Archy against the old way, another system or many tools. 5 designs (Feature Check, Before After, Versus, Strike Stack, Many To One) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Comparison",
+  "formats": {
+    "post": {
+      "nodeId": "7GW-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "9KL-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "9IE-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "feature-check": {
+      "label": "Feature Check",
+      "bestFor": "What Archy includes against \"Others\": 2 to 5 short features with checks."
+    },
+    "before-after": {
+      "label": "Before After",
+      "bestFor": "What changes day to day: 2 to 5 pairs of old and new."
+    },
+    "versus": {
+      "label": "Versus",
+      "bestFor": "Archy against a named system or competitor: 2 to 5 differences."
+    },
+    "strike-stack": {
+      "label": "Strike Stack",
+      "bestFor": "\"Instead of all this, one thing\": 2 or 3 short phrases struck through and a short answer."
+    },
+    "many-to-one": {
+      "label": "Many To One",
+      "bestFor": "Many tools into one: 3 to 6 tool names in tiles around Archy."
+    }
+  },
+  "themes": {
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "feature-check",
+    "theme": "white"
+  },
+  "combos": {
+    "feature-check--navy": {
+      "design": "feature-check",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "FOD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "FSR-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "FQK-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "feature-check--royal": {
+      "design": "feature-check",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "FHS-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "FM6-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "FJZ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "before-after--ice": {
+      "design": "before-after",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "nodeId": "7IK-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "9OS-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "9MS-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "before-after--navy": {
+      "design": "before-after",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "G6Y-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "GAY-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "G8Y-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "before-after--royal": {
+      "design": "before-after",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "G0Y-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "G4Y-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "G2Y-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "before-after--white": {
+      "design": "before-after",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "FUY-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "FYY-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "FWY-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "versus--royal": {
+      "design": "versus",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "7K8-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "9SV-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "9QS-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "versus--navy": {
+      "design": "versus",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "GJ7-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "GND-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "GLA-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "versus--white": {
+      "design": "versus",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "GCY-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "GH4-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "GF1-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "strike-stack--white": {
+      "design": "strike-stack",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "7RH-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "9VQ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "9UY-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "strike-stack--navy": {
+      "design": "strike-stack",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "GRS-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "GTC-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "GSK-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "strike-stack--royal": {
+      "design": "strike-stack",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "GPG-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "GR0-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "GQ8-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "many-to-one--royal": {
+      "design": "many-to-one",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "7RI-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "9XK-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "9WI-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "many-to-one--navy": {
+      "design": "many-to-one",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "GXA-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "GZE-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "GYC-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "many-to-one--white": {
+      "design": "many-to-one",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "GU4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "GW8-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "GV6-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "Archy against the old way, another system or many tools.",
+  "notWhen": "There is nothing to compare (feature-grid).",
+  "guidance": [
+    "Designs: feature-check (What Archy includes against \"Others\": 2 to 5 short features with checks.) before-after (What changes day to day: 2 to 5 pairs of old and new.) versus (Archy against a named system or competitor: 2 to 5 differences.) strike-stack (\"Instead of all this, one thing\": 2 or 3 short phrases struck through and a short answer.) many-to-one (Many tools into one: 3 to 6 tool names in tiles around Archy.) Themes: white, navy, royal, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Tables need at least 2 rows (with one, choose another design); the fifth row is optional and shows only when filled; rows share the table's height.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "comparison",
+  "essential": [
+    "headline",
+    "new-label",
+    "old-label",
+    "cta",
+    "then-1",
+    "then-2",
+    "then-3",
+    "one"
+  ],
+  "optional": [
+    "feature-1",
+    "feature-2",
+    "feature-3",
+    "feature-4",
+    "feature-5",
+    "old-1",
+    "new-1",
+    "old-2",
+    "new-2",
+    "old-3",
+    "new-3",
+    "old-4",
+    "new-4",
+    "old-5",
+    "new-5",
+    "then-label",
+    "tool-1",
+    "tool-2",
+    "tool-3",
+    "tool-4",
+    "tool-5",
+    "tool-6"
+  ],
+  "facts": {
+    "headline": null,
+    "new-label": null,
+    "old-label": null,
+    "feature-1": null,
+    "feature-2": null,
+    "feature-3": null,
+    "feature-4": null,
+    "feature-5": null,
+    "cta": null,
+    "old-1": null,
+    "new-1": null,
+    "old-2": null,
+    "new-2": null,
+    "old-3": null,
+    "new-3": null,
+    "old-4": null,
+    "new-4": null,
+    "old-5": null,
+    "new-5": null,
+    "then-label": null,
+    "then-1": null,
+    "then-2": null,
+    "then-3": null,
+    "tool-1": null,
+    "tool-2": null,
+    "tool-3": null,
+    "tool-4": null,
+    "tool-5": null,
+    "tool-6": null,
+    "one": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

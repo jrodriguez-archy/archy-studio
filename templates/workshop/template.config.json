@@ -1,0 +1,182 @@
+{
+  "id": "workshop",
+  "title": "Workshop",
+  "category": "ads",
+  "preview": true,
+  "description": "Workshop: An event Archy hosts: a workshop, a dinner talk, a webinar. 2 designs (Agenda, Agent) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Workshop",
+  "formats": {
+    "post": {
+      "nodeId": "6NI-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "B2M-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "B3W-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "agenda": {
+      "label": "Agenda",
+      "bestFor": "Date, time and place as an agenda block under the title."
+    },
+    "agent": {
+      "label": "Agent",
+      "bestFor": "A calendar date with the title and Archy (an agent with its objects) beside it."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "agenda",
+    "theme": "navy"
+  },
+  "combos": {
+    "agenda--royal": {
+      "design": "agenda",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "KUS-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "KW2-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "KXC-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agenda--white": {
+      "design": "agenda",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "KQY-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "KS8-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "KTI-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent--royal": {
+      "design": "agent",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "6OR-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "B56-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "B5Y-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent--navy": {
+      "design": "agent",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "L0Y-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "L1Q-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "L2I-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent--white": {
+      "design": "agent",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "KYM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "KZE-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "L06-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "An event Archy hosts: a workshop, a dinner talk, a webinar.",
+  "notWhen": "A trade show booth (booth templates) or a speaker (speaker-invite).",
+  "guidance": [
+    "Designs: agenda (Date, time and place as an agenda block under the title.) agent (A calendar date with the title and Archy (an agent with its objects) beside it.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
+    "Date, time and venue only as the requester gives them.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "workshop",
+  "essential": [
+    "headline",
+    "date",
+    "cta",
+    "month",
+    "day",
+    "place"
+  ],
+  "optional": [
+    "kicker",
+    "time",
+    "venue",
+    "city",
+    "subline",
+    "art-mascot"
+  ],
+  "facts": {
+    "kicker": null,
+    "headline": null,
+    "date": null,
+    "time": null,
+    "venue": null,
+    "city": null,
+    "cta": null,
+    "month": null,
+    "day": null,
+    "place": null,
+    "subline": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

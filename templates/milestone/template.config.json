@@ -1,0 +1,166 @@
+{
+  "id": "milestone",
+  "title": "Milestone",
+  "category": "ads",
+  "preview": true,
+  "description": "Milestone: A company milestone: customers, years, a number reached. 2 designs (Big Number, Thank You) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Milestone",
+  "formats": {
+    "post": {
+      "nodeId": "6RN-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "AU4-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "AUP-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "big-number": {
+      "label": "Big Number",
+      "bestFor": "The number reached, huge, and what it means; Archy celebrates beside it."
+    },
+    "thank-you": {
+      "label": "Thank You",
+      "bestFor": "A thank-you for the milestone with Archy below it."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "big-number",
+    "theme": "navy"
+  },
+  "combos": {
+    "big-number--royal": {
+      "design": "big-number",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "K37-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "K3S-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "K4D-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "big-number--white": {
+      "design": "big-number",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "K1G-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "K21-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "K2M-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "thank-you--royal": {
+      "design": "thank-you",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "6S5-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "AVA-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "AVO-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "thank-you--navy": {
+      "design": "thank-you",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "K64-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "K6I-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "K6W-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "thank-you--white": {
+      "design": "thank-you",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "K4Y-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "K5C-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "K5Q-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A company milestone: customers, years, a number reached.",
+  "guidance": [
+    "Designs: big-number (The number reached, huge, and what it means; Archy celebrates beside it.) thank-you (A thank-you for the milestone with Archy below it.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "milestone",
+  "essential": [
+    "number",
+    "headline"
+  ],
+  "optional": [
+    "eyebrow",
+    "subline",
+    "art-mascot"
+  ],
+  "facts": {
+    "eyebrow": null,
+    "number": null,
+    "headline": null,
+    "subline": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

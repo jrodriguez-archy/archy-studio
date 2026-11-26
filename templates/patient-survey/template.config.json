@@ -1,0 +1,165 @@
+{
+  "id": "patient-survey",
+  "title": "Patient Survey",
+  "category": "ads",
+  "preview": true,
+  "description": "Patient Survey: A practice asks its patients for a review or a survey, with a QR code. 2 designs (Stars, Score) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Patient Survey",
+  "formats": {
+    "post": {
+      "nodeId": "6SK-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "AQC-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "AR9-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "stars": {
+      "label": "Stars",
+      "bestFor": "Five stars and a request for a review, with the QR."
+    },
+    "score": {
+      "label": "Score",
+      "bestFor": "A 0 to 10 scale question, with the QR."
+    }
+  },
+  "themes": {
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    }
+  },
+  "default": {
+    "design": "stars",
+    "theme": "white"
+  },
+  "combos": {
+    "stars--navy": {
+      "design": "stars",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "JSV-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JTS-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JUP-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "stars--royal": {
+      "design": "stars",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "JQ4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JR1-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JRY-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "score--royal": {
+      "design": "score",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "6TI-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "AS6-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "AT5-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "score--navy": {
+      "design": "score",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "JYJ-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JZI-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "K0H-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "score--white": {
+      "design": "score",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "JVM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JWL-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JXK-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A practice asks its patients for a review or a survey, with a QR code.",
+  "guidance": [
+    "Designs: stars (Five stars and a request for a review, with the QR.) score (A 0 to 10 scale question, with the QR.) Themes: white, navy, royal. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "image-qr: the practice's QR code (from the requester).",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "patient-survey",
+  "essential": [
+    "practice",
+    "headline",
+    "cta"
+  ],
+  "optional": [
+    "subline"
+  ],
+  "facts": {
+    "practice": null,
+    "headline": null,
+    "subline": null,
+    "cta": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

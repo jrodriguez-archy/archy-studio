@@ -1,0 +1,183 @@
+{
+  "id": "case-study",
+  "title": "Case Study",
+  "category": "ads",
+  "preview": true,
+  "description": "Case Study: One customer's results: a practice that grew, saved time, collected more. 2 designs (Results, Quote Numbers) in 3 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Case Study",
+  "formats": {
+    "post": {
+      "nodeId": "6UI-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "AMO-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "ANO-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "results": {
+      "label": "Results",
+      "bestFor": "A photo of the practice with one to three results (number and label)."
+    },
+    "quote-numbers": {
+      "label": "Quote Numbers",
+      "bestFor": "The practice's logo, a quote and one or two results."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    }
+  },
+  "default": {
+    "design": "results",
+    "theme": "navy"
+  },
+  "combos": {
+    "results--royal": {
+      "design": "results",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "JI4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JJ4-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JK4-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "results--white": {
+      "design": "results",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "JF4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JG4-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JH4-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "quote-numbers--white": {
+      "design": "quote-numbers",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "6VF-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "AOO-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "API-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "quote-numbers--navy": {
+      "design": "quote-numbers",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "JNM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JOG-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JPA-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "quote-numbers--royal": {
+      "design": "quote-numbers",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "JL4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JLY-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JMS-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "One customer's results: a practice that grew, saved time, collected more.",
+  "guidance": [
+    "Designs: results (A photo of the practice with one to three results (number and label).) quote-numbers (The practice's logo, a quote and one or two results.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Results and quotes only as the requester gives them.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "case-study",
+  "essential": [
+    "image-photo",
+    "headline",
+    "cta",
+    "logo-practice",
+    "quote",
+    "name"
+  ],
+  "optional": [
+    "eyebrow",
+    "metric-1",
+    "metric-label-1",
+    "metric-2",
+    "metric-label-2",
+    "metric-3",
+    "metric-label-3"
+  ],
+  "facts": {
+    "image-photo": "ad-photo",
+    "eyebrow": null,
+    "headline": null,
+    "metric-1": null,
+    "metric-label-1": null,
+    "metric-2": null,
+    "metric-label-2": null,
+    "metric-3": null,
+    "metric-label-3": null,
+    "cta": null,
+    "logo-practice": "partner-logo",
+    "quote": null,
+    "name": null
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

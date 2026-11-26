@@ -1,0 +1,276 @@
+{
+  "id": "tip",
+  "title": "Tip",
+  "category": "ads",
+  "preview": true,
+  "description": "Tip: A practical tip for running a practice, part of a series. 3 designs (Bulb, Shown, Shown Note) in 5 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Tip",
+  "formats": {
+    "post": {
+      "nodeId": "72Q-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "A32-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "A3V-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "bulb": {
+      "label": "Bulb",
+      "bestFor": "A tip in words: number or label, headline and an optional detail line."
+    },
+    "shown": {
+      "label": "Shown",
+      "bestFor": "A tip shown with a patient text message: when the tip is about messaging."
+    },
+    "shown-note": {
+      "label": "Shown Note",
+      "bestFor": "A tip shown with a product screen or note: when the tip is about something in the app."
+    }
+  },
+  "themes": {
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "deep": {
+      "label": "Deep Blue",
+      "bestFor": "Deep blue: strong and focused."
+    }
+  },
+  "default": {
+    "design": "bulb",
+    "theme": "ice"
+  },
+  "combos": {
+    "bulb--navy": {
+      "design": "bulb",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "HW7-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HX0-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "HXT-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "bulb--royal": {
+      "design": "bulb",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "HTS-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HUL-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "HVE-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "bulb--white": {
+      "design": "bulb",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "HRD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HS6-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "HSZ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "shown--white": {
+      "design": "shown",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "73K-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "A4O-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "A5V-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "shown--navy": {
+      "design": "shown",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "I27-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "I3E-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "I4L-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "shown--royal": {
+      "design": "shown",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "HYM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "HZT-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "I10-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "shown-note--deep": {
+      "design": "shown-note",
+      "theme": "deep",
+      "formats": {
+        "post": {
+          "nodeId": "7VM-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "A72-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "A7O-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "shown-note--navy": {
+      "design": "shown-note",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "JD4-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JDQ-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JEC-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "shown-note--royal": {
+      "design": "shown-note",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "JBA-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JBW-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JCI-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "shown-note--white": {
+      "design": "shown-note",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "J9G-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "JA2-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "JAO-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "A practical tip for running a practice, part of a series.",
+  "notWhen": "The tip is a product announcement (whats-new).",
+  "guidance": [
+    "Designs: bulb (A tip in words: number or label, headline and an optional detail line.) shown (A tip shown with a patient text message: when the tip is about messaging.) shown-note (A tip shown with a product screen or note: when the tip is about something in the app.) Themes: ice, navy, royal, white, deep. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "number: the tip's number in the series (\"Tip #4\"), optional by design.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "tip",
+  "essential": [
+    "eyebrow",
+    "headline",
+    "cta",
+    "number",
+    "message-1",
+    "time-1",
+    "image-product"
+  ],
+  "optional": [
+    "detail"
+  ],
+  "facts": {
+    "eyebrow": null,
+    "headline": null,
+    "detail": null,
+    "cta": null,
+    "number": null,
+    "message-1": null,
+    "time-1": null,
+    "image-product": "ad-photo"
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

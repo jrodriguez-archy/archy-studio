@@ -1,0 +1,192 @@
+{
+  "id": "team-events",
+  "title": "Team & Events",
+  "category": "ads",
+  "preview": true,
+  "description": "Team & Events: The team: event recaps, team photos, culture. 2 designs (Recap Grid, Team Photo) in 4 themes.",
+  "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
+  "paperPage": "Team & Events",
+  "formats": {
+    "post": {
+      "nodeId": "8FP-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "C0M-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "C1G-0",
+      "label": "Stories 1080×1920"
+    }
+  },
+  "designs": {
+    "recap-grid": {
+      "label": "Recap Grid",
+      "bestFor": "Three photos of an event as a grid under the headline."
+    },
+    "team-photo": {
+      "label": "Team Photo",
+      "bestFor": "One team photo on top, the headline below."
+    }
+  },
+  "themes": {
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "recap-grid",
+    "theme": "navy"
+  },
+  "combos": {
+    "recap-grid--royal": {
+      "design": "recap-grid",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "NWV-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NXP-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NYJ-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "recap-grid--white": {
+      "design": "recap-grid",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "NUD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "NV7-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "NW1-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "team-photo--ice": {
+      "design": "team-photo",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "nodeId": "8GK-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "C2A-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "C5O-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "team-photo--navy": {
+      "design": "team-photo",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "OJP-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "ON3-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "OQH-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "team-photo--royal": {
+      "design": "team-photo",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "O9J-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "OCX-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "OGB-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "team-photo--white": {
+      "design": "team-photo",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "NZD-0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "O2R-0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "O65-0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    }
+  },
+  "useWhen": "The team: event recaps, team photos, culture.",
+  "guidance": [
+    "Designs: recap-grid (Three photos of an event as a grid under the headline.) team-photo (One team photo on top, the headline below.) Themes: navy, royal, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
+  ],
+  "purpose": "team",
+  "essential": [
+    "headline",
+    "image-1",
+    "image-2",
+    "image-3",
+    "cta",
+    "image-photo"
+  ],
+  "optional": [
+    "eyebrow"
+  ],
+  "facts": {
+    "eyebrow": null,
+    "headline": null,
+    "image-1": "ad-photo",
+    "image-2": "ad-photo",
+    "image-3": "ad-photo",
+    "cta": null,
+    "image-photo": "ad-photo"
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+}

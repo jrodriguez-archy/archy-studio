@@ -4,6 +4,7 @@ import type { Browser } from 'playwright-core';
 import type { Edits, PhotoFit, RenderReport, Suggestion } from './canvas-shared';
 import { MIME, ORIGIN, prepareFill, type RenderInput } from './fill';
 import { ROOT } from './templates';
+import { fitLogosToPhotos } from './logo-on-photo';
 
 export { MissingRequired, prepareFill, type RenderInput } from './fill';
 
@@ -199,10 +200,12 @@ export async function render({ template, format, design, theme, slots: given, sc
 
     await page.evaluate(imagesReady, '[style*="background-image"]');
     mark('images');
+    // The Archy logo over a photo takes the colour that photo needs (Royal on light, white on dark).
+    const logos = exploration ? {} : await fitLogosToPhotos(page, fixed ?? edits, width);
     const png = await page.locator('body > [data-node]').screenshot({ animations: 'disabled', type: 'png' });
     mark('screenshot');
     const captures = capture ? await photoCaptures(page, capture) : null;
-    return { png, captures, report, design: plan.design, theme: plan.theme, variant, slots, width, height, timing: t, inspected, fixed, framed, fits, lifts };
+    return { png, captures, report, design: plan.design, theme: plan.theme, variant, slots, width, height, timing: t, inspected, fixed, framed, fits, lifts, logos };
   } finally {
     await context.close();
   }

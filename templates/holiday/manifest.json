@@ -340,6 +340,332 @@
           "letterSpacing": "-0.04em",
           "sample": "Happy holidays from Archy."
         }
+      },
+      "limits": {
+        "post": {
+          "maxCharsPerLine": 12,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "square": {
+          "maxCharsPerLine": 15,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 120,
+            "min": 90
+          },
+          "roomPx": 920
+        },
+        "stories": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 146,
+            "min": 110
+          },
+          "roomPx": 920
+        },
+        "post--peek--royal": {
+          "maxCharsPerLine": 12,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "square--peek--royal": {
+          "maxCharsPerLine": 15,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 120,
+            "min": 90
+          },
+          "roomPx": 920
+        },
+        "stories--peek--royal": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 146,
+            "min": 110
+          },
+          "roomPx": 920
+        },
+        "post--peek--white": {
+          "maxCharsPerLine": 12,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "square--peek--white": {
+          "maxCharsPerLine": 15,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 120,
+            "min": 90
+          },
+          "roomPx": 920
+        },
+        "stories--peek--white": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 146,
+            "min": 110
+          },
+          "roomPx": 920
+        },
+        "post--corner--royal": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 148,
+            "min": 111
+          },
+          "roomPx": 920
+        },
+        "square--corner--royal": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "stories--corner--royal": {
+          "maxCharsPerLine": 11,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 176,
+            "min": 132
+          },
+          "roomPx": 920
+        },
+        "post--corner--navy": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 148,
+            "min": 111
+          },
+          "roomPx": 920
+        },
+        "square--corner--navy": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "stories--corner--navy": {
+          "maxCharsPerLine": 11,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 176,
+            "min": 132
+          },
+          "roomPx": 920
+        },
+        "post--corner--white": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 148,
+            "min": 111
+          },
+          "roomPx": 920
+        },
+        "square--corner--white": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "stories--corner--white": {
+          "maxCharsPerLine": 11,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 176,
+            "min": 132
+          },
+          "roomPx": 920
+        },
+        "post--peek-mascot-2d--navy": {
+          "maxCharsPerLine": 12,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "square--peek-mascot-2d--navy": {
+          "maxCharsPerLine": 15,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 120,
+            "min": 90
+          },
+          "roomPx": 920
+        },
+        "stories--peek-mascot-2d--navy": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 146,
+            "min": 110
+          },
+          "roomPx": 920
+        },
+        "post--peek-mascot-2d--royal": {
+          "maxCharsPerLine": 12,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "square--peek-mascot-2d--royal": {
+          "maxCharsPerLine": 15,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 120,
+            "min": 90
+          },
+          "roomPx": 920
+        },
+        "stories--peek-mascot-2d--royal": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 146,
+            "min": 110
+          },
+          "roomPx": 920
+        },
+        "post--peek-mascot-2d--white": {
+          "maxCharsPerLine": 12,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "square--peek-mascot-2d--white": {
+          "maxCharsPerLine": 15,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 120,
+            "min": 90
+          },
+          "roomPx": 920
+        },
+        "stories--peek-mascot-2d--white": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 146,
+            "min": 110
+          },
+          "roomPx": 920
+        },
+        "post--corner-mascot-2d--navy": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 148,
+            "min": 111
+          },
+          "roomPx": 920
+        },
+        "square--corner-mascot-2d--navy": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "stories--corner-mascot-2d--navy": {
+          "maxCharsPerLine": 11,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 176,
+            "min": 132
+          },
+          "roomPx": 920
+        },
+        "post--corner-mascot-2d--royal": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 148,
+            "min": 111
+          },
+          "roomPx": 920
+        },
+        "square--corner-mascot-2d--royal": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "stories--corner-mascot-2d--royal": {
+          "maxCharsPerLine": 11,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 176,
+            "min": 132
+          },
+          "roomPx": 920
+        },
+        "post--corner-mascot-2d--white": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 148,
+            "min": 111
+          },
+          "roomPx": 920
+        },
+        "square--corner-mascot-2d--white": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "stories--corner-mascot-2d--white": {
+          "maxCharsPerLine": 11,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 176,
+            "min": 132
+          },
+          "roomPx": 920
+        }
       }
     },
     "subline": {
@@ -615,6 +941,332 @@
           "lineHeight": "68px",
           "letterSpacing": "-0.01em",
           "sample": "See you in the new year."
+        }
+      },
+      "limits": {
+        "post": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 51,
+            "min": 43
+          },
+          "roomPx": 640
+        },
+        "square": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 40,
+            "min": 34
+          },
+          "roomPx": 520
+        },
+        "stories": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 60,
+            "min": 51
+          },
+          "roomPx": 760
+        },
+        "post--peek--royal": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 51,
+            "min": 43
+          },
+          "roomPx": 640
+        },
+        "square--peek--royal": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 40,
+            "min": 34
+          },
+          "roomPx": 520
+        },
+        "stories--peek--royal": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 60,
+            "min": 51
+          },
+          "roomPx": 760
+        },
+        "post--peek--white": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 51,
+            "min": 43
+          },
+          "roomPx": 640
+        },
+        "square--peek--white": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 40,
+            "min": 34
+          },
+          "roomPx": 520
+        },
+        "stories--peek--white": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 60,
+            "min": 51
+          },
+          "roomPx": 760
+        },
+        "post--corner--royal": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 56,
+            "min": 48
+          },
+          "roomPx": 760
+        },
+        "square--corner--royal": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 600
+        },
+        "stories--corner--royal": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 64,
+            "min": 54
+          },
+          "roomPx": 860
+        },
+        "post--corner--navy": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 56,
+            "min": 48
+          },
+          "roomPx": 760
+        },
+        "square--corner--navy": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 600
+        },
+        "stories--corner--navy": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 64,
+            "min": 54
+          },
+          "roomPx": 860
+        },
+        "post--corner--white": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 56,
+            "min": 48
+          },
+          "roomPx": 760
+        },
+        "square--corner--white": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 600
+        },
+        "stories--corner--white": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 64,
+            "min": 54
+          },
+          "roomPx": 860
+        },
+        "post--peek-mascot-2d--navy": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 51,
+            "min": 43
+          },
+          "roomPx": 640
+        },
+        "square--peek-mascot-2d--navy": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 40,
+            "min": 34
+          },
+          "roomPx": 520
+        },
+        "stories--peek-mascot-2d--navy": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 60,
+            "min": 51
+          },
+          "roomPx": 760
+        },
+        "post--peek-mascot-2d--royal": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 51,
+            "min": 43
+          },
+          "roomPx": 640
+        },
+        "square--peek-mascot-2d--royal": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 40,
+            "min": 34
+          },
+          "roomPx": 520
+        },
+        "stories--peek-mascot-2d--royal": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 60,
+            "min": 51
+          },
+          "roomPx": 760
+        },
+        "post--peek-mascot-2d--white": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 51,
+            "min": 43
+          },
+          "roomPx": 640
+        },
+        "square--peek-mascot-2d--white": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 40,
+            "min": 34
+          },
+          "roomPx": 520
+        },
+        "stories--peek-mascot-2d--white": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 60,
+            "min": 51
+          },
+          "roomPx": 760
+        },
+        "post--corner-mascot-2d--navy": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 56,
+            "min": 48
+          },
+          "roomPx": 760
+        },
+        "square--corner-mascot-2d--navy": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 600
+        },
+        "stories--corner-mascot-2d--navy": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 64,
+            "min": 54
+          },
+          "roomPx": 860
+        },
+        "post--corner-mascot-2d--royal": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 56,
+            "min": 48
+          },
+          "roomPx": 760
+        },
+        "square--corner-mascot-2d--royal": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 600
+        },
+        "stories--corner-mascot-2d--royal": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 64,
+            "min": 54
+          },
+          "roomPx": 860
+        },
+        "post--corner-mascot-2d--white": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 56,
+            "min": 48
+          },
+          "roomPx": 760
+        },
+        "square--corner-mascot-2d--white": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 600
+        },
+        "stories--corner-mascot-2d--white": {
+          "maxCharsPerLine": 28,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 64,
+            "min": 54
+          },
+          "roomPx": 860
         }
       }
     }

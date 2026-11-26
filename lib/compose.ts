@@ -9,6 +9,7 @@ import { UPLOAD_ROUTE } from './upload-links';
 import { findAsset } from './asset-ids';
 import { getAsset } from './assets';
 import { iconMarkup } from './icons';
+import { mascot2dIndex, pickFigure, publicFile, renderFor, GROUNDS_2D } from './mascot2d';
 import { AGENTS, BLEEDS, EXPRESSIONS, EYES, HEAD, POSES, RAISE, bleedBox, mascotSvg, type Agent, type Bleed, type Expression, type MascotGround, type Pose } from './mascot';
 import { publicFetch } from './public-fetch';
 import { ROOT } from './templates';
@@ -233,6 +234,38 @@ export async function compose(input: { html: string; width: number; height: numb
     }
     const named = /\bdata-name=/.test(attrs) ? '' : ` data-name="${agent ? `Agent ${agent[0].toUpperCase()}${agent.slice(1)}` : 'Mascot'}"`;
     html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="mascot" style="${place}">${svg}</${tag}>`);
+  }
+
+  // Archy in 2D (lib/mascot2d.ts): a Blender render picked by pose or face and camera, in the file made for
+  // the ground he stands on. Whole, inside the margins; his height follows the width.
+  const twoD = [...html.matchAll(/<(div|span)\b([^>]*\bdata-piece="mascot-2d"[^>]*)>\s*<\/\1>/gi)];
+  if (twoD.length) {
+    const index = await mascot2dIndex();
+    for (const [whole, tag, attrs] of twoD) {
+      const attr = (k: string) => attrs.match(new RegExp(`\\bdata-${k}="([^"]+)"`, 'i'))?.[1];
+      const ground = attr('ground') ?? '';
+      const kind = renderFor(ground);
+      const drop = (why: string) => { problems.push(why); html = html.replace(whole, `<${tag} data-missing="mascot-2d" style="display: none"></${tag}>`); };
+      if (!kind) { drop(`The 2D mascot needs data-ground, the ground right behind him (${GROUNDS_2D.join(', ')}).`); continue; }
+      if (!index.figures.length) { drop('The 2D mascot library is not in the kit yet.'); continue; }
+      const got = pickFigure(index.figures, { form: attr('form'), pose: attr('pose'), expression: attr('expression'), move: attr('move'), camera: attr('camera'), facing: attr('facing') });
+      if ('problem' in got) { drop(got.problem); continue; }
+      const file = got.figure.files[kind];
+      const style = attrs.match(/\bstyle="([^"]*)"/i)?.[1] ?? '';
+      const w = Number(style.match(/(?:^|;)\s*width\s*:\s*([\d.]+)px/i)?.[1]);
+      if (!w) { drop('The 2D mascot needs a width in px.'); continue; }
+      const h = (file.height * w) / file.width;
+      const url = publicFile(index.bucket, file.path);
+      images.add(url);
+      // Whole on the artboard and inside the margins (80 px on a 1080 piece).
+      const left = Number(style.match(/(?:^|;)\s*left\s*:\s*(-?[\d.]+)px/i)?.[1]);
+      const top = Number(style.match(/(?:^|;)\s*top\s*:\s*(-?[\d.]+)px/i)?.[1]);
+      const m = 80 * (width / 1080);
+      if ((!Number.isNaN(left) && (left < m - 1 || left + w > width - m + 1)) || (!Number.isNaN(top) && (top < m - 1 || top + h > height - m + 1))) problems.push('The 2D mascot stands whole inside the 80 px margins: never cut by the trim or stuck to the edge.');
+      const look = [`background-image: url(&quot;${esc(url)}&quot;)`, 'background-size: 100% 100%', 'background-repeat: no-repeat', `height: ${h.toFixed(1)}px`].join('; ');
+      const named = /\bdata-name=/.test(attrs) ? '' : ' data-name="Mascot 2D"';
+      html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="mascot" data-figure="${got.figure.id}-${kind}" style="${style.replace(/(?:^|;)\s*height\s*:[^;]*/i, '')}; ${look}"></${tag}>`);
+    }
   }
 
   // The product: a whole screen as a window (it may bleed off the artboard) or a crop of it as a card.

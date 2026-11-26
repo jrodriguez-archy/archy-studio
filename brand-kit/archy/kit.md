@@ -262,15 +262,22 @@ Archy, the robot (Paper › Archy - Brand › Mascot). Use him when the brief as
 <div data-piece="mascot" data-form="body" data-pose="jump" data-ground="primary" style="position: absolute; left: 440px; top: 420px; width: 560px"></div>
 ```
 
-### The 2D mascot (exploration)
+### The 2D mascot
 
-Archy also exists as a 2D render from the Blender model (cel shading with grain; Paper › Master - Ads, the "Mascot 2D" designs; files in Diseño › ComfyUI › Mascota 3D › Ronda 22 - Expresiones 2D). The same brand rules hold; the render already carries them, so pick the right file for the ground instead of fixing it by hand:
+Archy also exists as a 2D render from the Blender model (cel shading with grain). The same brand rules hold and the render already carries them: Studio picks the file made for the ground he stands on, so never fix his colours by hand.
 
-- **One render per ground.** `plain` on pure white; `shell` on any pale tinted ground (Ice, Mist, the pale tints: the shell gets its edge); `navy` on Navy and dark grounds (the antenna light, the same blue as the ears); `royal` on Royal Blue and blue grounds (light antenna and the barely-there edge on the body, which would sink into the blue). Never a dark antenna on a blue or dark ground; never the body without its edge on Royal.
+```html
+<div data-piece="mascot-2d" data-pose="tilt" data-ground="white" style="position: absolute; left: 400px; top: 640px; width: 600px"></div>
+```
+
+- `data-ground` (required): the ground right behind him. `white` (plain render), `ice`, `mist`, `tint-50/100/200` (the shell gets its edge), `navy`, `dark`, `primary`, `deep-blue` (light antenna), `royal`, `blue`, `sky`, `tint-300` (light antenna and the body's edge). Never a render made for another ground.
+- **What he does**: `data-pose` for the full body in motion: `still`, `listen`, `look`, `lookr`, `tilt`, `laugh`, `jump`, `crush`, `float`, `wink`, `think`, `worry`, `bounce`, `hop`, `cheer`, `peek`, `nod`, `lookup`, `shrug` (each with its own face). Or no pose and `data-expression` for the full body standing with that face: `neutral`, `happy`, `joyful`, `love`, `wink`, `thinking`, `worried`. Or `data-form="head"` with `data-expression` and `data-move` (`straight`, `tilt`, `turn`) for his head alone.
+- **Where he looks**: `data-facing="left"` or `"right"` turns him three-quarter towards the copy or the product (front by default); `data-camera` picks the camera itself (`front`, `q3l`, `q3r`, `high`, `low`, `dutch`; `side` for a head).
+- Give the width in px; the height follows the render.
 - **Whole, inside the margins.** The 2D figure is never cut by the trim nor stuck to the bleed edge: he stands inside the 80 px margins, his base on the footer line (level with the logo) or on a clear area, 40 px clear of copy and half the logo's height clear of the logo.
-- **As big as the room allows.** When the layout leaves a whole column or the lower half free (a hiring post, a thank-you), he takes it, about 560–640 px wide on a 1080 Post; smaller only when the copy needs the room.
-- **Faces and poses** come from the same set, front or three-quarter: happy / tilt (general, hiring, welcome), joyful / laugh (celebrations, milestones, holidays), love / crush (thanks, referrals, people), wink (tips, offers, launches), neutral / listen (polls, questions, reminders). Vary them across a set.
-- Studio does not place the 2D mascot yet: it is a Paper exploration until the renders join the kit.
+- **As big as the room allows.** When the layout leaves a whole column or the lower half free (a hiring post, a thank-you), he takes it, about 560–640 px wide on a 1080 Post; smaller only when the copy needs the room. In Stories about 1.3× the Post, in Square about 0.9×.
+- **Faces and poses** by the message, front or three-quarter: happy / tilt (general, hiring, welcome), joyful / laugh, cheer, jump (celebrations, milestones, holidays), love / crush (thanks, referrals, people), wink (tips, offers, launches), neutral / listen, think (polls, questions, reminders). Vary them across a set.
+- Use the 2D mascot or the flat one (`data-piece="mascot"`), never both in one piece. The flat one bleeds off an edge; the 2D one stands whole.
 
 ## Images
 

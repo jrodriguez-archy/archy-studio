@@ -1,0 +1,7815 @@
+{
+ "version": "v1",
+ "bucket": "thumbs",
+ "figures": [
+  {
+   "id": "body-bounce-dutch",
+   "group": "body",
+   "pose": "bounce",
+   "camera": "dutch",
+   "expression": "joyful",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-bounce-dutch-navy.webp",
+     "width": 911,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-bounce-dutch-plain.webp",
+     "width": 911,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-bounce-dutch-royal.webp",
+     "width": 909,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-bounce-dutch-shell.webp",
+     "width": 916,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-bounce-front",
+   "group": "body",
+   "pose": "bounce",
+   "camera": "front",
+   "expression": "joyful",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-bounce-front-navy.webp",
+     "width": 985,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-bounce-front-plain.webp",
+     "width": 985,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-bounce-front-royal.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-bounce-front-shell.webp",
+     "width": 990,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-bounce-high",
+   "group": "body",
+   "pose": "bounce",
+   "camera": "high",
+   "expression": "joyful",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-bounce-high-navy.webp",
+     "width": 1000,
+     "height": 900
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-bounce-high-plain.webp",
+     "width": 1000,
+     "height": 900
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-bounce-high-royal.webp",
+     "width": 1000,
+     "height": 902
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-bounce-high-shell.webp",
+     "width": 1000,
+     "height": 896
+    }
+   }
+  },
+  {
+   "id": "body-bounce-low",
+   "group": "body",
+   "pose": "bounce",
+   "camera": "low",
+   "expression": "joyful",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-bounce-low-navy.webp",
+     "width": 977,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-bounce-low-plain.webp",
+     "width": 977,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-bounce-low-royal.webp",
+     "width": 975,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-bounce-low-shell.webp",
+     "width": 982,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-bounce-q3l",
+   "group": "body",
+   "pose": "bounce",
+   "camera": "q3l",
+   "expression": "joyful",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-bounce-q3l-navy.webp",
+     "width": 872,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-bounce-q3l-plain.webp",
+     "width": 872,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-bounce-q3l-royal.webp",
+     "width": 870,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-bounce-q3l-shell.webp",
+     "width": 876,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-bounce-q3r",
+   "group": "body",
+   "pose": "bounce",
+   "camera": "q3r",
+   "expression": "joyful",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-bounce-q3r-navy.webp",
+     "width": 862,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-bounce-q3r-plain.webp",
+     "width": 862,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-bounce-q3r-royal.webp",
+     "width": 861,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-bounce-q3r-shell.webp",
+     "width": 867,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-cheer-dutch",
+   "group": "body",
+   "pose": "cheer",
+   "camera": "dutch",
+   "expression": "love",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-cheer-dutch-navy.webp",
+     "width": 908,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-cheer-dutch-plain.webp",
+     "width": 908,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-cheer-dutch-royal.webp",
+     "width": 906,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-cheer-dutch-shell.webp",
+     "width": 913,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-cheer-front",
+   "group": "body",
+   "pose": "cheer",
+   "camera": "front",
+   "expression": "love",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-cheer-front-navy.webp",
+     "width": 988,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-cheer-front-plain.webp",
+     "width": 988,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-cheer-front-royal.webp",
+     "width": 985,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-cheer-front-shell.webp",
+     "width": 993,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-cheer-high",
+   "group": "body",
+   "pose": "cheer",
+   "camera": "high",
+   "expression": "love",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-cheer-high-navy.webp",
+     "width": 1000,
+     "height": 895
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-cheer-high-plain.webp",
+     "width": 1000,
+     "height": 895
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-cheer-high-royal.webp",
+     "width": 1000,
+     "height": 896
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-cheer-high-shell.webp",
+     "width": 1000,
+     "height": 891
+    }
+   }
+  },
+  {
+   "id": "body-cheer-low",
+   "group": "body",
+   "pose": "cheer",
+   "camera": "low",
+   "expression": "love",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-cheer-low-navy.webp",
+     "width": 968,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-cheer-low-plain.webp",
+     "width": 968,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-cheer-low-royal.webp",
+     "width": 966,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-cheer-low-shell.webp",
+     "width": 974,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-cheer-q3l",
+   "group": "body",
+   "pose": "cheer",
+   "camera": "q3l",
+   "expression": "love",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-cheer-q3l-navy.webp",
+     "width": 864,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-cheer-q3l-plain.webp",
+     "width": 864,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-cheer-q3l-royal.webp",
+     "width": 862,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-cheer-q3l-shell.webp",
+     "width": 869,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-cheer-q3r",
+   "group": "body",
+   "pose": "cheer",
+   "camera": "q3r",
+   "expression": "love",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-cheer-q3r-navy.webp",
+     "width": 865,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-cheer-q3r-plain.webp",
+     "width": 865,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-cheer-q3r-royal.webp",
+     "width": 863,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-cheer-q3r-shell.webp",
+     "width": 870,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-crush-dutch",
+   "group": "body",
+   "pose": "crush",
+   "camera": "dutch",
+   "expression": "love",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-crush-dutch-navy.webp",
+     "width": 952,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-crush-dutch-plain.webp",
+     "width": 952,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-crush-dutch-royal.webp",
+     "width": 950,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-crush-dutch-shell.webp",
+     "width": 957,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-crush-front",
+   "group": "body",
+   "pose": "crush",
+   "camera": "front",
+   "expression": "love",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-crush-front-navy.webp",
+     "width": 1000,
+     "height": 974
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-crush-front-plain.webp",
+     "width": 1000,
+     "height": 974
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-crush-front-royal.webp",
+     "width": 1000,
+     "height": 976
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-crush-front-shell.webp",
+     "width": 1000,
+     "height": 969
+    }
+   }
+  },
+  {
+   "id": "body-crush-high",
+   "group": "body",
+   "pose": "crush",
+   "camera": "high",
+   "expression": "love",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-crush-high-navy.webp",
+     "width": 1000,
+     "height": 857
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-crush-high-plain.webp",
+     "width": 1000,
+     "height": 857
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-crush-high-royal.webp",
+     "width": 1000,
+     "height": 859
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-crush-high-shell.webp",
+     "width": 1000,
+     "height": 852
+    }
+   }
+  },
+  {
+   "id": "body-crush-low",
+   "group": "body",
+   "pose": "crush",
+   "camera": "low",
+   "expression": "love",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-crush-low-navy.webp",
+     "width": 982,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-crush-low-plain.webp",
+     "width": 982,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-crush-low-royal.webp",
+     "width": 979,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-crush-low-shell.webp",
+     "width": 985,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-crush-q3l",
+   "group": "body",
+   "pose": "crush",
+   "camera": "q3l",
+   "expression": "love",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-crush-q3l-navy.webp",
+     "width": 900,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-crush-q3l-plain.webp",
+     "width": 900,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-crush-q3l-royal.webp",
+     "width": 898,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-crush-q3l-shell.webp",
+     "width": 905,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-crush-q3r",
+   "group": "body",
+   "pose": "crush",
+   "camera": "q3r",
+   "expression": "love",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-crush-q3r-navy.webp",
+     "width": 919,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-crush-q3r-plain.webp",
+     "width": 919,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-crush-q3r-royal.webp",
+     "width": 916,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-crush-q3r-shell.webp",
+     "width": 924,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-float-dutch",
+   "group": "body",
+   "pose": "float",
+   "camera": "dutch",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-float-dutch-navy.webp",
+     "width": 948,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-float-dutch-plain.webp",
+     "width": 948,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-float-dutch-royal.webp",
+     "width": 945,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-float-dutch-shell.webp",
+     "width": 953,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-float-front",
+   "group": "body",
+   "pose": "float",
+   "camera": "front",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-float-front-navy.webp",
+     "width": 1000,
+     "height": 974
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-float-front-plain.webp",
+     "width": 1000,
+     "height": 974
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-float-front-royal.webp",
+     "width": 1000,
+     "height": 976
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-float-front-shell.webp",
+     "width": 1000,
+     "height": 970
+    }
+   }
+  },
+  {
+   "id": "body-float-high",
+   "group": "body",
+   "pose": "float",
+   "camera": "high",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-float-high-navy.webp",
+     "width": 1000,
+     "height": 859
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-float-high-plain.webp",
+     "width": 1000,
+     "height": 859
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-float-high-royal.webp",
+     "width": 1000,
+     "height": 860
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-float-high-shell.webp",
+     "width": 1000,
+     "height": 854
+    }
+   }
+  },
+  {
+   "id": "body-float-low",
+   "group": "body",
+   "pose": "float",
+   "camera": "low",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-float-low-navy.webp",
+     "width": 1000,
+     "height": 986
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-float-low-plain.webp",
+     "width": 1000,
+     "height": 986
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-float-low-royal.webp",
+     "width": 1000,
+     "height": 988
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-float-low-shell.webp",
+     "width": 1000,
+     "height": 980
+    }
+   }
+  },
+  {
+   "id": "body-float-q3l",
+   "group": "body",
+   "pose": "float",
+   "camera": "q3l",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-float-q3l-navy.webp",
+     "width": 913,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-float-q3l-plain.webp",
+     "width": 913,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-float-q3l-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-float-q3l-shell.webp",
+     "width": 918,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-float-q3r",
+   "group": "body",
+   "pose": "float",
+   "camera": "q3r",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-float-q3r-navy.webp",
+     "width": 899,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-float-q3r-plain.webp",
+     "width": 899,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-float-q3r-royal.webp",
+     "width": 896,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-float-q3r-shell.webp",
+     "width": 903,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-hop-dutch",
+   "group": "body",
+   "pose": "hop",
+   "camera": "dutch",
+   "expression": "happy",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-hop-dutch-navy.webp",
+     "width": 976,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-hop-dutch-plain.webp",
+     "width": 976,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-hop-dutch-royal.webp",
+     "width": 974,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-hop-dutch-shell.webp",
+     "width": 981,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-hop-front",
+   "group": "body",
+   "pose": "hop",
+   "camera": "front",
+   "expression": "happy",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-hop-front-navy.webp",
+     "width": 1000,
+     "height": 950
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-hop-front-plain.webp",
+     "width": 1000,
+     "height": 950
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-hop-front-royal.webp",
+     "width": 1000,
+     "height": 953
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-hop-front-shell.webp",
+     "width": 1000,
+     "height": 946
+    }
+   }
+  },
+  {
+   "id": "body-hop-high",
+   "group": "body",
+   "pose": "hop",
+   "camera": "high",
+   "expression": "happy",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-hop-high-navy.webp",
+     "width": 1000,
+     "height": 849
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-hop-high-plain.webp",
+     "width": 1000,
+     "height": 849
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-hop-high-royal.webp",
+     "width": 1000,
+     "height": 851
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-hop-high-shell.webp",
+     "width": 1000,
+     "height": 844
+    }
+   }
+  },
+  {
+   "id": "body-hop-low",
+   "group": "body",
+   "pose": "hop",
+   "camera": "low",
+   "expression": "happy",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-hop-low-navy.webp",
+     "width": 1000,
+     "height": 967
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-hop-low-plain.webp",
+     "width": 1000,
+     "height": 967
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-hop-low-royal.webp",
+     "width": 1000,
+     "height": 970
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-hop-low-shell.webp",
+     "width": 1000,
+     "height": 965
+    }
+   }
+  },
+  {
+   "id": "body-hop-q3l",
+   "group": "body",
+   "pose": "hop",
+   "camera": "q3l",
+   "expression": "happy",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-hop-q3l-navy.webp",
+     "width": 920,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-hop-q3l-plain.webp",
+     "width": 920,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-hop-q3l-royal.webp",
+     "width": 918,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-hop-q3l-shell.webp",
+     "width": 925,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-hop-q3r",
+   "group": "body",
+   "pose": "hop",
+   "camera": "q3r",
+   "expression": "happy",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-hop-q3r-navy.webp",
+     "width": 935,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-hop-q3r-plain.webp",
+     "width": 935,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-hop-q3r-royal.webp",
+     "width": 934,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-hop-q3r-shell.webp",
+     "width": 940,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-jump-dutch",
+   "group": "body",
+   "pose": "jump",
+   "camera": "dutch",
+   "expression": "joyful",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-jump-dutch-navy.webp",
+     "width": 928,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-jump-dutch-plain.webp",
+     "width": 928,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-jump-dutch-royal.webp",
+     "width": 926,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-jump-dutch-shell.webp",
+     "width": 933,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-jump-front",
+   "group": "body",
+   "pose": "jump",
+   "camera": "front",
+   "expression": "joyful",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-jump-front-navy.webp",
+     "width": 1000,
+     "height": 991
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-jump-front-plain.webp",
+     "width": 1000,
+     "height": 991
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-jump-front-royal.webp",
+     "width": 1000,
+     "height": 993
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-jump-front-shell.webp",
+     "width": 1000,
+     "height": 986
+    }
+   }
+  },
+  {
+   "id": "body-jump-high",
+   "group": "body",
+   "pose": "jump",
+   "camera": "high",
+   "expression": "joyful",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-jump-high-navy.webp",
+     "width": 1000,
+     "height": 879
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-jump-high-plain.webp",
+     "width": 1000,
+     "height": 879
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-jump-high-royal.webp",
+     "width": 1000,
+     "height": 880
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-jump-high-shell.webp",
+     "width": 1000,
+     "height": 874
+    }
+   }
+  },
+  {
+   "id": "body-jump-low",
+   "group": "body",
+   "pose": "jump",
+   "camera": "low",
+   "expression": "joyful",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-jump-low-navy.webp",
+     "width": 994,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-jump-low-plain.webp",
+     "width": 994,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-jump-low-royal.webp",
+     "width": 992,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-jump-low-shell.webp",
+     "width": 1000,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-jump-q3l",
+   "group": "body",
+   "pose": "jump",
+   "camera": "q3l",
+   "expression": "joyful",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-jump-q3l-navy.webp",
+     "width": 883,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-jump-q3l-plain.webp",
+     "width": 883,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-jump-q3l-royal.webp",
+     "width": 881,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-jump-q3l-shell.webp",
+     "width": 888,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-jump-q3r",
+   "group": "body",
+   "pose": "jump",
+   "camera": "q3r",
+   "expression": "joyful",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-jump-q3r-navy.webp",
+     "width": 882,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-jump-q3r-plain.webp",
+     "width": 882,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-jump-q3r-royal.webp",
+     "width": 880,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-jump-q3r-shell.webp",
+     "width": 887,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-laugh-dutch",
+   "group": "body",
+   "pose": "laugh",
+   "camera": "dutch",
+   "expression": "joyful",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-laugh-dutch-navy.webp",
+     "width": 936,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-laugh-dutch-plain.webp",
+     "width": 936,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-laugh-dutch-royal.webp",
+     "width": 933,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-laugh-dutch-shell.webp",
+     "width": 940,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-laugh-front",
+   "group": "body",
+   "pose": "laugh",
+   "camera": "front",
+   "expression": "joyful",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-laugh-front-navy.webp",
+     "width": 1000,
+     "height": 992
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-laugh-front-plain.webp",
+     "width": 1000,
+     "height": 992
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-laugh-front-royal.webp",
+     "width": 1000,
+     "height": 994
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-laugh-front-shell.webp",
+     "width": 1000,
+     "height": 988
+    }
+   }
+  },
+  {
+   "id": "body-laugh-high",
+   "group": "body",
+   "pose": "laugh",
+   "camera": "high",
+   "expression": "joyful",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-laugh-high-navy.webp",
+     "width": 1000,
+     "height": 872
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-laugh-high-plain.webp",
+     "width": 1000,
+     "height": 872
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-laugh-high-royal.webp",
+     "width": 1000,
+     "height": 873
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-laugh-high-shell.webp",
+     "width": 1000,
+     "height": 867
+    }
+   }
+  },
+  {
+   "id": "body-laugh-low",
+   "group": "body",
+   "pose": "laugh",
+   "camera": "low",
+   "expression": "joyful",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-laugh-low-navy.webp",
+     "width": 991,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-laugh-low-plain.webp",
+     "width": 991,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-laugh-low-royal.webp",
+     "width": 989,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-laugh-low-shell.webp",
+     "width": 997,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-laugh-q3l",
+   "group": "body",
+   "pose": "laugh",
+   "camera": "q3l",
+   "expression": "joyful",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-laugh-q3l-navy.webp",
+     "width": 903,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-laugh-q3l-plain.webp",
+     "width": 903,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-laugh-q3l-royal.webp",
+     "width": 900,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-laugh-q3l-shell.webp",
+     "width": 908,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-laugh-q3r",
+   "group": "body",
+   "pose": "laugh",
+   "camera": "q3r",
+   "expression": "joyful",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-laugh-q3r-navy.webp",
+     "width": 884,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-laugh-q3r-plain.webp",
+     "width": 884,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-laugh-q3r-royal.webp",
+     "width": 882,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-laugh-q3r-shell.webp",
+     "width": 889,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-listen-dutch",
+   "group": "body",
+   "pose": "listen",
+   "camera": "dutch",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-listen-dutch-navy.webp",
+     "width": 957,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-listen-dutch-plain.webp",
+     "width": 957,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-listen-dutch-royal.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-listen-dutch-shell.webp",
+     "width": 961,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-listen-front",
+   "group": "body",
+   "pose": "listen",
+   "camera": "front",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-listen-front-navy.webp",
+     "width": 1000,
+     "height": 948
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-listen-front-plain.webp",
+     "width": 1000,
+     "height": 948
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-listen-front-royal.webp",
+     "width": 1000,
+     "height": 950
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-listen-front-shell.webp",
+     "width": 1000,
+     "height": 943
+    }
+   }
+  },
+  {
+   "id": "body-listen-high",
+   "group": "body",
+   "pose": "listen",
+   "camera": "high",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-listen-high-navy.webp",
+     "width": 1000,
+     "height": 837
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-listen-high-plain.webp",
+     "width": 1000,
+     "height": 837
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-listen-high-royal.webp",
+     "width": 1000,
+     "height": 838
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-listen-high-shell.webp",
+     "width": 1000,
+     "height": 833
+    }
+   }
+  },
+  {
+   "id": "body-listen-low",
+   "group": "body",
+   "pose": "listen",
+   "camera": "low",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-listen-low-navy.webp",
+     "width": 1000,
+     "height": 980
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-listen-low-plain.webp",
+     "width": 1000,
+     "height": 980
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-listen-low-royal.webp",
+     "width": 1000,
+     "height": 983
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-listen-low-shell.webp",
+     "width": 1000,
+     "height": 978
+    }
+   }
+  },
+  {
+   "id": "body-listen-q3l",
+   "group": "body",
+   "pose": "listen",
+   "camera": "q3l",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-listen-q3l-navy.webp",
+     "width": 924,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-listen-q3l-plain.webp",
+     "width": 924,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-listen-q3l-royal.webp",
+     "width": 922,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-listen-q3l-shell.webp",
+     "width": 928,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-listen-q3r",
+   "group": "body",
+   "pose": "listen",
+   "camera": "q3r",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-listen-q3r-navy.webp",
+     "width": 920,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-listen-q3r-plain.webp",
+     "width": 920,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-listen-q3r-royal.webp",
+     "width": 919,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-listen-q3r-shell.webp",
+     "width": 925,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-look-dutch",
+   "group": "body",
+   "pose": "look",
+   "camera": "dutch",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-look-dutch-navy.webp",
+     "width": 958,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-look-dutch-plain.webp",
+     "width": 958,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-look-dutch-royal.webp",
+     "width": 956,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-look-dutch-shell.webp",
+     "width": 963,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-look-front",
+   "group": "body",
+   "pose": "look",
+   "camera": "front",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-look-front-navy.webp",
+     "width": 1000,
+     "height": 962
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-look-front-plain.webp",
+     "width": 1000,
+     "height": 962
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-look-front-royal.webp",
+     "width": 1000,
+     "height": 963
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-look-front-shell.webp",
+     "width": 1000,
+     "height": 957
+    }
+   }
+  },
+  {
+   "id": "body-look-high",
+   "group": "body",
+   "pose": "look",
+   "camera": "high",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-look-high-navy.webp",
+     "width": 1000,
+     "height": 848
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-look-high-plain.webp",
+     "width": 1000,
+     "height": 848
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-look-high-royal.webp",
+     "width": 1000,
+     "height": 850
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-look-high-shell.webp",
+     "width": 1000,
+     "height": 844
+    }
+   }
+  },
+  {
+   "id": "body-look-low",
+   "group": "body",
+   "pose": "look",
+   "camera": "low",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-look-low-navy.webp",
+     "width": 1000,
+     "height": 973
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-look-low-plain.webp",
+     "width": 1000,
+     "height": 973
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-look-low-royal.webp",
+     "width": 1000,
+     "height": 975
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-look-low-shell.webp",
+     "width": 1000,
+     "height": 967
+    }
+   }
+  },
+  {
+   "id": "body-look-q3l",
+   "group": "body",
+   "pose": "look",
+   "camera": "q3l",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-look-q3l-navy.webp",
+     "width": 919,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-look-q3l-plain.webp",
+     "width": 919,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-look-q3l-royal.webp",
+     "width": 917,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-look-q3l-shell.webp",
+     "width": 924,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-look-q3r",
+   "group": "body",
+   "pose": "look",
+   "camera": "q3r",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-look-q3r-navy.webp",
+     "width": 909,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-look-q3r-plain.webp",
+     "width": 909,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-look-q3r-royal.webp",
+     "width": 908,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-look-q3r-shell.webp",
+     "width": 914,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-lookr-dutch",
+   "group": "body",
+   "pose": "lookr",
+   "camera": "dutch",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookr-dutch-navy.webp",
+     "width": 958,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookr-dutch-plain.webp",
+     "width": 958,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookr-dutch-royal.webp",
+     "width": 956,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookr-dutch-shell.webp",
+     "width": 963,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-lookr-front",
+   "group": "body",
+   "pose": "lookr",
+   "camera": "front",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookr-front-navy.webp",
+     "width": 1000,
+     "height": 962
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookr-front-plain.webp",
+     "width": 1000,
+     "height": 962
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookr-front-royal.webp",
+     "width": 1000,
+     "height": 963
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookr-front-shell.webp",
+     "width": 1000,
+     "height": 957
+    }
+   }
+  },
+  {
+   "id": "body-lookr-high",
+   "group": "body",
+   "pose": "lookr",
+   "camera": "high",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookr-high-navy.webp",
+     "width": 1000,
+     "height": 848
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookr-high-plain.webp",
+     "width": 1000,
+     "height": 848
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookr-high-royal.webp",
+     "width": 1000,
+     "height": 850
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookr-high-shell.webp",
+     "width": 1000,
+     "height": 844
+    }
+   }
+  },
+  {
+   "id": "body-lookr-low",
+   "group": "body",
+   "pose": "lookr",
+   "camera": "low",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookr-low-navy.webp",
+     "width": 1000,
+     "height": 973
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookr-low-plain.webp",
+     "width": 1000,
+     "height": 973
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookr-low-royal.webp",
+     "width": 1000,
+     "height": 975
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookr-low-shell.webp",
+     "width": 1000,
+     "height": 967
+    }
+   }
+  },
+  {
+   "id": "body-lookr-q3l",
+   "group": "body",
+   "pose": "lookr",
+   "camera": "q3l",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookr-q3l-navy.webp",
+     "width": 919,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookr-q3l-plain.webp",
+     "width": 919,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookr-q3l-royal.webp",
+     "width": 917,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookr-q3l-shell.webp",
+     "width": 924,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-lookr-q3r",
+   "group": "body",
+   "pose": "lookr",
+   "camera": "q3r",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookr-q3r-navy.webp",
+     "width": 909,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookr-q3r-plain.webp",
+     "width": 909,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookr-q3r-royal.webp",
+     "width": 908,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookr-q3r-shell.webp",
+     "width": 914,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-lookup-dutch",
+   "group": "body",
+   "pose": "lookup",
+   "camera": "dutch",
+   "expression": "happy",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookup-dutch-navy.webp",
+     "width": 968,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookup-dutch-plain.webp",
+     "width": 968,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookup-dutch-royal.webp",
+     "width": 966,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookup-dutch-shell.webp",
+     "width": 973,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-lookup-front",
+   "group": "body",
+   "pose": "lookup",
+   "camera": "front",
+   "expression": "happy",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookup-front-navy.webp",
+     "width": 1000,
+     "height": 951
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookup-front-plain.webp",
+     "width": 1000,
+     "height": 951
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookup-front-royal.webp",
+     "width": 1000,
+     "height": 953
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookup-front-shell.webp",
+     "width": 1000,
+     "height": 946
+    }
+   }
+  },
+  {
+   "id": "body-lookup-high",
+   "group": "body",
+   "pose": "lookup",
+   "camera": "high",
+   "expression": "happy",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookup-high-navy.webp",
+     "width": 1000,
+     "height": 876
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookup-high-plain.webp",
+     "width": 1000,
+     "height": 876
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookup-high-royal.webp",
+     "width": 1000,
+     "height": 877
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookup-high-shell.webp",
+     "width": 1000,
+     "height": 871
+    }
+   }
+  },
+  {
+   "id": "body-lookup-low",
+   "group": "body",
+   "pose": "lookup",
+   "camera": "low",
+   "expression": "happy",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookup-low-navy.webp",
+     "width": 1000,
+     "height": 963
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookup-low-plain.webp",
+     "width": 1000,
+     "height": 963
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookup-low-royal.webp",
+     "width": 1000,
+     "height": 965
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookup-low-shell.webp",
+     "width": 1000,
+     "height": 960
+    }
+   }
+  },
+  {
+   "id": "body-lookup-q3l",
+   "group": "body",
+   "pose": "lookup",
+   "camera": "q3l",
+   "expression": "happy",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookup-q3l-navy.webp",
+     "width": 916,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookup-q3l-plain.webp",
+     "width": 916,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookup-q3l-royal.webp",
+     "width": 913,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookup-q3l-shell.webp",
+     "width": 920,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-lookup-q3r",
+   "group": "body",
+   "pose": "lookup",
+   "camera": "q3r",
+   "expression": "happy",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-lookup-q3r-navy.webp",
+     "width": 916,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-lookup-q3r-plain.webp",
+     "width": 916,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-lookup-q3r-royal.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-lookup-q3r-shell.webp",
+     "width": 920,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-nod-dutch",
+   "group": "body",
+   "pose": "nod",
+   "camera": "dutch",
+   "expression": "happy",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-nod-dutch-navy.webp",
+     "width": 960,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-nod-dutch-plain.webp",
+     "width": 960,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-nod-dutch-royal.webp",
+     "width": 957,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-nod-dutch-shell.webp",
+     "width": 965,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-nod-front",
+   "group": "body",
+   "pose": "nod",
+   "camera": "front",
+   "expression": "happy",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-nod-front-navy.webp",
+     "width": 1000,
+     "height": 953
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-nod-front-plain.webp",
+     "width": 1000,
+     "height": 953
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-nod-front-royal.webp",
+     "width": 1000,
+     "height": 956
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-nod-front-shell.webp",
+     "width": 1000,
+     "height": 948
+    }
+   }
+  },
+  {
+   "id": "body-nod-high",
+   "group": "body",
+   "pose": "nod",
+   "camera": "high",
+   "expression": "happy",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-nod-high-navy.webp",
+     "width": 1000,
+     "height": 801
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-nod-high-plain.webp",
+     "width": 1000,
+     "height": 801
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-nod-high-royal.webp",
+     "width": 1000,
+     "height": 802
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-nod-high-shell.webp",
+     "width": 1000,
+     "height": 797
+    }
+   }
+  },
+  {
+   "id": "body-nod-low",
+   "group": "body",
+   "pose": "nod",
+   "camera": "low",
+   "expression": "happy",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-nod-low-navy.webp",
+     "width": 993,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-nod-low-plain.webp",
+     "width": 993,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-nod-low-royal.webp",
+     "width": 990,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-nod-low-shell.webp",
+     "width": 997,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-nod-q3l",
+   "group": "body",
+   "pose": "nod",
+   "camera": "q3l",
+   "expression": "happy",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-nod-q3l-navy.webp",
+     "width": 925,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-nod-q3l-plain.webp",
+     "width": 925,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-nod-q3l-royal.webp",
+     "width": 922,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-nod-q3l-shell.webp",
+     "width": 930,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-nod-q3r",
+   "group": "body",
+   "pose": "nod",
+   "camera": "q3r",
+   "expression": "happy",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-nod-q3r-navy.webp",
+     "width": 924,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-nod-q3r-plain.webp",
+     "width": 924,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-nod-q3r-royal.webp",
+     "width": 922,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-nod-q3r-shell.webp",
+     "width": 929,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-peek-dutch",
+   "group": "body",
+   "pose": "peek",
+   "camera": "dutch",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-peek-dutch-navy.webp",
+     "width": 994,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-peek-dutch-plain.webp",
+     "width": 994,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-peek-dutch-royal.webp",
+     "width": 992,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-peek-dutch-shell.webp",
+     "width": 999,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-peek-front",
+   "group": "body",
+   "pose": "peek",
+   "camera": "front",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-peek-front-navy.webp",
+     "width": 967,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-peek-front-plain.webp",
+     "width": 967,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-peek-front-royal.webp",
+     "width": 965,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-peek-front-shell.webp",
+     "width": 972,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-peek-high",
+   "group": "body",
+   "pose": "peek",
+   "camera": "high",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-peek-high-navy.webp",
+     "width": 1000,
+     "height": 922
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-peek-high-plain.webp",
+     "width": 1000,
+     "height": 922
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-peek-high-royal.webp",
+     "width": 1000,
+     "height": 924
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-peek-high-shell.webp",
+     "width": 1000,
+     "height": 917
+    }
+   }
+  },
+  {
+   "id": "body-peek-low",
+   "group": "body",
+   "pose": "peek",
+   "camera": "low",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-peek-low-navy.webp",
+     "width": 827,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-peek-low-plain.webp",
+     "width": 827,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-peek-low-royal.webp",
+     "width": 825,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-peek-low-shell.webp",
+     "width": 830,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-peek-q3l",
+   "group": "body",
+   "pose": "peek",
+   "camera": "q3l",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-peek-q3l-navy.webp",
+     "width": 688,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-peek-q3l-plain.webp",
+     "width": 688,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-peek-q3l-royal.webp",
+     "width": 686,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-peek-q3l-shell.webp",
+     "width": 691,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-peek-q3r",
+   "group": "body",
+   "pose": "peek",
+   "camera": "q3r",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-peek-q3r-navy.webp",
+     "width": 1000,
+     "height": 983
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-peek-q3r-plain.webp",
+     "width": 1000,
+     "height": 983
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-peek-q3r-royal.webp",
+     "width": 1000,
+     "height": 985
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-peek-q3r-shell.webp",
+     "width": 1000,
+     "height": 978
+    }
+   }
+  },
+  {
+   "id": "body-shrug-dutch",
+   "group": "body",
+   "pose": "shrug",
+   "camera": "dutch",
+   "expression": "thinking",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-shrug-dutch-navy.webp",
+     "width": 961,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-shrug-dutch-plain.webp",
+     "width": 961,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-shrug-dutch-royal.webp",
+     "width": 958,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-shrug-dutch-shell.webp",
+     "width": 966,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-shrug-front",
+   "group": "body",
+   "pose": "shrug",
+   "camera": "front",
+   "expression": "thinking",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-shrug-front-navy.webp",
+     "width": 1000,
+     "height": 968
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-shrug-front-plain.webp",
+     "width": 1000,
+     "height": 968
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-shrug-front-royal.webp",
+     "width": 1000,
+     "height": 970
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-shrug-front-shell.webp",
+     "width": 1000,
+     "height": 963
+    }
+   }
+  },
+  {
+   "id": "body-shrug-high",
+   "group": "body",
+   "pose": "shrug",
+   "camera": "high",
+   "expression": "thinking",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-shrug-high-navy.webp",
+     "width": 1000,
+     "height": 852
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-shrug-high-plain.webp",
+     "width": 1000,
+     "height": 852
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-shrug-high-royal.webp",
+     "width": 1000,
+     "height": 853
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-shrug-high-shell.webp",
+     "width": 1000,
+     "height": 847
+    }
+   }
+  },
+  {
+   "id": "body-shrug-low",
+   "group": "body",
+   "pose": "shrug",
+   "camera": "low",
+   "expression": "thinking",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-shrug-low-navy.webp",
+     "width": 1000,
+     "height": 987
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-shrug-low-plain.webp",
+     "width": 1000,
+     "height": 987
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-shrug-low-royal.webp",
+     "width": 1000,
+     "height": 990
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-shrug-low-shell.webp",
+     "width": 1000,
+     "height": 981
+    }
+   }
+  },
+  {
+   "id": "body-shrug-q3l",
+   "group": "body",
+   "pose": "shrug",
+   "camera": "q3l",
+   "expression": "thinking",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-shrug-q3l-navy.webp",
+     "width": 930,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-shrug-q3l-plain.webp",
+     "width": 930,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-shrug-q3l-royal.webp",
+     "width": 928,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-shrug-q3l-shell.webp",
+     "width": 935,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-shrug-q3r",
+   "group": "body",
+   "pose": "shrug",
+   "camera": "q3r",
+   "expression": "thinking",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-shrug-q3r-navy.webp",
+     "width": 905,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-shrug-q3r-plain.webp",
+     "width": 905,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-shrug-q3r-royal.webp",
+     "width": 903,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-shrug-q3r-shell.webp",
+     "width": 909,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-still-dutch",
+   "group": "body",
+   "pose": "still",
+   "camera": "dutch",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-still-dutch-navy.webp",
+     "width": 960,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-still-dutch-plain.webp",
+     "width": 960,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-still-dutch-royal.webp",
+     "width": 957,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-still-dutch-shell.webp",
+     "width": 965,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-still-front",
+   "group": "body",
+   "pose": "still",
+   "camera": "front",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-still-front-navy.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-still-front-plain.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-still-front-royal.webp",
+     "width": 1000,
+     "height": 957
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-still-front-shell.webp",
+     "width": 1000,
+     "height": 951
+    }
+   }
+  },
+  {
+   "id": "body-still-high",
+   "group": "body",
+   "pose": "still",
+   "camera": "high",
+   "expression": "neutral",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-still-high-navy.webp",
+     "width": 1000,
+     "height": 844
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-still-high-plain.webp",
+     "width": 1000,
+     "height": 844
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-still-high-royal.webp",
+     "width": 1000,
+     "height": 845
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-still-high-shell.webp",
+     "width": 1000,
+     "height": 840
+    }
+   }
+  },
+  {
+   "id": "body-still-low",
+   "group": "body",
+   "pose": "still",
+   "camera": "low",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-still-low-navy.webp",
+     "width": 1000,
+     "height": 974
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-still-low-plain.webp",
+     "width": 1000,
+     "height": 974
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-still-low-royal.webp",
+     "width": 1000,
+     "height": 976
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-still-low-shell.webp",
+     "width": 1000,
+     "height": 969
+    }
+   }
+  },
+  {
+   "id": "body-still-q3l",
+   "group": "body",
+   "pose": "still",
+   "camera": "q3l",
+   "expression": "neutral",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-still-q3l-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-still-q3l-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-still-q3l-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-still-q3l-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-still-q3r",
+   "group": "body",
+   "pose": "still",
+   "camera": "q3r",
+   "expression": "neutral",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-still-q3r-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-still-q3r-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-still-q3r-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-still-q3r-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-think-dutch",
+   "group": "body",
+   "pose": "think",
+   "camera": "dutch",
+   "expression": "thinking",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-think-dutch-navy.webp",
+     "width": 952,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-think-dutch-plain.webp",
+     "width": 952,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-think-dutch-royal.webp",
+     "width": 950,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-think-dutch-shell.webp",
+     "width": 957,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-think-front",
+   "group": "body",
+   "pose": "think",
+   "camera": "front",
+   "expression": "thinking",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-think-front-navy.webp",
+     "width": 1000,
+     "height": 965
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-think-front-plain.webp",
+     "width": 1000,
+     "height": 965
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-think-front-royal.webp",
+     "width": 1000,
+     "height": 967
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-think-front-shell.webp",
+     "width": 1000,
+     "height": 960
+    }
+   }
+  },
+  {
+   "id": "body-think-high",
+   "group": "body",
+   "pose": "think",
+   "camera": "high",
+   "expression": "thinking",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-think-high-navy.webp",
+     "width": 1000,
+     "height": 850
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-think-high-plain.webp",
+     "width": 1000,
+     "height": 850
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-think-high-royal.webp",
+     "width": 1000,
+     "height": 853
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-think-high-shell.webp",
+     "width": 1000,
+     "height": 846
+    }
+   }
+  },
+  {
+   "id": "body-think-low",
+   "group": "body",
+   "pose": "think",
+   "camera": "low",
+   "expression": "thinking",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-think-low-navy.webp",
+     "width": 1000,
+     "height": 998
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-think-low-plain.webp",
+     "width": 1000,
+     "height": 998
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-think-low-royal.webp",
+     "width": 999,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-think-low-shell.webp",
+     "width": 1000,
+     "height": 995
+    }
+   }
+  },
+  {
+   "id": "body-think-q3l",
+   "group": "body",
+   "pose": "think",
+   "camera": "q3l",
+   "expression": "thinking",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-think-q3l-navy.webp",
+     "width": 907,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-think-q3l-plain.webp",
+     "width": 907,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-think-q3l-royal.webp",
+     "width": 905,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-think-q3l-shell.webp",
+     "width": 912,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-think-q3r",
+   "group": "body",
+   "pose": "think",
+   "camera": "q3r",
+   "expression": "thinking",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-think-q3r-navy.webp",
+     "width": 916,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-think-q3r-plain.webp",
+     "width": 916,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-think-q3r-royal.webp",
+     "width": 913,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-think-q3r-shell.webp",
+     "width": 922,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-tilt-dutch",
+   "group": "body",
+   "pose": "tilt",
+   "camera": "dutch",
+   "expression": "happy",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-tilt-dutch-navy.webp",
+     "width": 959,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-tilt-dutch-plain.webp",
+     "width": 959,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-tilt-dutch-royal.webp",
+     "width": 957,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-tilt-dutch-shell.webp",
+     "width": 964,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-tilt-front",
+   "group": "body",
+   "pose": "tilt",
+   "camera": "front",
+   "expression": "happy",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-tilt-front-navy.webp",
+     "width": 1000,
+     "height": 966
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-tilt-front-plain.webp",
+     "width": 1000,
+     "height": 966
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-tilt-front-royal.webp",
+     "width": 1000,
+     "height": 968
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-tilt-front-shell.webp",
+     "width": 1000,
+     "height": 962
+    }
+   }
+  },
+  {
+   "id": "body-tilt-high",
+   "group": "body",
+   "pose": "tilt",
+   "camera": "high",
+   "expression": "happy",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-tilt-high-navy.webp",
+     "width": 1000,
+     "height": 852
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-tilt-high-plain.webp",
+     "width": 1000,
+     "height": 852
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-tilt-high-royal.webp",
+     "width": 1000,
+     "height": 853
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-tilt-high-shell.webp",
+     "width": 1000,
+     "height": 848
+    }
+   }
+  },
+  {
+   "id": "body-tilt-low",
+   "group": "body",
+   "pose": "tilt",
+   "camera": "low",
+   "expression": "happy",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-tilt-low-navy.webp",
+     "width": 1000,
+     "height": 994
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-tilt-low-plain.webp",
+     "width": 1000,
+     "height": 994
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-tilt-low-royal.webp",
+     "width": 1000,
+     "height": 997
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-tilt-low-shell.webp",
+     "width": 1000,
+     "height": 991
+    }
+   }
+  },
+  {
+   "id": "body-tilt-q3l",
+   "group": "body",
+   "pose": "tilt",
+   "camera": "q3l",
+   "expression": "happy",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-tilt-q3l-navy.webp",
+     "width": 905,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-tilt-q3l-plain.webp",
+     "width": 905,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-tilt-q3l-royal.webp",
+     "width": 903,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-tilt-q3l-shell.webp",
+     "width": 910,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-tilt-q3r",
+   "group": "body",
+   "pose": "tilt",
+   "camera": "q3r",
+   "expression": "happy",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-tilt-q3r-navy.webp",
+     "width": 921,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-tilt-q3r-plain.webp",
+     "width": 921,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-tilt-q3r-royal.webp",
+     "width": 918,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-tilt-q3r-shell.webp",
+     "width": 926,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-wink-dutch",
+   "group": "body",
+   "pose": "wink",
+   "camera": "dutch",
+   "expression": "wink",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-wink-dutch-navy.webp",
+     "width": 957,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-wink-dutch-plain.webp",
+     "width": 957,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-wink-dutch-royal.webp",
+     "width": 955,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-wink-dutch-shell.webp",
+     "width": 962,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-wink-front",
+   "group": "body",
+   "pose": "wink",
+   "camera": "front",
+   "expression": "wink",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-wink-front-navy.webp",
+     "width": 1000,
+     "height": 968
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-wink-front-plain.webp",
+     "width": 1000,
+     "height": 968
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-wink-front-royal.webp",
+     "width": 1000,
+     "height": 969
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-wink-front-shell.webp",
+     "width": 1000,
+     "height": 963
+    }
+   }
+  },
+  {
+   "id": "body-wink-high",
+   "group": "body",
+   "pose": "wink",
+   "camera": "high",
+   "expression": "wink",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-wink-high-navy.webp",
+     "width": 1000,
+     "height": 852
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-wink-high-plain.webp",
+     "width": 1000,
+     "height": 852
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-wink-high-royal.webp",
+     "width": 1000,
+     "height": 854
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-wink-high-shell.webp",
+     "width": 1000,
+     "height": 848
+    }
+   }
+  },
+  {
+   "id": "body-wink-low",
+   "group": "body",
+   "pose": "wink",
+   "camera": "low",
+   "expression": "wink",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-wink-low-navy.webp",
+     "width": 1000,
+     "height": 981
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-wink-low-plain.webp",
+     "width": 1000,
+     "height": 981
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-wink-low-royal.webp",
+     "width": 1000,
+     "height": 984
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-wink-low-shell.webp",
+     "width": 1000,
+     "height": 977
+    }
+   }
+  },
+  {
+   "id": "body-wink-q3l",
+   "group": "body",
+   "pose": "wink",
+   "camera": "q3l",
+   "expression": "wink",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-wink-q3l-navy.webp",
+     "width": 919,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-wink-q3l-plain.webp",
+     "width": 919,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-wink-q3l-royal.webp",
+     "width": 917,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-wink-q3l-shell.webp",
+     "width": 925,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-wink-q3r",
+   "group": "body",
+   "pose": "wink",
+   "camera": "q3r",
+   "expression": "wink",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-wink-q3r-navy.webp",
+     "width": 904,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-wink-q3r-plain.webp",
+     "width": 904,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-wink-q3r-royal.webp",
+     "width": 903,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-wink-q3r-shell.webp",
+     "width": 909,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-worry-dutch",
+   "group": "body",
+   "pose": "worry",
+   "camera": "dutch",
+   "expression": "worried",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-worry-dutch-navy.webp",
+     "width": 968,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-worry-dutch-plain.webp",
+     "width": 968,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-worry-dutch-royal.webp",
+     "width": 966,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-worry-dutch-shell.webp",
+     "width": 972,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-worry-front",
+   "group": "body",
+   "pose": "worry",
+   "camera": "front",
+   "expression": "worried",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-worry-front-navy.webp",
+     "width": 1000,
+     "height": 954
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-worry-front-plain.webp",
+     "width": 1000,
+     "height": 954
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-worry-front-royal.webp",
+     "width": 1000,
+     "height": 956
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-worry-front-shell.webp",
+     "width": 1000,
+     "height": 949
+    }
+   }
+  },
+  {
+   "id": "body-worry-high",
+   "group": "body",
+   "pose": "worry",
+   "camera": "high",
+   "expression": "worried",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-worry-high-navy.webp",
+     "width": 1000,
+     "height": 841
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-worry-high-plain.webp",
+     "width": 1000,
+     "height": 841
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-worry-high-royal.webp",
+     "width": 1000,
+     "height": 844
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-worry-high-shell.webp",
+     "width": 1000,
+     "height": 837
+    }
+   }
+  },
+  {
+   "id": "body-worry-low",
+   "group": "body",
+   "pose": "worry",
+   "camera": "low",
+   "expression": "worried",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-worry-low-navy.webp",
+     "width": 1000,
+     "height": 966
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-worry-low-plain.webp",
+     "width": 1000,
+     "height": 966
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-worry-low-royal.webp",
+     "width": 1000,
+     "height": 968
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-worry-low-shell.webp",
+     "width": 1000,
+     "height": 961
+    }
+   }
+  },
+  {
+   "id": "body-worry-q3l",
+   "group": "body",
+   "pose": "worry",
+   "camera": "q3l",
+   "expression": "worried",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-worry-q3l-navy.webp",
+     "width": 927,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-worry-q3l-plain.webp",
+     "width": 927,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-worry-q3l-royal.webp",
+     "width": 924,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-worry-q3l-shell.webp",
+     "width": 932,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "body-worry-q3r",
+   "group": "body",
+   "pose": "worry",
+   "camera": "q3r",
+   "expression": "worried",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/body-worry-q3r-navy.webp",
+     "width": 916,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/body-worry-q3r-plain.webp",
+     "width": 916,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/body-worry-q3r-royal.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/body-worry-q3r-shell.webp",
+     "width": 921,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-happy-front",
+   "group": "expr",
+   "expression": "happy",
+   "camera": "front",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-happy-front-navy.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-happy-front-plain.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-happy-front-royal.webp",
+     "width": 1000,
+     "height": 957
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-happy-front-shell.webp",
+     "width": 1000,
+     "height": 951
+    }
+   }
+  },
+  {
+   "id": "expr-happy-q3l",
+   "group": "expr",
+   "expression": "happy",
+   "camera": "q3l",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-happy-q3l-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-happy-q3l-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-happy-q3l-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-happy-q3l-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-happy-q3r",
+   "group": "expr",
+   "expression": "happy",
+   "camera": "q3r",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-happy-q3r-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-happy-q3r-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-happy-q3r-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-happy-q3r-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-joyful-front",
+   "group": "expr",
+   "expression": "joyful",
+   "camera": "front",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-joyful-front-navy.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-joyful-front-plain.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-joyful-front-royal.webp",
+     "width": 1000,
+     "height": 957
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-joyful-front-shell.webp",
+     "width": 1000,
+     "height": 951
+    }
+   }
+  },
+  {
+   "id": "expr-joyful-q3l",
+   "group": "expr",
+   "expression": "joyful",
+   "camera": "q3l",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-joyful-q3l-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-joyful-q3l-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-joyful-q3l-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-joyful-q3l-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-joyful-q3r",
+   "group": "expr",
+   "expression": "joyful",
+   "camera": "q3r",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-joyful-q3r-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-joyful-q3r-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-joyful-q3r-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-joyful-q3r-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-love-front",
+   "group": "expr",
+   "expression": "love",
+   "camera": "front",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-love-front-navy.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-love-front-plain.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-love-front-royal.webp",
+     "width": 1000,
+     "height": 957
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-love-front-shell.webp",
+     "width": 1000,
+     "height": 951
+    }
+   }
+  },
+  {
+   "id": "expr-love-q3l",
+   "group": "expr",
+   "expression": "love",
+   "camera": "q3l",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-love-q3l-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-love-q3l-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-love-q3l-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-love-q3l-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-love-q3r",
+   "group": "expr",
+   "expression": "love",
+   "camera": "q3r",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-love-q3r-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-love-q3r-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-love-q3r-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-love-q3r-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-neutral-front",
+   "group": "expr",
+   "expression": "neutral",
+   "camera": "front",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-neutral-front-navy.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-neutral-front-plain.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-neutral-front-royal.webp",
+     "width": 1000,
+     "height": 957
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-neutral-front-shell.webp",
+     "width": 1000,
+     "height": 951
+    }
+   }
+  },
+  {
+   "id": "expr-neutral-q3l",
+   "group": "expr",
+   "expression": "neutral",
+   "camera": "q3l",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-neutral-q3l-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-neutral-q3l-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-neutral-q3l-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-neutral-q3l-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-neutral-q3r",
+   "group": "expr",
+   "expression": "neutral",
+   "camera": "q3r",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-neutral-q3r-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-neutral-q3r-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-neutral-q3r-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-neutral-q3r-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-thinking-front",
+   "group": "expr",
+   "expression": "thinking",
+   "camera": "front",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-thinking-front-navy.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-thinking-front-plain.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-thinking-front-royal.webp",
+     "width": 1000,
+     "height": 957
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-thinking-front-shell.webp",
+     "width": 1000,
+     "height": 951
+    }
+   }
+  },
+  {
+   "id": "expr-thinking-q3l",
+   "group": "expr",
+   "expression": "thinking",
+   "camera": "q3l",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-thinking-q3l-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-thinking-q3l-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-thinking-q3l-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-thinking-q3l-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-thinking-q3r",
+   "group": "expr",
+   "expression": "thinking",
+   "camera": "q3r",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-thinking-q3r-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-thinking-q3r-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-thinking-q3r-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-thinking-q3r-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-wink-front",
+   "group": "expr",
+   "expression": "wink",
+   "camera": "front",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-wink-front-navy.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-wink-front-plain.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-wink-front-royal.webp",
+     "width": 1000,
+     "height": 957
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-wink-front-shell.webp",
+     "width": 1000,
+     "height": 951
+    }
+   }
+  },
+  {
+   "id": "expr-wink-q3l",
+   "group": "expr",
+   "expression": "wink",
+   "camera": "q3l",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-wink-q3l-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-wink-q3l-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-wink-q3l-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-wink-q3l-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-wink-q3r",
+   "group": "expr",
+   "expression": "wink",
+   "camera": "q3r",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-wink-q3r-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-wink-q3r-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-wink-q3r-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-wink-q3r-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-worried-front",
+   "group": "expr",
+   "expression": "worried",
+   "camera": "front",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-worried-front-navy.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-worried-front-plain.webp",
+     "width": 1000,
+     "height": 955
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-worried-front-royal.webp",
+     "width": 1000,
+     "height": 957
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-worried-front-shell.webp",
+     "width": 1000,
+     "height": 951
+    }
+   }
+  },
+  {
+   "id": "expr-worried-q3l",
+   "group": "expr",
+   "expression": "worried",
+   "camera": "q3l",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-worried-q3l-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-worried-q3l-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-worried-q3l-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-worried-q3l-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "expr-worried-q3r",
+   "group": "expr",
+   "expression": "worried",
+   "camera": "q3r",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/expr-worried-q3r-navy.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/expr-worried-q3r-plain.webp",
+     "width": 914,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/expr-worried-q3r-royal.webp",
+     "width": 912,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/expr-worried-q3r-shell.webp",
+     "width": 919,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-happy-front-straight",
+   "group": "head",
+   "expression": "happy",
+   "camera": "front",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-front-straight-navy.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-front-straight-plain.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-front-straight-royal.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-front-straight-shell.webp",
+     "width": 1000,
+     "height": 665
+    }
+   }
+  },
+  {
+   "id": "head-happy-front-tilt",
+   "group": "head",
+   "expression": "happy",
+   "camera": "front",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-front-tilt-navy.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-front-tilt-plain.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-front-tilt-royal.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-front-tilt-shell.webp",
+     "width": 1000,
+     "height": 683
+    }
+   }
+  },
+  {
+   "id": "head-happy-front-turn",
+   "group": "head",
+   "expression": "happy",
+   "camera": "front",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-front-turn-navy.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-front-turn-plain.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-front-turn-royal.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-front-turn-shell.webp",
+     "width": 1000,
+     "height": 721
+    }
+   }
+  },
+  {
+   "id": "head-happy-high-straight",
+   "group": "head",
+   "expression": "happy",
+   "camera": "high",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-high-straight-navy.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-high-straight-plain.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-high-straight-royal.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-high-straight-shell.webp",
+     "width": 1000,
+     "height": 629
+    }
+   }
+  },
+  {
+   "id": "head-happy-high-tilt",
+   "group": "head",
+   "expression": "happy",
+   "camera": "high",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-high-tilt-navy.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-high-tilt-plain.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-high-tilt-royal.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-high-tilt-shell.webp",
+     "width": 1000,
+     "height": 643
+    }
+   }
+  },
+  {
+   "id": "head-happy-high-turn",
+   "group": "head",
+   "expression": "happy",
+   "camera": "high",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-high-turn-navy.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-high-turn-plain.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-high-turn-royal.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-high-turn-shell.webp",
+     "width": 1000,
+     "height": 697
+    }
+   }
+  },
+  {
+   "id": "head-happy-low-straight",
+   "group": "head",
+   "expression": "happy",
+   "camera": "low",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-low-straight-navy.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-low-straight-plain.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-low-straight-royal.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-low-straight-shell.webp",
+     "width": 1000,
+     "height": 650
+    }
+   }
+  },
+  {
+   "id": "head-happy-low-tilt",
+   "group": "head",
+   "expression": "happy",
+   "camera": "low",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-low-tilt-navy.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-low-tilt-plain.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-low-tilt-royal.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-low-tilt-shell.webp",
+     "width": 1000,
+     "height": 673
+    }
+   }
+  },
+  {
+   "id": "head-happy-low-turn",
+   "group": "head",
+   "expression": "happy",
+   "camera": "low",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-low-turn-navy.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-low-turn-plain.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-low-turn-royal.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-low-turn-shell.webp",
+     "width": 1000,
+     "height": 743
+    }
+   }
+  },
+  {
+   "id": "head-happy-q3l-straight",
+   "group": "head",
+   "expression": "happy",
+   "camera": "q3l",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-happy-q3l-tilt",
+   "group": "head",
+   "expression": "happy",
+   "camera": "q3l",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-tilt-navy.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-tilt-plain.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-tilt-royal.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-tilt-shell.webp",
+     "width": 1000,
+     "height": 745
+    }
+   }
+  },
+  {
+   "id": "head-happy-q3l-turn",
+   "group": "head",
+   "expression": "happy",
+   "camera": "q3l",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-turn-navy.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-turn-plain.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-turn-royal.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-q3l-turn-shell.webp",
+     "width": 1000,
+     "height": 978
+    }
+   }
+  },
+  {
+   "id": "head-happy-q3r-straight",
+   "group": "head",
+   "expression": "happy",
+   "camera": "q3r",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-happy-q3r-tilt",
+   "group": "head",
+   "expression": "happy",
+   "camera": "q3r",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-tilt-navy.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-tilt-plain.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-tilt-royal.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-tilt-shell.webp",
+     "width": 1000,
+     "height": 785
+    }
+   }
+  },
+  {
+   "id": "head-happy-q3r-turn",
+   "group": "head",
+   "expression": "happy",
+   "camera": "q3r",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-turn-navy.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-turn-plain.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-turn-royal.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-q3r-turn-shell.webp",
+     "width": 1000,
+     "height": 680
+    }
+   }
+  },
+  {
+   "id": "head-happy-side-straight",
+   "group": "head",
+   "expression": "happy",
+   "camera": "side",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-side-straight-navy.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-side-straight-plain.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-side-straight-royal.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-side-straight-shell.webp",
+     "width": 985,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-happy-side-tilt",
+   "group": "head",
+   "expression": "happy",
+   "camera": "side",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-side-tilt-navy.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-side-tilt-plain.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-side-tilt-royal.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-side-tilt-shell.webp",
+     "width": 956,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-happy-side-turn",
+   "group": "head",
+   "expression": "happy",
+   "camera": "side",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-happy-side-turn-navy.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-happy-side-turn-plain.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-happy-side-turn-royal.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-happy-side-turn-shell.webp",
+     "width": 1000,
+     "height": 779
+    }
+   }
+  },
+  {
+   "id": "head-joyful-front-straight",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "front",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-front-straight-navy.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-front-straight-plain.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-front-straight-royal.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-front-straight-shell.webp",
+     "width": 1000,
+     "height": 665
+    }
+   }
+  },
+  {
+   "id": "head-joyful-front-tilt",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "front",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-front-tilt-navy.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-front-tilt-plain.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-front-tilt-royal.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-front-tilt-shell.webp",
+     "width": 1000,
+     "height": 683
+    }
+   }
+  },
+  {
+   "id": "head-joyful-front-turn",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "front",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-front-turn-navy.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-front-turn-plain.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-front-turn-royal.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-front-turn-shell.webp",
+     "width": 1000,
+     "height": 721
+    }
+   }
+  },
+  {
+   "id": "head-joyful-high-straight",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "high",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-high-straight-navy.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-high-straight-plain.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-high-straight-royal.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-high-straight-shell.webp",
+     "width": 1000,
+     "height": 629
+    }
+   }
+  },
+  {
+   "id": "head-joyful-high-tilt",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "high",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-high-tilt-navy.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-high-tilt-plain.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-high-tilt-royal.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-high-tilt-shell.webp",
+     "width": 1000,
+     "height": 643
+    }
+   }
+  },
+  {
+   "id": "head-joyful-high-turn",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "high",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-high-turn-navy.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-high-turn-plain.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-high-turn-royal.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-high-turn-shell.webp",
+     "width": 1000,
+     "height": 697
+    }
+   }
+  },
+  {
+   "id": "head-joyful-low-straight",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "low",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-low-straight-navy.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-low-straight-plain.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-low-straight-royal.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-low-straight-shell.webp",
+     "width": 1000,
+     "height": 650
+    }
+   }
+  },
+  {
+   "id": "head-joyful-low-tilt",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "low",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-low-tilt-navy.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-low-tilt-plain.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-low-tilt-royal.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-low-tilt-shell.webp",
+     "width": 1000,
+     "height": 673
+    }
+   }
+  },
+  {
+   "id": "head-joyful-low-turn",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "low",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-low-turn-navy.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-low-turn-plain.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-low-turn-royal.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-low-turn-shell.webp",
+     "width": 1000,
+     "height": 743
+    }
+   }
+  },
+  {
+   "id": "head-joyful-q3l-straight",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "q3l",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-joyful-q3l-tilt",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "q3l",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-tilt-navy.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-tilt-plain.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-tilt-royal.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-tilt-shell.webp",
+     "width": 1000,
+     "height": 745
+    }
+   }
+  },
+  {
+   "id": "head-joyful-q3l-turn",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "q3l",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-turn-navy.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-turn-plain.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-turn-royal.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-q3l-turn-shell.webp",
+     "width": 1000,
+     "height": 978
+    }
+   }
+  },
+  {
+   "id": "head-joyful-q3r-straight",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "q3r",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-joyful-q3r-tilt",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "q3r",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-tilt-navy.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-tilt-plain.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-tilt-royal.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-tilt-shell.webp",
+     "width": 1000,
+     "height": 785
+    }
+   }
+  },
+  {
+   "id": "head-joyful-q3r-turn",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "q3r",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-turn-navy.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-turn-plain.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-turn-royal.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-q3r-turn-shell.webp",
+     "width": 1000,
+     "height": 680
+    }
+   }
+  },
+  {
+   "id": "head-joyful-side-straight",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "side",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-side-straight-navy.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-side-straight-plain.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-side-straight-royal.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-side-straight-shell.webp",
+     "width": 985,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-joyful-side-tilt",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "side",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-side-tilt-navy.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-side-tilt-plain.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-side-tilt-royal.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-side-tilt-shell.webp",
+     "width": 956,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-joyful-side-turn",
+   "group": "head",
+   "expression": "joyful",
+   "camera": "side",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-joyful-side-turn-navy.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-joyful-side-turn-plain.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-joyful-side-turn-royal.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-joyful-side-turn-shell.webp",
+     "width": 1000,
+     "height": 779
+    }
+   }
+  },
+  {
+   "id": "head-love-front-straight",
+   "group": "head",
+   "expression": "love",
+   "camera": "front",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-front-straight-navy.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-front-straight-plain.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-front-straight-royal.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-front-straight-shell.webp",
+     "width": 1000,
+     "height": 665
+    }
+   }
+  },
+  {
+   "id": "head-love-front-tilt",
+   "group": "head",
+   "expression": "love",
+   "camera": "front",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-front-tilt-navy.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-front-tilt-plain.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-front-tilt-royal.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-front-tilt-shell.webp",
+     "width": 1000,
+     "height": 683
+    }
+   }
+  },
+  {
+   "id": "head-love-front-turn",
+   "group": "head",
+   "expression": "love",
+   "camera": "front",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-front-turn-navy.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-front-turn-plain.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-front-turn-royal.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-front-turn-shell.webp",
+     "width": 1000,
+     "height": 721
+    }
+   }
+  },
+  {
+   "id": "head-love-high-straight",
+   "group": "head",
+   "expression": "love",
+   "camera": "high",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-high-straight-navy.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-high-straight-plain.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-high-straight-royal.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-high-straight-shell.webp",
+     "width": 1000,
+     "height": 629
+    }
+   }
+  },
+  {
+   "id": "head-love-high-tilt",
+   "group": "head",
+   "expression": "love",
+   "camera": "high",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-high-tilt-navy.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-high-tilt-plain.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-high-tilt-royal.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-high-tilt-shell.webp",
+     "width": 1000,
+     "height": 643
+    }
+   }
+  },
+  {
+   "id": "head-love-high-turn",
+   "group": "head",
+   "expression": "love",
+   "camera": "high",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-high-turn-navy.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-high-turn-plain.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-high-turn-royal.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-high-turn-shell.webp",
+     "width": 1000,
+     "height": 697
+    }
+   }
+  },
+  {
+   "id": "head-love-low-straight",
+   "group": "head",
+   "expression": "love",
+   "camera": "low",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-low-straight-navy.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-low-straight-plain.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-low-straight-royal.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-low-straight-shell.webp",
+     "width": 1000,
+     "height": 650
+    }
+   }
+  },
+  {
+   "id": "head-love-low-tilt",
+   "group": "head",
+   "expression": "love",
+   "camera": "low",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-low-tilt-navy.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-low-tilt-plain.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-low-tilt-royal.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-low-tilt-shell.webp",
+     "width": 1000,
+     "height": 673
+    }
+   }
+  },
+  {
+   "id": "head-love-low-turn",
+   "group": "head",
+   "expression": "love",
+   "camera": "low",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-low-turn-navy.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-low-turn-plain.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-low-turn-royal.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-low-turn-shell.webp",
+     "width": 1000,
+     "height": 743
+    }
+   }
+  },
+  {
+   "id": "head-love-q3l-straight",
+   "group": "head",
+   "expression": "love",
+   "camera": "q3l",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-q3l-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-q3l-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-q3l-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-q3l-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-love-q3l-tilt",
+   "group": "head",
+   "expression": "love",
+   "camera": "q3l",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-q3l-tilt-navy.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-q3l-tilt-plain.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-q3l-tilt-royal.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-q3l-tilt-shell.webp",
+     "width": 1000,
+     "height": 745
+    }
+   }
+  },
+  {
+   "id": "head-love-q3l-turn",
+   "group": "head",
+   "expression": "love",
+   "camera": "q3l",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-q3l-turn-navy.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-q3l-turn-plain.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-q3l-turn-royal.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-q3l-turn-shell.webp",
+     "width": 1000,
+     "height": 978
+    }
+   }
+  },
+  {
+   "id": "head-love-q3r-straight",
+   "group": "head",
+   "expression": "love",
+   "camera": "q3r",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-q3r-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-q3r-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-q3r-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-q3r-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-love-q3r-tilt",
+   "group": "head",
+   "expression": "love",
+   "camera": "q3r",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-q3r-tilt-navy.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-q3r-tilt-plain.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-q3r-tilt-royal.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-q3r-tilt-shell.webp",
+     "width": 1000,
+     "height": 785
+    }
+   }
+  },
+  {
+   "id": "head-love-q3r-turn",
+   "group": "head",
+   "expression": "love",
+   "camera": "q3r",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-q3r-turn-navy.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-q3r-turn-plain.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-q3r-turn-royal.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-q3r-turn-shell.webp",
+     "width": 1000,
+     "height": 680
+    }
+   }
+  },
+  {
+   "id": "head-love-side-straight",
+   "group": "head",
+   "expression": "love",
+   "camera": "side",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-side-straight-navy.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-side-straight-plain.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-side-straight-royal.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-side-straight-shell.webp",
+     "width": 985,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-love-side-tilt",
+   "group": "head",
+   "expression": "love",
+   "camera": "side",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-side-tilt-navy.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-side-tilt-plain.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-side-tilt-royal.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-side-tilt-shell.webp",
+     "width": 956,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-love-side-turn",
+   "group": "head",
+   "expression": "love",
+   "camera": "side",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-love-side-turn-navy.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-love-side-turn-plain.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-love-side-turn-royal.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-love-side-turn-shell.webp",
+     "width": 1000,
+     "height": 779
+    }
+   }
+  },
+  {
+   "id": "head-neutral-front-straight",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "front",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-front-straight-navy.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-front-straight-plain.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-front-straight-royal.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-front-straight-shell.webp",
+     "width": 1000,
+     "height": 665
+    }
+   }
+  },
+  {
+   "id": "head-neutral-front-tilt",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "front",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-front-tilt-navy.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-front-tilt-plain.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-front-tilt-royal.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-front-tilt-shell.webp",
+     "width": 1000,
+     "height": 683
+    }
+   }
+  },
+  {
+   "id": "head-neutral-front-turn",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "front",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-front-turn-navy.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-front-turn-plain.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-front-turn-royal.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-front-turn-shell.webp",
+     "width": 1000,
+     "height": 721
+    }
+   }
+  },
+  {
+   "id": "head-neutral-high-straight",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "high",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-high-straight-navy.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-high-straight-plain.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-high-straight-royal.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-high-straight-shell.webp",
+     "width": 1000,
+     "height": 629
+    }
+   }
+  },
+  {
+   "id": "head-neutral-high-tilt",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "high",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-high-tilt-navy.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-high-tilt-plain.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-high-tilt-royal.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-high-tilt-shell.webp",
+     "width": 1000,
+     "height": 643
+    }
+   }
+  },
+  {
+   "id": "head-neutral-high-turn",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "high",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-high-turn-navy.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-high-turn-plain.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-high-turn-royal.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-high-turn-shell.webp",
+     "width": 1000,
+     "height": 697
+    }
+   }
+  },
+  {
+   "id": "head-neutral-low-straight",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "low",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-low-straight-navy.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-low-straight-plain.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-low-straight-royal.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-low-straight-shell.webp",
+     "width": 1000,
+     "height": 650
+    }
+   }
+  },
+  {
+   "id": "head-neutral-low-tilt",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "low",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-low-tilt-navy.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-low-tilt-plain.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-low-tilt-royal.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-low-tilt-shell.webp",
+     "width": 1000,
+     "height": 673
+    }
+   }
+  },
+  {
+   "id": "head-neutral-low-turn",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "low",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-low-turn-navy.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-low-turn-plain.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-low-turn-royal.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-low-turn-shell.webp",
+     "width": 1000,
+     "height": 743
+    }
+   }
+  },
+  {
+   "id": "head-neutral-q3l-straight",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "q3l",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-neutral-q3l-tilt",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "q3l",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-tilt-navy.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-tilt-plain.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-tilt-royal.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-tilt-shell.webp",
+     "width": 1000,
+     "height": 745
+    }
+   }
+  },
+  {
+   "id": "head-neutral-q3l-turn",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "q3l",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-turn-navy.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-turn-plain.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-turn-royal.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-q3l-turn-shell.webp",
+     "width": 1000,
+     "height": 978
+    }
+   }
+  },
+  {
+   "id": "head-neutral-q3r-straight",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "q3r",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-neutral-q3r-tilt",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "q3r",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-tilt-navy.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-tilt-plain.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-tilt-royal.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-tilt-shell.webp",
+     "width": 1000,
+     "height": 785
+    }
+   }
+  },
+  {
+   "id": "head-neutral-q3r-turn",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "q3r",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-turn-navy.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-turn-plain.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-turn-royal.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-q3r-turn-shell.webp",
+     "width": 1000,
+     "height": 680
+    }
+   }
+  },
+  {
+   "id": "head-neutral-side-straight",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "side",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-side-straight-navy.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-side-straight-plain.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-side-straight-royal.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-side-straight-shell.webp",
+     "width": 985,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-neutral-side-tilt",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "side",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-side-tilt-navy.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-side-tilt-plain.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-side-tilt-royal.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-side-tilt-shell.webp",
+     "width": 956,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-neutral-side-turn",
+   "group": "head",
+   "expression": "neutral",
+   "camera": "side",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-neutral-side-turn-navy.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-neutral-side-turn-plain.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-neutral-side-turn-royal.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-neutral-side-turn-shell.webp",
+     "width": 1000,
+     "height": 779
+    }
+   }
+  },
+  {
+   "id": "head-thinking-front-straight",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "front",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-front-straight-navy.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-front-straight-plain.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-front-straight-royal.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-front-straight-shell.webp",
+     "width": 1000,
+     "height": 665
+    }
+   }
+  },
+  {
+   "id": "head-thinking-front-tilt",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "front",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-front-tilt-navy.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-front-tilt-plain.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-front-tilt-royal.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-front-tilt-shell.webp",
+     "width": 1000,
+     "height": 683
+    }
+   }
+  },
+  {
+   "id": "head-thinking-front-turn",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "front",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-front-turn-navy.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-front-turn-plain.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-front-turn-royal.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-front-turn-shell.webp",
+     "width": 1000,
+     "height": 721
+    }
+   }
+  },
+  {
+   "id": "head-thinking-high-straight",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "high",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-high-straight-navy.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-high-straight-plain.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-high-straight-royal.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-high-straight-shell.webp",
+     "width": 1000,
+     "height": 629
+    }
+   }
+  },
+  {
+   "id": "head-thinking-high-tilt",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "high",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-high-tilt-navy.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-high-tilt-plain.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-high-tilt-royal.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-high-tilt-shell.webp",
+     "width": 1000,
+     "height": 643
+    }
+   }
+  },
+  {
+   "id": "head-thinking-high-turn",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "high",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-high-turn-navy.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-high-turn-plain.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-high-turn-royal.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-high-turn-shell.webp",
+     "width": 1000,
+     "height": 697
+    }
+   }
+  },
+  {
+   "id": "head-thinking-low-straight",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "low",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-low-straight-navy.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-low-straight-plain.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-low-straight-royal.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-low-straight-shell.webp",
+     "width": 1000,
+     "height": 650
+    }
+   }
+  },
+  {
+   "id": "head-thinking-low-tilt",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "low",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-low-tilt-navy.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-low-tilt-plain.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-low-tilt-royal.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-low-tilt-shell.webp",
+     "width": 1000,
+     "height": 673
+    }
+   }
+  },
+  {
+   "id": "head-thinking-low-turn",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "low",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-low-turn-navy.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-low-turn-plain.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-low-turn-royal.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-low-turn-shell.webp",
+     "width": 1000,
+     "height": 743
+    }
+   }
+  },
+  {
+   "id": "head-thinking-q3l-straight",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "q3l",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-thinking-q3l-tilt",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "q3l",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-tilt-navy.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-tilt-plain.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-tilt-royal.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-tilt-shell.webp",
+     "width": 1000,
+     "height": 745
+    }
+   }
+  },
+  {
+   "id": "head-thinking-q3l-turn",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "q3l",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-turn-navy.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-turn-plain.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-turn-royal.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-q3l-turn-shell.webp",
+     "width": 1000,
+     "height": 978
+    }
+   }
+  },
+  {
+   "id": "head-thinking-q3r-straight",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "q3r",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-thinking-q3r-tilt",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "q3r",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-tilt-navy.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-tilt-plain.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-tilt-royal.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-tilt-shell.webp",
+     "width": 1000,
+     "height": 785
+    }
+   }
+  },
+  {
+   "id": "head-thinking-q3r-turn",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "q3r",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-turn-navy.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-turn-plain.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-turn-royal.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-q3r-turn-shell.webp",
+     "width": 1000,
+     "height": 680
+    }
+   }
+  },
+  {
+   "id": "head-thinking-side-straight",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "side",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-side-straight-navy.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-side-straight-plain.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-side-straight-royal.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-side-straight-shell.webp",
+     "width": 985,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-thinking-side-tilt",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "side",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-side-tilt-navy.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-side-tilt-plain.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-side-tilt-royal.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-side-tilt-shell.webp",
+     "width": 956,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-thinking-side-turn",
+   "group": "head",
+   "expression": "thinking",
+   "camera": "side",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-thinking-side-turn-navy.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-thinking-side-turn-plain.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-thinking-side-turn-royal.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-thinking-side-turn-shell.webp",
+     "width": 1000,
+     "height": 779
+    }
+   }
+  },
+  {
+   "id": "head-wink-front-straight",
+   "group": "head",
+   "expression": "wink",
+   "camera": "front",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-front-straight-navy.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-front-straight-plain.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-front-straight-royal.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-front-straight-shell.webp",
+     "width": 1000,
+     "height": 665
+    }
+   }
+  },
+  {
+   "id": "head-wink-front-tilt",
+   "group": "head",
+   "expression": "wink",
+   "camera": "front",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-front-tilt-navy.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-front-tilt-plain.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-front-tilt-royal.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-front-tilt-shell.webp",
+     "width": 1000,
+     "height": 683
+    }
+   }
+  },
+  {
+   "id": "head-wink-front-turn",
+   "group": "head",
+   "expression": "wink",
+   "camera": "front",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-front-turn-navy.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-front-turn-plain.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-front-turn-royal.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-front-turn-shell.webp",
+     "width": 1000,
+     "height": 721
+    }
+   }
+  },
+  {
+   "id": "head-wink-high-straight",
+   "group": "head",
+   "expression": "wink",
+   "camera": "high",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-high-straight-navy.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-high-straight-plain.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-high-straight-royal.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-high-straight-shell.webp",
+     "width": 1000,
+     "height": 629
+    }
+   }
+  },
+  {
+   "id": "head-wink-high-tilt",
+   "group": "head",
+   "expression": "wink",
+   "camera": "high",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-high-tilt-navy.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-high-tilt-plain.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-high-tilt-royal.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-high-tilt-shell.webp",
+     "width": 1000,
+     "height": 643
+    }
+   }
+  },
+  {
+   "id": "head-wink-high-turn",
+   "group": "head",
+   "expression": "wink",
+   "camera": "high",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-high-turn-navy.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-high-turn-plain.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-high-turn-royal.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-high-turn-shell.webp",
+     "width": 1000,
+     "height": 697
+    }
+   }
+  },
+  {
+   "id": "head-wink-low-straight",
+   "group": "head",
+   "expression": "wink",
+   "camera": "low",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-low-straight-navy.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-low-straight-plain.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-low-straight-royal.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-low-straight-shell.webp",
+     "width": 1000,
+     "height": 650
+    }
+   }
+  },
+  {
+   "id": "head-wink-low-tilt",
+   "group": "head",
+   "expression": "wink",
+   "camera": "low",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-low-tilt-navy.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-low-tilt-plain.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-low-tilt-royal.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-low-tilt-shell.webp",
+     "width": 1000,
+     "height": 673
+    }
+   }
+  },
+  {
+   "id": "head-wink-low-turn",
+   "group": "head",
+   "expression": "wink",
+   "camera": "low",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-low-turn-navy.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-low-turn-plain.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-low-turn-royal.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-low-turn-shell.webp",
+     "width": 1000,
+     "height": 743
+    }
+   }
+  },
+  {
+   "id": "head-wink-q3l-straight",
+   "group": "head",
+   "expression": "wink",
+   "camera": "q3l",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-wink-q3l-tilt",
+   "group": "head",
+   "expression": "wink",
+   "camera": "q3l",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-tilt-navy.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-tilt-plain.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-tilt-royal.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-tilt-shell.webp",
+     "width": 1000,
+     "height": 745
+    }
+   }
+  },
+  {
+   "id": "head-wink-q3l-turn",
+   "group": "head",
+   "expression": "wink",
+   "camera": "q3l",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-turn-navy.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-turn-plain.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-turn-royal.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-q3l-turn-shell.webp",
+     "width": 1000,
+     "height": 978
+    }
+   }
+  },
+  {
+   "id": "head-wink-q3r-straight",
+   "group": "head",
+   "expression": "wink",
+   "camera": "q3r",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-wink-q3r-tilt",
+   "group": "head",
+   "expression": "wink",
+   "camera": "q3r",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-tilt-navy.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-tilt-plain.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-tilt-royal.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-tilt-shell.webp",
+     "width": 1000,
+     "height": 785
+    }
+   }
+  },
+  {
+   "id": "head-wink-q3r-turn",
+   "group": "head",
+   "expression": "wink",
+   "camera": "q3r",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-turn-navy.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-turn-plain.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-turn-royal.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-q3r-turn-shell.webp",
+     "width": 1000,
+     "height": 680
+    }
+   }
+  },
+  {
+   "id": "head-wink-side-straight",
+   "group": "head",
+   "expression": "wink",
+   "camera": "side",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-side-straight-navy.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-side-straight-plain.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-side-straight-royal.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-side-straight-shell.webp",
+     "width": 985,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-wink-side-tilt",
+   "group": "head",
+   "expression": "wink",
+   "camera": "side",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-side-tilt-navy.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-side-tilt-plain.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-side-tilt-royal.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-side-tilt-shell.webp",
+     "width": 956,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-wink-side-turn",
+   "group": "head",
+   "expression": "wink",
+   "camera": "side",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-wink-side-turn-navy.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-wink-side-turn-plain.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-wink-side-turn-royal.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-wink-side-turn-shell.webp",
+     "width": 1000,
+     "height": 779
+    }
+   }
+  },
+  {
+   "id": "head-worried-front-straight",
+   "group": "head",
+   "expression": "worried",
+   "camera": "front",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-front-straight-navy.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-front-straight-plain.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-front-straight-royal.webp",
+     "width": 1000,
+     "height": 666
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-front-straight-shell.webp",
+     "width": 1000,
+     "height": 665
+    }
+   }
+  },
+  {
+   "id": "head-worried-front-tilt",
+   "group": "head",
+   "expression": "worried",
+   "camera": "front",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-front-tilt-navy.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-front-tilt-plain.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-front-tilt-royal.webp",
+     "width": 1000,
+     "height": 684
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-front-tilt-shell.webp",
+     "width": 1000,
+     "height": 683
+    }
+   }
+  },
+  {
+   "id": "head-worried-front-turn",
+   "group": "head",
+   "expression": "worried",
+   "camera": "front",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-front-turn-navy.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-front-turn-plain.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-front-turn-royal.webp",
+     "width": 1000,
+     "height": 721
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-front-turn-shell.webp",
+     "width": 1000,
+     "height": 721
+    }
+   }
+  },
+  {
+   "id": "head-worried-high-straight",
+   "group": "head",
+   "expression": "worried",
+   "camera": "high",
+   "move": "straight",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-high-straight-navy.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-high-straight-plain.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-high-straight-royal.webp",
+     "width": 1000,
+     "height": 630
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-high-straight-shell.webp",
+     "width": 1000,
+     "height": 629
+    }
+   }
+  },
+  {
+   "id": "head-worried-high-tilt",
+   "group": "head",
+   "expression": "worried",
+   "camera": "high",
+   "move": "tilt",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-high-tilt-navy.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-high-tilt-plain.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-high-tilt-royal.webp",
+     "width": 1000,
+     "height": 643
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-high-tilt-shell.webp",
+     "width": 1000,
+     "height": 643
+    }
+   }
+  },
+  {
+   "id": "head-worried-high-turn",
+   "group": "head",
+   "expression": "worried",
+   "camera": "high",
+   "move": "turn",
+   "facing": "front",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-high-turn-navy.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-high-turn-plain.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-high-turn-royal.webp",
+     "width": 1000,
+     "height": 698
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-high-turn-shell.webp",
+     "width": 1000,
+     "height": 697
+    }
+   }
+  },
+  {
+   "id": "head-worried-low-straight",
+   "group": "head",
+   "expression": "worried",
+   "camera": "low",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-low-straight-navy.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-low-straight-plain.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-low-straight-royal.webp",
+     "width": 1000,
+     "height": 650
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-low-straight-shell.webp",
+     "width": 1000,
+     "height": 650
+    }
+   }
+  },
+  {
+   "id": "head-worried-low-tilt",
+   "group": "head",
+   "expression": "worried",
+   "camera": "low",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-low-tilt-navy.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-low-tilt-plain.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-low-tilt-royal.webp",
+     "width": 1000,
+     "height": 672
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-low-tilt-shell.webp",
+     "width": 1000,
+     "height": 673
+    }
+   }
+  },
+  {
+   "id": "head-worried-low-turn",
+   "group": "head",
+   "expression": "worried",
+   "camera": "low",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-low-turn-navy.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-low-turn-plain.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-low-turn-royal.webp",
+     "width": 1000,
+     "height": 745
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-low-turn-shell.webp",
+     "width": 1000,
+     "height": 743
+    }
+   }
+  },
+  {
+   "id": "head-worried-q3l-straight",
+   "group": "head",
+   "expression": "worried",
+   "camera": "q3l",
+   "move": "straight",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-worried-q3l-tilt",
+   "group": "head",
+   "expression": "worried",
+   "camera": "q3l",
+   "move": "tilt",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-tilt-navy.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-tilt-plain.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-tilt-royal.webp",
+     "width": 1000,
+     "height": 746
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-tilt-shell.webp",
+     "width": 1000,
+     "height": 745
+    }
+   }
+  },
+  {
+   "id": "head-worried-q3l-turn",
+   "group": "head",
+   "expression": "worried",
+   "camera": "q3l",
+   "move": "turn",
+   "facing": "right",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-turn-navy.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-turn-plain.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-turn-royal.webp",
+     "width": 1000,
+     "height": 979
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-q3l-turn-shell.webp",
+     "width": 1000,
+     "height": 978
+    }
+   }
+  },
+  {
+   "id": "head-worried-q3r-straight",
+   "group": "head",
+   "expression": "worried",
+   "camera": "q3r",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-straight-navy.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-straight-plain.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-straight-royal.webp",
+     "width": 1000,
+     "height": 766
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-straight-shell.webp",
+     "width": 1000,
+     "height": 764
+    }
+   }
+  },
+  {
+   "id": "head-worried-q3r-tilt",
+   "group": "head",
+   "expression": "worried",
+   "camera": "q3r",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-tilt-navy.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-tilt-plain.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-tilt-royal.webp",
+     "width": 1000,
+     "height": 787
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-tilt-shell.webp",
+     "width": 1000,
+     "height": 785
+    }
+   }
+  },
+  {
+   "id": "head-worried-q3r-turn",
+   "group": "head",
+   "expression": "worried",
+   "camera": "q3r",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-turn-navy.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-turn-plain.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-turn-royal.webp",
+     "width": 1000,
+     "height": 680
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-q3r-turn-shell.webp",
+     "width": 1000,
+     "height": 680
+    }
+   }
+  },
+  {
+   "id": "head-worried-side-straight",
+   "group": "head",
+   "expression": "worried",
+   "camera": "side",
+   "move": "straight",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-side-straight-navy.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-side-straight-plain.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-side-straight-royal.webp",
+     "width": 983,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-side-straight-shell.webp",
+     "width": 985,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-worried-side-tilt",
+   "group": "head",
+   "expression": "worried",
+   "camera": "side",
+   "move": "tilt",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-side-tilt-navy.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-side-tilt-plain.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-side-tilt-royal.webp",
+     "width": 954,
+     "height": 1000
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-side-tilt-shell.webp",
+     "width": 956,
+     "height": 1000
+    }
+   }
+  },
+  {
+   "id": "head-worried-side-turn",
+   "group": "head",
+   "expression": "worried",
+   "camera": "side",
+   "move": "turn",
+   "facing": "left",
+   "files": {
+    "navy": {
+     "path": "kit/mascot2d/v1/head-worried-side-turn-navy.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "plain": {
+     "path": "kit/mascot2d/v1/head-worried-side-turn-plain.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "royal": {
+     "path": "kit/mascot2d/v1/head-worried-side-turn-royal.webp",
+     "width": 1000,
+     "height": 780
+    },
+    "shell": {
+     "path": "kit/mascot2d/v1/head-worried-side-turn-shell.webp",
+     "width": 1000,
+     "height": 779
+    }
+   }
+  }
+ ]
+}

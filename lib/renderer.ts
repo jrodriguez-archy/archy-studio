@@ -302,7 +302,7 @@ export async function renderComposition({ page: html, images, width, height, sca
       return route.abort();
     });
     await page.goto(`${ORIGIN}/__exploration.html`, { waitUntil: 'load' });
-    await page.evaluate(imagesReady, '[data-image]');
+    await page.evaluate(imagesReady, '[data-image], [data-kind="product"], [data-figure]');
     await page.addScriptTag({ content: exploreJs });
     const seen = (await page.evaluate((o) => (window as unknown as { __exploreCheck: (o: unknown) => unknown }).__exploreCheck(o), checks)) as {
       errors: ExploreIssue[]; warnings: ExploreIssue[]; texts: SeenText[];

@@ -75,7 +75,13 @@
 
   // The mascot as drawn: the box of each of his shapes (his own box is a rectangle around transparency,
   // and his objects reach past it).
-  const mascotShapes = (m) => [...m.querySelectorAll('svg path, svg circle, svg rect, svg polygon')].map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0.5 && b.height > 0.5);
+  // The flat mascot is drawn with shapes; the 2D one is a render (its box, inset to the figure's outline).
+  const mascotShapes = (m) => {
+    const shapes = [...m.querySelectorAll('svg path, svg circle, svg rect, svg polygon')].map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0.5 && b.height > 0.5);
+    if (shapes.length || !m.hasAttribute('data-figure')) return shapes;
+    const b = m.getBoundingClientRect(), ix = b.width * 0.12, iy = b.height * 0.08;
+    return [{ left: b.left + ix, top: b.top + iy, right: b.right - ix, bottom: b.bottom - iy, width: b.width - 2 * ix, height: b.height - 2 * iy }];
+  };
 
   window.__hideText = function hideText(on) {
     let s = document.getElementById('__hide-text');

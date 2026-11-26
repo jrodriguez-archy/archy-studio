@@ -50,5 +50,9 @@
     "art-mascot": {
       "about": "Archy for this message: the face and pose carry the mood. Any 2D render, the flat mascot or an agent; an illustration later."
     }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
   }
 }

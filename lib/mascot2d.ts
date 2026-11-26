@@ -30,12 +30,17 @@ export function mascot2dIndex(root = process.cwd()): Promise<Index> {
 
 export const publicFile = (bucket: string, file: string) => `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${bucket}/${file}`;
 
+export const NOT_OFFERED = ['cheer'];
+// The face each body pose carries (render_library.py), for a slot that takes the half-body expressions only.
+export const POSE_FACE: Record<string, string> = { still: 'neutral', listen: 'neutral', look: 'neutral', lookr: 'neutral', tilt: 'happy', laugh: 'joyful', jump: 'joyful', crush: 'love', float: 'neutral', wink: 'wink', think: 'thinking', worry: 'worried', bounce: 'joyful', hop: 'happy', cheer: 'love', peek: 'neutral', nod: 'happy', lookup: 'happy', shrug: 'thinking' };
+
 export type Ask = { form?: string; pose?: string; expression?: string; move?: string; camera?: string; facing?: string };
 
 /** The figure that answers what the design asks for, or why none does. */
 export function pickFigure(figures: Figure[], ask: Ask): { figure: Figure } | { problem: string } {
   const form = ask.form === 'head' ? 'head' : 'body';
-  let pool = figures.filter((f) => (form === 'head' ? f.group === 'head' : f.group !== 'head'));
+  // Cheer bends the antenna: never offered (Juan, 2026-11-26).
+  let pool = figures.filter((f) => (form === 'head' ? f.group === 'head' : f.group !== 'head') && !NOT_OFFERED.includes(f.pose ?? ''));
   if (ask.pose) {
     if (form === 'head') return { problem: 'Poses are for the full-body 2D mascot; the head takes data-expression and data-move.' };
     pool = pool.filter((f) => f.pose === ask.pose);

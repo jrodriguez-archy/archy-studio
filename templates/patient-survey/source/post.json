@@ -195,16 +195,6 @@
       "component": "Frame",
       "visible": true,
       "text": null,
-      "children": [
-        "6TG-0"
-      ]
-    },
-    "6TG-0": {
-      "id": "6TG-0",
-      "name": "QR code",
-      "component": "Text",
-      "visible": true,
-      "text": "QR code",
       "children": []
     }
   },
@@ -351,17 +341,14 @@
       "borderRadius": "20px",
       "flexShrink": 0,
       "backgroundColor": "var(--color-white)",
+      "backgroundImage": "url(https://app.paper.design/file-assets/01M4697421B4576AVJ6RKSRGE3/4VG9EX97W666W16EKN9HBSWJEG.png)",
+      "backgroundOrigin": "border-box",
+      "backgroundSize": "contain",
+      "backgroundPosition": "50%",
+      "backgroundRepeat": "no-repeat",
       "borderWidth": "3px",
       "borderStyle": "dashed",
       "borderColor": "var(--color-neutral-lighter)"
-    },
-    "6TG-0": {
-      "fontSize": "26px",
-      "lineHeight": "32px",
-      "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
-      "fontWeight": 600,
-      "whiteSpace": "pre-wrap",
-      "color": "var(--color-neutral-light)"
     }
   },
   "svgs": {

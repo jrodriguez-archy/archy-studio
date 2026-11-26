@@ -132,7 +132,7 @@ function valueFor(manifest: Manifest, kind: Kind, slot: string, facts: Facts, fo
     if (slot === 'image-venue' && format.startsWith('cover') && facts.photo) return facts.photo;
     return undefined; // people and venues keep the template's photo
   }
-  if (s.type === 'logo') return slot === 'logo-partner' ? facts['logo-partner'] ?? null : null;
+  if (s.type === 'logo') return facts[slot] ?? null;
   // The engine prints it in each format's shape ("Booth #412" on the cover).
   if (slot === 'booth' && facts.booth) return /^booth/i.test(def) ? `Booth #${facts.booth}` : `#${facts.booth}`;
   if (slot === 'headline' && kind === 'countdown') return facts.countdown ?? undefined;

@@ -150,7 +150,8 @@
   "essential": [
     "practice",
     "headline",
-    "cta"
+    "cta",
+    "image-qr"
   ],
   "optional": [
     "subline"
@@ -159,7 +160,8 @@
     "practice": null,
     "headline": null,
     "subline": null,
-    "cta": null
+    "cta": null,
+    "image-qr": "qr-code"
   },
   "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
 }

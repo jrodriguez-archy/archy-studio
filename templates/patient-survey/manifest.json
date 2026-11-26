@@ -1054,6 +1054,66 @@
           "roomPx": 578
         }
       }
+    },
+    "image-qr": {
+      "type": "image",
+      "default": "assets/4VG9EX97W666W16EKN9HBSWJEG.webp",
+      "perFormat": {
+        "post": {
+          "nodes": 1
+        },
+        "square": {
+          "nodes": 1
+        },
+        "stories": {
+          "nodes": 1
+        },
+        "post--stars--navy": {
+          "nodes": 1
+        },
+        "square--stars--navy": {
+          "nodes": 1
+        },
+        "stories--stars--navy": {
+          "nodes": 1
+        },
+        "post--stars--royal": {
+          "nodes": 1
+        },
+        "square--stars--royal": {
+          "nodes": 1
+        },
+        "stories--stars--royal": {
+          "nodes": 1
+        },
+        "post--score--royal": {
+          "nodes": 1
+        },
+        "square--score--royal": {
+          "nodes": 1
+        },
+        "stories--score--royal": {
+          "nodes": 1
+        },
+        "post--score--navy": {
+          "nodes": 1
+        },
+        "square--score--navy": {
+          "nodes": 1
+        },
+        "stories--score--navy": {
+          "nodes": 1
+        },
+        "post--score--white": {
+          "nodes": 1
+        },
+        "square--score--white": {
+          "nodes": 1
+        },
+        "stories--score--white": {
+          "nodes": 1
+        }
+      }
     }
   },
   "optionals": {

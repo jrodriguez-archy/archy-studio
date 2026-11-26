@@ -49,5 +49,9 @@
       "maxLines": 2,
       "minScale": 0.85
     }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
   }
 }

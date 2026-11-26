@@ -218,16 +218,6 @@
       "component": "Frame",
       "visible": true,
       "text": null,
-      "children": [
-        "JYY-0"
-      ]
-    },
-    "JYY-0": {
-      "id": "JYY-0",
-      "name": "QR code",
-      "component": "Text",
-      "visible": true,
-      "text": "QR code",
       "children": []
     },
     "JYM-0": {
@@ -483,17 +473,14 @@
       "height": "232px",
       "flexShrink": "0",
       "borderRadius": "16px",
+      "backgroundImage": "url(https://app.paper.design/file-assets/01M4697421B4576AVJ6RKSRGE3/4VG9EX97W666W16EKN9HBSWJEG.png)",
+      "backgroundOrigin": "border-box",
+      "backgroundSize": "contain",
+      "backgroundPosition": "50%",
+      "backgroundRepeat": "no-repeat",
       "borderWidth": "3px",
       "borderStyle": "dashed",
       "borderColor": "var(--color-neutral-lighter)"
-    },
-    "JYY-0": {
-      "fontSize": "24px",
-      "lineHeight": "30px",
-      "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
-      "fontWeight": 600,
-      "whiteSpace": "pre-wrap",
-      "color": "var(--color-neutral-light)"
     },
     "JYM-0": {
       "display": "flex",

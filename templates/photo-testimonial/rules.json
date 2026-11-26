@@ -21,5 +21,9 @@
       "maxLines": 3,
       "minScale": 0.75
     }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
   }
 }

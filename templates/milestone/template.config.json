@@ -149,11 +149,11 @@
   "purpose": "milestone",
   "essential": [
     "number",
-    "headline"
+    "headline",
+    "subline"
   ],
   "optional": [
     "eyebrow",
-    "subline",
     "art-mascot"
   ],
   "facts": {

@@ -197,10 +197,7 @@
       "width": "100%",
       "gap": "28px"
     },
-    "PDS-0": {
-      "textIndent": "-34px",
-      "paddingLeft": "34px"
-    },
+    "PDS-0": {},
     "PDT-0": {
       "fontSize": "66px",
       "letterSpacing": "-0.03em",

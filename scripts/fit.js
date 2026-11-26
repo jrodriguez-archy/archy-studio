@@ -280,6 +280,8 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
             g.append(...drawn.childNodes);
             n.replaceChildren(g);
           } else if (drawn) {
+            // The design's own graphic may be the frame's picture: it goes, so only the new one shows.
+            n.style.backgroundImage = 'none';
             drawn.setAttribute('width', '100%'); drawn.setAttribute('height', '100%');
             drawn.setAttribute('preserveAspectRatio', 'xMidYMax meet');
             n.replaceChildren(drawn);
@@ -304,8 +306,11 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       // An image left empty is removed (photo band, portrait) and the ground closes the gap.
       if (type === 'image') {
         if (empty) { touched.add(n.parentElement); n.remove(); continue; }
+        // The design's own sample photo keeps the framing the designer gave it.
+        const own = (n.getAttribute('style') || '').match(/background-image:\s*url\(["']?([^"')]+)/)?.[1];
+        const sample = own && value.split('?')[0].endsWith(own.replace(/^\.?\/?/, ''));
         n.style.backgroundImage = `url("${value}")`;
-        try { await framePhoto(n, value, role, format, rules.coverTone, rules.subjects?.[role]); } catch {}
+        if (!sample) try { await framePhoto(n, value, role, format, rules.coverTone, rules.subjects?.[role]); } catch {}
         // A placeholder photo (lib/placeholders.ts), remembered as drawn: a Pixel Tone ground no longer shows
         // its address, and a photo swapped in later no longer matches.
         if (/\/placeholders\//.test(value)) n.dataset.placeholder = n.style.backgroundImage;
@@ -345,6 +350,11 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
           const maxW = Math.max(box.width, sample.w * 1.6, rectOf(lockup).width * 0.38);
           if (w > maxW) { w = maxW; h = w / aspect; }
           (report.logos ??= {})[role] = { ref: archy ? 'archy' : 'sample', refH: Math.round(sample.h), refInk: Math.round(sample.ink), density: +mark.density.toFixed(3), aspect: +aspect.toFixed(2), boxH: Math.round(box.height), w: Math.round(w), h: Math.round(h) };
+        }
+        // Inside a tile (a white card for the partner): never past the tile's own padding, whatever set the size.
+        {
+          const tile = cardOf(n);
+          if (tile) { const tr = rectOf(tile), tcs = getComputedStyle(tile); const room = tr.width - 2 * Math.max(parseFloat(tcs.paddingLeft) || 0, 24); if (w > room) { h = h * (room / w); w = room; } }
         }
         const k = mark ? h / mark.bh : 1;
         n.style.width = 'auto';
@@ -458,6 +468,22 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
     return tops.size;
   }
+  // The nearest box with its own fill or border around a text (a card), not the artboard's ground.
+  function cardOf(el) {
+    const cards = (cardOf.cache ??= new Map());
+    if (cards.has(el)) return cards.get(el);
+    const R = rectOf(root);
+    let found = null;
+    for (let p = el.parentElement; p && p !== root; p = p.parentElement) {
+      const cs = getComputedStyle(p), r = rectOf(p);
+      if (r.width >= R.width * 0.95) break;
+      const filled = cs.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor);
+      const bordered = ['Top', 'Right', 'Bottom', 'Left'].some((k) => parseFloat(cs[`border${k}Width`]) > 0);
+      if (filled || bordered) { found = p; break; }
+    }
+    cards.set(el, found);
+    return found;
+  }
   function overflow(role, r, el) {
     const base = baseline.get(role);
     const block = r.block ? byName(pick(r.block)) : el;
@@ -469,6 +495,14 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     overflow.box = null;
     if (base.anchoredRight) bump(w.left + base.inset - b.left, 'width');
     else bump(b.right - (w.right - base.inset), 'width');
+    // Text inside a card (a row, a panel, a tile) keeps to the card's padding (Template review: copy ran
+    // to a card's edge instead of taking a second line).
+    const card = cardOf(el);
+    if (card) {
+      const c = rectOf(card), cs = getComputedStyle(card);
+      const pad = Math.max(parseFloat(cs.paddingRight) || 0, 16);
+      if (b.left >= c.left - 1 && b.left < c.right) bump(b.right - (c.right - pad), 'card');
+    }
     if (r.checkBottom !== false && base.position === 'absolute') bump(b.bottom - (w.bottom - base.inset), 'bottom');
     if (base.clear?.length) {
       const rg = document.createRange(); rg.selectNodeContents(el);
@@ -861,7 +895,8 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const texts = Object.keys(rules.slots)
       .map((role) => ({ role, el: root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`) }))
       .filter((x) => x.el?.isConnected && box.contains(x.el) && report.slots[x.role]?.status === 'fit' && !rules.slots[x.role].scaleGroup);
-    const lead = texts.find((x) => x.role === pick(opts.slot)) ?? texts.sort((a, b) => parseFloat(getComputedStyle(b.el).fontSize) - parseFloat(getComputedStyle(a.el).fontSize))[0];
+    // A named lead (rules.fill.slot) is the only one that grows: never a card's text or the CTA instead.
+    const lead = pick(opts.slot) ? texts.find((x) => x.role === pick(opts.slot)) : texts.sort((a, b) => parseFloat(getComputedStyle(b.el).fontSize) - parseFloat(getComputedStyle(a.el).fontSize))[0];
     if (lead) {
       const r = rules.slots[lead.role], st = report.slots[lead.role], base = baseline.get(lead.role);
       // Copy much shorter than the design's sample: the column's gaps were made for more text. They may

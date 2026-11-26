@@ -7,7 +7,7 @@
     },
     "reward": {
       "maxLines": 1,
-      "minScale": 0.6
+      "minScale": 0.55
     },
     "headline": {
       "maxLines": 3,
@@ -30,8 +30,8 @@
       "minScale": 0.85
     },
     "give": {
-      "maxLines": 2,
-      "minScale": 0.85
+      "maxLines": 1,
+      "minScale": 0.55
     },
     "give-detail": {
       "maxLines": 2,
@@ -42,8 +42,8 @@
       "minScale": 0.85
     },
     "get": {
-      "maxLines": 2,
-      "minScale": 0.85
+      "maxLines": 1,
+      "minScale": 0.55
     },
     "get-detail": {
       "maxLines": 2,
@@ -66,6 +66,18 @@
           "about": "Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral)."
         }
       }
+    },
+    "celebrate": {
+      "art": {
+        "art-mascot": {
+          "group": "expr",
+          "about": "Archy in a small space: a half-body face (2D) or the flat head; choose the face for the message."
+        }
+      }
     }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
   }
 }

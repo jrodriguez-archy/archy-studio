@@ -197,10 +197,7 @@
       "width": "100%",
       "gap": 44
     },
-    "8A9-0": {
-      "textIndent": "-34px",
-      "paddingLeft": "34px"
-    },
+    "8A9-0": {},
     "8AA-0": {
       "fontSize": "84px",
       "letterSpacing": "-0.03em",

@@ -199,10 +199,7 @@
       "width": "100%",
       "gap": "48px"
     },
-    "PEF-0": {
-      "textIndent": "-34px",
-      "paddingLeft": "34px"
-    },
+    "PEF-0": {},
     "PEG-0": {
       "fontSize": "96px",
       "letterSpacing": "-0.03em",

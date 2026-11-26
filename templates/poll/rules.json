@@ -41,5 +41,6 @@
       "maxLines": 1,
       "minScale": 0.85
     }
-  }
+  },
+  "fill": false
 }

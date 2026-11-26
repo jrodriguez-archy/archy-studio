@@ -197,10 +197,7 @@
       "width": "100%",
       "gap": "28px"
     },
-    "PBV-0": {
-      "textIndent": "-34px",
-      "paddingLeft": "34px"
-    },
+    "PBV-0": {},
     "PBW-0": {
       "fontSize": "66px",
       "letterSpacing": "-0.03em",

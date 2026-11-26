@@ -117,7 +117,8 @@ export async function prepareFill({ template, format, design, theme, slots: give
   const missingEssential = Object.keys(manifest.slots).filter((k) => !['art', 'icon'].includes(manifest.slots[k].type) && !optional.has(k) && !slots[k] && slotInFormat(manifest, k, fileKey));
   // A missing photo never holds a design back: a neutral placeholder takes its place until the real one
   // comes (the MCP's render brings one closer to the brief first; see lib/placeholders.ts).
-  if (!fillDefaults) for (const k of missingEssential) if (manifest.slots[k].type === 'image') slots[k] = staticPlaceholder(config.facts?.[k]);
+  // A QR code nobody gave keeps the template's own (it opens archy.com): never a photo placeholder in its place.
+  if (!fillDefaults) for (const k of missingEssential) if (manifest.slots[k].type === 'image') slots[k] = config.facts?.[k] === 'qr-code' ? sampleOf(k) : staticPlaceholder(config.facts?.[k]);
   // An optional photo that belongs to something given (a second speaker's name): a placeholder too, so the
   // speaker never shows without a face; with nothing given, it goes with its block.
   if (!fillDefaults) for (const [k, by] of Object.entries(config.photoWith ?? {})) if (!slots[k] && slots[by] && manifest.slots[k]) slots[k] = staticPlaceholder(config.facts?.[k]);

@@ -266,7 +266,7 @@
   },
   "event-thanks": {
     "realistic": {
-      "art-mascot": "mascot-2d:pose=cheer",
+      "art-mascot": "mascot-2d:pose=bounce",
       "event": "Yankee Dental Congress 2027",
       "headline": "Thank you, Boston.",
       "subline": "Missed us at booth #412? We'll bring the demo to your office.",
@@ -475,7 +475,8 @@
       "metric-label-3": "more collected a month",
       "quote": "“The schedule finally fills itself, and the team goes home on time.”",
       "name": "Dr. Elena Brooks, Riverbend Dental",
-      "cta": "Read the story"
+      "cta": "Read the story",
+      "logo-practice": "upload:review-assets/logo-riverbend.svg"
     },
     "short": {
       "headline": "Live in a month.",
@@ -483,7 +484,8 @@
       "metric-label-1": "to go live",
       "quote": "“Easy switch.”",
       "name": "Dr. Ito",
-      "cta": "Read"
+      "cta": "Read",
+      "logo-practice": "upload:review-assets/logo-riverbend.svg"
     },
     "long": {
       "eyebrow": "Customer story · Multi-location group in Texas",
@@ -496,7 +498,8 @@
       "metric-label-3": "more collected every single month",
       "quote": "“We used to run five offices with six systems. Now everyone works in one place and I can see every location from my phone.”",
       "name": "Dr. Marcus Delgado-Whitman, Founder, Lone Star Family Dental Group",
-      "cta": "Read the full story"
+      "cta": "Read the full story",
+      "logo-practice": "upload:review-assets/logo-riverbend.svg"
     }
   },
   "patient-survey": {
@@ -520,7 +523,7 @@
   },
   "milestone": {
     "realistic": {
-      "art-mascot": "mascot-2d:pose=cheer",
+      "art-mascot": "mascot-2d:pose=bounce",
       "eyebrow": "Thank you",
       "number": "2,500",
       "headline": "practices now run on Archy.",
@@ -528,8 +531,10 @@
     },
     "short": {
       "art-mascot": "mascot:joyful",
+      "eyebrow": "Thank you",
       "number": "5",
-      "headline": "years of Archy."
+      "headline": "years of Archy.",
+      "subline": "Thank you for growing with us."
     },
     "long": {
       "art-mascot": "mascot-2d:pose=jump,facing=left",
@@ -705,12 +710,14 @@
       "point-1": "Images open right in the patient's chart",
       "point-2": "No exporting or importing files",
       "point-3": "Works with your existing sensors",
-      "cta": "Learn more"
+      "cta": "Learn more",
+      "logo-partner": "upload:review-assets/logo-bookwell.svg"
     },
     "short": {
       "headline": "Now connected.",
       "point-1": "Images in the chart",
-      "cta": "See it"
+      "cta": "See it",
+      "logo-partner": "upload:review-assets/logo-bookwell.svg"
     },
     "long": {
       "headline": "Archy now connects with your imaging software, your sensors and your intraoral cameras.",
@@ -718,7 +725,8 @@
       "point-1": "Images open right inside the patient's chart and treatment plan",
       "point-2": "No exporting, importing or renaming files between systems",
       "point-3": "Works with the sensors and cameras your operatories already have",
-      "cta": "Learn more about the integration"
+      "cta": "Learn more about the integration",
+      "logo-partner": "upload:review-assets/logo-bookwell.svg"
     }
   },
   "feature-launch": {
@@ -756,7 +764,8 @@
     },
     "short": {
       "art-mascot": "mascot-2d:pose=bounce",
-      "headline": "Happy New Year!"
+      "headline": "Happy New Year!",
+      "subline": "See you in 2027."
     },
     "long": {
       "art-mascot": "mascot:love",
@@ -808,7 +817,8 @@
       "name": "Dr. Tom Lee",
       "handle": "@drtom",
       "quote": "One more chart.",
-      "cta": "Fix it"
+      "cta": "Fix it",
+      "headline": "Archy Scribe writes it for you."
     },
     "long": {
       "eyebrow": "Every office manager, every Friday afternoon:",

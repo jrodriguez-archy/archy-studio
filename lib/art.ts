@@ -1,4 +1,4 @@
-import { mascot2dIndex, pickFigure, publicFile, renderFor, type Ask } from './mascot2d';
+import { POSE_FACE, mascot2dIndex, pickFigure, publicFile, renderFor, type Ask } from './mascot2d';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { AGENTS, EXPRESSIONS, POSES, mascotSvg, type Agent, type Expression, type MascotGround, type Pose } from './mascot';
@@ -22,6 +22,8 @@ export type ArtKind = 'mascot' | 'mascot-2d' | 'image';
 export type ArtRule = {
   /** What this slot can show (default: all three). */
   accepts?: ArtKind[];
+  /** A small box made for the half-body 2D mascot: a pose asked for becomes its face (the body would not fit). */
+  group?: 'expr';
   /** The flat mascot's form here: a head off an edge, or the whole body standing. */
   form?: 'head' | 'body';
   /** The ground right behind the art, per theme key (the theme's ground when not given). */
@@ -69,7 +71,10 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     const index = await mascot2dIndex();
     const spec = parseAsk(value.slice('mascot-2d:'.length));
     const figure = 'id' in spec ? index.figures.find((f) => f.id === spec.id) : undefined;
-    const got = figure ? { figure } : pickFigure(index.figures, 'id' in spec ? { pose: spec.id } : spec);
+    let ask: Ask = 'id' in spec ? { pose: spec.id } : spec;
+    if (rule?.group === 'expr' && ask.pose) ask = { expression: ask.expression ?? POSE_FACE[ask.pose] ?? 'happy', facing: ask.facing, camera: ask.camera };
+    const fits = figure && !(rule?.group === 'expr' && figure.group === 'body');
+    const got = fits ? { figure: figure! } : pickFigure(index.figures, figure && rule?.group === 'expr' ? { expression: figure.expression, facing: figure.facing } : ask);
     if (!('figure' in got)) throw new Error(`2D mascot: ${got.problem}`);
     const render = renderFor(ground) ?? 'royal';
     const file = got.figure.files[render];
@@ -90,7 +95,7 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     if (!EXPRESSIONS.includes(expression)) throw new Error(`Flat mascot: unknown expression "${expr}" (${EXPRESSIONS.join(', ')}).`);
     if (pose && !(pose in POSES)) throw new Error(`Flat mascot: unknown pose "${pose}" (${Object.keys(POSES).join(', ')}).`);
     const form = rule?.form ?? (pose ? 'body' : 'head');
-    const svg = mascotSvg({ id: `art${Math.random().toString(36).slice(2, 7)}`, form, expression, ground: VECTOR_GROUND[ground] ?? 'royal', raise: false, pose: pose as Pose | undefined });
+    const svg = mascotSvg({ id: `art${Math.random().toString(36).slice(2, 7)}`, form, expression, ground: VECTOR_GROUND[ground] ?? 'royal', raise: form === 'head', pose: pose as Pose | undefined });
     return { kind: 'svg', svg, viewBox: svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 670.54 444' };
   }
   return { kind: 'image', url: await resolveImage(value), anchor };

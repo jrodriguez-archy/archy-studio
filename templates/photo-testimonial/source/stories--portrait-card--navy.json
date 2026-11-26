@@ -199,10 +199,7 @@
       "width": "100%",
       "gap": "48px"
     },
-    "PGC-0": {
-      "textIndent": "-34px",
-      "paddingLeft": "34px"
-    },
+    "PGC-0": {},
     "PGD-0": {
       "fontSize": "96px",
       "letterSpacing": "-0.03em",

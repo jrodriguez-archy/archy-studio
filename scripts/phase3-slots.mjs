@@ -16,6 +16,9 @@ const ruleFor = (role) => {
   return { maxLines: 2, minScale: 0.85 };
 };
 
+// Small spaces made for the half-body 2D mascot: a pose asked for becomes its face.
+const EXPR = { 'event-thanks': ['peek-mascot-2d'], holiday: ['peek-mascot-2d'], hiring: ['one-role'], milestone: ['thank-you'], referral: ['celebrate'], 'feature-launch': ['agent-product'] };
+const MUST = { 'social-quote': ['headline'], holiday: ['subline'], milestone: ['subline'] };
 const HEAD_BLEED = { 'event-thanks': ['peek'], holiday: ['peek', 'corner'], referral: ['give-get'], integration: ['lockup'] };
 
 for (const id of ids) {
@@ -26,6 +29,8 @@ for (const id of ids) {
   const slots = Object.entries(manifest.slots);
   const chosen = slots.filter(([, s]) => s.type === 'art' || s.type === 'icon').map(([k]) => k);
   config.optional = [...new Set([...slots.filter(([k]) => inOptional.has(k)).map(([k]) => k), ...chosen])];
+  // A piece is never left bare: these stay essential even inside an optional block (Template review).
+  config.optional = config.optional.filter((k) => !(MUST[id] ?? []).includes(k));
   config.essential = slots.filter(([k]) => !config.optional.includes(k)).map(([k]) => k);
   config.facts = Object.fromEntries(slots.filter(([, s]) => s.type !== 'art' && s.type !== 'icon').map(([k, s]) => [k, config.facts?.[k] ?? (s.type === 'image' ? (/qr/.test(k) ? 'qr-code' : /host|person|photo-person/.test(k) ? 'person-photo' : 'ad-photo') : s.type === 'logo' ? 'partner-logo' : null)]));
   await fs.writeFile(path.join(dir, 'template.config.json'), JSON.stringify(config, null, 2) + '\n');
@@ -41,6 +46,7 @@ for (const id of ids) {
     ((rules.designs ??= {})[d] ??= {}).art ??= {};
     rules.designs[d].art[k] ??= { accepts: ['mascot'], form: 'head', about: 'Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral).' };
   }
+  for (const d of EXPR[id] ?? []) for (const [k, s] of slots) if (s.type === 'art') { const a = ((((rules.designs ??= {})[d] ??= {}).art ??= {})[k] ??= {}); a.group = 'expr'; }
   await fs.writeFile(rulesFile, JSON.stringify(rules, null, 2) + '\n');
   console.log(id, 'essential', config.essential.length, 'optional', config.optional.length, 'art', Object.keys(rules.art ?? {}).length);
 }

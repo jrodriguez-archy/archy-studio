@@ -30,5 +30,19 @@
     "art-mascot": {
       "about": "Archy for this message: the face and pose carry the mood. Any 2D render, the flat mascot or an agent; an illustration later."
     }
+  },
+  "designs": {
+    "agent-product": {
+      "art": {
+        "art-mascot": {
+          "group": "expr",
+          "about": "Archy in a small space: a half-body face (2D) or the flat head; choose the face for the message."
+        }
+      }
+    }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
   }
 }

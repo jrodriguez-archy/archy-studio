@@ -65,6 +65,12 @@
           "form": "head",
           "about": "Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral)."
         }
+      },
+      "slots": {
+        "subline": {
+          "maxLines": 3,
+          "minScale": 0.85
+        }
       }
     },
     "celebrate": {

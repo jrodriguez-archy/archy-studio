@@ -135,6 +135,10 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       if (x === root || x.contains(el) || el.contains(x) || getComputedStyle(x).position !== 'absolute') return false;
       const xr = x.getBoundingClientRect();
       if (xr.width < 2 || xr.height < 2) return false;
+      // A ground (texture, gradient) under everything is never something copy keeps clear of, even when the
+      // text was empty in the design and touched nothing.
+      const rr = root.getBoundingClientRect();
+      if (xr.width * xr.height > rr.width * rr.height * 0.5) return false;
       // Sparkles never push copy: one under a text is hidden (clearIllustrations).
       if (x.matches('svg[data-name="Star"], svg[data-name^="Stars"], svg[data-name^="Stars"] *')) return false;
       return !textRects.some((t) => intersects(t, xr, 0));
@@ -436,6 +440,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     return true;
   }
   function noOrphan(el) {
+    if (turnedLines(el)) return true; // on a tilted card words cannot be told apart by line from the screen
     const tn = [...el.childNodes].filter((n) => n.nodeType === 3);
     const byLine = new Map();
     for (const node of tn) {
@@ -462,7 +467,11 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     return kids.reduce((a, k) => a + k.getBoundingClientRect().height + (k.style.marginTop === 'auto' ? 0 : parseFloat(getComputedStyle(k).marginTop) || 0), 0)
       + gap * (kids.length - 1) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
   }
+  // A tilted card (a sticker, a quote card turned a few degrees): every word sits at its own height on
+  // screen, so lines are counted in the card's own space.
+  const turnedLines = (el) => { for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n), t = cs.transform, rot = cs.rotate; if ((rot && rot !== 'none' && Math.abs(parseFloat(rot)) > 0.01) || (t && t !== 'none' && /^matrix\(/.test(t) && Math.abs(parseFloat(t.split(',')[1])) > 0.001)) { const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.2; return Math.max(1, Math.round(el.offsetHeight / lh)); } } return 0; };
   function lines(el) {
+    const turned = turnedLines(el); if (turned) return turned;
     const range = document.createRange();
     range.selectNodeContents(el);
     const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
@@ -1240,7 +1249,9 @@ window.__calibrate = function calibrate({ format, formats, rules }) {
 // the outer Content frame must not overflow nor run past its mirrored bottom margin.
 const HEADLINE_LINES = 6;
 function withDefaults(root, rules) {
+  const turnedLines = (el) => { for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n), t = cs.transform, rot = cs.rotate; if ((rot && rot !== 'none' && Math.abs(parseFloat(rot)) > 0.01) || (t && t !== 'none' && /^matrix\(/.test(t) && Math.abs(parseFloat(t.split(',')[1])) > 0.001)) { const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.2; return Math.max(1, Math.round(el.offsetHeight / lh)); } } return 0; };
   const lines = (el) => {
+    const turned = turnedLines(el); if (turned) return turned;
     const range = document.createRange();
     range.selectNodeContents(el);
     return new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;

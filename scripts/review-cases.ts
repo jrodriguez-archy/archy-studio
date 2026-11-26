@@ -151,7 +151,8 @@ export async function casesFor(manifest: Manifest, config: TemplateConfig, forma
   const kind = kindOf(manifest.id);
   const optional = new Set(config.optional ?? []);
   const show = SHOWS[(opts.index ?? 0) % SHOWS.length];
-  const pool = kind === 'ads' ? ADS[manifest.id] : kind === 'night' ? NIGHTS : kind === 'talk' ? TALKS : kind === 'ae' ? AES : show;
+  // A design that says it differently (no number slot, another headline grammar) has its own copy: `<id>@<design>`.
+  const pool = kind === 'ads' ? ((design && ADS[`${manifest.id}@${design}`]) || ADS[manifest.id]) : kind === 'night' ? NIGHTS : kind === 'talk' ? TALKS : kind === 'ae' ? AES : show;
   const build = (facts: Facts, dropOptional: boolean) => {
     const out: Record<string, string | null> = {};
     for (const slot of Object.keys(manifest.slots)) {

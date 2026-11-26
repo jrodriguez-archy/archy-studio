@@ -1,914 +1,972 @@
 {
-  "_comment": "Template review content for the phase 3 templates (scripts/review-cases.ts): realistic, short and long copy per template, never the template's own sample. Names and practices are simulated. Photos keep the template's. Art slots try other graphics.",
-  "testimonial": {
-    "realistic": {
-      "quote": "We closed the books on Friday by 5 for the first time in years.",
-      "name": "Dr. Elena Brooks",
-      "practice": "Owner, Riverbend Dental, Portland",
-      "headline": "Switched, in their words.",
-      "cta": "Book a demo",
-      "quote-1": "The move took a weekend. Monday felt normal.",
-      "name-1": "Dr. Ken Ito, Lakeview Smiles",
-      "quote-2": "Insurance checks used to take my mornings.",
-      "name-2": "Tasha Green, Office manager, Oak Dental",
-      "quote-3": "Our patients reply to texts. They never called back.",
-      "name-3": "Dr. Ruth Alvarez, Sunrise Family Dental"
-    },
-    "short": {
-      "quote": "It just works.",
-      "name": "Dr. Lee",
-      "cta": "Try it",
-      "quote-1": "So easy.",
-      "name-1": "Dr. Ito"
-    },
-    "long": {
-      "quote": "We were running six different systems with six logins and six bills, and every month something broke between them. Archy replaced all of it, and my team finally trusts the schedule again.",
-      "name": "Dr. Alexandra Montgomery-Reyes",
-      "practice": "Owner and Lead Dentist, Montgomery Family & Cosmetic Dentistry, San Diego",
-      "headline": "Real practices, real results after switching to Archy this year.",
-      "cta": "Hear from more practices",
-      "quote-1": "The data came over clean and the team learned the new schedule in an afternoon.",
-      "name-1": "Dr. Samuel Okonkwo-Fischer, Brightwater Pediatric Dentistry",
-      "quote-2": "One bill instead of six, and claims that track themselves without anyone chasing them.",
-      "name-2": "Jennifer Castellanos, Practice Administrator, Coastal Dental Group",
-      "quote-3": "Patients confirm by text now, so the phones are quiet and the chairs are full.",
-      "name-3": "Dr. Priyanka Venkataraman, Venkataraman Orthodontics"
-    }
+ "_comment": "Template review content for the phase 3 templates (scripts/review-cases.ts): realistic, short and long copy per template, never the template's own sample. Names and practices are simulated. Photos keep the template's. Art slots try other graphics.",
+ "testimonial": {
+  "realistic": {
+   "quote": "We closed the books on Friday by 5 for the first time in years.",
+   "name": "Dr. Elena Brooks",
+   "practice": "Owner, Riverbend Dental, Portland",
+   "headline": "Switched, in their words.",
+   "cta": "Book a demo",
+   "quote-1": "The move took a weekend. Monday felt normal.",
+   "name-1": "Dr. Ken Ito, Lakeview Smiles",
+   "quote-2": "Insurance checks used to take my mornings.",
+   "name-2": "Tasha Green, Office manager, Oak Dental",
+   "quote-3": "Our patients reply to texts. They never called back.",
+   "name-3": "Dr. Ruth Alvarez, Sunrise Family Dental"
   },
-  "offer-product": {
-    "realistic": {
-      "badge": "Ends December 31",
-      "headline": "Switch by Dec 31. Pay nothing until March.",
-      "subline": "Migration, training and your first two months included.",
-      "cta": "Claim the offer",
-      "offer": "2",
-      "offer-unit": "months free"
-    },
-    "short": {
-      "headline": "50% off setup.",
-      "cta": "Claim it",
-      "offer": "50%",
-      "offer-unit": "off"
-    },
-    "long": {
-      "badge": "Limited offer for practices switching this quarter",
-      "headline": "Move your whole practice to Archy this quarter and pay nothing until spring.",
-      "subline": "Free data migration, on-site training for the whole team and your first three months on any plan.",
-      "cta": "Claim the switching offer",
-      "offer": "3",
-      "offer-unit": "months free on any plan"
-    }
+  "short": {
+   "quote": "It just works.",
+   "name": "Dr. Lee",
+   "cta": "Try it",
+   "quote-1": "So easy.",
+   "name-1": "Dr. Ito"
   },
-  "feature-grid": {
-    "realistic": {
-      "headline": "Everything the front desk needs.",
-      "subline": "One system instead of five, built for dental teams.",
-      "feature-1": "Online booking",
-      "icon-1": "Calendar03Icon",
-      "feature-2": "Text reminders",
-      "icon-2": "Message01Icon",
-      "feature-3": "Insurance checks",
-      "icon-3": "Shield01Icon",
-      "feature-4": "Card on file",
-      "icon-4": "CreditCardIcon",
-      "feature-5": "Digital forms",
-      "icon-5": "File01Icon",
-      "feature-6": "Daily reports",
-      "icon-6": "ChartLineData01Icon",
-      "detail-1": "Patients pick an open slot from your website.",
-      "detail-2": "Texts go out on their own, replies land in one inbox.",
-      "detail-3": "Benefits verified before the patient sits down.",
-      "feature-7": "Payment plans",
-      "feature-8": "Recall lists",
-      "cta": "Book a demo"
-    },
-    "short": {
-      "headline": "All in one.",
-      "feature-1": "Booking",
-      "feature-2": "Texts",
-      "feature-3": "Billing",
-      "cta": "See more"
-    },
-    "long": {
-      "headline": "Everything your front desk, clinical team and billing office need, in one login.",
-      "subline": "Scheduling, patient communication, charting, imaging, claims and payments without switching between systems.",
-      "feature-1": "Online booking from your website",
-      "feature-2": "Automatic text and email reminders",
-      "feature-3": "Real-time insurance eligibility",
-      "feature-4": "Card on file and text-to-pay",
-      "feature-5": "Digital intake and consent forms",
-      "feature-6": "End-of-day production reports",
-      "detail-1": "Patients book open slots on your website and they land on the schedule with their forms done.",
-      "detail-2": "Reminders go out two days before and patients confirm with a Y, no phone calls needed.",
-      "detail-3": "Eligibility and benefits are checked before the visit, so there are no surprises at checkout.",
-      "feature-7": "Flexible payment plans",
-      "feature-8": "Recall and reactivation lists",
-      "cta": "Book a demo with our team"
-    }
-  },
-  "stat-hero": {
-    "realistic": {
-      "eyebrow": "Archy Reminders",
-      "stat": "38%",
-      "headline": "fewer no-shows in the first three months.",
-      "source": "Median across 240 Archy practices, 2026.",
-      "cta": "Book a demo",
-      "stat-1": "38%",
-      "label-1": "fewer no-shows",
-      "stat-2": "5 hrs",
-      "label-2": "back at the desk",
-      "stat-3": "2 days",
-      "label-3": "faster payments"
-    },
-    "short": {
-      "stat": "2x",
-      "headline": "faster checkout.",
-      "cta": "See how",
-      "stat-1": "2x",
-      "label-1": "faster",
-      "stat-2": "1",
-      "label-2": "login"
-    },
-    "long": {
-      "eyebrow": "Archy Scribe for clinical notes",
-      "stat": "2.5 hrs",
-      "headline": "less time spent on clinical notes every single day, for every dentist on the team.",
-      "source": "Average across Archy Scribe practices from January to October 2026, self-reported.",
-      "cta": "See how Scribe works",
-      "stat-1": "2.5 hrs",
-      "label-1": "less charting per dentist every day",
-      "stat-2": "40%",
-      "label-2": "fewer no-shows with automatic text reminders",
-      "stat-3": "6 to 1",
-      "label-3": "tools and bills replaced by one Archy login"
-    }
-  },
-  "comparison": {
-    "realistic": {
-      "headline": "Archy vs. your old PMS.",
-      "new-label": "Archy",
-      "old-label": "Your PMS",
-      "feature-1": "Runs in any browser",
-      "feature-2": "Two-way patient texting",
-      "feature-3": "Claims tracked to payment",
-      "feature-4": "AI clinical notes",
-      "cta": "Book a demo",
-      "old-1": "Calling to confirm",
-      "new-1": "Patients reply Y",
-      "old-2": "Paper intake forms",
-      "new-2": "Forms done before arrival",
-      "old-3": "Posting EOBs by hand",
-      "new-3": "Payments post themselves",
-      "old-4": "End-of-day spreadsheets",
-      "new-4": "Reports update live",
-      "then-label": "Instead of",
-      "then-1": "Five vendors.",
-      "then-2": "Five invoices.",
-      "then-3": "Five support lines.",
-      "tool-1": "Scheduling",
-      "tool-2": "Reminders",
-      "tool-3": "Imaging",
-      "tool-4": "Claims",
-      "tool-5": "Payments",
-      "one": "One Archy login"
-    },
-    "short": {
-      "headline": "Archy vs. the rest.",
-      "new-label": "Archy",
-      "old-label": "Others",
-      "feature-1": "Cloud",
-      "feature-2": "Texting",
-      "cta": "See why",
-      "old-1": "Calls",
-      "new-1": "Texts",
-      "old-2": "Paper",
-      "new-2": "Digital",
-      "then-label": "Instead of",
-      "then-1": "Six apps.",
-      "then-2": "Six bills.",
-      "tool-1": "Booking",
-      "tool-2": "Texting",
-      "tool-3": "Billing",
-      "one": "Archy"
-    },
-    "long": {
-      "headline": "Everything your old server-based system can't do, in one login.",
-      "new-label": "Archy",
-      "old-label": "Legacy PMS",
-      "feature-1": "Runs in any browser, no server in the closet",
-      "feature-2": "Two-way patient texting with one shared inbox",
-      "feature-3": "Claims tracked automatically from submission to payment",
-      "feature-4": "AI clinical notes written while you talk",
-      "feature-5": "Online booking straight to the schedule",
-      "cta": "Book a demo with our team",
-      "old-1": "Calling every patient to confirm tomorrow's schedule",
-      "new-1": "Patients confirm by replying Y to a text",
-      "old-2": "Clipboards and paper intake forms at the desk",
-      "new-2": "Forms filled out on the phone before arrival",
-      "old-3": "Posting insurance payments line by line",
-      "new-3": "Payments post themselves to the ledger",
-      "old-4": "Spreadsheets at the end of every day",
-      "new-4": "Production and collections update live",
-      "old-5": "Chasing unpaid claims every Friday",
-      "new-5": "Claims track themselves to payment",
-      "then-label": "Instead of all of this",
-      "then-1": "Six different logins for every person on the team.",
-      "then-2": "Six vendors sending six different bills every month.",
-      "then-3": "A server in the closet that nobody wants to touch.",
-      "tool-1": "Scheduling",
-      "tool-2": "Patient texting",
-      "tool-3": "Charting",
-      "tool-4": "Imaging",
-      "tool-5": "Claims",
-      "tool-6": "Payments",
-      "one": "All of it in one Archy login"
-    }
-  },
-  "pricing": {
-    "realistic": {
-      "headline": "Simple pricing for one location.",
-      "plan": "Archy Essentials",
-      "price": "$299",
-      "unit": "per location",
-      "include-1": "Scheduling and online booking",
-      "include-2": "Patient texting and reminders",
-      "include-3": "Charting and imaging",
-      "include-4": "Free migration and training",
-      "eyebrow": "No setup fees",
-      "include-5": "Claims and payments",
-      "include-6": "Support 7 days a week",
-      "cta": "Book a demo"
-    },
-    "short": {
-      "headline": "One price.",
-      "plan": "Archy",
-      "price": "$399",
-      "unit": "/ month",
-      "include-1": "Everything",
-      "include-2": "Support",
-      "eyebrow": "All in",
-      "cta": "Talk to us"
-    },
-    "long": {
-      "headline": "One monthly price for the whole practice, with nothing extra to buy later.",
-      "plan": "Archy Complete for multi-location groups",
-      "price": "$1,299",
-      "unit": "per location / month, billed annually",
-      "include-1": "Scheduling, charting, imaging and perio",
-      "include-2": "Two-way patient texting, reminders and recalls",
-      "include-3": "Insurance verification, claims and payments",
-      "include-4": "Data migration, onboarding and on-site training",
-      "eyebrow": "Everything included, no surprises",
-      "include-5": "Reports for every location in one view",
-      "include-6": "Dedicated success manager and 24/7 support",
-      "cta": "Book a demo with our team"
-    }
-  },
-  "event-thanks": {
-    "realistic": {
-      "art-mascot": "mascot-2d:pose=bounce",
-      "event": "Yankee Dental Congress 2027",
-      "headline": "Thank you, Boston.",
-      "subline": "Missed us at booth #412? We'll bring the demo to your office.",
-      "cta": "Book a demo",
-      "stat-label-1": "Practices we met",
-      "stat-1": "248",
-      "stat-label-2": "Live demos",
-      "stat-2": "71",
-      "stat-label-3": "Lobster rolls",
-      "stat-3": "500"
-    },
-    "short": {
-      "art-mascot": "mascot:love",
-      "event": "TDA 2026",
-      "headline": "Thanks, Texas!",
-      "cta": "Say hi",
-      "stat-label-1": "Demos",
-      "stat-1": "60"
-    },
-    "long": {
-      "event": "Greater New York Dental Meeting 2026, Jacob K. Javits Center",
-      "headline": "Thank you to every practice that stopped by our booth this week.",
-      "subline": "Didn't get a demo? Book one this month and our team will walk your whole office through Archy.",
-      "cta": "Book a demo with our team",
-      "stat-label-1": "Conversations at the booth",
-      "stat-1": "1,240",
-      "stat-label-2": "Live demos in four days",
-      "stat-2": "312",
-      "stat-label-3": "Coffees poured by our team",
-      "stat-3": "2,500"
-    }
-  },
-  "tip": {
-    "realistic": {
-      "eyebrow": "Front desk tip",
-      "number": "#7",
-      "headline": "Confirm by text, not by phone.",
-      "detail": "Patients answer a text in minutes. A voicemail waits until tomorrow.",
-      "cta": "See how",
-      "message-1": "Hi Tom! Your cleaning is tomorrow at 9:00 AM. Reply Y to confirm.",
-      "time-1": "08:30 AM"
-    },
-    "short": {
-      "eyebrow": "Tip",
-      "number": "#2",
-      "headline": "Book the next visit at checkout.",
-      "cta": "More tips",
-      "message-1": "See you in 6 months!",
-      "time-1": "4:10 PM"
-    },
-    "long": {
-      "eyebrow": "Front desk tip from the Archy team",
-      "number": "#18",
-      "headline": "Collect a card on file at check-in so checkout takes seconds, not minutes.",
-      "detail": "When the card is already saved, the patient's portion is charged once insurance pays, and nobody has to call them about a balance later.",
-      "cta": "See how Archy does it",
-      "message-1": "Hi Ms. Johnson, your insurance paid its part. Your remaining balance of $42 will be charged to the card on file. Reply STOP to opt out.",
-      "time-1": "11:45 AM"
-    }
-  },
-  "poll": {
-    "realistic": {
-      "eyebrow": "Quick poll",
-      "question": "When do you finish your clinical notes?",
-      "option-1": "Between patients",
-      "option-2": "At lunch",
-      "option-3": "After the last patient",
-      "option-4": "At home, after dinner",
-      "prompt": "Vote in the comments",
-      "choice-a": "Paper forms",
-      "choice-b": "Phone forms",
-      "cta": "Book a demo"
-    },
-    "short": {
-      "question": "Texts or calls?",
-      "option-1": "Texts",
-      "option-2": "Calls",
-      "prompt": "Vote below",
-      "choice-a": "Texts",
-      "choice-b": "Calls",
-      "cta": "Vote"
-    },
-    "long": {
-      "eyebrow": "Quick poll for practice owners and office managers",
-      "question": "What takes the most time away from patients at your front desk every single day?",
-      "option-1": "Confirmation calls for tomorrow's schedule",
-      "option-2": "Checking insurance eligibility and benefits",
-      "option-3": "Chasing patient balances after the visit",
-      "option-4": "Re-entering data between different systems",
-      "prompt": "Tell us in the comments, we read every answer",
-      "choice-a": "Charting at home after dinner",
-      "choice-b": "Notes finished before the patient leaves",
-      "cta": "See how Archy helps"
-    }
-  },
-  "hiring": {
-    "realistic": {
-      "art-mascot": "mascot-2d:pose=tilt,facing=left",
-      "headline": "Join the Archy team.",
-      "subline": "Build the software dental practices run on.",
-      "role-1": "Customer Success Manager",
-      "role-place-1": "Austin, TX",
-      "role-2": "Senior Backend Engineer",
-      "role-place-2": "Remote, US",
-      "role-3": "Dental Implementation Lead",
-      "role-place-3": "Denver, CO",
-      "cta": "See open roles",
-      "badge": "We're hiring",
-      "place": "Austin, TX · Hybrid",
-      "detail": "Help new practices go live and love their first month on Archy."
-    },
-    "short": {
-      "art-mascot": "mascot:happy",
-      "headline": "We're hiring.",
-      "role-1": "Designer",
-      "role-place-1": "Remote",
-      "cta": "Apply",
-      "place": "Remote"
-    },
-    "long": {
-      "headline": "Help us build the platform thousands of dental practices run on every day.",
-      "subline": "We are growing fast and looking for people who care about dentists, their teams and their patients.",
-      "role-1": "Senior Customer Success Manager, Enterprise Groups",
-      "role-place-1": "Austin, TX · Hybrid, three days in office",
-      "role-2": "Staff Software Engineer, Payments Platform",
-      "role-place-2": "Remote, United States",
-      "role-3": "Clinical Implementation Specialist, Orthodontics",
-      "role-place-3": "Denver, CO or Remote, Mountain Time",
-      "cta": "See all open roles at Archy",
-      "badge": "Now hiring across the US",
-      "place": "Remote, United States · Full time",
-      "detail": "Work with practice owners and their teams to move their whole office to Archy and make the first month a great one."
-    }
-  },
-  "myth-vs-fact": {
-    "realistic": {
-      "myth-label": "Myth",
-      "myth": "Cloud software is slower than a server.",
-      "fact-label": "Fact",
-      "fact": "Archy loads a full day's schedule in under a second.",
-      "stamp": "MYTH",
-      "cta": "See it live"
-    },
-    "short": {
-      "myth-label": "Myth",
-      "myth": "Switching is hard.",
-      "fact-label": "Fact",
-      "fact": "It takes weeks.",
-      "stamp": "MYTH",
-      "cta": "Learn more"
-    },
-    "long": {
-      "myth-label": "Myth",
-      "myth": "Moving to new practice software means losing years of patient history and starting over.",
-      "fact-label": "Fact",
-      "fact": "Archy migrates your charts, images, ledgers and appointments, and your team keeps working while we do it.",
-      "stamp": "MYTH",
-      "cta": "See how migration works"
-    }
-  },
-  "whats-new": {
-    "realistic": {
-      "eyebrow": "January update",
-      "headline": "New this month.",
-      "update-1": "Smart recall lists",
-      "update-detail-1": "Patients due for a visit, sorted by who's most likely to book.",
-      "update-2": "Text-to-pay",
-      "update-detail-2": "Send a balance by text and get paid in a tap.",
-      "update-3": "Perio by voice",
-      "update-detail-3": "Call out depths and Archy fills the chart.",
-      "badge-tag": "New",
-      "badge": "Smart recall",
-      "cta": "See what's new"
-    },
-    "short": {
-      "eyebrow": "Update",
-      "headline": "New this week.",
-      "update-1": "Recall lists",
-      "badge-tag": "New",
-      "badge": "Recalls",
-      "cta": "See it"
-    },
-    "long": {
-      "eyebrow": "Product update for January 2027",
-      "headline": "Everything we shipped for your front desk and clinical team this month.",
-      "update-1": "Smart recall and reactivation lists",
-      "update-detail-1": "Every patient due for a visit, sorted by who is most likely to book, with one-click texts to bring them back.",
-      "update-2": "Text-to-pay for any patient balance",
-      "update-detail-2": "Send a secure payment link by text and watch the balance clear the moment the patient pays.",
-      "update-3": "Perio charting by voice, hands free",
-      "update-detail-3": "Call out probe depths while you work and Archy fills in the perio chart in real time.",
-      "badge-tag": "New",
-      "badge": "Smart recall and reactivation",
-      "cta": "See everything that's new"
-    }
-  },
-  "case-study": {
-    "realistic": {
-      "eyebrow": "Customer story",
-      "headline": "How Riverbend Dental cut no-shows by a third.",
-      "metric-1": "-33%",
-      "metric-label-1": "no-shows",
-      "metric-2": "4 wks",
-      "metric-label-2": "to go live",
-      "metric-3": "$18k",
-      "metric-label-3": "more collected a month",
-      "quote": "“The schedule finally fills itself, and the team goes home on time.”",
-      "name": "Dr. Elena Brooks, Riverbend Dental",
-      "cta": "Read the story",
-      "logo-practice": "upload:review-assets/logo-riverbend.svg"
-    },
-    "short": {
-      "headline": "Live in a month.",
-      "metric-1": "4 wks",
-      "metric-label-1": "to go live",
-      "quote": "“Easy switch.”",
-      "name": "Dr. Ito",
-      "cta": "Read",
-      "logo-practice": "upload:review-assets/logo-riverbend.svg"
-    },
-    "long": {
-      "eyebrow": "Customer story · Multi-location group in Texas",
-      "headline": "How a five-location group in Texas replaced six systems with Archy in under two months.",
-      "metric-1": "-41%",
-      "metric-label-1": "fewer no-shows across all locations",
-      "metric-2": "7 wks",
-      "metric-label-2": "from contract to every office live",
-      "metric-3": "$62k",
-      "metric-label-3": "more collected every single month",
-      "quote": "“We used to run five offices with six systems. Now everyone works in one place and I can see every location from my phone.”",
-      "name": "Dr. Marcus Delgado-Whitman, Founder, Lone Star Family Dental Group",
-      "cta": "Read the full story",
-      "logo-practice": "upload:review-assets/logo-riverbend.svg"
-    }
-  },
-  "patient-survey": {
-    "realistic": {
-      "practice": "Riverbend Dental",
-      "headline": "How did we do today?",
-      "subline": "Tell us in one minute. It helps us make every visit better.",
-      "cta": "Scan to answer"
-    },
-    "short": {
-      "practice": "Oak Dental",
-      "headline": "Rate us!",
-      "cta": "Scan"
-    },
-    "long": {
-      "practice": "Montgomery Family & Cosmetic Dentistry",
-      "headline": "How was your visit with our team today?",
-      "subline": "Your answers go straight to Dr. Montgomery and help us make every appointment better for you and your family.",
-      "cta": "Scan the code to answer"
-    }
-  },
-  "milestone": {
-    "realistic": {
-      "art-mascot": "mascot-2d:pose=bounce",
-      "eyebrow": "Thank you",
-      "number": "2,500",
-      "headline": "practices now run on Archy.",
-      "subline": "To every dentist and every team that trusted us this year: thank you."
-    },
-    "short": {
-      "art-mascot": "mascot:joyful",
-      "eyebrow": "Thank you",
-      "number": "5",
-      "headline": "years of Archy.",
-      "subline": "Thank you for growing with us."
-    },
-    "long": {
-      "art-mascot": "mascot-2d:pose=jump,facing=left",
-      "eyebrow": "A milestone we share with you",
-      "number": "10,000",
-      "headline": "dentists and their teams now work in Archy every single day.",
-      "subline": "Thank you to every practice owner, office manager, hygienist and assistant who helped us get here."
-    }
-  },
-  "checklist": {
-    "realistic": {
-      "headline": "Switching software? Do this first.",
-      "step-1": "Export a list of upcoming appointments",
-      "step-2": "Ask for a copy of your patient ledger",
-      "step-3": "Pick a quiet week to go live",
-      "step-4": "Train the front desk first",
-      "step-5": "Run both systems for one day",
-      "cta": "Book a demo",
-      "item-1": "Lease signed",
-      "item-2": "Chairs ordered",
-      "item-3": "Practice software",
-      "item-4": "Patient texting",
-      "item-5": "Online booking",
-      "answer": "Archy checks the last three at once."
-    },
-    "short": {
-      "headline": "Before you switch.",
-      "step-1": "Export your data",
-      "step-2": "Pick a date",
-      "step-3": "Train the team",
-      "cta": "Get help",
-      "item-1": "Software",
-      "item-2": "Texting",
-      "item-3": "Booking",
-      "answer": "Archy does all three."
-    },
-    "long": {
-      "headline": "Opening a new dental practice this year? Start with this checklist.",
-      "step-1": "Choose your practice software before you choose the chairs",
-      "step-2": "Get credentialed with every insurance carrier you plan to take",
-      "step-3": "Turn on online booking at least a month before opening day",
-      "step-4": "Set up text reminders, digital forms and card on file",
-      "step-5": "Train the whole team on one system instead of six",
-      "step-6": "Open with a soft-launch week for friends and family",
-      "cta": "Book a demo with our team",
-      "item-1": "Lease signed and build-out finished",
-      "item-2": "Chairs, X-ray and sterilization ordered",
-      "item-3": "Practice management software chosen",
-      "item-4": "Patient texting and automatic reminders",
-      "item-5": "Billing, claims and patient payments",
-      "item-6": "Insurance credentialing for every carrier",
-      "answer": "Archy checks the last three in one system, before you open."
-    }
-  },
-  "workshop": {
-    "realistic": {
-      "art-mascot": "mascot:agent-insight",
-      "kicker": "Free dinner workshop",
-      "headline": "Read your numbers.",
-      "date": "Tuesday, March 10",
-      "time": "6:30 to 8:30 PM · Dinner included",
-      "venue": "The Duck & The Peach",
-      "city": "Washington, DC",
-      "month": "Mar",
-      "day": "10",
-      "place": "The Duck & The Peach, Washington, DC",
-      "subline": "An evening on the five numbers that matter.",
-      "cta": "Save my seat"
-    },
-    "short": {
-      "art-mascot": "mascot-2d:pose=wink",
-      "headline": "Grow your practice.",
-      "date": "March 10",
-      "city": "Dallas, TX",
-      "month": "Mar",
-      "day": "10",
-      "place": "Dallas, TX",
-      "cta": "RSVP"
-    },
-    "long": {
-      "kicker": "Free evening workshop for practice owners and office managers",
-      "headline": "How to grow collections without adding a single new patient this year.",
-      "date": "Thursday, April 23, 2026",
-      "time": "6:00 to 9:00 PM · Dinner and drinks included",
-      "venue": "Hotel Emma at Pearl Brewery, Sternewirth Room",
-      "city": "San Antonio, Texas",
-      "month": "Apr",
-      "day": "23",
-      "place": "Hotel Emma at Pearl Brewery, San Antonio, TX",
-      "subline": "A three-hour working session on collections, recalls and treatment acceptance, with dinner on us.",
-      "cta": "Save my seat at the workshop"
-    }
-  },
-  "demo-reminder": {
-    "realistic": {
-      "headline": "See you Monday, Dr. Brooks.",
-      "month": "Mar",
-      "day": "9",
-      "weekday": "Monday",
-      "event": "Your Archy demo",
-      "time": "1:00 PM ET · 45 min",
-      "host": "With Rachel, your Archy expert",
-      "when": "Mon, Mar 9 · 1:00 PM ET",
-      "cta": "Add to calendar"
-    },
-    "short": {
-      "headline": "See you soon!",
-      "month": "Jun",
-      "day": "2",
-      "weekday": "Tuesday",
-      "event": "Demo",
-      "when": "Jun 2",
-      "cta": "Add"
-    },
-    "long": {
-      "headline": "Your demo is confirmed, Dr. Montgomery-Reyes. See you on Wednesday.",
-      "month": "Sep",
-      "day": "16",
-      "weekday": "Wednesday",
-      "event": "Your Archy demo for the whole front desk team",
-      "time": "10:30 AM PT · 60 minutes on Zoom",
-      "host": "With Christopher, your Archy practice specialist",
-      "when": "Wednesday, September 16 · 10:30 AM PT",
-      "cta": "Add it to your calendar"
-    }
-  },
-  "referral": {
-    "realistic": {
-      "art-mascot": "mascot-2d:pose=crush",
-      "badge": "Refer a friend",
-      "reward": "$750",
-      "headline": "for every practice you send our way.",
-      "fine-print": "Paid once the practice goes live. Terms apply.",
-      "subline": "Know a dentist tired of their software? Send them over.",
-      "give-label": "You get",
-      "give": "$750",
-      "give-detail": "when they go live",
-      "get-label": "They get",
-      "get": "2 months",
-      "get-detail": "free on any plan",
-      "cta": "Refer a practice"
-    },
-    "short": {
-      "art-mascot": "mascot:love",
-      "reward": "$500",
-      "headline": "per referral.",
-      "give-label": "You",
-      "give": "$500",
-      "get-label": "Them",
-      "get": "1 mo",
-      "cta": "Refer"
-    },
-    "long": {
-      "badge": "Archy referral program for current customers",
-      "reward": "$1,000",
-      "headline": "for every dental practice you bring to Archy this year, with no limit on referrals.",
-      "fine-print": "Paid by bank transfer 30 days after the referred practice goes live on any Archy plan. Terms apply.",
-      "subline": "Know a practice owner still fighting their old server? Send them our way and you both get rewarded.",
-      "give-label": "You get",
-      "give": "$1,000",
-      "give-detail": "for each practice once they go live",
-      "get-label": "They get",
-      "get": "3 months",
-      "get-detail": "free on any Archy plan, plus free migration",
-      "cta": "Refer a practice today"
-    }
-  },
-  "integration": {
-    "realistic": {
-      "art-mascot": "mascot:happy",
-      "headline": "Archy now works with your imaging software.",
-      "subline": "X-rays land in the chart the moment they're taken.",
-      "point-1": "Images open right in the patient's chart",
-      "point-2": "No exporting or importing files",
-      "point-3": "Works with your existing sensors",
-      "cta": "Learn more",
-      "logo-partner": "upload:review-assets/logo-bookwell.svg"
-    },
-    "short": {
-      "headline": "Now connected.",
-      "point-1": "Images in the chart",
-      "cta": "See it",
-      "logo-partner": "upload:review-assets/logo-bookwell.svg"
-    },
-    "long": {
-      "headline": "Archy now connects with your imaging software, your sensors and your intraoral cameras.",
-      "subline": "Every X-ray, scan and photo lands in the right patient's chart the moment it's taken, with no files to move.",
-      "point-1": "Images open right inside the patient's chart and treatment plan",
-      "point-2": "No exporting, importing or renaming files between systems",
-      "point-3": "Works with the sensors and cameras your operatories already have",
-      "cta": "Learn more about the integration",
-      "logo-partner": "upload:review-assets/logo-bookwell.svg"
-    }
-  },
-  "feature-launch": {
-    "realistic": {
-      "art-mascot": "mascot:agent-verify",
-      "badge-tag": "New",
-      "badge": "Archy Verify",
-      "eyebrow": "New in Archy",
-      "headline": "Coverage checked before they sit down.",
-      "subline": "Verify checks tomorrow's coverage tonight, for everyone.",
-      "cta": "See Verify"
-    },
-    "short": {
-      "art-mascot": "mascot-2d:pose=wink",
-      "badge-tag": "New",
-      "badge": "Verify",
-      "headline": "Meet Verify.",
-      "cta": "See it"
-    },
-    "long": {
-      "art-mascot": "mascot:agent-revenue",
-      "badge-tag": "New",
-      "badge": "Archy Revenue Agent",
-      "eyebrow": "Now available for every Archy practice",
-      "headline": "Balances collected without a single phone call from your front desk team.",
-      "subline": "The Revenue Agent sends the statement, offers a payment plan and charges the card on file once insurance pays.",
-      "cta": "See the Revenue Agent"
-    }
-  },
-  "holiday": {
-    "realistic": {
-      "art-mascot": "mascot:joyful",
-      "headline": "Happy holidays from Archy.",
-      "subline": "Thank you for a great year. See you in January."
-    },
-    "short": {
-      "art-mascot": "mascot-2d:pose=bounce",
-      "headline": "Happy New Year!",
-      "subline": "See you in 2027."
-    },
-    "long": {
-      "art-mascot": "mascot:love",
-      "headline": "Wishing every practice a warm and restful holiday season.",
-      "subline": "Our support team is here every day through the holidays, including Christmas Eve and New Year's Eve."
-    }
-  },
-  "conversation": {
-    "realistic": {
-      "headline": "Balances paid by text.",
-      "subline": "Send a link, get paid.",
-      "message-1": "Hi Ms. Lee, your balance from today's visit is $48. Pay here: archy.link/p/48",
-      "time-1": "2:15 PM",
-      "message-2": "Paid, thank you!",
-      "time-2": "2:17 PM",
-      "cta": "Book a demo"
-    },
-    "short": {
-      "headline": "Just text them.",
-      "message-1": "See you at 3?",
-      "time-1": "9:00 AM",
-      "message-2": "Y",
-      "time-2": "9:01 AM",
-      "cta": "Try it"
-    },
-    "long": {
-      "headline": "Every patient conversation in one inbox, for the whole front desk team.",
-      "subline": "Reminders, confirmations, balances and questions all arrive in one shared inbox your whole team can answer.",
-      "message-1": "Hi Daniel, this is Riverbend Dental. Your crown seat is Thursday at 10:30 AM with Dr. Brooks. Reply Y to confirm or R to reschedule.",
-      "time-1": "10:00 AM",
-      "message-2": "Y, see you Thursday. Can I park in the back lot?",
-      "time-2": "10:12 AM",
-      "cta": "Book a demo with our team"
-    }
-  },
-  "social-quote": {
-    "realistic": {
-      "eyebrow": "Dentists be like:",
-      "initials": "RB",
-      "name": "Dr. Rita Barnes",
-      "handle": "@drritabarnes",
-      "quote": "Me at lunch: just a few insurance emails. Me at 2 PM: still there.",
-      "headline": "Archy checks coverage before the visit.",
-      "cta": "Book a demo"
-    },
-    "short": {
-      "eyebrow": "Mood:",
-      "initials": "TL",
-      "name": "Dr. Tom Lee",
-      "handle": "@drtom",
-      "quote": "One more chart.",
-      "cta": "Fix it",
-      "headline": "Archy Scribe writes it for you."
-    },
-    "long": {
-      "eyebrow": "Every office manager, every Friday afternoon:",
-      "initials": "JC",
-      "name": "Jennifer Castellanos-Whitfield",
-      "handle": "@jennifer.runs.the.front.desk",
-      "quote": "Me on Friday at 4:55 PM, posting the last insurance payment of the week by hand while the whole team waits to lock up and go home.",
-      "headline": "Archy posts insurance payments for you, so Friday ends on time.",
-      "cta": "Book a demo with our team"
-    }
-  },
-  "team-events": {
-    "realistic": {
-      "eyebrow": "Yankee Dental Congress",
-      "headline": "Thank you, Boston. See you next year.",
-      "cta": "Learn more"
-    },
-    "short": {
-      "headline": "Team day!",
-      "cta": "Join us"
-    },
-    "long": {
-      "eyebrow": "Greater New York Dental Meeting 2026",
-      "headline": "Four days, twelve hundred conversations and one very tired, very happy team.",
-      "cta": "See open roles on our team"
-    }
-  },
-  "photo-editorial": {
-    "realistic": {
-      "headline": "More chairside, less screen time.",
-      "subline": "Archy keeps the notes.",
-      "cta": "Book a demo"
-    },
-    "short": {
-      "headline": "Look up.",
-      "subline": "Archy writes.",
-      "cta": "See how"
-    },
-    "long": {
-      "headline": "Spend the visit with your patient, not with your keyboard and three open windows.",
-      "subline": "Archy writes the clinical note while you talk, so the chart is done before they leave the chair.",
-      "cta": "Book a demo with our team"
-    }
-  },
-  "photo-product": {
-    "realistic": {
-      "headline": "Rescheduled in two texts.",
-      "message-1": "Hi Ana, can't make Tuesday? Reply with a better day.",
-      "time-1": "11:02 AM",
-      "message-2": "Thursday afternoon works!",
-      "time-2": "11:05 AM",
-      "cta": "Book a demo"
-    },
-    "short": {
-      "headline": "Done by text.",
-      "message-1": "Tomorrow at 9?",
-      "time-1": "8:00 AM",
-      "message-2": "Y",
-      "time-2": "8:01 AM",
-      "cta": "See it"
-    },
-    "long": {
-      "headline": "Patients reschedule themselves by text, from wherever they are tonight.",
-      "message-1": "Hi Marcus, Riverbend Dental here. We have an opening Thursday at 4:30 PM with Dr. Brooks. Want it?",
-      "time-1": "6:42 PM",
-      "message-2": "Yes please, Thursday at 4:30 is perfect for me.",
-      "time-2": "6:49 PM",
-      "cta": "Book a demo with our team"
-    }
-  },
-  "photo-testimonial": {
-    "realistic": {
-      "quote": "“Patients confirm by text now. The phones went quiet.”",
-      "name": "Dr. Elena Brooks",
-      "role": "Owner, Riverbend Dental",
-      "headline": "Fewer calls, fuller chairs.",
-      "cta": "Book a demo"
-    },
-    "short": {
-      "quote": "“Life changing.”",
-      "name": "Dr. Lee",
-      "role": "Owner",
-      "cta": "See why"
-    },
-    "long": {
-      "quote": "“We switched all five of our offices in one summer, and for the first time I can see every schedule, every claim and every balance from my phone.”",
-      "name": "Dr. Alexandra Montgomery-Reyes",
-      "role": "Founder and CEO, Montgomery Family & Cosmetic Dentistry",
-      "headline": "One platform for every location in the group.",
-      "cta": "Hear from more practices"
-    }
+  "long": {
+   "quote": "We were running six different systems with six logins and six bills, and every month something broke between them. Archy replaced all of it, and my team finally trusts the schedule again.",
+   "name": "Dr. Alexandra Montgomery-Reyes",
+   "practice": "Owner and Lead Dentist, Montgomery Family & Cosmetic Dentistry, San Diego",
+   "headline": "Real practices, real results after switching to Archy this year.",
+   "cta": "Hear from more practices",
+   "quote-1": "The data came over clean and the team learned the new schedule in an afternoon.",
+   "name-1": "Dr. Samuel Okonkwo-Fischer, Brightwater Pediatric Dentistry",
+   "quote-2": "One bill instead of six, and claims that track themselves without anyone chasing them.",
+   "name-2": "Jennifer Castellanos, Practice Administrator, Coastal Dental Group",
+   "quote-3": "Patients confirm by text now, so the phones are quiet and the chairs are full.",
+   "name-3": "Dr. Priyanka Venkataraman, Venkataraman Orthodontics"
   }
+ },
+ "offer-product": {
+  "realistic": {
+   "badge": "Ends December 31",
+   "headline": "Switch by Dec 31. Pay nothing until March.",
+   "subline": "Migration, training and your first two months included.",
+   "cta": "Claim the offer",
+   "offer": "2",
+   "offer-unit": "months free"
+  },
+  "short": {
+   "headline": "50% off setup.",
+   "cta": "Claim it",
+   "offer": "50%",
+   "offer-unit": "off"
+  },
+  "long": {
+   "badge": "Limited offer for practices switching this quarter",
+   "headline": "Move your whole practice to Archy this quarter and pay nothing until spring.",
+   "subline": "Free data migration, on-site training for the whole team and your first three months on any plan.",
+   "cta": "Claim the switching offer",
+   "offer": "3",
+   "offer-unit": "months free on any plan"
+  }
+ },
+ "feature-grid": {
+  "realistic": {
+   "headline": "Everything the front desk needs.",
+   "subline": "One system instead of five, built for dental teams.",
+   "feature-1": "Online booking",
+   "icon-1": "Calendar03Icon",
+   "feature-2": "Text reminders",
+   "icon-2": "Message01Icon",
+   "feature-3": "Insurance checks",
+   "icon-3": "Shield01Icon",
+   "feature-4": "Card on file",
+   "icon-4": "CreditCardIcon",
+   "feature-5": "Digital forms",
+   "icon-5": "File01Icon",
+   "feature-6": "Daily reports",
+   "icon-6": "ChartLineData01Icon",
+   "detail-1": "Patients pick an open slot from your website.",
+   "detail-2": "Texts go out on their own, replies land in one inbox.",
+   "detail-3": "Benefits verified before the patient sits down.",
+   "feature-7": "Payment plans",
+   "feature-8": "Recall lists",
+   "cta": "Book a demo"
+  },
+  "short": {
+   "headline": "All in one.",
+   "feature-1": "Booking",
+   "feature-2": "Texts",
+   "feature-3": "Billing",
+   "cta": "See more"
+  },
+  "long": {
+   "headline": "Everything your front desk, clinical team and billing office need, in one login.",
+   "subline": "Scheduling, patient communication, charting, imaging, claims and payments without switching between systems.",
+   "feature-1": "Online booking from your website",
+   "feature-2": "Automatic text and email reminders",
+   "feature-3": "Real-time insurance eligibility",
+   "feature-4": "Card on file and text-to-pay",
+   "feature-5": "Digital intake and consent forms",
+   "feature-6": "End-of-day production reports",
+   "detail-1": "Patients book open slots on your website and they land on the schedule with their forms done.",
+   "detail-2": "Reminders go out two days before and patients confirm with a Y, no phone calls needed.",
+   "detail-3": "Eligibility and benefits are checked before the visit, so there are no surprises at checkout.",
+   "feature-7": "Flexible payment plans",
+   "feature-8": "Recall and reactivation lists",
+   "cta": "Book a demo with our team"
+  }
+ },
+ "stat-hero": {
+  "realistic": {
+   "eyebrow": "Archy Reminders",
+   "stat": "38%",
+   "headline": "fewer no-shows in the first three months.",
+   "source": "Median across 240 Archy practices, 2026.",
+   "cta": "Book a demo",
+   "stat-1": "38%",
+   "label-1": "fewer no-shows",
+   "stat-2": "5 hrs",
+   "label-2": "back at the desk",
+   "stat-3": "2 days",
+   "label-3": "faster payments"
+  },
+  "short": {
+   "stat": "2x",
+   "headline": "faster checkout.",
+   "cta": "See how",
+   "stat-1": "2x",
+   "label-1": "faster",
+   "stat-2": "1",
+   "label-2": "login"
+  },
+  "long": {
+   "eyebrow": "Archy Scribe for clinical notes",
+   "stat": "2.5 hrs",
+   "headline": "less time spent on clinical notes every single day, for every dentist on the team.",
+   "source": "Average across Archy Scribe practices from January to October 2026, self-reported.",
+   "cta": "See how Scribe works",
+   "stat-1": "2.5 hrs",
+   "label-1": "less charting per dentist every day",
+   "stat-2": "40%",
+   "label-2": "fewer no-shows with automatic text reminders",
+   "stat-3": "6 to 1",
+   "label-3": "tools and bills replaced by one Archy login"
+  }
+ },
+ "comparison": {
+  "realistic": {
+   "headline": "Archy vs. your old PMS.",
+   "new-label": "Archy",
+   "old-label": "Your PMS",
+   "feature-1": "Runs in any browser",
+   "feature-2": "Two-way patient texting",
+   "feature-3": "Claims tracked to payment",
+   "feature-4": "AI clinical notes",
+   "cta": "Book a demo",
+   "old-1": "Calling to confirm",
+   "new-1": "Patients reply Y",
+   "old-2": "Paper intake forms",
+   "new-2": "Forms done before arrival",
+   "old-3": "Posting EOBs by hand",
+   "new-3": "Payments post themselves",
+   "old-4": "End-of-day spreadsheets",
+   "new-4": "Reports update live",
+   "then-label": "Instead of",
+   "then-1": "Five vendors.",
+   "then-2": "Five invoices.",
+   "then-3": "Five support lines.",
+   "tool-1": "Scheduling",
+   "tool-2": "Reminders",
+   "tool-3": "Imaging",
+   "tool-4": "Claims",
+   "tool-5": "Payments",
+   "one": "One Archy login"
+  },
+  "short": {
+   "headline": "Archy vs. the rest.",
+   "new-label": "Archy",
+   "old-label": "Others",
+   "feature-1": "Cloud",
+   "feature-2": "Texting",
+   "cta": "See why",
+   "old-1": "Calls",
+   "new-1": "Texts",
+   "old-2": "Paper",
+   "new-2": "Digital",
+   "then-label": "Instead of",
+   "then-1": "Six apps.",
+   "then-2": "Six bills.",
+   "tool-1": "Booking",
+   "tool-2": "Texting",
+   "tool-3": "Billing",
+   "one": "Archy"
+  },
+  "long": {
+   "headline": "Everything your old server-based system can't do, in one login.",
+   "new-label": "Archy",
+   "old-label": "Legacy PMS",
+   "feature-1": "Runs in any browser, no server in the closet",
+   "feature-2": "Two-way patient texting with one shared inbox",
+   "feature-3": "Claims tracked automatically from submission to payment",
+   "feature-4": "AI clinical notes written while you talk",
+   "feature-5": "Online booking straight to the schedule",
+   "cta": "Book a demo with our team",
+   "old-1": "Calling every patient to confirm tomorrow's schedule",
+   "new-1": "Patients confirm by replying Y to a text",
+   "old-2": "Clipboards and paper intake forms at the desk",
+   "new-2": "Forms filled out on the phone before arrival",
+   "old-3": "Posting insurance payments line by line",
+   "new-3": "Payments post themselves to the ledger",
+   "old-4": "Spreadsheets at the end of every day",
+   "new-4": "Production and collections update live",
+   "old-5": "Chasing unpaid claims every Friday",
+   "new-5": "Claims track themselves to payment",
+   "then-label": "Instead of all of this",
+   "then-1": "Six different logins for every person on the team.",
+   "then-2": "Six vendors sending six different bills every month.",
+   "then-3": "A server in the closet that nobody wants to touch.",
+   "tool-1": "Scheduling",
+   "tool-2": "Patient texting",
+   "tool-3": "Charting",
+   "tool-4": "Imaging",
+   "tool-5": "Claims",
+   "tool-6": "Payments",
+   "one": "All of it in one Archy login"
+  }
+ },
+ "pricing": {
+  "realistic": {
+   "headline": "Simple pricing for one location.",
+   "plan": "Archy Essentials",
+   "price": "$299",
+   "unit": "per location",
+   "include-1": "Scheduling and online booking",
+   "include-2": "Patient texting and reminders",
+   "include-3": "Charting and imaging",
+   "include-4": "Free migration and training",
+   "eyebrow": "No setup fees",
+   "include-5": "Claims and payments",
+   "include-6": "Support 7 days a week",
+   "cta": "Book a demo"
+  },
+  "short": {
+   "headline": "One price.",
+   "plan": "Archy",
+   "price": "$399",
+   "unit": "/ month",
+   "include-1": "Everything",
+   "include-2": "Support",
+   "eyebrow": "All in",
+   "cta": "Talk to us"
+  },
+  "long": {
+   "headline": "One monthly price for the whole practice, with nothing extra to buy later.",
+   "plan": "Archy Complete for multi-location groups",
+   "price": "$1,299",
+   "unit": "per location / month, billed annually",
+   "include-1": "Scheduling, charting, imaging and perio",
+   "include-2": "Two-way patient texting, reminders and recalls",
+   "include-3": "Insurance verification, claims and payments",
+   "include-4": "Data migration, onboarding and on-site training",
+   "eyebrow": "Everything included, no surprises",
+   "include-5": "Reports for every location in one view",
+   "include-6": "Dedicated success manager and 24/7 support",
+   "cta": "Book a demo with our team"
+  }
+ },
+ "event-thanks": {
+  "realistic": {
+   "art-mascot": "mascot-2d:pose=bounce",
+   "event": "Yankee Dental Congress 2027",
+   "headline": "Thank you, Boston.",
+   "subline": "Missed us at booth #412? We'll bring the demo to your office.",
+   "cta": "Book a demo",
+   "stat-label-1": "Practices we met",
+   "stat-1": "248",
+   "stat-label-2": "Live demos",
+   "stat-2": "71",
+   "stat-label-3": "Lobster rolls",
+   "stat-3": "500"
+  },
+  "short": {
+   "art-mascot": "mascot:love",
+   "event": "TDA 2026",
+   "headline": "Thanks, Texas!",
+   "cta": "Say hi",
+   "stat-label-1": "Demos",
+   "stat-1": "60"
+  },
+  "long": {
+   "event": "Greater New York Dental Meeting 2026, Jacob K. Javits Center",
+   "headline": "Thank you to every practice that stopped by our booth this week.",
+   "subline": "Didn't get a demo? Book one this month and our team will walk your whole office through Archy.",
+   "cta": "Book a demo with our team",
+   "stat-label-1": "Conversations at the booth",
+   "stat-1": "1,240",
+   "stat-label-2": "Live demos in four days",
+   "stat-2": "312",
+   "stat-label-3": "Coffees poured by our team",
+   "stat-3": "2,500"
+  }
+ },
+ "tip": {
+  "realistic": {
+   "eyebrow": "Front desk tip",
+   "number": "#7",
+   "headline": "Confirm by text, not by phone.",
+   "detail": "Patients answer a text in minutes. A voicemail waits until tomorrow.",
+   "cta": "See how",
+   "message-1": "Hi Tom! Your cleaning is tomorrow at 9:00 AM. Reply Y to confirm.",
+   "time-1": "08:30 AM"
+  },
+  "short": {
+   "eyebrow": "Tip",
+   "number": "#2",
+   "headline": "Book the next visit at checkout.",
+   "cta": "More tips",
+   "message-1": "See you in 6 months!",
+   "time-1": "4:10 PM"
+  },
+  "long": {
+   "eyebrow": "Front desk tip from the Archy team",
+   "number": "#18",
+   "headline": "Collect a card on file at check-in so checkout takes seconds, not minutes.",
+   "detail": "When the card is already saved, the patient's portion is charged once insurance pays, and nobody has to call them about a balance later.",
+   "cta": "See how Archy does it",
+   "message-1": "Hi Ms. Johnson, your insurance paid its part. Your remaining balance of $42 will be charged to the card on file. Reply STOP to opt out.",
+   "time-1": "11:45 AM"
+  }
+ },
+ "poll": {
+  "realistic": {
+   "eyebrow": "Quick poll",
+   "question": "When do you finish your clinical notes?",
+   "option-1": "Between patients",
+   "option-2": "At lunch",
+   "option-3": "After the last patient",
+   "option-4": "At home, after dinner",
+   "prompt": "Vote in the comments",
+   "choice-a": "Paper forms",
+   "choice-b": "Phone forms",
+   "cta": "Book a demo"
+  },
+  "short": {
+   "question": "Texts or calls?",
+   "option-1": "Texts",
+   "option-2": "Calls",
+   "prompt": "Vote below",
+   "choice-a": "Texts",
+   "choice-b": "Calls",
+   "cta": "Vote"
+  },
+  "long": {
+   "eyebrow": "Quick poll for practice owners and office managers",
+   "question": "What takes the most time away from patients at your front desk every single day?",
+   "option-1": "Confirmation calls for tomorrow's schedule",
+   "option-2": "Checking insurance eligibility and benefits",
+   "option-3": "Chasing patient balances after the visit",
+   "option-4": "Re-entering data between different systems",
+   "prompt": "Tell us in the comments, we read every answer",
+   "choice-a": "Charting at home after dinner",
+   "choice-b": "Notes finished before the patient leaves",
+   "cta": "See how Archy helps"
+  }
+ },
+ "hiring": {
+  "realistic": {
+   "art-mascot": "mascot-2d:pose=tilt,facing=left",
+   "headline": "Join the Archy team.",
+   "subline": "Build the software dental practices run on.",
+   "role-1": "Customer Success Manager",
+   "role-place-1": "Austin, TX",
+   "role-2": "Senior Backend Engineer",
+   "role-place-2": "Remote, US",
+   "role-3": "Dental Implementation Lead",
+   "role-place-3": "Denver, CO",
+   "cta": "See open roles",
+   "badge": "We're hiring",
+   "place": "Austin, TX · Hybrid",
+   "detail": "Help new practices go live and love their first month on Archy."
+  },
+  "short": {
+   "art-mascot": "mascot:happy",
+   "headline": "We're hiring.",
+   "role-1": "Designer",
+   "role-place-1": "Remote",
+   "cta": "Apply",
+   "place": "Remote"
+  },
+  "long": {
+   "headline": "Help us build the platform thousands of dental practices run on every day.",
+   "subline": "We are growing fast and looking for people who care about dentists, their teams and their patients.",
+   "role-1": "Senior Customer Success Manager, Enterprise Groups",
+   "role-place-1": "Austin, TX · Hybrid, three days in office",
+   "role-2": "Staff Software Engineer, Payments Platform",
+   "role-place-2": "Remote, United States",
+   "role-3": "Clinical Implementation Specialist, Orthodontics",
+   "role-place-3": "Denver, CO or Remote, Mountain Time",
+   "cta": "See all open roles at Archy",
+   "badge": "Now hiring across the US",
+   "place": "Remote, United States · Full time",
+   "detail": "Work with practice owners and their teams to move their whole office to Archy and make the first month a great one."
+  }
+ },
+ "myth-vs-fact": {
+  "realistic": {
+   "myth-label": "Myth",
+   "myth": "Cloud software is slower than a server.",
+   "fact-label": "Fact",
+   "fact": "Archy loads a full day's schedule in under a second.",
+   "stamp": "MYTH",
+   "cta": "See it live"
+  },
+  "short": {
+   "myth-label": "Myth",
+   "myth": "Switching is hard.",
+   "fact-label": "Fact",
+   "fact": "It takes weeks.",
+   "stamp": "MYTH",
+   "cta": "Learn more"
+  },
+  "long": {
+   "myth-label": "Myth",
+   "myth": "Moving to new practice software means losing years of patient history and starting over.",
+   "fact-label": "Fact",
+   "fact": "Archy migrates your charts, images, ledgers and appointments, and your team keeps working while we do it.",
+   "stamp": "MYTH",
+   "cta": "See how migration works"
+  }
+ },
+ "whats-new": {
+  "realistic": {
+   "eyebrow": "January update",
+   "headline": "New this month.",
+   "update-1": "Smart recall lists",
+   "update-detail-1": "Patients due for a visit, sorted by who's most likely to book.",
+   "update-2": "Text-to-pay",
+   "update-detail-2": "Send a balance by text and get paid in a tap.",
+   "update-3": "Perio by voice",
+   "update-detail-3": "Call out depths and Archy fills the chart.",
+   "badge-tag": "New",
+   "badge": "Smart recall",
+   "cta": "See what's new"
+  },
+  "short": {
+   "eyebrow": "Update",
+   "headline": "New this week.",
+   "update-1": "Recall lists",
+   "badge-tag": "New",
+   "badge": "Recalls",
+   "cta": "See it"
+  },
+  "long": {
+   "eyebrow": "Product update for January 2027",
+   "headline": "Everything we shipped for your front desk and clinical team this month.",
+   "update-1": "Smart recall and reactivation lists",
+   "update-detail-1": "Every patient due for a visit, sorted by who is most likely to book, with one-click texts to bring them back.",
+   "update-2": "Text-to-pay for any patient balance",
+   "update-detail-2": "Send a secure payment link by text and watch the balance clear the moment the patient pays.",
+   "update-3": "Perio charting by voice, hands free",
+   "update-detail-3": "Call out probe depths while you work and Archy fills in the perio chart in real time.",
+   "badge-tag": "New",
+   "badge": "Smart recall and reactivation",
+   "cta": "See everything that's new"
+  }
+ },
+ "case-study": {
+  "realistic": {
+   "eyebrow": "Customer story",
+   "headline": "How Riverbend Dental cut no-shows by a third.",
+   "metric-1": "-33%",
+   "metric-label-1": "no-shows",
+   "metric-2": "4 wks",
+   "metric-label-2": "to go live",
+   "metric-3": "$18k",
+   "metric-label-3": "more collected a month",
+   "quote": "“The schedule finally fills itself, and the team goes home on time.”",
+   "name": "Dr. Elena Brooks, Riverbend Dental",
+   "cta": "Read the story",
+   "logo-practice": "upload:review-assets/logo-riverbend.svg"
+  },
+  "short": {
+   "headline": "Live in a month.",
+   "metric-1": "4 wks",
+   "metric-label-1": "to go live",
+   "quote": "“Easy switch.”",
+   "name": "Dr. Ito",
+   "cta": "Read",
+   "logo-practice": "upload:review-assets/logo-riverbend.svg"
+  },
+  "long": {
+   "eyebrow": "Customer story · Multi-location group in Texas",
+   "headline": "How a five-location group in Texas replaced six systems with Archy in under two months.",
+   "metric-1": "-41%",
+   "metric-label-1": "fewer no-shows across all locations",
+   "metric-2": "7 wks",
+   "metric-label-2": "from contract to every office live",
+   "metric-3": "$62k",
+   "metric-label-3": "more collected every single month",
+   "quote": "“We used to run five offices with six systems. Now everyone works in one place and I can see every location from my phone.”",
+   "name": "Dr. Marcus Delgado-Whitman, Founder, Lone Star Family Dental Group",
+   "cta": "Read the full story",
+   "logo-practice": "upload:review-assets/logo-riverbend.svg"
+  }
+ },
+ "patient-survey": {
+  "realistic": {
+   "practice": "Riverbend Dental",
+   "headline": "How did we do today?",
+   "subline": "Tell us in one minute. It helps us make every visit better.",
+   "cta": "Scan to answer"
+  },
+  "short": {
+   "practice": "Oak Dental",
+   "headline": "Rate us!",
+   "cta": "Scan"
+  },
+  "long": {
+   "practice": "Montgomery Family & Cosmetic Dentistry",
+   "headline": "How was your visit with our team today?",
+   "subline": "Your answers go straight to Dr. Montgomery and help us make every appointment better for you and your family.",
+   "cta": "Scan the code to answer"
+  }
+ },
+ "milestone": {
+  "realistic": {
+   "art-mascot": "mascot-2d:pose=bounce",
+   "eyebrow": "Thank you",
+   "number": "2,500",
+   "headline": "practices now run on Archy.",
+   "subline": "To every dentist and every team that trusted us this year: thank you."
+  },
+  "short": {
+   "art-mascot": "mascot:joyful",
+   "eyebrow": "Thank you",
+   "number": "5",
+   "headline": "years of Archy.",
+   "subline": "Thank you for growing with us."
+  },
+  "long": {
+   "art-mascot": "mascot-2d:pose=jump,facing=left",
+   "eyebrow": "A milestone we share with you",
+   "number": "10,000",
+   "headline": "dentists and their teams now work in Archy every single day.",
+   "subline": "Thank you to every practice owner, office manager, hygienist and assistant who helped us get here."
+  }
+ },
+ "checklist": {
+  "realistic": {
+   "headline": "Switching software? Do this first.",
+   "step-1": "Export a list of upcoming appointments",
+   "step-2": "Ask for a copy of your patient ledger",
+   "step-3": "Pick a quiet week to go live",
+   "step-4": "Train the front desk first",
+   "step-5": "Run both systems for one day",
+   "cta": "Book a demo",
+   "item-1": "Lease signed",
+   "item-2": "Chairs ordered",
+   "item-3": "Practice software",
+   "item-4": "Patient texting",
+   "item-5": "Online booking",
+   "answer": "Archy checks the last three at once."
+  },
+  "short": {
+   "headline": "Before you switch.",
+   "step-1": "Export your data",
+   "step-2": "Pick a date",
+   "step-3": "Train the team",
+   "cta": "Get help",
+   "item-1": "Software",
+   "item-2": "Texting",
+   "item-3": "Booking",
+   "answer": "Archy does all three."
+  },
+  "long": {
+   "headline": "Opening a new dental practice this year? Start with this checklist.",
+   "step-1": "Choose your practice software before you choose the chairs",
+   "step-2": "Get credentialed with every insurance carrier you plan to take",
+   "step-3": "Turn on online booking at least a month before opening day",
+   "step-4": "Set up text reminders, digital forms and card on file",
+   "step-5": "Train the whole team on one system instead of six",
+   "step-6": "Open with a soft-launch week for friends and family",
+   "cta": "Book a demo with our team",
+   "item-1": "Lease signed and build-out finished",
+   "item-2": "Chairs, X-ray and sterilization ordered",
+   "item-3": "Practice management software chosen",
+   "item-4": "Patient texting and automatic reminders",
+   "item-5": "Billing, claims and patient payments",
+   "item-6": "Insurance credentialing for every carrier",
+   "answer": "Archy checks the last three in one system, before you open."
+  }
+ },
+ "workshop": {
+  "realistic": {
+   "art-mascot": "mascot:agent-insight",
+   "kicker": "Free dinner workshop",
+   "headline": "Read your numbers.",
+   "date": "Tuesday, March 10",
+   "time": "6:30 to 8:30 PM · Dinner included",
+   "venue": "The Duck & The Peach",
+   "city": "Washington, DC",
+   "month": "Mar",
+   "day": "10",
+   "place": "The Duck & The Peach, Washington, DC",
+   "subline": "An evening on the five numbers that matter.",
+   "cta": "Save my seat"
+  },
+  "short": {
+   "art-mascot": "mascot-2d:pose=wink",
+   "headline": "Grow your practice.",
+   "date": "March 10",
+   "city": "Dallas, TX",
+   "month": "Mar",
+   "day": "10",
+   "place": "Dallas, TX",
+   "cta": "RSVP"
+  },
+  "long": {
+   "kicker": "Free evening workshop for practice owners and office managers",
+   "headline": "How to grow collections without adding a single new patient this year.",
+   "date": "Thursday, April 23, 2026",
+   "time": "6:00 to 9:00 PM · Dinner and drinks included",
+   "venue": "Hotel Emma at Pearl Brewery, Sternewirth Room",
+   "city": "San Antonio, Texas",
+   "month": "Apr",
+   "day": "23",
+   "place": "Hotel Emma at Pearl Brewery, San Antonio, TX",
+   "subline": "A three-hour working session on collections, recalls and treatment acceptance, with dinner on us.",
+   "cta": "Save my seat at the workshop"
+  }
+ },
+ "demo-reminder": {
+  "realistic": {
+   "headline": "See you Monday, Dr. Brooks.",
+   "month": "Mar",
+   "day": "9",
+   "weekday": "Monday",
+   "event": "Your Archy demo",
+   "time": "1:00 PM ET · 45 min",
+   "host": "With Rachel, your Archy expert",
+   "when": "Mon, Mar 9 · 1:00 PM ET",
+   "cta": "Add to calendar"
+  },
+  "short": {
+   "headline": "See you soon!",
+   "month": "Jun",
+   "day": "2",
+   "weekday": "Tuesday",
+   "event": "Demo",
+   "when": "Jun 2",
+   "cta": "Add"
+  },
+  "long": {
+   "headline": "Your demo is confirmed, Dr. Montgomery-Reyes. See you on Wednesday.",
+   "month": "Sep",
+   "day": "16",
+   "weekday": "Wednesday",
+   "event": "Your Archy demo for the whole front desk team",
+   "time": "10:30 AM PT · 60 minutes on Zoom",
+   "host": "With Christopher, your Archy practice specialist",
+   "when": "Wednesday, September 16 · 10:30 AM PT",
+   "cta": "Add it to your calendar"
+  }
+ },
+ "referral": {
+  "realistic": {
+   "art-mascot": "mascot-2d:pose=crush",
+   "badge": "Refer a friend",
+   "reward": "$750",
+   "headline": "for every practice you send our way.",
+   "fine-print": "Paid once the practice goes live. Terms apply.",
+   "subline": "Know a dentist tired of their software? Send them over.",
+   "give-label": "You get",
+   "give": "$750",
+   "give-detail": "when they go live",
+   "get-label": "They get",
+   "get": "2 months",
+   "get-detail": "free on any plan",
+   "cta": "Refer a practice"
+  },
+  "short": {
+   "art-mascot": "mascot:love",
+   "reward": "$500",
+   "headline": "per referral.",
+   "give-label": "You",
+   "give": "$500",
+   "get-label": "Them",
+   "get": "1 mo",
+   "cta": "Refer"
+  },
+  "long": {
+   "badge": "Archy referral program for current customers",
+   "reward": "$1,000",
+   "headline": "for every dental practice you bring to Archy this year, with no limit on referrals.",
+   "fine-print": "Paid by bank transfer 30 days after the referred practice goes live on any Archy plan. Terms apply.",
+   "subline": "Know a practice owner still fighting their old server? Send them our way and you both get rewarded.",
+   "give-label": "You get",
+   "give": "$1,000",
+   "give-detail": "for each practice once they go live",
+   "get-label": "They get",
+   "get": "3 months",
+   "get-detail": "free on any Archy plan, plus free migration",
+   "cta": "Refer a practice today"
+  }
+ },
+ "integration": {
+  "realistic": {
+   "art-mascot": "mascot:happy",
+   "headline": "Archy now works with your imaging software.",
+   "subline": "X-rays land in the chart the moment they're taken.",
+   "point-1": "Images open right in the patient's chart",
+   "point-2": "No exporting or importing files",
+   "point-3": "Works with your existing sensors",
+   "cta": "Learn more",
+   "logo-partner": "upload:review-assets/logo-bookwell.svg"
+  },
+  "short": {
+   "headline": "Now connected.",
+   "point-1": "Images in the chart",
+   "cta": "See it",
+   "logo-partner": "upload:review-assets/logo-bookwell.svg"
+  },
+  "long": {
+   "headline": "Archy now connects with your imaging software, your sensors and your intraoral cameras.",
+   "subline": "Every X-ray, scan and photo lands in the right patient's chart the moment it's taken, with no files to move.",
+   "point-1": "Images open right inside the patient's chart and treatment plan",
+   "point-2": "No exporting, importing or renaming files between systems",
+   "point-3": "Works with the sensors and cameras your operatories already have",
+   "cta": "Learn more about the integration",
+   "logo-partner": "upload:review-assets/logo-bookwell.svg"
+  }
+ },
+ "feature-launch": {
+  "realistic": {
+   "art-mascot": "mascot:agent-verify",
+   "badge-tag": "New",
+   "badge": "Archy Verify",
+   "eyebrow": "New in Archy",
+   "headline": "Coverage checked before they sit down.",
+   "subline": "Verify checks tomorrow's coverage tonight, for everyone.",
+   "cta": "See Verify"
+  },
+  "short": {
+   "art-mascot": "mascot-2d:pose=wink",
+   "badge-tag": "New",
+   "badge": "Verify",
+   "headline": "Meet Verify.",
+   "cta": "See it"
+  },
+  "long": {
+   "art-mascot": "mascot:agent-revenue",
+   "badge-tag": "New",
+   "badge": "Archy Revenue Agent",
+   "eyebrow": "Now available for every Archy practice",
+   "headline": "Balances collected without a single phone call from your front desk team.",
+   "subline": "The Revenue Agent sends the statement, offers a payment plan and charges the card on file once insurance pays.",
+   "cta": "See the Revenue Agent"
+  }
+ },
+ "holiday": {
+  "realistic": {
+   "art-mascot": "mascot:joyful",
+   "headline": "Happy holidays from Archy.",
+   "subline": "Thank you for a great year. See you in January."
+  },
+  "short": {
+   "art-mascot": "mascot-2d:pose=bounce",
+   "headline": "Happy New Year!",
+   "subline": "See you in 2027."
+  },
+  "long": {
+   "art-mascot": "mascot:love",
+   "headline": "Wishing every practice a warm and restful holiday season.",
+   "subline": "Our support team is here every day through the holidays, including Christmas Eve and New Year's Eve."
+  }
+ },
+ "conversation": {
+  "realistic": {
+   "headline": "Balances paid by text.",
+   "subline": "Send a link, get paid.",
+   "message-1": "Hi Ms. Lee, your balance from today's visit is $48. Pay here: archy.link/p/48",
+   "time-1": "2:15 PM",
+   "message-2": "Paid, thank you!",
+   "time-2": "2:17 PM",
+   "cta": "Book a demo"
+  },
+  "short": {
+   "headline": "Just text them.",
+   "message-1": "See you at 3?",
+   "time-1": "9:00 AM",
+   "message-2": "Y",
+   "time-2": "9:01 AM",
+   "cta": "Try it"
+  },
+  "long": {
+   "headline": "Every patient conversation in one inbox, for the whole front desk team.",
+   "subline": "Reminders, confirmations, balances and questions all arrive in one shared inbox your whole team can answer.",
+   "message-1": "Hi Daniel, this is Riverbend Dental. Your crown seat is Thursday at 10:30 AM with Dr. Brooks. Reply Y to confirm or R to reschedule.",
+   "time-1": "10:00 AM",
+   "message-2": "Y, see you Thursday. Can I park in the back lot?",
+   "time-2": "10:12 AM",
+   "cta": "Book a demo with our team"
+  }
+ },
+ "social-quote": {
+  "realistic": {
+   "eyebrow": "Dentists be like:",
+   "initials": "RB",
+   "name": "Dr. Rita Barnes",
+   "handle": "@drritabarnes",
+   "quote": "Me at lunch: just a few insurance emails. Me at 2 PM: still there.",
+   "headline": "Archy checks coverage before the visit.",
+   "cta": "Book a demo"
+  },
+  "short": {
+   "eyebrow": "Mood:",
+   "initials": "TL",
+   "name": "Dr. Tom Lee",
+   "handle": "@drtom",
+   "quote": "Me at 6 PM: one more chart.",
+   "cta": "Fix it",
+   "headline": "Archy Scribe writes your notes for you."
+  },
+  "long": {
+   "eyebrow": "Every office manager, every Friday afternoon:",
+   "initials": "JC",
+   "name": "Jennifer Castellanos-Whitfield",
+   "handle": "@jennifer.runs.the.front.desk",
+   "quote": "Me on Friday at 4:55 PM, posting the last insurance payment of the week by hand while the whole team waits to lock up and go home.",
+   "headline": "Archy posts insurance payments for you, so Friday ends on time.",
+   "cta": "Book a demo with our team"
+  }
+ },
+ "team-events": {
+  "realistic": {
+   "eyebrow": "Yankee Dental Congress",
+   "headline": "Thank you, Boston. See you next year.",
+   "cta": "Learn more"
+  },
+  "short": {
+   "headline": "Team day!",
+   "cta": "Join us"
+  },
+  "long": {
+   "eyebrow": "Greater New York Dental Meeting 2026",
+   "headline": "Four days, twelve hundred conversations and one very tired, very happy team.",
+   "cta": "See open roles on our team"
+  }
+ },
+ "photo-editorial": {
+  "realistic": {
+   "headline": "More chairside, less screen time.",
+   "subline": "Archy keeps the notes.",
+   "cta": "Book a demo"
+  },
+  "short": {
+   "headline": "Look up.",
+   "subline": "Archy writes.",
+   "cta": "See how"
+  },
+  "long": {
+   "headline": "Spend the visit with your patient, not with your keyboard and three open windows.",
+   "subline": "Archy writes the clinical note while you talk, so the chart is done before they leave the chair.",
+   "cta": "Book a demo with our team"
+  }
+ },
+ "photo-product": {
+  "realistic": {
+   "headline": "Rescheduled in two texts.",
+   "message-1": "Hi Ana, can't make Tuesday? Reply with a better day.",
+   "time-1": "11:02 AM",
+   "message-2": "Thursday afternoon works!",
+   "time-2": "11:05 AM",
+   "cta": "Book a demo"
+  },
+  "short": {
+   "headline": "Done by text.",
+   "message-1": "Tomorrow at 9?",
+   "time-1": "8:00 AM",
+   "message-2": "Y",
+   "time-2": "8:01 AM",
+   "cta": "See it"
+  },
+  "long": {
+   "headline": "Patients reschedule themselves by text, from wherever they are tonight.",
+   "message-1": "Hi Marcus, Riverbend Dental here. We have an opening Thursday at 4:30 PM with Dr. Brooks. Want it?",
+   "time-1": "6:42 PM",
+   "message-2": "Yes please, Thursday at 4:30 is perfect for me.",
+   "time-2": "6:49 PM",
+   "cta": "Book a demo with our team"
+  }
+ },
+ "photo-testimonial": {
+  "realistic": {
+   "quote": "“Patients confirm by text now. The phones went quiet.”",
+   "name": "Dr. Elena Brooks",
+   "role": "Owner, Riverbend Dental",
+   "headline": "Fewer calls, fuller chairs.",
+   "cta": "Book a demo"
+  },
+  "short": {
+   "quote": "“Life changing.”",
+   "name": "Dr. Lee",
+   "role": "Owner",
+   "cta": "See why"
+  },
+  "long": {
+   "quote": "“We switched all five of our offices in one summer, and for the first time I can see every schedule, every claim and every balance from my phone.”",
+   "name": "Dr. Alexandra Montgomery-Reyes",
+   "role": "Founder and CEO, Montgomery Family & Cosmetic Dentistry",
+   "headline": "One platform for every location in the group.",
+   "cta": "Hear from more practices"
+  }
+ },
+ "milestone@thank-you": {
+  "realistic": {
+   "art-mascot": "mascot:love",
+   "headline": "2,500 practices, one thank you.",
+   "subline": "To every dentist and every team that trusted us this year."
+  },
+  "short": {
+   "art-mascot": "mascot:joyful",
+   "headline": "Five years with you.",
+   "subline": "Thank you for growing with us."
+  },
+  "long": {
+   "art-mascot": "mascot:love",
+   "headline": "Ten thousand dentists and their teams, thank you.",
+   "subline": "To every practice owner, office manager, hygienist and assistant who helped us get here."
+  }
+ },
+ "referral@give-get": {
+  "realistic": {
+   "art-mascot": "mascot-2d:pose=crush",
+   "badge": "Refer a friend",
+   "reward": "$750",
+   "headline": "Refer a practice, you both win.",
+   "fine-print": "Paid once the practice goes live. Terms apply.",
+   "subline": "Know a dentist tired of their software?",
+   "give-label": "You get",
+   "give": "$750",
+   "give-detail": "when they go live",
+   "get-label": "They get",
+   "get": "2 months",
+   "get-detail": "free on any plan",
+   "cta": "Refer a practice"
+  },
+  "short": {
+   "art-mascot": "mascot:love",
+   "reward": "$500",
+   "headline": "Refer a friend.",
+   "give-label": "You",
+   "give": "$500",
+   "get-label": "Them",
+   "get": "1 mo",
+   "cta": "Refer"
+  },
+  "long": {
+   "badge": "Archy referral program for current customers",
+   "reward": "$1,000",
+   "headline": "Bring a dental practice to Archy and you both get rewarded.",
+   "fine-print": "Paid by bank transfer 30 days after the referred practice goes live on any Archy plan. Terms apply.",
+   "subline": "Know a practice owner still fighting their old server? Send them our way and you both get rewarded.",
+   "give-label": "You get",
+   "give": "$1,000",
+   "give-detail": "for each practice once they go live",
+   "get-label": "They get",
+   "get": "3 months",
+   "get-detail": "free on any Archy plan, plus free migration",
+   "cta": "Refer a practice today"
+  }
+ }
 }

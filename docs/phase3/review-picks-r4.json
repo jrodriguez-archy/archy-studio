@@ -1,0 +1,22 @@
+[
+ {
+  "template": "demo-reminder",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "photo-testimonial",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "integration",
+  "format": "stories",
+  "case": "short"
+ },
+ {
+  "template": "workshop",
+  "format": "post--agent--royal",
+  "case": "realistic"
+ }
+]

@@ -531,6 +531,12 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       const dy = d2.bottom > t.bottom ? t.bottom - d2.bottom : d2.top < t.top ? t.top - d2.top : 0;
       bx += dx; by += dy; place(bx, by, bw, bh);
     }
+    // Room to spare across: the figure leans to the side the design put it on (a mascot set off to the
+    // right sits by the right margin, not floating mid-way; Template review).
+    const d3 = drawn(), lean = (f.left + f.right) / 2 - (R.left + R.right) / 2;
+    if (Math.abs(lean) > R.width * 0.05 && d3.left >= t.left - 1 && d3.right <= t.right + 1) {
+      bx += lean > 0 ? t.right - d3.right : t.left - d3.left; place(bx, by, bw, bh);
+    }
     n.dataset.keptInside = '1';
   }
   // A tilted card (a sticker, a quote card turned a few degrees): every word sits at its own height on
@@ -575,8 +581,11 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const card = cardOf(el);
     if (card) {
       const c = rectOf(card), cs = getComputedStyle(card);
-      const pad = Math.max(parseFloat(cs.paddingRight) || 0, 16);
-      if (b.left >= c.left - 1 && b.left < c.right) bump(b.right - (c.right - pad), 'card');
+      // The padding that holds the text can sit on a column inside the card (a calendar card's details).
+      let limit = c.right - Math.max(parseFloat(cs.paddingRight) || 0, 16);
+      // (measured from the card's edge: a column grows with a text that runs long).
+      for (let a = el.parentElement; a && a !== card; a = a.parentElement) limit = Math.min(limit, c.right - (parseFloat(getComputedStyle(a).paddingRight) || 0));
+      if (b.left >= c.left - 1 && b.left < c.right) bump(b.right - limit, 'card');
     }
     if (r.checkBottom !== false && base.position === 'absolute') bump(b.bottom - (w.bottom - base.inset), 'bottom');
     if (base.clear?.length) {
@@ -691,7 +700,9 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       const over = overflow(role, r, el);
       if (!over) return false;
       el.style.whiteSpace = 'pre-line'; // keeps the copy's own line breaks
-      el.style.textWrapStyle = 'balance';
+      // Balanced lines suit a headline; a quote or several sentences read as running text (Template
+      // review: balancing broke a quote into one short line per sentence).
+      el.style.textWrapStyle = role === 'quote' || /[.!?][”"’]?\s+\S/.test(el.textContent) ? 'pretty' : 'balance';
       el.style.width = `${Math.floor(el.getBoundingClientRect().width - over)}px`;
       return true;
     };
@@ -700,22 +711,10 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const groupEl = r.scaleGroup ? byName(pick(r.scaleGroup)) : null;
     const groupWraps = groupEl && getComputedStyle(groupEl).flexWrap === 'wrap';
     const tryFit = (text) => {
-      const sentences = text.split(/(?<=[.!?][”"’]?)\s+(?=[“"‘]?[A-Z0-9])/).filter(Boolean);
       el.textContent = text;
       for (const [n] of bases) n.style.fontSize = n.style.lineHeight = '';
       for (const wrapGroup of groupWraps ? [false, true] : [null]) {
         if (groupEl && wrapGroup !== null) groupEl.style.flexWrap = wrapGroup ? 'wrap' : 'nowrap';
-        // Copy of several sentences reads best one sentence per line, each whole, even a little smaller
-        // (Template review: a quote broke after "confirm" to balance its lines).
-        if (sentences.length > 1 && sentences.length <= maxLines && !/\n/.test(text)) {
-          for (let s = 1; s >= Math.max(minScale, 0.85) - 1e-9; s = +(s - 0.01).toFixed(2)) {
-            setScale(s);
-            el.textContent = sentences.join('\n'); unwrap();
-            el.style.whiteSpace = isBlockText ? 'pre-line' : 'pre';
-            if (lines(el) === sentences.length && fits()) return { scale: s, wrapped: true, groupWrapped: !!wrapGroup };
-            el.textContent = text;
-          }
-        }
         for (let s = 1; s >= minScale - 1e-9; s = +(s - 0.01).toFixed(2)) {
           setScale(s);
           unwrap();
@@ -889,6 +888,22 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
   breathe();
   // The copy has its final place now: whole figures keep their distance from it.
   for (const n of root.querySelectorAll('[data-figure-whole]')) keepFigureInside(n);
+  // An icon beside a value (a clock by the time, a person by the host) keeps its size to the text's:
+  // a value set smaller takes its icon down with it (Template review: icons stayed big next to smaller copy).
+  for (const [role, b] of baseline) {
+    const el = root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
+    if (!el?.isConnected || !b?.fontSize) continue;
+    const k = parseFloat(getComputedStyle(el).fontSize) / b.fontSize;
+    if (Math.abs(k - 1) < 0.01) continue;
+    const row = el.parentElement;
+    if (!row || getComputedStyle(row).display !== 'flex' || getComputedStyle(row).flexDirection.startsWith('column')) continue;
+    for (const ic of row.children) {
+      if (ic.tagName.toLowerCase() !== 'svg' || ic.dataset.scaledWithText) continue;
+      const r = ic.getBoundingClientRect();
+      Object.assign(ic.style, { width: `${(r.width * k).toFixed(1)}px`, height: `${(r.height * k).toFixed(1)}px` });
+      ic.dataset.scaledWithText = '1';
+    }
+  }
 
   for (const c of containersOk()) {
     report.ok = false;

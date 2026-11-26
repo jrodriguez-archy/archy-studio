@@ -36,6 +36,16 @@
   },
   "variants": {},
   "slots": {
+    "art-illustration": {
+      "type": "art",
+      "default": null,
+      "perFormat": {
+        "post": {},
+        "square": {},
+        "stories": {},
+        "og": {}
+      }
+    },
     "headline": {
       "type": "text",
       "default": "A Free Night Out\nFor Dallas Dentists",

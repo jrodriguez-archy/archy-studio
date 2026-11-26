@@ -1,5 +1,14 @@
 {
   "_comment": "Default rules apply to every slot (stay inside Content, keep the sample's line count, shrink to 85%). Add overrides here.",
   "slots": {},
-  "coverTone": "navy"
+  "coverTone": "navy",
+  "art": {
+    "art-illustration": {
+      "accepts": [
+        "image"
+      ],
+      "anchor": "center",
+      "about": "The illustration of the evening's activity or drink (a cocktail by default): an illustration in the brand's line style that fits the event."
+    }
+  }
 }

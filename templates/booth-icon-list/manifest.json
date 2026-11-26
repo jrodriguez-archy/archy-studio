@@ -36,6 +36,15 @@
   },
   "variants": {},
   "slots": {
+    "art-mascot": {
+      "type": "art",
+      "default": null,
+      "perFormat": {
+        "post": {},
+        "square": {},
+        "stories": {}
+      }
+    },
     "kicker": {
       "type": "text",
       "default": "Hinman Dental Meeting 2026",

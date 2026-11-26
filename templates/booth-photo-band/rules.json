@@ -7,5 +7,15 @@
       }
     }
   },
-  "coverTone": "ice"
+  "coverTone": "ice",
+  "art": {
+    "art-mascot": {
+      "accepts": [
+        "mascot"
+      ],
+      "form": "head",
+      "about": "Archy peeks in from the edge: the face carries the mood of the invite (happy or joyful; love to thank).",
+      "ground": "white"
+    }
+  }
 }

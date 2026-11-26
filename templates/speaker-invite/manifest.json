@@ -36,6 +36,16 @@
   },
   "variants": {},
   "slots": {
+    "art-mascot": {
+      "type": "art",
+      "default": null,
+      "perFormat": {
+        "post": {},
+        "square": {},
+        "stories": {},
+        "og": {}
+      }
+    },
     "logo-partner": {
       "type": "logo",
       "default": null,

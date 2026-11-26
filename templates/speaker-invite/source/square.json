@@ -15,7 +15,7 @@
     },
     "HNH-0": {
       "id": "HNH-0",
-      "name": "Mascot",
+      "name": "slot-art-mascot",
       "component": "SVG",
       "visible": true,
       "text": null,

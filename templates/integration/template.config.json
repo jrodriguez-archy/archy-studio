@@ -151,10 +151,10 @@
   "essential": [
     "logo-partner",
     "headline",
-    "cta"
+    "cta",
+    "subline"
   ],
   "optional": [
-    "subline",
     "point-1",
     "point-2",
     "point-3",

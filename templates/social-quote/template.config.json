@@ -147,6 +147,7 @@
   ],
   "purpose": "social-quote",
   "essential": [
+    "eyebrow",
     "initials",
     "name",
     "handle",
@@ -154,9 +155,7 @@
     "headline",
     "cta"
   ],
-  "optional": [
-    "eyebrow"
-  ],
+  "optional": [],
   "facts": {
     "eyebrow": null,
     "initials": null,

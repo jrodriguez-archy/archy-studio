@@ -10,7 +10,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const LIB = process.argv.find((a, i) => i > 1 && !a.startsWith('--')) ?? path.join(process.env.HOME!, 'Documents/Claude/Diseño/ComfyUI/Mascota 3D/Ronda 23 - Libreria 2D');
 const DRY = process.argv.includes('--dry');
-const VERSION = 'v1';
+const VERSION = 'v2'; // v2 (2026-11-26): Royal renders with a light body edge
 const BUCKET = 'thumbs';
 const MAX = 1000;
 const OUT = path.join(process.cwd(), 'brand-kit/archy/mascot2d.json');

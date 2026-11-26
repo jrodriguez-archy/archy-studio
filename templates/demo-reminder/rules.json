@@ -23,11 +23,11 @@
     },
     "time": {
       "maxLines": 2,
-      "minScale": 0.95
+      "minScale": 1
     },
     "host": {
       "maxLines": 2,
-      "minScale": 0.95
+      "minScale": 1
     },
     "cta": {
       "maxLines": 1,

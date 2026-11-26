@@ -18,7 +18,7 @@ const ruleFor = (role) => {
 
 // Small spaces made for the half-body 2D mascot: a pose asked for becomes its face.
 const EXPR = { 'event-thanks': ['peek-mascot-2d'], holiday: ['peek-mascot-2d'], hiring: ['one-role'], milestone: ['thank-you'], referral: ['celebrate'], 'feature-launch': ['agent-product'] };
-const MUST = { 'social-quote': ['headline'], holiday: ['subline'], milestone: ['subline'] };
+const MUST = { 'social-quote': ['headline', 'eyebrow'], holiday: ['subline'], milestone: ['subline'], integration: ['subline'] };
 const HEAD_BLEED = { 'event-thanks': ['peek'], holiday: ['peek', 'corner'], referral: ['give-get'], integration: ['lockup'] };
 
 for (const id of ids) {

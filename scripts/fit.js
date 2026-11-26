@@ -280,6 +280,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
               // A whole figure: the new drawing's own frame, standing on the box's bottom.
               n.setAttribute('viewBox', art.viewBox);
               n.setAttribute('preserveAspectRatio', 'xMidYMax meet');
+              keepFigureInside(n);
             }
             g.append(...drawn.childNodes);
             n.replaceChildren(g);
@@ -289,6 +290,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
             drawn.setAttribute('width', '100%'); drawn.setAttribute('height', '100%');
             drawn.setAttribute('preserveAspectRatio', 'xMidYMax meet');
             n.replaceChildren(drawn);
+            keepFigureInside(n);
           }
           n.dataset.artKind = 'svg';
           continue;
@@ -304,6 +306,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
         Object.assign(el.style, { backgroundImage: `url("${art.url}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: art.anchor === 'center' ? 'center' : 'center bottom', backgroundColor: 'transparent' });
         el.dataset.artKind = 'image';
         if (art.figure) el.dataset.figure = art.figure;
+        keepFigureInside(el);
         try { await decoded(art.url); } catch {}
         continue;
       }
@@ -314,6 +317,8 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
         const own = (n.getAttribute('style') || '').match(/background-image:\s*url\(["']?([^"')]+)/)?.[1];
         const sample = own && value.split('?')[0].endsWith(own.replace(/^\.?\/?/, ''));
         n.style.backgroundImage = `url("${value}")`;
+        // A dashed edge marks an empty placeholder in the design: a filled one (a QR, a photo) loses it.
+        if (/dashed/.test(getComputedStyle(n).borderStyle)) n.style.borderStyle = 'none';
         if (!sample) try { await framePhoto(n, value, role, format, rules.coverTone, rules.subjects?.[role]); } catch {}
         // A placeholder photo (lib/placeholders.ts), remembered as drawn: a Pixel Tone ground no longer shows
         // its address, and a photo swapped in later no longer matches.
@@ -330,6 +335,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
         touched.add(n.parentElement); n.remove(); continue;
       }
       if (type === 'logo') {
+        if (/dashed/.test(getComputedStyle(n).borderStyle)) n.style.borderStyle = 'none';
         // A partner mark is one colour on the piece (the colour of the template's sample mark) and is
         // sized optically: same visible ink as the sample the designer balanced against the Archy
         // wordmark, measured without the file's transparent margins, then centred in the slot.
@@ -384,7 +390,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
           const dy = Math.round(body - (m0.top + m0.height / 2));
           if (Math.abs(dy) > 1 && Math.abs(dy) < box.height * 0.3) { shiftBy(el, 0, dy); (report.logos[role] ??= {}).dy = dy; }
         }
-      } else n.textContent = value;
+      } else n.textContent = value.replace(/\b(Dr|Mr|Mrs|Ms|Mx|Prof|Sr|Jr|St)\. (?=\S)/g, "$1.\u00a0"); // "Dr." stays with the name
     }
     if (empty) report.slots[role] = { status: 'removed' };
     touchedParents.push(...touched);
@@ -466,6 +472,66 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const gap = /space-/.test(cs.justifyContent) ? 0 : parseFloat(cs.rowGap) || 0;
     return kids.reduce((a, k) => a + k.getBoundingClientRect().height + (k.style.marginTop === 'auto' ? 0 : parseFloat(getComputedStyle(k).marginTop) || 0), 0)
       + gap * (kids.length - 1) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  }
+  // A whole figure (the mascot standing, an agent with its props) keeps to the piece's margins and keeps
+  // its distance from the copy; only a head peeks off an edge (Template review: an agent ran to the
+  // bottom edge and over the padding; a figure sat right on the text under it).
+  function keepFigureInside(n) {
+    n.dataset.figureWhole = '1';
+    if (getComputedStyle(n).position !== 'absolute') return;
+    const R = root.getBoundingClientRect(), k = R.width / 1080;
+    const content = root.querySelector('[data-name="Content"]');
+    const M = content ? Math.max(40 * k, Math.min(content.getBoundingClientRect().left - R.left, 120 * k)) : 72 * k;
+    const f = n.getBoundingClientRect(), G = 40 * k;
+    const t = { left: Math.max(f.left, R.left + M), right: Math.min(f.right, R.right - M), top: Math.max(f.top, R.top + M), bottom: Math.min(f.bottom, R.bottom - M) };
+    for (const el of root.querySelectorAll('[data-slot-type="text"]')) {
+      if (!el.isConnected || n.contains(el) || !el.textContent.trim()) continue;
+      // A text in a button or pill counts as the whole button.
+      let holder = null;
+      for (let a = el.parentElement, i = 0; a && a !== root && i < 3; a = a.parentElement, i++) {
+        const bg = getComputedStyle(a).backgroundColor;
+        if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { holder = a; break; }
+      }
+      if (holder && holder.getBoundingClientRect().width > R.width * 0.6) holder = null; // a card or band, not a button
+      const rg = document.createRange(); rg.selectNodeContents(el);
+      const rects = holder ? [holder.getBoundingClientRect()] : [...rg.getClientRects()];
+      const cx = (f.left + f.right) / 2, cy = (f.top + f.bottom) / 2;
+      for (const x of rects) {
+        if (x.width < 1) continue;
+        const overX = x.right > t.left && x.left < t.right, overY = x.bottom > t.top && x.top < t.bottom;
+        if (!overX || !overY) continue;
+        // Out of the way on the side where it has the most room left.
+        const cut = { bottom: t.bottom - (x.top - G), top: (x.bottom + G) - t.top, left: (x.right + G) - t.left, right: t.right - (x.left - G) };
+        const keep = { bottom: x.top >= cy ? (x.top - G) - t.top : -1, top: x.bottom <= cy ? t.bottom - (x.bottom + G) : -1, left: x.right <= cx ? t.right - (x.right + G) : -1, right: x.left >= cx ? (x.left - G) - t.left : -1 };
+        const side = Object.keys(keep).filter((k0) => keep[k0] > 0).sort((a, b) => keep[b] - keep[a])[0];
+        if (side === 'bottom') t.bottom -= cut.bottom; else if (side === 'top') t.top += cut.top; else if (side === 'left') t.left += cut.left; else if (side === 'right') t.right -= cut.right;
+      }
+    }
+    const w = t.right - t.left, h = t.bottom - t.top;
+    if (w < f.width * 0.3 || h < f.height * 0.3) return; // no room to keep it: the design's own box stays
+    const parent = n.offsetParent?.getBoundingClientRect() ?? R;
+    const place = (x, y, bw, bh) => Object.assign(n.style, { left: `${(x - parent.left).toFixed(1)}px`, top: `${(y - parent.top).toFixed(1)}px`, width: `${bw.toFixed(1)}px`, height: `${bh.toFixed(1)}px`, right: '', bottom: '' });
+    // What is really drawn: an agent's props can reach past the drawing's own frame.
+    const drawn = () => {
+      const parts = [...n.querySelectorAll('path, circle, rect, ellipse, polygon, line, image')].map((x) => x.getBoundingClientRect()).filter((x) => x.width > 0 && x.height > 0);
+      if (!parts.length) return n.getBoundingClientRect();
+      const d = { left: Math.min(...parts.map((x) => x.left)), top: Math.min(...parts.map((x) => x.top)), right: Math.max(...parts.map((x) => x.right)), bottom: Math.max(...parts.map((x) => x.bottom)) };
+      return { ...d, width: d.right - d.left, height: d.bottom - d.top };
+    };
+    let bx = t.left, by = t.top, bw = w, bh = h;
+    if (Math.abs(w - f.width) >= 1 || Math.abs(h - f.height) >= 1) place(bx, by, bw, bh);
+    for (let i = 0; i < 4; i++) {
+      const d = drawn();
+      if (d.left >= t.left - 1 && d.right <= t.right + 1 && d.top >= t.top - 1 && d.bottom <= t.bottom + 1) break;
+      const k = Math.min(1, w / d.width, h / d.height) * 0.99;
+      if (k < 0.999) { bw *= k; bh *= k; place(bx, by, bw, bh); }
+      const d2 = drawn();
+      // Back inside: shifted by what still pokes out (the bottom first: it stands on its ground).
+      const dx = d2.left < t.left ? t.left - d2.left : d2.right > t.right ? t.right - d2.right : 0;
+      const dy = d2.bottom > t.bottom ? t.bottom - d2.bottom : d2.top < t.top ? t.top - d2.top : 0;
+      bx += dx; by += dy; place(bx, by, bw, bh);
+    }
+    n.dataset.keptInside = '1';
   }
   // A tilted card (a sticker, a quote card turned a few degrees): every word sits at its own height on
   // screen, so lines are counted in the card's own space.
@@ -634,10 +700,22 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const groupEl = r.scaleGroup ? byName(pick(r.scaleGroup)) : null;
     const groupWraps = groupEl && getComputedStyle(groupEl).flexWrap === 'wrap';
     const tryFit = (text) => {
+      const sentences = text.split(/(?<=[.!?][”"’]?)\s+(?=[“"‘]?[A-Z0-9])/).filter(Boolean);
       el.textContent = text;
       for (const [n] of bases) n.style.fontSize = n.style.lineHeight = '';
       for (const wrapGroup of groupWraps ? [false, true] : [null]) {
         if (groupEl && wrapGroup !== null) groupEl.style.flexWrap = wrapGroup ? 'wrap' : 'nowrap';
+        // Copy of several sentences reads best one sentence per line, each whole, even a little smaller
+        // (Template review: a quote broke after "confirm" to balance its lines).
+        if (sentences.length > 1 && sentences.length <= maxLines && !/\n/.test(text)) {
+          for (let s = 1; s >= Math.max(minScale, 0.85) - 1e-9; s = +(s - 0.01).toFixed(2)) {
+            setScale(s);
+            el.textContent = sentences.join('\n'); unwrap();
+            el.style.whiteSpace = isBlockText ? 'pre-line' : 'pre';
+            if (lines(el) === sentences.length && fits()) return { scale: s, wrapped: true, groupWrapped: !!wrapGroup };
+            el.textContent = text;
+          }
+        }
         for (let s = 1; s >= minScale - 1e-9; s = +(s - 0.01).toFixed(2)) {
           setScale(s);
           unwrap();
@@ -700,7 +778,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
   function sameSizeData() {
     // Values the design set at the same size read as one set (city and date; venue and time): they stay
     // equal. Grouped by their designed size, so a secondary line never matches a primary one.
-    const DATA = ['city', 'date', 'time', 'datetime', 'location', 'venue'];
+    const DATA = ['city', 'date', 'time', 'datetime', 'location', 'venue', 'host'];
     const groups = new Map();
     for (const role of DATA) {
       const el = root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
@@ -809,6 +887,8 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
   clearIllustrations();
   centerLoneLogo();
   breathe();
+  // The copy has its final place now: whole figures keep their distance from it.
+  for (const n of root.querySelectorAll('[data-figure-whole]')) keepFigureInside(n);
 
   for (const c of containersOk()) {
     report.ok = false;
@@ -983,7 +1063,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     }
     // 1b. Still a lot of room: the event's data (location, date, time) and the subhead grow, together.
     if (spreads || used() < target * 0.82) {
-      const data = ['city', 'date', 'time', 'datetime', 'venue', 'location', 'subhead', 'subline']
+      const data = ['city', 'date', 'time', 'datetime', 'venue', 'location', 'host', 'subhead', 'subline']
         .map((role) => [role, root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`), baseline.get(role)])
         .filter(([role, el, b]) => el?.isConnected && box.contains(el) && b && report.slots[role]?.status === 'fit');
       if (data.length) {

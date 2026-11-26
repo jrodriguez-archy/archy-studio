@@ -171,7 +171,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         annotations: { readOnlyHint: true },
       },
       async ({ brand }) => {
-        const manifests = await listTemplates(brand);
+        const manifests = await listTemplates(brand, v2);
         const list = await Promise.all(manifests.map(async (m) => {
           const c = await loadConfig(m.id);
           return {
@@ -227,10 +227,10 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           only_in_designs: m.default && designsWith(k)!.length < Object.keys(m.designs ?? {}).length ? designsWith(k) : undefined,
           only_in_formats: formatsWith(k).length < Object.keys(formats).length ? formatsWith(k) : undefined,
           example: s.type === 'text' ? (Object.entries(s.perFormat ?? {}).find(([f]) => f === keyOf('post'))?.[1] as { sample?: string } | undefined)?.sample ?? s.default : undefined,
-          essential: s.type === 'art' ? false : !optional.has(k),
-          ...(s.type === 'art' ? artHelp(artRules?.[k]) : {}),
-          fact: s.type === 'art' ? undefined : c.facts?.[k] ?? 'copy written from the brief',
-          when_missing: s.type === 'art' ? 'the design keeps its own graphic' : s.type === 'image' && !optional.has(k)
+          essential: s.type === 'art' || s.type === 'icon' ? false : !optional.has(k),
+          ...(s.type === 'art' ? artHelp(artRules?.[k]) : s.type === 'icon' ? { icon: 'a Hugeicons export name (e.g. Calendar03Icon, Message01Icon) that says what its item is; empty keeps the design\'s icon' } : {}),
+          fact: s.type === 'art' || s.type === 'icon' ? undefined : c.facts?.[k] ?? 'copy written from the brief',
+          when_missing: s.type === 'art' ? 'the design keeps its own graphic' : s.type === 'icon' ? 'the design keeps its own icon' : s.type === 'image' && !optional.has(k)
             ? derivedFrom(k) ? `derived from ${derivedFrom(k)}; otherwise a placeholder photo until the real one comes` : 'a placeholder photo until the real one comes: render anyway and ask for it'
             : !optional.has(k)
             ? derivedFrom(k) ? `derived from ${derivedFrom(k)}; otherwise ask, or use another template` : 'ask for it, or use another template (match_templates)'
@@ -272,7 +272,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         annotations: { readOnlyHint: true },
       },
       async ({ facts, purpose, brand, formats }) => {
-        const all = await matchTemplates(facts, purpose, brand, formats);
+        const all = await matchTemplates(facts, purpose, brand, formats, v2);
         const eligible = await Promise.all(all.filter((m) => m.eligible).slice(0, 6).map(async (m) => {
           // Several designs or themes: what each is best for, so the choice follows the content.
           const choose = choicesOf(await loadConfig(m.template).catch(() => ({} as TemplateConfig)));
@@ -281,7 +281,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         const almost = all.filter((m) => !m.eligible && m.missing.length <= 2).slice(0, 6).map((m) => ({ template: m.template, title: m.title, needs: m.missing }));
         // No template for this purpose: the closest ones made for something else, to offer adapted.
         const closest = purpose && !eligible.length && !almost.length
-          ? (await matchTemplates(facts, undefined, brand)).filter((m) => m.eligible).slice(0, 3).map((m) => ({ template: m.template, title: m.title, purpose: m.purpose, shows: m.shows }))
+          ? (await matchTemplates(facts, undefined, brand, undefined, v2)).filter((m) => m.eligible).slice(0, 3).map((m) => ({ template: m.template, title: m.title, purpose: m.purpose, shows: m.shows }))
           : [];
         const note = !eligible.length && !almost.length ? 'No template fits this brief. Offer the closest one adapted when it works; if not, or when the requester declines it, call report_missing_template.' : undefined;
         return { content: [{ type: 'text', text: JSON.stringify({ eligible, would_fit_with_more_info: almost, ...(closest.length ? { closest_made_for_another_purpose: closest } : {}), ...(note ? { note } : {}) }) }] };
@@ -1313,7 +1313,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           }
           const have = await factsFromSlots(template, slots);
           // Same purpose first (a booth invite suggests booth invites, not reminders).
-          const fits = async (p?: string) => (await matchTemplates(have, p, brand)).filter((x) => x.eligible && x.template !== template).slice(0, 3).map((x) => x.template);
+          const fits = async (p?: string) => (await matchTemplates(have, p, brand, undefined, v2)).filter((x) => x.eligible && x.template !== template).slice(0, 3).map((x) => x.template);
           const same = await fits(config.purpose);
           const alt = same.length ? same : await fits();
           return { isError: true, content: [{ type: 'text', text: `${template} needs ${c.e.slots.join(', ')} (essential content; it never goes out half empty). Nothing was made. Ask the requester for it${alt.length ? `, or use a template that fits what you have: ${alt.join(', ')}` : ''}.` }] };
@@ -1441,7 +1441,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           // Same purpose first (a booth invite suggests booth invites, not reminders).
           const purpose = (await loadConfig(template)).purpose;
           const brand = await templateBrand(template);
-          const fits = async (p?: string) => (await matchTemplates(have, p, brand)).filter((x) => x.eligible && x.template !== template).slice(0, 3).map((x) => x.template);
+          const fits = async (p?: string) => (await matchTemplates(have, p, brand, undefined, v2)).filter((x) => x.eligible && x.template !== template).slice(0, 3).map((x) => x.template);
           const same = await fits(purpose);
           const alt = same.length ? same : await fits();
           return { isError: true, content: [{ type: 'text', text: `${template} needs ${missing.slots.join(', ')} (essential content; it never goes out half empty). Ask the requester for it${alt.length ? `, or use a template that fits what you have: ${alt.join(', ')}` : ''}.` }] };

@@ -197,6 +197,12 @@ async function build(key, label, d) {
       attrs.push(`data-slot="${role}"`, 'data-slot-type="art"');
       slots[role] ??= { type: 'art', default: null };
     }
+    // An icon slot: the Hugeicons icon of an item (a feature), chosen per piece; empty keeps the design's.
+    if ((m = n.name.match(/^slot-icon-([\w-]+)/))) {
+      const role = `icon-${m[1]}`;
+      attrs.push(`data-slot="${role}"`, 'data-slot-type="icon"');
+      slots[role] ??= { type: 'icon', default: null };
+    }
     if ((m = n.name.match(/^slot-logo-([\w-]+)/))) {
       const role = `logo-${m[1]}`;
       attrs.push(`data-slot="${role}"`, 'data-slot-type="logo"');

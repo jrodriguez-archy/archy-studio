@@ -235,6 +235,23 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     }
     for (const n of nodes) {
       const type = n.dataset.slotType;
+      // An icon chosen for this item: the Hugeicons drawing in the design's icon (its size and stroke colour).
+      if (type === 'icon') {
+        if (empty) continue;
+        const svg = n.tagName.toLowerCase() === 'svg' ? n : n.querySelector('svg');
+        if (!svg) continue;
+        const was = svg.querySelector('[stroke]:not([stroke="none"])');
+        const colour = was ? getComputedStyle(was).stroke : getComputedStyle(svg).color;
+        const width = was?.getAttribute('stroke-width') || '1.5';
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.innerHTML = value;
+        for (const p of svg.querySelectorAll('path, circle, rect, line, polyline, polygon, ellipse')) {
+          if (p.getAttribute('stroke') !== 'none') p.setAttribute('stroke', colour);
+          p.setAttribute('stroke-width', width);
+          if (!p.getAttribute('fill') || p.getAttribute('fill') === 'currentColor') p.setAttribute('fill', 'none');
+        }
+        continue;
+      }
       // Art (lib/art.ts): the graphic chosen for this piece, drawn in the box the design gives it. Nothing
       // chosen keeps the design's own graphic.
       if (type === 'art') {

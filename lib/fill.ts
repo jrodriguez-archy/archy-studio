@@ -114,7 +114,7 @@ export async function prepareFill({ template, format, design, theme, slots: give
   }
   // The booth in the shape this format prints it ("#1039" or "Booth #1039").
   if (slots.booth && manifest.slots.booth && !isTextPlaceholder(slots.booth)) slots.booth = boothLike(slots.booth, sampleOf('booth'));
-  const missingEssential = Object.keys(manifest.slots).filter((k) => manifest.slots[k].type !== 'art' && !optional.has(k) && !slots[k] && slotInFormat(manifest, k, fileKey));
+  const missingEssential = Object.keys(manifest.slots).filter((k) => !['art', 'icon'].includes(manifest.slots[k].type) && !optional.has(k) && !slots[k] && slotInFormat(manifest, k, fileKey));
   // A missing photo never holds a design back: a neutral placeholder takes its place until the real one
   // comes (the MCP's render brings one closer to the brief first; see lib/placeholders.ts).
   if (!fillDefaults) for (const k of missingEssential) if (manifest.slots[k].type === 'image') slots[k] = staticPlaceholder(config.facts?.[k]);
@@ -150,6 +150,12 @@ export async function prepareFill({ template, format, design, theme, slots: give
   // Images and logos resolve together (signed links, remote logos), not one after another.
   const values: Record<string, string | null> = Object.fromEntries(await Promise.all(Object.entries(slots).map(async ([k, v]) => {
     const type = manifest.slots[k].type;
+    if (type === 'icon') {
+      if (!v) return [k, v];
+      const svg = await iconMarkup(v);
+      if (!svg) throw new Error(`Unknown icon "${v}" for ${k} (a Hugeicons export name, e.g. Calendar03Icon).`);
+      return [k, svg];
+    }
     if (type === 'art') return [k, !v ? v : JSON.stringify(await resolveArt(v, artRules?.[k], artGround(artRules?.[k], combo?.theme ?? manifest.default?.theme ?? null), (x) => resolveImage(template, x, origin)))];
     return [k, !v ? v : type === 'logo' ? await resolveLogo(template, v) : type === 'image' ? await resolveImage(template, v, origin) : v];
   })));

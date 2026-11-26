@@ -35,11 +35,11 @@ export type Match = {
 // Only within one brand: an Archy brief never gets a DOC template, and the other way round.
 // `formats`: the ones that will be rendered (default as render: the cover alone for `event-cover`, else
 // every social format); the photos to ask for are the ones those formats draw.
-export async function matchTemplates(provided: string[], purpose?: string, brand: Brand = 'archy', formats?: string[]): Promise<Match[]> {
+export async function matchTemplates(provided: string[], purpose?: string, brand: Brand = 'archy', formats?: string[], preview = false): Promise<Match[]> {
   const have = new Set(provided);
   const has = (fact: string) => (SATISFIES[fact] ?? [fact]).some((f) => have.has(f));
   const out: Match[] = [];
-  for (const m of await listTemplates(brand)) {
+  for (const m of await listTemplates(brand, preview)) {
     const c = await loadConfig(m.id);
     const cover = purpose === 'event-cover';
     if (cover ? !m.formats.cover : purpose && c.purpose !== purpose) continue;

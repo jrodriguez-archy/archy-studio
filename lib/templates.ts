@@ -24,7 +24,7 @@ export type Manifest = {
   default?: { design: string; theme: string };
   /** Every other design × theme, keyed `<design>--<theme>`. */
   combos?: Record<string, { design: string; theme: string; formats: Record<string, { label: string; width: number; height: number; html: string }> }>;
-  slots: Record<string, { type: 'text' | 'image' | 'logo' | 'art'; default: string; perFormat?: Record<string, unknown>; limits?: Record<string, SlotLimits> }>;
+  slots: Record<string, { type: 'text' | 'image' | 'logo' | 'art' | 'icon'; default: string; perFormat?: Record<string, unknown>; limits?: Record<string, SlotLimits> }>;
   optionals: Record<string, { contains: string[] }>;
 };
 
@@ -63,10 +63,14 @@ export function comboFormats(manifest: Manifest, combo: Combo | null) {
 const SAFE_ID = /^[a-z0-9-]+$/;
 
 // Every template, or only one brand's (a template without a brand is Archy's).
-export async function listTemplates(brand?: Brand): Promise<Manifest[]> {
+// Templates in preview (config.preview) only with `preview` (people with Studio 2.0).
+export async function listTemplates(brand?: Brand, preview = false): Promise<Manifest[]> {
   const dir = path.join(ROOT, 'templates');
-  let ids = (await fs.readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
-  if (brand) ids = (await Promise.all(ids.map(async (id) => ((await templateBrand(id)) === brand ? id : null)))).filter((id): id is string => !!id);
+  let ids = (await fs.readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name);
+  ids = (await Promise.all(ids.map(async (id) => {
+    const c = await loadConfig(id);
+    return (!brand || brandOf(c.brand) === brand) && (preview || !c.preview) ? id : null;
+  }))).filter((id): id is string => !!id);
   return Promise.all(ids.map((id) => loadManifest(id)));
 }
 
@@ -104,6 +108,8 @@ export type TemplateConfig = {
   id: string;
   /** The brand it belongs to (missing: Archy). Studio shows it only in that brand. */
   brand?: Brand;
+  /** A new template still in review: listed only for people with Studio 2.0 (Juan first) until it is approved. */
+  preview?: boolean;
   title: string;
   description: string;
   useWhen?: string;

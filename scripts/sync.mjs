@@ -190,6 +190,13 @@ async function build(key, label, d) {
       attrs.push(`data-slot="${m[1]}"`, 'data-slot-type="text"');
       slots[m[1]] = { type: 'text', default: n.text, style: pick(st, ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']) };
     }
+    // An art slot: the graphic the piece shows (the mascot, an illustration), chosen per piece (lib/art.ts).
+    // What the design shows is its sample; it stays when nothing is chosen.
+    if ((m = n.name.match(/^slot-art-([\w-]+)/))) {
+      const role = `art-${m[1]}`;
+      attrs.push(`data-slot="${role}"`, 'data-slot-type="art"');
+      slots[role] ??= { type: 'art', default: null };
+    }
     if ((m = n.name.match(/^slot-logo-([\w-]+)/))) {
       const role = `logo-${m[1]}`;
       attrs.push(`data-slot="${role}"`, 'data-slot-type="logo"');

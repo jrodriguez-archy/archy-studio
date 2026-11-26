@@ -1,4 +1,13 @@
 {
   "_comment": "Default rules apply to every slot (stay inside Content, keep the sample's line count, shrink to 85%). Add overrides here.",
-  "slots": {}
+  "slots": {},
+  "art": {
+    "art-mascot": {
+      "accepts": [
+        "mascot"
+      ],
+      "form": "head",
+      "about": "Archy peeks in from the top edge: the face carries the mood (happy or joyful for a countdown, love for thanks)."
+    }
+  }
 }

@@ -24,7 +24,7 @@ export type Manifest = {
   default?: { design: string; theme: string };
   /** Every other design × theme, keyed `<design>--<theme>`. */
   combos?: Record<string, { design: string; theme: string; formats: Record<string, { label: string; width: number; height: number; html: string }> }>;
-  slots: Record<string, { type: 'text' | 'image' | 'logo'; default: string; perFormat?: Record<string, unknown>; limits?: Record<string, SlotLimits> }>;
+  slots: Record<string, { type: 'text' | 'image' | 'logo' | 'art'; default: string; perFormat?: Record<string, unknown>; limits?: Record<string, SlotLimits> }>;
   optionals: Record<string, { contains: string[] }>;
 };
 

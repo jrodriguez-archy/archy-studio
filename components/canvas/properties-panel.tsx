@@ -18,7 +18,7 @@ import { IconPicker } from './icon-picker';
 import { startReframe } from './stage';
 import type { Comp, LayerInfo, Token } from './model';
 
-export type SlotMeta = { type: 'text' | 'image' | 'logo'; optional: boolean; fontSize?: { min: number; max: number } };
+export type SlotMeta = { type: 'text' | 'image' | 'logo' | 'art'; optional: boolean; fontSize?: { min: number; max: number } };
 /** An image from the team's Assets, offered when replacing a photo. */
 export type LibraryItem = { value: string; title: string; url: string };
 export type Align = 'left' | 'center' | 'right' | 'top' | 'middle' | 'bottom';

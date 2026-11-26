@@ -235,6 +235,46 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     }
     for (const n of nodes) {
       const type = n.dataset.slotType;
+      // Art (lib/art.ts): the graphic chosen for this piece, drawn in the box the design gives it. Nothing
+      // chosen keeps the design's own graphic.
+      if (type === 'art') {
+        if (empty) continue;
+        let art;
+        try { art = JSON.parse(value); } catch { continue; }
+        if (art.kind === 'svg') {
+          // The flat mascot: the new drawing in the same frame (its rotation and bleed stay the design's).
+          const tmp = document.createElement('div');
+          tmp.innerHTML = art.svg;
+          const drawn = tmp.querySelector('svg');
+          if (n.tagName.toLowerCase() === 'svg' && drawn) {
+            // The design's head may be turned (upside down off the top, 90° off a side): its first shape
+            // carries that turn; the new drawing takes the same one, in the design's own frame.
+            const turn = n.querySelector('path, circle, rect')?.getAttribute('transform') ?? '';
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            if (/^matrix\(/.test(turn)) g.setAttribute('transform', turn);
+            g.append(...drawn.childNodes);
+            n.replaceChildren(g);
+          } else if (drawn) {
+            drawn.setAttribute('width', '100%'); drawn.setAttribute('height', '100%');
+            n.replaceChildren(drawn);
+          }
+          n.dataset.artKind = 'svg';
+          continue;
+        }
+        // An image (a 2D render, an illustration): contained in the box, its feet on the box's bottom.
+        let el = n;
+        if (n.tagName.toLowerCase() === 'svg') {
+          el = document.createElement('div');
+          for (const a of Array.from(n.attributes)) if (a.name.startsWith('data-')) el.setAttribute(a.name, a.value);
+          el.setAttribute('style', n.getAttribute('style') || '');
+          n.replaceWith(el);
+        } else el.replaceChildren();
+        Object.assign(el.style, { backgroundImage: `url("${art.url}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: art.anchor === 'center' ? 'center' : 'center bottom', backgroundColor: 'transparent' });
+        el.dataset.artKind = 'image';
+        if (art.figure) el.dataset.figure = art.figure;
+        try { await decoded(art.url); } catch {}
+        continue;
+      }
       // An image left empty is removed (photo band, portrait) and the ground closes the gap.
       if (type === 'image') {
         if (empty) { touched.add(n.parentElement); n.remove(); continue; }

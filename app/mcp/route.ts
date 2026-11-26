@@ -47,6 +47,26 @@ import { readJob } from '@/lib/archybot/jobs';
 import { longResult, longTool, type ToolAnswer } from '@/lib/long-tool';
 import { findDesigns } from '@/lib/find-designs';
 
+import { loadRules } from '@/lib/templates';
+import type { ArtRule } from '@/lib/art';
+
+// An art slot in get_template: what it can show and how to ask for it (lib/art.ts).
+function artHelp(rule: ArtRule | undefined) {
+  const accepts = rule?.accepts ?? ['mascot', 'mascot-2d', 'image'];
+  const how: Record<string, string> = {
+    'mascot-2d': 'mascot-2d:pose=<pose>[,facing=left|right] (poses: still, listen, look, tilt, laugh, jump, crush, float, wink, think, worry, bounce, hop, cheer, peek, nod, lookup, shrug), or mascot-2d:expression=<face> for him standing (neutral, happy, joyful, love, wink, thinking, worried)',
+    mascot: 'mascot:<face> (neutral, happy, joyful, love)' + (rule?.form === 'body' ? ', or mascot:<face>/<pose> (listen, look, tilt, laugh, jump, crush)' : ''),
+    image: 'an illustration or image: asset:<id> from list_assets, upload:<path>, or an https link',
+  };
+  return {
+    art: {
+      about: rule?.about ?? 'The graphic of the piece: choose the one that suits the message (the face and pose carry the mood); Studio draws the version made for the ground. Empty keeps the design\'s own.',
+      accepts: accepts.map((a) => how[a]),
+      pick: 'Match the mood: happy / tilt for general, hiring, welcome; joyful / laugh, cheer, jump for celebrations and milestones; love / crush, cheer for thanks and referrals; wink for tips and offers; neutral / listen, think for questions and reminders. Face him toward the copy (facing). Vary across a set.',
+    },
+  };
+}
+
 export const runtime = 'nodejs';
 export const maxDuration = 300;
 
@@ -187,6 +207,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         const m = await loadManifest(template).catch(() => null);
         if (!m) return noTemplate(template, withDoc);
         const c = await loadConfig(template);
+        const artRules = (await loadRules(template, m).catch(() => null) as { art?: Record<string, ArtRule> } | null)?.art;
         let combo;
         try { combo = resolveCombo(m, design, theme); } catch (e) { return { isError: true, content: [{ type: 'text', text: (e as Error).message }] }; }
         // Limits and slot presence of this design × theme, keyed by plain format.
@@ -206,9 +227,10 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           only_in_designs: m.default && designsWith(k)!.length < Object.keys(m.designs ?? {}).length ? designsWith(k) : undefined,
           only_in_formats: formatsWith(k).length < Object.keys(formats).length ? formatsWith(k) : undefined,
           example: s.type === 'text' ? (Object.entries(s.perFormat ?? {}).find(([f]) => f === keyOf('post'))?.[1] as { sample?: string } | undefined)?.sample ?? s.default : undefined,
-          essential: !optional.has(k),
-          fact: c.facts?.[k] ?? 'copy written from the brief',
-          when_missing: s.type === 'image' && !optional.has(k)
+          essential: s.type === 'art' ? false : !optional.has(k),
+          ...(s.type === 'art' ? artHelp(artRules?.[k]) : {}),
+          fact: s.type === 'art' ? undefined : c.facts?.[k] ?? 'copy written from the brief',
+          when_missing: s.type === 'art' ? 'the design keeps its own graphic' : s.type === 'image' && !optional.has(k)
             ? derivedFrom(k) ? `derived from ${derivedFrom(k)}; otherwise a placeholder photo until the real one comes` : 'a placeholder photo until the real one comes: render anyway and ask for it'
             : !optional.has(k)
             ? derivedFrom(k) ? `derived from ${derivedFrom(k)}; otherwise ask, or use another template` : 'ask for it, or use another template (match_templates)'

@@ -1,0 +1,85 @@
+import { mascot2dIndex, pickFigure, publicFile, renderFor, type Ask } from './mascot2d';
+import { EXPRESSIONS, POSES, mascotSvg, type Expression, type MascotGround, type Pose } from './mascot';
+
+// The art slot (`slot-art-<role>` in Paper): where a template shows a graphic (the mascot, an illustration)
+// the graphic is chosen for the piece, not fixed by the template. Claude (or a person) picks one that suits
+// the content; Studio draws the version made for the ground the slot sits on.
+//
+// Values:
+//   mascot-2d:<figure id>            a render of the 2D library, e.g. mascot-2d:body-tilt-q3r
+//   mascot-2d:pose=tilt,facing=left  or what it does, Studio picks the figure (keys: form, pose, expression, move, camera, facing)
+//   mascot:<expression>[/<pose>]     the flat (vector) mascot: neutral, happy, joyful, love; poses for a body
+//   asset:<id> | upload:<path> | https://…   an illustration or image (the library's illustrations are assets)
+//
+// What a slot accepts (rules.json › art.<role>.accepts) follows its place in the design: a head that bleeds
+// off an edge takes the flat mascot only (a 2D render never gets cut by the trim); a figure standing on the
+// piece takes any of them.
+
+export type ArtKind = 'mascot' | 'mascot-2d' | 'image';
+export type ArtRule = {
+  /** What this slot can show (default: all three). */
+  accepts?: ArtKind[];
+  /** The flat mascot's form here: a head off an edge, or the whole body standing. */
+  form?: 'head' | 'body';
+  /** The ground right behind the art, per theme key (the theme's ground when not given). */
+  ground?: Record<string, string> | string;
+  /** Where the graphic sits in its box: its feet on the bottom (default) or centred. */
+  anchor?: 'bottom' | 'center';
+  /** One line for Claude: what goes well here (the message it carries). */
+  about?: string;
+};
+export type ResolvedArt =
+  | { kind: 'image'; url: string; width?: number; height?: number; figure?: string; anchor: 'bottom' | 'center' }
+  | { kind: 'svg'; svg: string; viewBox: string };
+
+// A theme key to the ground the art sits on (most themes are named for their ground).
+const THEME_GROUND: Record<string, string> = { royal: 'royal', 'royal-blue': 'royal', navy: 'navy', white: 'white', ice: 'ice', deep: 'primary', 'deep-blue': 'primary', primary: 'primary', light: 'white', dark: 'navy' };
+const VECTOR_GROUND: Record<string, MascotGround> = { royal: 'royal', blue: 'royal', sky: 'royal', primary: 'primary', 'deep-blue': 'primary', navy: 'navy', dark: 'navy', white: 'white', light: 'white', ice: 'ice', mist: 'ice', 'tint-300': 'tint-300' };
+
+export function artGround(rule: ArtRule | undefined, theme: string | null | undefined): string {
+  const g = rule?.ground;
+  if (typeof g === 'string') return g;
+  if (g && theme && g[theme]) return g[theme];
+  return (theme && THEME_GROUND[theme]) || 'royal';
+}
+
+export const kindOf = (value: string): ArtKind => (value.startsWith('mascot-2d:') ? 'mascot-2d' : value.startsWith('mascot:') ? 'mascot' : 'image');
+
+/** Reads `pose=tilt,facing=left` (or a bare figure id) into what to ask the library. */
+export function parseAsk(spec: string): Ask | { id: string } {
+  if (!spec.includes('=')) return { id: spec.trim() };
+  const ask: Record<string, string> = {};
+  for (const part of spec.split(',')) {
+    const [k, v] = part.split('=').map((s) => s.trim());
+    if (k && v) ask[k] = v;
+  }
+  return ask as Ask;
+}
+
+/** The art to draw for a slot value on its ground, or why it cannot be drawn there. */
+export async function resolveArt(value: string, rule: ArtRule | undefined, ground: string, resolveImage: (v: string) => Promise<string>): Promise<ResolvedArt> {
+  const kind = kindOf(value);
+  const accepts = rule?.accepts ?? ['mascot', 'mascot-2d', 'image'];
+  if (!accepts.includes(kind)) throw new Error(`This art slot takes ${accepts.join(' or ')}${rule?.form === 'head' ? ' (a head off the edge: the flat mascot)' : ''}, not ${kind}.`);
+  const anchor = rule?.anchor ?? 'bottom';
+  if (kind === 'mascot-2d') {
+    const index = await mascot2dIndex();
+    const spec = parseAsk(value.slice('mascot-2d:'.length));
+    const figure = 'id' in spec ? index.figures.find((f) => f.id === spec.id) : undefined;
+    const got = figure ? { figure } : pickFigure(index.figures, 'id' in spec ? { pose: spec.id } : spec);
+    if (!('figure' in got)) throw new Error(`2D mascot: ${got.problem}`);
+    const render = renderFor(ground) ?? 'royal';
+    const file = got.figure.files[render];
+    return { kind: 'image', url: publicFile(index.bucket, file.path), width: file.width, height: file.height, figure: `${got.figure.id}-${render}`, anchor };
+  }
+  if (kind === 'mascot') {
+    const [expr, pose] = value.slice('mascot:'.length).split('/').map((s) => s.trim());
+    const expression = (expr || 'neutral') as Expression;
+    if (!EXPRESSIONS.includes(expression)) throw new Error(`Flat mascot: unknown expression "${expr}" (${EXPRESSIONS.join(', ')}).`);
+    if (pose && !(pose in POSES)) throw new Error(`Flat mascot: unknown pose "${pose}" (${Object.keys(POSES).join(', ')}).`);
+    const form = rule?.form ?? (pose ? 'body' : 'head');
+    const svg = mascotSvg({ id: `art${Math.random().toString(36).slice(2, 7)}`, form, expression, ground: VECTOR_GROUND[ground] ?? 'royal', raise: false, pose: pose as Pose | undefined });
+    return { kind: 'svg', svg, viewBox: svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 670.54 444' };
+  }
+  return { kind: 'image', url: await resolveImage(value), anchor };
+}

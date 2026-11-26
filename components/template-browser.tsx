@@ -18,7 +18,7 @@ export type TemplateCard = {
   /** Format shown in front (e.g. the cover when filtering by event page covers). */
   lead?: string;
   /** `designs`: the designs that have the slot, when only some do. */
-  slots: { key: string; type: 'text' | 'image' | 'logo'; optional: boolean; designs?: string[] }[];
+  slots: { key: string; type: 'text' | 'image' | 'logo' | 'art'; optional: boolean; designs?: string[] }[];
   /** Designs (layouts) and themes (colour treatments), on templates that offer several; the first is the default. */
   designs?: { key: string; label: string }[];
   themes?: { key: string; label: string }[];

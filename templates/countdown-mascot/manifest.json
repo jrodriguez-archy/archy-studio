@@ -30,6 +30,20 @@
   },
   "variants": {},
   "slots": {
+    "art-mascot": {
+      "type": "art",
+      "default": null,
+      "perFormat": {
+        "post": {},
+        "square": {},
+        "stories": {},
+        "og": {},
+        "post--mascot--royal": {},
+        "square--mascot--royal": {},
+        "stories--mascot--royal": {},
+        "og--mascot--royal": {}
+      }
+    },
     "booth": {
       "type": "text",
       "default": "#1039",
@@ -67,28 +81,32 @@
           "fontSize": "62px",
           "fontWeight": 900,
           "lineHeight": "68px",
-          "letterSpacing": "0.04em"
+          "letterSpacing": "0.04em",
+          "sample": "#1211"
         },
         "square--mascot--royal": {
           "fontFamily": "\"Onest-Black\", \"Onest\", system-ui, sans-serif",
           "fontSize": "62px",
           "fontWeight": 900,
           "lineHeight": "68px",
-          "letterSpacing": "0.04em"
+          "letterSpacing": "0.04em",
+          "sample": "#1211"
         },
         "stories--mascot--royal": {
           "fontFamily": "\"Onest-Black\", \"Onest\", system-ui, sans-serif",
           "fontSize": "62px",
           "fontWeight": 900,
           "lineHeight": "68px",
-          "letterSpacing": "0.04em"
+          "letterSpacing": "0.04em",
+          "sample": "#1211"
         },
         "og--mascot--royal": {
           "fontFamily": "\"Onest-Black\", \"Onest\", system-ui, sans-serif",
           "fontSize": "63px",
           "fontWeight": 900,
           "lineHeight": "70px",
-          "letterSpacing": "0.04em"
+          "letterSpacing": "0.04em",
+          "sample": "#1211"
         }
       },
       "limits": {
@@ -203,28 +221,32 @@
           "fontSize": "38px",
           "fontWeight": 800,
           "lineHeight": "50px",
-          "letterSpacing": "0.02em"
+          "letterSpacing": "0.02em",
+          "sample": "Midwinter Meeting 2026"
         },
         "square--mascot--royal": {
           "fontFamily": "\"Onest-ExtraBold\", \"Onest\", system-ui, sans-serif",
           "fontSize": "38px",
           "fontWeight": 800,
           "lineHeight": "50px",
-          "letterSpacing": "0.02em"
+          "letterSpacing": "0.02em",
+          "sample": "Midwinter Meeting 2026"
         },
         "stories--mascot--royal": {
           "fontFamily": "\"Onest-ExtraBold\", \"Onest\", system-ui, sans-serif",
           "fontSize": "38px",
           "fontWeight": 800,
           "lineHeight": "50px",
-          "letterSpacing": "0.02em"
+          "letterSpacing": "0.02em",
+          "sample": "Midwinter Meeting 2026"
         },
         "og--mascot--royal": {
           "fontFamily": "\"Onest-ExtraBold\", \"Onest\", system-ui, sans-serif",
           "fontSize": "38px",
           "fontWeight": 800,
           "lineHeight": "50px",
-          "letterSpacing": "0.02em"
+          "letterSpacing": "0.02em",
+          "sample": "Midwinter Meeting 2026"
         }
       },
       "limits": {
@@ -470,25 +492,29 @@
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
           "fontSize": "65px",
           "fontWeight": 600,
-          "lineHeight": "76px"
+          "lineHeight": "76px",
+          "sample": "Chicago, IL"
         },
         "square--mascot--royal": {
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
           "fontSize": "65px",
           "fontWeight": 600,
-          "lineHeight": "76px"
+          "lineHeight": "76px",
+          "sample": "Chicago, IL"
         },
         "stories--mascot--royal": {
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
           "fontSize": "65px",
           "fontWeight": 600,
-          "lineHeight": "76px"
+          "lineHeight": "76px",
+          "sample": "Chicago, IL"
         },
         "og--mascot--royal": {
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
           "fontSize": "65px",
           "fontWeight": 600,
-          "lineHeight": "76px"
+          "lineHeight": "76px",
+          "sample": "Chicago, IL"
         }
       },
       "limits": {
@@ -592,19 +618,22 @@
           "fontFamily": "\"Onest-Regular\", \"Onest\", system-ui, sans-serif",
           "fontSize": "45px",
           "fontWeight": 400,
-          "lineHeight": "54px"
+          "lineHeight": "54px",
+          "sample": "McCormick Place West"
         },
         "square--mascot--royal": {
           "fontFamily": "\"Onest-Regular\", \"Onest\", system-ui, sans-serif",
           "fontSize": "45px",
           "fontWeight": 400,
-          "lineHeight": "54px"
+          "lineHeight": "54px",
+          "sample": "McCormick Place West"
         },
         "stories--mascot--royal": {
           "fontFamily": "\"Onest-Regular\", \"Onest\", system-ui, sans-serif",
           "fontSize": "45px",
           "fontWeight": 400,
-          "lineHeight": "54px"
+          "lineHeight": "54px",
+          "sample": "McCormick Place West"
         }
       },
       "limits": {
@@ -703,10 +732,12 @@
   },
   "themes": {
     "navy": {
-      "label": "Navy"
+      "label": "Navy",
+      "bestFor": "Match the theme of the event's other pieces so the campaign looks consistent."
     },
     "royal": {
-      "label": "Royal Blue"
+      "label": "Royal Blue",
+      "bestFor": "Match the theme of the event's other pieces so the campaign looks consistent."
     }
   },
   "default": {

@@ -147,7 +147,7 @@ export async function canReplace(me: Who, piece: PieceSource) {
 
 // What the editor needs to know about each slot of this format: its kind, whether it can be empty and
 // its size limits.
-export type SlotInfo = { type: 'text' | 'image' | 'logo'; optional: boolean; fontSize?: { min: number; max: number } };
+export type SlotInfo = { type: 'text' | 'image' | 'logo' | 'art'; optional: boolean; fontSize?: { min: number; max: number } };
 
 export async function editorContext(piece: PieceSource) {
   if (piece.template === EXPLORATION) {

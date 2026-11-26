@@ -290,7 +290,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
             drawn.setAttribute('width', '100%'); drawn.setAttribute('height', '100%');
             drawn.setAttribute('preserveAspectRatio', 'xMidYMax meet');
             n.replaceChildren(drawn);
-            keepFigureInside(n);
+            if (!art.head) keepFigureInside(n); // a head peeks off its edge on purpose
           }
           n.dataset.artKind = 'svg';
           continue;
@@ -306,7 +306,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
         Object.assign(el.style, { backgroundImage: `url("${art.url}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: art.anchor === 'center' ? 'center' : 'center bottom', backgroundColor: 'transparent' });
         el.dataset.artKind = 'image';
         if (art.figure) el.dataset.figure = art.figure;
-        keepFigureInside(el);
+        if (!art.head) keepFigureInside(el);
         try { await decoded(art.url); } catch {}
         continue;
       }

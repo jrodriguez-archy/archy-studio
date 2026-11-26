@@ -301,8 +301,8 @@
       "color": "var(--color-blue-tint-800)"
     },
     "FA9-0": {
-      "fontSize": "200px",
-      "lineHeight": "182px",
+      "fontSize": "240px",
+      "lineHeight": "218px",
       "letterSpacing": "-0.05em",
       "width": "100%",
       "whiteSpace": "pre",
@@ -311,8 +311,8 @@
       "color": "var(--color-blue-tint-800)"
     },
     "FA8-0": {
-      "fontSize": "50px",
-      "lineHeight": "54px",
+      "fontSize": "64px",
+      "lineHeight": "68px",
       "letterSpacing": "-0.02em",
       "width": "100%",
       "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",

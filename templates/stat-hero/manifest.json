@@ -406,9 +406,9 @@
         },
         "square--stat-product--royal": {
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
-          "fontSize": "200px",
+          "fontSize": "240px",
           "fontWeight": 600,
-          "lineHeight": "182px",
+          "lineHeight": "218px",
           "letterSpacing": "-0.05em",
           "sample": "40%"
         },
@@ -430,9 +430,9 @@
         },
         "square--stat-product--navy": {
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
-          "fontSize": "200px",
+          "fontSize": "240px",
           "fontWeight": 600,
-          "lineHeight": "182px",
+          "lineHeight": "218px",
           "letterSpacing": "-0.05em",
           "sample": "40%"
         },
@@ -454,9 +454,9 @@
         },
         "square--stat-product--white": {
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
-          "fontSize": "200px",
+          "fontSize": "240px",
           "fontWeight": 600,
-          "lineHeight": "182px",
+          "lineHeight": "218px",
           "letterSpacing": "-0.05em",
           "sample": "40%"
         },
@@ -561,11 +561,11 @@
           "roomPx": 659
         },
         "square--stat-product--royal": {
-          "maxCharsPerLine": 6,
+          "maxCharsPerLine": 5,
           "maxLines": 1,
           "fontSize": {
-            "max": 200,
-            "min": 120
+            "max": 240,
+            "min": 144
           },
           "roomPx": 820
         },
@@ -588,11 +588,11 @@
           "roomPx": 659
         },
         "square--stat-product--navy": {
-          "maxCharsPerLine": 6,
+          "maxCharsPerLine": 5,
           "maxLines": 1,
           "fontSize": {
-            "max": 200,
-            "min": 120
+            "max": 240,
+            "min": 144
           },
           "roomPx": 820
         },
@@ -615,11 +615,11 @@
           "roomPx": 659
         },
         "square--stat-product--white": {
-          "maxCharsPerLine": 6,
+          "maxCharsPerLine": 5,
           "maxLines": 1,
           "fontSize": {
-            "max": 200,
-            "min": 120
+            "max": 240,
+            "min": 144
           },
           "roomPx": 820
         },
@@ -711,9 +711,9 @@
         },
         "square--stat-product--royal": {
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
-          "fontSize": "50px",
+          "fontSize": "64px",
           "fontWeight": 600,
-          "lineHeight": "54px",
+          "lineHeight": "68px",
           "letterSpacing": "-0.02em",
           "sample": "fewer no-shows in the first month."
         },
@@ -735,9 +735,9 @@
         },
         "square--stat-product--navy": {
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
-          "fontSize": "50px",
+          "fontSize": "64px",
           "fontWeight": 600,
-          "lineHeight": "54px",
+          "lineHeight": "68px",
           "letterSpacing": "-0.02em",
           "sample": "fewer no-shows in the first month."
         },
@@ -759,9 +759,9 @@
         },
         "square--stat-product--white": {
           "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
-          "fontSize": "50px",
+          "fontSize": "64px",
           "fontWeight": 600,
-          "lineHeight": "54px",
+          "lineHeight": "68px",
           "letterSpacing": "-0.02em",
           "sample": "fewer no-shows in the first month."
         },
@@ -938,11 +938,11 @@
           "roomPx": 659
         },
         "square--stat-product--royal": {
-          "maxCharsPerLine": 35,
+          "maxCharsPerLine": 27,
           "maxLines": 3,
           "fontSize": {
-            "max": 50,
-            "min": 38
+            "max": 64,
+            "min": 48
           },
           "roomPx": 820
         },
@@ -965,11 +965,11 @@
           "roomPx": 659
         },
         "square--stat-product--navy": {
-          "maxCharsPerLine": 35,
+          "maxCharsPerLine": 27,
           "maxLines": 3,
           "fontSize": {
-            "max": 50,
-            "min": 38
+            "max": 64,
+            "min": 48
           },
           "roomPx": 820
         },
@@ -992,11 +992,11 @@
           "roomPx": 659
         },
         "square--stat-product--white": {
-          "maxCharsPerLine": 35,
+          "maxCharsPerLine": 27,
           "maxLines": 3,
           "fontSize": {
-            "max": 50,
-            "min": 38
+            "max": 64,
+            "min": 48
           },
           "roomPx": 820
         },

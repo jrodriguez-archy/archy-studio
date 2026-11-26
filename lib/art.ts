@@ -34,8 +34,8 @@ export type ArtRule = {
   about?: string;
 };
 export type ResolvedArt =
-  | { kind: 'image'; url: string; width?: number; height?: number; figure?: string; anchor: 'bottom' | 'center' }
-  | { kind: 'svg'; svg: string; viewBox: string };
+  | { kind: 'image'; url: string; width?: number; height?: number; figure?: string; anchor: 'bottom' | 'center'; head?: boolean }
+  | { kind: 'svg'; svg: string; viewBox: string; head?: boolean };
 
 // A theme key to the ground the art sits on (most themes are named for their ground).
 const THEME_GROUND: Record<string, string> = { royal: 'royal', 'royal-blue': 'royal', navy: 'navy', white: 'white', ice: 'ice', deep: 'primary', 'deep-blue': 'primary', primary: 'primary', light: 'white', dark: 'navy' };
@@ -78,7 +78,7 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     if (!('figure' in got)) throw new Error(`2D mascot: ${got.problem}`);
     const render = renderFor(ground) ?? 'royal';
     const file = got.figure.files[render];
-    return { kind: 'image', url: publicFile(index.bucket, file.path), width: file.width, height: file.height, figure: `${got.figure.id}-${render}`, anchor };
+    return { kind: 'image', url: publicFile(index.bucket, file.path), width: file.width, height: file.height, figure: `${got.figure.id}-${render}`, anchor, head: got.figure.group === 'head' };
   }
   if (kind === 'mascot') {
     const parts = value.slice('mascot:'.length).split('/').map((s) => s.trim());
@@ -96,7 +96,7 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     if (pose && !(pose in POSES)) throw new Error(`Flat mascot: unknown pose "${pose}" (${Object.keys(POSES).join(', ')}).`);
     const form = rule?.form ?? (pose ? 'body' : 'head');
     const svg = mascotSvg({ id: `art${Math.random().toString(36).slice(2, 7)}`, form, expression, ground: VECTOR_GROUND[ground] ?? 'royal', raise: form === 'head', pose: pose as Pose | undefined });
-    return { kind: 'svg', svg, viewBox: svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 670.54 444' };
+    return { kind: 'svg', svg, viewBox: svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 670.54 444', head: form === 'head' };
   }
   return { kind: 'image', url: await resolveImage(value), anchor };
 }

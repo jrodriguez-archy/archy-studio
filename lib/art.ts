@@ -88,12 +88,23 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
   }
   if (kind === 'illustration') {
     const id = value.slice('illustration:'.length).trim();
+    const onRoyal = 'Illustrations never sit straight on Royal (their own Royal accent disappears): render this design in the White or Navy theme, or use the mascot.';
+    // One made with make_illustration: asset:<id> in the person's Assets.
+    if (id.startsWith('asset:')) {
+      const { findMadeIllustration } = await import('./illustration-assets');
+      const made = await findMadeIllustration(id);
+      if (!made) throw new Error(`Illustration: unknown asset "${id}" (make_illustration gives the id).`);
+      if (rule?.illustration && made.register && !rule.illustration.includes(made.register)) throw new Error(`This art slot takes ${rule.illustration.join(' or ')} illustrations; "${id}" is ${made.register}.`);
+      const got = fileForGround({ files: { light: made.light, dark: made.dark ?? undefined } }, ground);
+      if ('problem' in got) throw new Error(ground === 'royal' ? onRoyal : got.problem);
+      return { kind: 'image', url: await resolveImage(`upload:${got.file.path}`), width: got.file.width, height: got.file.height, figure: `${made.id.slice(0, 8)}-${got.tone}`, anchor };
+    }
     const index = await illustrationIndex();
     const ill = index.illustrations.find((i) => i.id === id);
     if (!ill) throw new Error(`Illustration: unknown id "${id}" (find_illustrations lists the library).`);
     if (rule?.illustration && !rule.illustration.includes(ill.register)) throw new Error(`This art slot takes ${rule.illustration.join(' or ')} illustrations; "${id}" is ${ill.register}.`);
     const got = fileForGround(ill, ground);
-    if ('problem' in got) throw new Error(ground === 'royal' ? 'Illustrations never sit straight on Royal (their own Royal accent disappears): render this design in the White or Navy theme, or use the mascot.' : got.problem);
+    if ('problem' in got) throw new Error(ground === 'royal' ? onRoyal : got.problem);
     return { kind: 'image', url: illustrationUrl(index, got.file), width: got.file.width, height: got.file.height, figure: `${ill.id}-${got.tone}`, anchor };
   }
   if (kind === 'mascot') {

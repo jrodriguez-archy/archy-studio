@@ -13,4 +13,5 @@ Archy's illustration library: hand-drawn black ink over white paper, one Royal a
 - **Whole, inside the margins.** Never cut by the trim; 40 px clear of copy and half the logo's height clear of the logo. It sits on the footer line or a clear area, like a figure standing on the piece.
 - **Big enough to read.** An ink scene as the picture of a Post takes about 700–900 px of width; a fine band the width between the margins; a sticker 240–360 px. Stories about 1.3× the Post.
 - **An illustration or the mascot as the picture, not both** competing for the eye. Archy can appear inside an illustration (some show him); the 2D mascot never stands next to one.
+- **Nothing fits?** `make_illustration` draws a new one in the same style (about a minute; it spends the daily image limit, so search first). It comes back as `asset:<id>` and goes in `data-id` like a library id, its dark-ground file included. Look at it before using it.
 - Illustrations show situations, never a specific real person: an AE, a speaker or a customer is always their real photo.

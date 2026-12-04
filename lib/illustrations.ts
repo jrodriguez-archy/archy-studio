@@ -26,7 +26,7 @@ const DARK = ['navy', 'dark', 'primary', 'deep-blue', 'tint-800', 'tint-700'];
 const ROYAL = ['royal', 'royal-blue', 'blue', 'sky', 'tint-300'];
 export const GROUNDS_ILLUSTRATION = [...LIGHT, ...DARK];
 
-export function fileForGround(ill: Illustration, ground: string): { file: IllustrationFile; tone: 'light' | 'dark' } | { problem: string } {
+export function fileForGround(ill: Pick<Illustration, 'files'>, ground: string): { file: IllustrationFile; tone: 'light' | 'dark' } | { problem: string } {
   const g = ground.toLowerCase();
   if (ROYAL.includes(g)) return { problem: 'Illustrations never sit straight on Royal (their own Royal accent disappears): put them on White, Ice, Navy or Primary, or on a white card.' };
   if (DARK.includes(g)) return { file: ill.files.dark ?? ill.files.light, tone: 'dark' };

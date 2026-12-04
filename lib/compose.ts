@@ -303,8 +303,10 @@ export async function compose(input: { html: string; width: number; height: numb
       const attr = (k: string) => attrs.match(new RegExp(`\\bdata-${k}="([^"]+)"`, 'i'))?.[1];
       const drop = (why: string) => { problems.push(why); html = html.replace(whole, `<${tag} data-missing="illustration" style="display: none"></${tag}>`); };
       const id = attr('id');
-      const ill = id ? index.illustrations.find((i) => i.id === id) : undefined;
-      if (!ill) { drop(id ? `Unknown illustration "${id}" (find_illustrations lists the library).` : 'An illustration needs data-id (from find_illustrations).'); continue; }
+      // From the library, or one made with make_illustration (asset:<id>).
+      const made = id?.startsWith('asset:') ? await (await import('./illustration-assets')).findMadeIllustration(id) : null;
+      const ill = made ? { id: made.id.slice(0, 8), files: { light: made.light, dark: made.dark ?? undefined } } : id ? index.illustrations.find((i) => i.id === id) : undefined;
+      if (!ill) { drop(id ? `Unknown illustration "${id}" (find_illustrations lists the library; make_illustration gives an asset id).` : 'An illustration needs data-id (from find_illustrations).'); continue; }
       const ground = attr('ground');
       if (!ground) { drop(`The illustration needs data-ground, the ground right behind it (${GROUNDS_ILLUSTRATION.join(', ')}).`); continue; }
       const got = fileForGround(ill, ground);
@@ -313,7 +315,7 @@ export async function compose(input: { html: string; width: number; height: numb
       const w = Number(style.match(/(?:^|;)\s*width\s*:\s*([\d.]+)px/i)?.[1]);
       if (!w) { drop('The illustration needs a width in px.'); continue; }
       const h = (got.file.height * w) / got.file.width;
-      const url = illustrationUrl(index, got.file);
+      const url = made ? await resolveImage(EXPLORATION, `upload:${got.file.path}`, origin) : illustrationUrl(index, got.file);
       images.add(url);
       const left = Number(style.match(/(?:^|;)\s*left\s*:\s*(-?[\d.]+)px/i)?.[1]);
       const top = Number(style.match(/(?:^|;)\s*top\s*:\s*(-?[\d.]+)px/i)?.[1]);

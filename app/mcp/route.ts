@@ -429,8 +429,41 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         const index = await illustrationIndex();
         const found = findIllustrations(index.illustrations, { query, register, people, limit });
         const list = found.map((i) => ({ id: i.id, register: i.register, shows: i.about, people: i.people, archy: i.archy, ratio: +(i.files.light.width / i.files.light.height).toFixed(2), preview: illustrationUrl(index, i.files.light) }));
-        const note = list.length ? 'Pick by the message; vary across a set. ratio is width / height: a wide one (fine) suits a band, a tall one a column.' : `Nothing in the library matches "${query}". Try other words (the action, the place, the object), or list the register; the library has ${index.illustrations.length} pieces.`;
+        const note = list.length ? 'Pick by the message; vary across a set. ratio is width / height: a wide one (fine) suits a band, a tall one a column.' : `Nothing in the library matches "${query}". Try other words (the action, the place, the object), or list the register; the library has ${index.illustrations.length} pieces. When nothing says it, make_illustration draws a new one.`;
         return { content: [{ type: 'text', text: JSON.stringify({ registers: REGISTERS, illustrations: list, note }) }] };
+      },
+    );
+
+    if (v2) server.registerTool(
+      'make_illustration',
+      {
+        title: 'Make a new illustration',
+        description: 'Draw a new illustration in Archy\'s style when nothing in the library (find_illustrations) says the message: same hand, registers and colours, on a transparent ground, kept in the requester\'s Assets. A drawing with people also gets a dark-ground file (white hair) that Studio uses on Navy and Primary by itself. Takes about a minute. Look at it before using it; it goes where a library id goes: data-piece="illustration" data-id="asset:<id>", or illustration:asset:<id> in an art slot that takes its register. Search the library first: making one spends the daily image limit.',
+        inputSchema: z.object({
+          subject: z.string().min(8).max(300).describe('What it shows, concretely and in English: who, doing what, with which objects ("a front desk team member handing a patient a tablet to sign forms"). One idea; no text in the drawing.'),
+          register: z.enum(['ink', 'sticker', 'fine']).describe('ink: people and scenes (the main picture); sticker: one object (an accent, a small space); fine: a wide calm scene (a band, a header).'),
+          ratio: z.enum(['1:1', '4:3', '3:2', '16:9', '3:4']).optional().describe('The drawing\'s shape (default: ink 3:2, sticker 4:3, fine 16:9).'),
+          people: z.boolean().optional().describe('Whether people are in it (default: yes for ink and fine, no for sticker). With people it also gets the dark-ground file.'),
+        }),
+      },
+      async ({ subject, register, ratio, people }, ctx) => {
+        const owner = userIdOf(ctx);
+        if (!owner || !supabaseConfigured()) return { isError: true, content: [{ type: 'text', text: 'Making illustrations needs a signed-in Studio account.' }] };
+        try {
+          const { makeIllustration } = await import('@/lib/make-illustration');
+          const made = await makeIllustration({ ownerId: owner, subject, register, ratio, people });
+          const sharp = (await import('sharp')).default;
+          const { readAsset } = await import('@/lib/assets');
+          const show = async (value: string, bg: string) => (await sharp((await readAsset(value.slice('upload:'.length))).body).flatten({ background: bg }).resize(900, 900, { fit: 'inside' }).jpeg({ quality: 80 }).toBuffer()).toString('base64');
+          const content: Content[] = [{ type: 'image', data: await show(made.light.value, '#FFFFFF'), mimeType: 'image/jpeg' }];
+          if (made.dark) content.push({ type: 'image', data: await show(made.dark.value, '#00004E'), mimeType: 'image/jpeg' });
+          const id = `asset:${shortId(made.light.id)}`;
+          content.push({ type: 'text', text: `Made (AI, ${register}): ${id}${made.dark ? ', with its dark-ground file (white hair), picked by itself on Navy and Primary' : ''}. ${made.width}×${made.height}, transparent. Use data-piece="illustration" data-id="${id}" data-ground="<ground>", or illustration:${id} in an art slot that takes ${register}. Look at it first: a wrong detail (an extra hand, text) means make it again. It is in their Assets, private until they share it.` });
+          return { content };
+        } catch (e) {
+          const msg = (e as Error).message;
+          return { isError: true, content: [{ type: 'text', text: /auth|oidc|api key|unauthorized|403|401/i.test(msg) ? 'Image generation is not set up yet (AI Gateway).' : msg }] };
+        }
       },
     );
 

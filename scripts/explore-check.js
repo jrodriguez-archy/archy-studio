@@ -224,7 +224,7 @@
       return k !== 'tone' && k !== 'cutout' && !p.closest('[data-piece]') && b.left <= R.left + 2 && b.top <= R.top + 2 && b.right >= R.right - 2 && b.bottom >= R.bottom - 2;
     });
     if (R.height >= R.width * 0.8 && !imageLed) {
-      const blocks = [...runs.map((t) => t.box), ...logos.map((l) => l.getBoundingClientRect()), ...[...r.querySelectorAll('[data-icon], [data-image], img, [data-kind="product"], [data-kind="mascot"]')].map((e) => e.getBoundingClientRect())]
+      const blocks = [...runs.map((t) => t.box), ...logos.map((l) => l.getBoundingClientRect()), ...[...r.querySelectorAll('[data-icon], [data-image], img, [data-kind="product"], [data-kind="mascot"], [data-kind="illustration"]')].map((e) => e.getBoundingClientRect())]
         // What shows of each block (a window bleeding off the artboard counts for its visible part).
         .map((b) => ({ left: Math.max(b.left, R.left), top: Math.max(b.top, R.top), right: Math.min(b.right, R.right), bottom: Math.min(b.bottom, R.bottom) }))
         .map((b) => ({ ...b, width: Math.max(0, b.right - b.left), height: Math.max(0, b.bottom - b.top) }))

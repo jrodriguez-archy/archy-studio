@@ -10,6 +10,7 @@ import { findAsset } from './asset-ids';
 import { getAsset } from './assets';
 import { iconMarkup } from './icons';
 import { mascot2dIndex, pickFigure, publicFile, renderFor, GROUNDS_2D } from './mascot2d';
+import { GROUNDS_ILLUSTRATION, fileForGround, illustrationIndex, illustrationUrl } from './illustrations';
 import { AGENTS, BLEEDS, EXPRESSIONS, EYES, HEAD, POSES, RAISE, bleedBox, mascotSvg, type Agent, type Bleed, type Expression, type MascotGround, type Pose } from './mascot';
 import { publicFetch } from './public-fetch';
 import { ROOT } from './templates';
@@ -37,14 +38,16 @@ const read = (file: string) => {
 };
 
 /** The brand kit Claude reads before composing (get_brand_kit). */
-export async function brandKit(brand: Brand): Promise<string> {
+export async function brandKit(brand: Brand, opts: { illustrations?: boolean } = {}): Promise<string> {
   if (!EXPLORATION_BRANDS.includes(brand)) throw new Error(`Explorations are for Archy only for now. For ${brand.toUpperCase()}, report the missing template.`);
   // The lessons approved in review (Admin › Lessons) close it: they reach every exploration at once.
   const { learnedSection } = await import('./lessons');
-  const [kit, screens, elements, learned] = await Promise.all([read(kitFile(brand, 'kit.md')), productScreens(brand), productElements(brand), learnedSection(brand).catch(() => '')]);
+  const [kit, screens, elements, learned, ills] = await Promise.all([read(kitFile(brand, 'kit.md')), productScreens(brand), productElements(brand), learnedSection(brand).catch(() => ''),
+    // The illustration library is Studio 2.0 for now (find_illustrations is there).
+    opts.illustrations ? read(kitFile(brand, 'illustrations.md')).catch(() => '') : Promise.resolve('')]);
   const list = Object.entries(screens).filter(([, sc]) => !sc.hidden).map(([id, sc]) => `- \`${id}\` (${sc.width}×${sc.height}): ${sc.about}${Object.values(sc.crops ?? {}).some((v) => v.start !== false) ? ` Window starts (data-start): ${Object.entries(sc.crops!).filter(([, v]) => v.start !== false).map(([c, v]) => `\`${c}\` (${v.about})`).join('; ')}.` : ''}`);
   const parts = Object.entries(elements).map(([id, el]) => `- \`${id}\` (${el.width}×${el.height}): ${el.about}`);
-  return [kit, parts.length ? `## Product elements available (use these first)\n\n${parts.join('\n')}\n` : '', list.length ? `## Product screens available\n\n${list.join('\n')}\n` : '', learned].filter(Boolean).join('\n\n');
+  return [kit, ills, parts.length ? `## Product elements available (use these first)\n\n${parts.join('\n')}\n` : '', list.length ? `## Product screens available\n\n${list.join('\n')}\n` : '', learned].filter(Boolean).join('\n\n');
 }
 
 // The product (Master - Product in Paper), exported to brand-kit/<brand>/product: whole screens and named
@@ -288,6 +291,37 @@ export async function compose(input: { html: string; width: number; height: numb
       const look = [`background-image: url(&quot;${esc(url)}&quot;)`, 'background-size: 100% 100%', 'background-repeat: no-repeat', `height: ${h.toFixed(1)}px`].join('; ');
       const named = /\bdata-name=/.test(attrs) ? '' : ' data-name="Mascot 2D"';
       html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="mascot" data-figure="${got.figure.id}-${kind}" style="${style.replace(/(?:^|;)\s*height\s*:[^;]*/i, '')}; ${look}"></${tag}>`);
+    }
+  }
+
+  // An illustration of the library (lib/illustrations.ts): the file made for the ground behind it (white hair
+  // on dark grounds), whole inside the margins, its height following the width. Never straight on Royal.
+  const ills = [...html.matchAll(/<(div|span)\b([^>]*\bdata-piece="illustration"[^>]*)>\s*<\/\1>/gi)];
+  if (ills.length) {
+    const index = await illustrationIndex();
+    for (const [whole, tag, attrs] of ills) {
+      const attr = (k: string) => attrs.match(new RegExp(`\\bdata-${k}="([^"]+)"`, 'i'))?.[1];
+      const drop = (why: string) => { problems.push(why); html = html.replace(whole, `<${tag} data-missing="illustration" style="display: none"></${tag}>`); };
+      const id = attr('id');
+      const ill = id ? index.illustrations.find((i) => i.id === id) : undefined;
+      if (!ill) { drop(id ? `Unknown illustration "${id}" (find_illustrations lists the library).` : 'An illustration needs data-id (from find_illustrations).'); continue; }
+      const ground = attr('ground');
+      if (!ground) { drop(`The illustration needs data-ground, the ground right behind it (${GROUNDS_ILLUSTRATION.join(', ')}).`); continue; }
+      const got = fileForGround(ill, ground);
+      if ('problem' in got) { drop(got.problem); continue; }
+      const style = attrs.match(/\bstyle="([^"]*)"/i)?.[1] ?? '';
+      const w = Number(style.match(/(?:^|;)\s*width\s*:\s*([\d.]+)px/i)?.[1]);
+      if (!w) { drop('The illustration needs a width in px.'); continue; }
+      const h = (got.file.height * w) / got.file.width;
+      const url = illustrationUrl(index, got.file);
+      images.add(url);
+      const left = Number(style.match(/(?:^|;)\s*left\s*:\s*(-?[\d.]+)px/i)?.[1]);
+      const top = Number(style.match(/(?:^|;)\s*top\s*:\s*(-?[\d.]+)px/i)?.[1]);
+      const m = 80 * (width / 1080);
+      if ((!Number.isNaN(left) && (left < m - 1 || left + w > width - m + 1)) || (!Number.isNaN(top) && (top < m - 1 || top + h > height - m + 1))) problems.push(`The illustration "${ill.id}" stands whole inside the 80 px margins: never cut by the trim or stuck to the edge.`);
+      const look = [`background-image: url(&quot;${esc(url)}&quot;)`, 'background-size: 100% 100%', 'background-repeat: no-repeat', `height: ${h.toFixed(1)}px`].join('; ');
+      const named = /\bdata-name=/.test(attrs) ? '' : ` data-name="Illustration ${ill.id}"`;
+      html = html.replace(whole, `<${tag}${attrs.replace(/\bstyle="[^"]*"/i, '')}${named} data-kind="illustration" data-figure="${ill.id}-${got.tone}" style="${style.replace(/(?:^|;)\s*height\s*:[^;]*/i, '')}; ${look}"></${tag}>`);
     }
   }
 

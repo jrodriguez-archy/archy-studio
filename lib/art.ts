@@ -1,6 +1,7 @@
 import { POSE_FACE, mascot2dIndex, pickFigure, publicFile, renderFor, type Ask } from './mascot2d';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileForGround, illustrationIndex, illustrationUrl } from './illustrations';
 import { AGENTS, EXPRESSIONS, POSES, mascotSvg, type Agent, type Expression, type MascotGround, type Pose } from './mascot';
 
 // The art slot (`slot-art-<role>` in Paper): where a template shows a graphic (the mascot, an illustration)
@@ -12,15 +13,18 @@ import { AGENTS, EXPRESSIONS, POSES, mascotSvg, type Agent, type Expression, typ
 //   mascot-2d:pose=tilt,facing=left  or what it does, Studio picks the figure (keys: form, pose, expression, move, camera, facing)
 //   mascot:<expression>[/<pose>]     the flat (vector) mascot: neutral, happy, joyful, love; poses for a body
 //   mascot:agent-<name>[/<expression>]  the full-body agent with its objects (insight, scribe, connect, verify, revenue)
-//   asset:<id> | upload:<path> | https://…   an illustration or image (the library's illustrations are assets)
+//   illustration:<id>               a piece of the illustration library (lib/illustrations.ts), e.g. illustration:team-table;
+//                                    on dark grounds the people's hair is white (its own file)
+//   asset:<id> | upload:<path> | https://…   any other image
 //
 // What a slot accepts (rules.json › art.<role>.accepts) follows its place in the design: a head that bleeds
 // off an edge takes the flat mascot only (a 2D render never gets cut by the trim); a figure standing on the
 // piece takes any of them.
 
-export type ArtKind = 'mascot' | 'mascot-2d' | 'image';
+export type ArtKind = 'mascot' | 'mascot-2d' | 'illustration' | 'image';
 export type ArtRule = {
-  /** What this slot can show (default: all three). */
+  /** What this slot can show (default: the mascots and an image). Illustrations only where the slot lists them:
+   *  a scene needs a slot drawn for a whole figure, not one made for a graphic that bleeds off the edge. */
   accepts?: ArtKind[];
   /** A small box made for the half-body 2D mascot: a pose asked for becomes its face (the body would not fit). */
   group?: 'expr';
@@ -48,7 +52,7 @@ export function artGround(rule: ArtRule | undefined, theme: string | null | unde
   return (theme && THEME_GROUND[theme]) || 'royal';
 }
 
-export const kindOf = (value: string): ArtKind => (value.startsWith('mascot-2d:') ? 'mascot-2d' : value.startsWith('mascot:') ? 'mascot' : 'image');
+export const kindOf = (value: string): ArtKind => (value.startsWith('mascot-2d:') ? 'mascot-2d' : value.startsWith('mascot:') ? 'mascot' : value.startsWith('illustration:') ? 'illustration' : 'image');
 
 /** Reads `pose=tilt,facing=left` (or a bare figure id) into what to ask the library. */
 export function parseAsk(spec: string): Ask | { id: string } {
@@ -79,6 +83,15 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     const render = renderFor(ground) ?? 'royal';
     const file = got.figure.files[render];
     return { kind: 'image', url: publicFile(index.bucket, file.path), width: file.width, height: file.height, figure: `${got.figure.id}-${render}`, anchor, head: got.figure.group === 'head' };
+  }
+  if (kind === 'illustration') {
+    const id = value.slice('illustration:'.length).trim();
+    const index = await illustrationIndex();
+    const ill = index.illustrations.find((i) => i.id === id);
+    if (!ill) throw new Error(`Illustration: unknown id "${id}" (find_illustrations lists the library).`);
+    const got = fileForGround(ill, ground);
+    if ('problem' in got) throw new Error(got.problem);
+    return { kind: 'image', url: illustrationUrl(index, got.file), width: got.file.width, height: got.file.height, figure: `${ill.id}-${got.tone}`, anchor };
   }
   if (kind === 'mascot') {
     const parts = value.slice('mascot:'.length).split('/').map((s) => s.trim());

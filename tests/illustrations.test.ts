@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import { kindOf, resolveArt } from '@/lib/art';
+import { compose, withStableIds } from '@/lib/compose';
+import { fileForGround, findIllustrations, illustrationIndex } from '@/lib/illustrations';
+
+// The illustration library: found by the message, drawn in the file made for the ground (white hair on
+// dark grounds), never straight on Royal.
+const noImages = async (v: string) => v;
+
+describe('illustrations', () => {
+  it('has the library with dark-ground files for people', async () => {
+    const { illustrations } = await illustrationIndex();
+    expect(illustrations.length).toBeGreaterThanOrEqual(120);
+    const team = illustrations.find((i) => i.id === 'team-table')!;
+    expect(team.people && team.files.dark).toBeTruthy();
+    const cal = illustrations.find((i) => i.id === 'calendar-check')!;
+    expect(cal.register).toBe('sticker');
+    expect(cal.files.dark).toBeUndefined();
+  });
+  it('picks the file for the ground and refuses Royal', async () => {
+    const team = (await illustrationIndex()).illustrations.find((i) => i.id === 'team-table')!;
+    const dark = fileForGround(team, 'navy');
+    expect('file' in dark && dark.file.path).toMatch(/team-table-dark\.webp$/);
+    const light = fileForGround(team, 'ice');
+    expect('file' in light && light.file.path).toMatch(/team-table\.webp$/);
+    expect(fileForGround(team, 'royal')).toHaveProperty('problem');
+  });
+  it('finds by the message', async () => {
+    const { illustrations } = await illustrationIndex();
+    const ids = findIllustrations(illustrations, { query: 'appointment reminders' }).map((i) => i.id);
+    expect(ids.slice(0, 6)).toEqual(expect.arrayContaining(['reminder-at-home']));
+    expect(findIllustrations(illustrations, { query: 'celebration', register: 'sticker' }).every((i) => i.register === 'sticker')).toBe(true);
+    expect(findIllustrations(illustrations, { register: 'fine', people: false }).every((i) => i.register === 'fine' && !i.people)).toBe(true);
+  });
+  it('fills an art slot with illustration:<id>', async () => {
+    expect(kindOf('illustration:team-table')).toBe('illustration');
+    const ok = { accepts: ['illustration' as const, 'mascot-2d' as const] };
+    const a = await resolveArt('illustration:team-table', ok, 'navy', noImages);
+    expect(a.kind === 'image' && a.figure).toBe('team-table-dark');
+    // only slots that list illustrations take them (a slot for an image that bleeds off the edge does not)
+    await expect(resolveArt('illustration:team-table', { accepts: ['image'] }, 'white', noImages)).rejects.toThrow(/takes image/);
+    await expect(resolveArt('illustration:team-table', undefined, 'white', noImages)).rejects.toThrow(/not illustration/);
+    await expect(resolveArt('illustration:team-table', ok, 'royal', noImages)).rejects.toThrow(/Royal/);
+    await expect(resolveArt('illustration:nope', ok, 'white', noImages)).rejects.toThrow(/unknown id/);
+  });
+  it('draws data-piece="illustration" in an exploration', async () => {
+    const html = withStableIds('<div data-piece="illustration" data-id="team-table" data-ground="white" style="position: absolute; left: 140px; top: 600px; width: 800px"></div><div data-piece="illustration" data-id="team-table" data-ground="royal" style="position: absolute; left: 140px; top: 100px; width: 400px"></div>');
+    const out = await compose({ html, width: 1080, height: 1350, brand: 'archy' });
+    expect(out.page).toMatch(/data-figure="team-table-light"[^>]*team-table\.webp/);
+    expect(out.images.some((u) => u.endsWith('team-table.webp'))).toBe(true);
+    expect(out.problems.join(' ')).toMatch(/Royal/);
+  });
+});

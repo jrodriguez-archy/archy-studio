@@ -49,11 +49,15 @@ import { findDesigns } from '@/lib/find-designs';
 
 import { loadRules } from '@/lib/templates';
 import type { ArtRule } from '@/lib/art';
+import { REGISTERS, findIllustrations, illustrationIndex, illustrationUrl } from '@/lib/illustrations';
 
 // An art slot in get_template: what it can show and how to ask for it (lib/art.ts).
-function artHelp(rule: ArtRule | undefined) {
+function artHelp(rule: ArtRule | undefined, v2 = false) {
   const accepts = rule?.accepts ?? ['mascot', 'mascot-2d', 'image'];
+  // The illustration library is Studio 2.0 for now (find_illustrations is there).
+  const shown = v2 ? accepts : accepts.filter((a) => a !== 'illustration');
   const how: Record<string, string> = {
+    illustration: 'illustration:<id> from find_illustrations (ink for people and scenes, sticker for one object, fine for wide calm scenes); never on a Royal ground',
     'mascot-2d': 'mascot-2d:pose=<pose>[,facing=left|right] (poses: still, listen, look, tilt, laugh, jump, crush, float, wink, think, worry, bounce, hop, peek, nod, lookup, shrug), or mascot-2d:expression=<face> for him standing (neutral, happy, joyful, love, wink, thinking, worried)',
     mascot: 'mascot:<face> (neutral, happy, joyful, love)' + (rule?.form === 'body' ? ', or mascot:<face>/<pose> (listen, look, tilt, laugh, jump, crush)' : ''),
     image: 'an illustration or image: asset:<id> from list_assets, upload:<path>, or an https link',
@@ -61,8 +65,8 @@ function artHelp(rule: ArtRule | undefined) {
   return {
     art: {
       about: rule?.about ?? 'The graphic of the piece: choose the one that suits the message (the face and pose carry the mood); Studio draws the version made for the ground. Empty keeps the design\'s own.',
-      accepts: accepts.map((a) => how[a]),
-      pick: 'Match the mood: happy / tilt for general, hiring, welcome; joyful / laugh, jump, bounce for celebrations and milestones; love / crush for thanks and referrals; wink for tips and offers; neutral / listen, think for questions and reminders. Face him toward the copy (facing). Vary across a set.',
+      accepts: shown.map((a) => how[a]),
+      pick: 'Match the mood: happy / tilt for general, hiring, welcome; joyful / laugh, jump, bounce for celebrations and milestones; love / crush for thanks and referrals; wink for tips and offers; neutral / listen, think for questions and reminders. Face him toward the copy (facing). Vary across a set.' + (v2 && accepts.includes('illustration') ? ' When the message is about people, the practice or a scene rather than Archy, an illustration often says it better: find_illustrations with the message.' : ''),
     },
   };
 }
@@ -229,7 +233,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           only_in_formats: formatsWith(k).length < Object.keys(formats).length ? formatsWith(k) : undefined,
           example: s.type === 'text' ? (Object.entries(s.perFormat ?? {}).find(([f]) => f === keyOf('post'))?.[1] as { sample?: string } | undefined)?.sample ?? s.default : undefined,
           essential: s.type === 'art' || s.type === 'icon' ? false : !optional.has(k),
-          ...(s.type === 'art' ? artHelp(artRules?.[k]) : s.type === 'icon' ? { icon: 'a Hugeicons export name (e.g. Calendar03Icon, Message01Icon) that says what its item is; empty keeps the design\'s icon' } : {}),
+          ...(s.type === 'art' ? artHelp(artRules?.[k], v2) : s.type === 'icon' ? { icon: 'a Hugeicons export name (e.g. Calendar03Icon, Message01Icon) that says what its item is; empty keeps the design\'s icon' } : {}),
           fact: s.type === 'art' || s.type === 'icon' ? undefined : c.facts?.[k] ?? 'copy written from the brief',
           when_missing: s.type === 'art' ? 'the design keeps its own graphic' : c.facts?.[k] === 'qr-code' ? 'a sample QR that opens archy.com until the practice gives its own: ask for it' : s.type === 'icon' ? 'the design keeps its own icon' : s.type === 'image' && !optional.has(k)
             ? derivedFrom(k) ? `derived from ${derivedFrom(k)}; otherwise a placeholder photo until the real one comes` : 'a placeholder photo until the real one comes: render anyway and ask for it'
@@ -299,7 +303,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
       },
       async ({ brand }) => {
         try {
-          return { content: [{ type: 'text', text: await brandKit(brand) }] };
+          return { content: [{ type: 'text', text: await brandKit(brand, { illustrations: v2 }) }] };
         } catch (e) {
           return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
         }
@@ -406,6 +410,28 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         annotations: { openWorldHint: false },
       },
       async (args, ctx) => composeRun(args, ctx),
+    );
+
+    if (v2) server.registerTool(
+      'find_illustrations',
+      {
+        title: 'Find an illustration',
+        description: 'Search Archy\'s illustration library (black ink drawings with one Royal accent, transparent ground) for the message of a piece. Registers: ink (people and scenes: the main picture), sticker (one object: an accent, a list item, a corner), fine (wide calm scenes: a band, a header). Use one in a template\'s art slot as illustration:<id>, or in compose as <div data-piece="illustration" data-id="<id>" data-ground="<ground>" style="position: absolute; left; top; width">. Studio draws the file made for the ground (white hair on Navy and Primary). Never straight on Royal: put it on White, Ice, Navy or Primary, or on a white card.',
+        inputSchema: z.object({
+          query: z.string().optional().describe('What the piece is about, in a few words ("appointment reminders", "team celebration", "insurance claim paid"). Empty lists the library.'),
+          register: z.enum(['ink', 'sticker', 'fine']).optional().describe('Only this register.'),
+          people: z.boolean().optional().describe('true: only drawings with people; false: only objects and places.'),
+          limit: z.number().int().min(1).max(60).optional().describe('How many to return (default 12, or 30 when listing).'),
+        }),
+        annotations: { readOnlyHint: true },
+      },
+      async ({ query, register, people, limit }) => {
+        const index = await illustrationIndex();
+        const found = findIllustrations(index.illustrations, { query, register, people, limit });
+        const list = found.map((i) => ({ id: i.id, register: i.register, shows: i.about, people: i.people, archy: i.archy, ratio: +(i.files.light.width / i.files.light.height).toFixed(2), preview: illustrationUrl(index, i.files.light) }));
+        const note = list.length ? 'Pick by the message; vary across a set. ratio is width / height: a wide one (fine) suits a band, a tall one a column.' : `Nothing in the library matches "${query}". Try other words (the action, the place, the object), or list the register; the library has ${index.illustrations.length} pieces.`;
+        return { content: [{ type: 'text', text: JSON.stringify({ registers: REGISTERS, illustrations: list, note }) }] };
+      },
     );
 
     if (v2) server.registerTool(

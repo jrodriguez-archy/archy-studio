@@ -1,7 +1,7 @@
 import { POSE_FACE, mascot2dIndex, pickFigure, publicFile, renderFor, type Ask } from './mascot2d';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileForGround, illustrationIndex, illustrationUrl } from './illustrations';
+import { fileForGround, illustrationIndex, illustrationUrl, type Register } from './illustrations';
 import { AGENTS, EXPRESSIONS, POSES, mascotSvg, type Agent, type Expression, type MascotGround, type Pose } from './mascot';
 
 // The art slot (`slot-art-<role>` in Paper): where a template shows a graphic (the mascot, an illustration)
@@ -26,6 +26,8 @@ export type ArtRule = {
   /** What this slot can show (default: the mascots and an image). Illustrations only where the slot lists them:
    *  a scene needs a slot drawn for a whole figure, not one made for a graphic that bleeds off the edge. */
   accepts?: ArtKind[];
+  /** Which illustration registers fit here (all when not given): a small box takes a sticker, not a scene. */
+  illustration?: Register[];
   /** A small box made for the half-body 2D mascot: a pose asked for becomes its face (the body would not fit). */
   group?: 'expr';
   /** The flat mascot's form here: a head off an edge, or the whole body standing. */
@@ -89,8 +91,9 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     const index = await illustrationIndex();
     const ill = index.illustrations.find((i) => i.id === id);
     if (!ill) throw new Error(`Illustration: unknown id "${id}" (find_illustrations lists the library).`);
+    if (rule?.illustration && !rule.illustration.includes(ill.register)) throw new Error(`This art slot takes ${rule.illustration.join(' or ')} illustrations; "${id}" is ${ill.register}.`);
     const got = fileForGround(ill, ground);
-    if ('problem' in got) throw new Error(got.problem);
+    if ('problem' in got) throw new Error(ground === 'royal' ? 'Illustrations never sit straight on Royal (their own Royal accent disappears): render this design in the White or Navy theme, or use the mascot.' : got.problem);
     return { kind: 'image', url: illustrationUrl(index, got.file), width: got.file.width, height: got.file.height, figure: `${ill.id}-${got.tone}`, anchor };
   }
   if (kind === 'mascot') {

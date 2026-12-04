@@ -43,6 +43,16 @@ describe('illustrations', () => {
     await expect(resolveArt('illustration:team-table', ok, 'royal', noImages)).rejects.toThrow(/Royal/);
     await expect(resolveArt('illustration:nope', ok, 'white', noImages)).rejects.toThrow(/unknown id/);
   });
+  it('keeps a small slot to stickers and the templates that take them', async () => {
+    const small = { accepts: ['mascot' as const, 'illustration' as const], illustration: ['sticker' as const] };
+    await expect(resolveArt('illustration:trophy', small, 'white', noImages)).resolves.toMatchObject({ kind: 'image' });
+    await expect(resolveArt('illustration:team-table', small, 'white', noImages)).rejects.toThrow(/takes sticker/);
+    const { prepareFill } = await import('@/lib/fill');
+    const plan = await prepareFill({ template: 'milestone', format: 'post', design: 'thank-you', theme: 'navy', slots: { 'art-mascot': 'illustration:trophy' }, fillDefaults: true });
+    expect(JSON.parse(plan.fill.values['art-mascot']!).figure).toBe('trophy-dark');
+    await expect(prepareFill({ template: 'milestone', format: 'post', design: 'thank-you', theme: 'royal', slots: { 'art-mascot': 'illustration:trophy' }, fillDefaults: true })).rejects.toThrow(/White or Navy theme/);
+    await expect(prepareFill({ template: 'holiday', format: 'post', design: 'peek', theme: 'navy', slots: { 'art-mascot': 'illustration:gift-box' }, fillDefaults: true })).rejects.toThrow(/takes mascot/);
+  });
   it('draws data-piece="illustration" in an exploration', async () => {
     const html = withStableIds('<div data-piece="illustration" data-id="team-table" data-ground="white" style="position: absolute; left: 140px; top: 600px; width: 800px"></div><div data-piece="illustration" data-id="team-table" data-ground="royal" style="position: absolute; left: 140px; top: 100px; width: 400px"></div>');
     const out = await compose({ html, width: 1080, height: 1350, brand: 'archy' });

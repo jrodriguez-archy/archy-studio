@@ -63,7 +63,16 @@
       "art": {
         "art-mascot": {
           "group": "expr",
-          "about": "Archy in a small space: a half-body face (2D) or the flat head; choose the face for the message."
+          "about": "A small space: Archy's half-body face, or one sticker illustration (a single object that says the message: a trophy, a gift, the tool of the role). Not on the Royal theme.",
+          "accepts": [
+            "mascot",
+            "mascot-2d",
+            "illustration",
+            "image"
+          ],
+          "illustration": [
+            "sticker"
+          ]
         }
       }
     }

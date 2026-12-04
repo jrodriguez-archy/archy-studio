@@ -57,7 +57,7 @@ function artHelp(rule: ArtRule | undefined, v2 = false) {
   // The illustration library is Studio 2.0 for now (find_illustrations is there).
   const shown = v2 ? accepts : accepts.filter((a) => a !== 'illustration');
   const how: Record<string, string> = {
-    illustration: 'illustration:<id> from find_illustrations (ink for people and scenes, sticker for one object, fine for wide calm scenes); never on a Royal ground',
+    illustration: `illustration:<id> from find_illustrations${rule?.illustration ? ` (only ${rule.illustration.join(' or ')} here: find_illustrations with register "${rule.illustration[0]}")` : ' (ink for people and scenes, sticker for one object, fine for wide calm scenes)'}; not on the Royal theme`,
     'mascot-2d': 'mascot-2d:pose=<pose>[,facing=left|right] (poses: still, listen, look, tilt, laugh, jump, crush, float, wink, think, worry, bounce, hop, peek, nod, lookup, shrug), or mascot-2d:expression=<face> for him standing (neutral, happy, joyful, love, wink, thinking, worried)',
     mascot: 'mascot:<face> (neutral, happy, joyful, love)' + (rule?.form === 'body' ? ', or mascot:<face>/<pose> (listen, look, tilt, laugh, jump, crush)' : ''),
     image: 'an illustration or image: asset:<id> from list_assets, upload:<path>, or an https link',

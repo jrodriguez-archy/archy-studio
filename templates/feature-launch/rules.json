@@ -28,7 +28,16 @@
   },
   "art": {
     "art-mascot": {
-      "about": "Archy for this message: the face and pose carry the mood. Any 2D render, the flat mascot or an agent; an illustration later."
+      "about": "Archy for this message, or an illustration of the scene (ink: people at the practice, the team, the event) when the message is about people rather than Archy. Not on the Royal theme.",
+      "accepts": [
+        "mascot",
+        "mascot-2d",
+        "illustration",
+        "image"
+      ],
+      "illustration": [
+        "ink"
+      ]
     }
   },
   "designs": {

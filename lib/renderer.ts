@@ -89,12 +89,17 @@ async function imagesReady(selector: string) {
   }
   const waits: Promise<unknown>[] = [];
   for (const u of urls) {
-    waits.push(new Promise((res) => { const t = setTimeout(res, 15_000); const i = new Image(); i.onload = i.onerror = () => { clearTimeout(t); res(null); }; i.src = u; }));
+    // decoded too, not only loaded: a large background could still be blank in the screenshot. One that
+    // fails or stalls is asked for once more (a storage hiccup in a long run left a design without its art).
+    const once = () => new Promise<boolean>((res) => { const t = setTimeout(() => res(false), 12_000); const i = new Image(); i.onload = () => { i.decode().catch(() => null).then(() => { clearTimeout(t); res(true); }); }; i.onerror = () => { clearTimeout(t); res(false); }; i.src = u; });
+    waits.push(once().then((ok) => ok || once()));
   }
   for (const i of Array.from(document.images)) {
     if (!i.complete) waits.push(new Promise((res) => { const t = setTimeout(res, 15_000); i.onload = i.onerror = () => { clearTimeout(t); res(null); }; }));
   }
   await Promise.all(waits);
+  // let the page paint what just arrived before the screenshot
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 }
 
 // The page scripts are read once in production; in dev they are read on every render, so an edit to

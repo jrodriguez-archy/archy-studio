@@ -6,7 +6,7 @@
 // - marks floating on the background (an outer shadow's dots, specks) go
 // - cropped to the drawing with a small margin
 
-type Opts = { accent?: string; onRoyal?: string | null; speck?: number; reach?: number; dotMax?: number; onePiece?: boolean };
+type Opts = { accent?: string; onRoyal?: string | null; speck?: number; reach?: number; dotMax?: number; onePiece?: boolean; smudge?: number };
 const hex = (h: string) => [0, 2, 4].map((i) => parseInt(h.replace('#', '').slice(i, i + 2), 16));
 const clip = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
@@ -173,6 +173,18 @@ export function rasterizeGreen(rgb: Uint8Array | Buffer, w: number, h: number, o
   const solid = new Uint8Array(N); for (let p = 0; p < N; p++) solid[p] = alpha[p] > 0.5 ? 1 : 0;
   const { lab, area } = label(solid, w, h, true);
   for (let p = 0; p < N; p++) if (lab[p] && area[lab[p]] < SPECK) alpha[p] = 0;
+  // Smudges (ink): a loose part that is mostly half keyed is a mark the model left on the green, not drawing.
+  // Ink's own loose parts (confetti, balls, bubbles) stay under 0.08 across the library; smudges start at 0.14.
+  // Not for fine: its thin faint lines are half keyed too.
+  if (opts.smudge && area.length > 2) {
+    let main = 1; for (let i = 2; i < area.length; i++) if (area[i] > area[main]) main = i;
+    const half = new Float64Array(area.length);
+    for (let p = 0; p < N; p++) if (lab[p] && alpha[p] < 0.95) half[lab[p]]++;
+    const drop = new Uint8Array(N);
+    for (let p = 0; p < N; p++) { const l = lab[p]; if (l && l !== main && half[l] / area[l] > opts.smudge) drop[p] = 1; }
+    const wide = grow(drop, w, h, 2);
+    for (let p = 0; p < N; p++) if (wide[p] && lab[p] !== main) alpha[p] = 0;
+  }
   // A sticker is one die-cut piece: anything not joined to it is a smudge the model left on the green
   // (all 40 library stickers are one piece).
   if (opts.onePiece && area.length > 2) {

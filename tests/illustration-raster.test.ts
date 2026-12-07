@@ -40,6 +40,20 @@ describe('illustration raster', () => {
     expect(kept.width).toBeGreaterThan(one.width);   // the smudge widened the crop
     expect(one.width).toBe(100 + 31);
   });
+  it('drops a half-keyed smudge beside an ink scene but keeps a crisp loose part', () => {
+    const w = 260, h = 160;
+    const { px, fill } = canvas(w, h);
+    fill(20, 20, 120, 120, [0, 0, 0]); fill(26, 26, 114, 114, [255, 255, 255]);   // the scene
+    fill(150, 60, 170, 80, [0, 0, 0]);                                              // a crisp loose part (confetti)
+    fill(200, 40, 240, 120, [110, 160, 110]);                                       // a greenish smudge, half keyed
+    const at = (r: { data: Buffer; width: number }, x: number, y: number) => r.data[(y * r.width + x) * 4 + 3];
+    const off = 20 - 16;
+    const kept = rasterizeGreen(px, w, h);
+    const ink = rasterizeGreen(px, w, h, { smudge: 0.12 });
+    expect(at(kept, 220 - off, 80 - off)).toBeGreaterThan(0);   // without the rule the smudge stays
+    expect(ink.width).toBeLessThan(kept.width);                  // with it, it goes (the crop shrinks)
+    expect(at(ink, 160 - off, 70 - off)).toBe(255);             // the confetti stays
+  });
   it('refuses a drawing with nothing on the green', () => {
     const { px } = canvas(40, 40);
     expect(() => rasterizeGreen(px, 40, 40)).toThrow(/Nothing was drawn/);

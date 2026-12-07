@@ -4,6 +4,7 @@ import path from 'node:path';
 import { generateText } from 'ai';
 import { DAILY, createAsset, useAi, type Asset } from './assets';
 import { rasterizePng } from './illustration-raster';
+import { checkIllustration } from './illustration-check';
 import type { Register } from './illustrations';
 
 // A new illustration made the way the library was (Diseño › Paper › _scripts › illustration): Nano Banana 2
@@ -15,7 +16,7 @@ const MODEL = 'google/gemini-3.1-flash-image';
 const TIMEOUT = 150_000;
 const REFS = path.join(process.cwd(), 'brand-kit/archy/illustration-refs');
 
-const COMMON = 'Archy brand illustration. Pure black ink (#000000) line drawing over white paper fills, in the same hand as the style references: hand-drawn, confident, round line ends. Shading only as a small regular black dot screen inside the shapes. No grey, no gradients, no other line colours. Isolated subject centred with generous margin, on a perfectly flat pure green #00FF00 background: no floor, no texture, no vignette. Nothing touches or is cut by the image edge; hands and arms are complete. No text, no letters, no numbers, no logos.';
+const COMMON = 'Archy brand illustration. Pure black ink (#000000) line drawing over white paper fills, in the same hand as the style references: hand-drawn, confident, round line ends. Shading only as a small regular black dot screen inside the shapes. No grey, no gradients, no other line colours. Isolated subject centred with generous margin, on a perfectly flat pure green #00FF00 background: no floor, no texture, no vignette. The green stays perfectly clean outside the drawing: no shadows, smudges, drips, stray marks or loose fragments on it. Nothing touches or is cut by the image edge; hands and arms are complete. No text, no letters, no numbers, no logos.';
 // References: two finished pieces of the library per register (on green, as the model must draw), so the
 // people are the library's cast inside a scene. The cast sheet itself is a lineup, and the model copies it.
 const REGISTER: Record<Register, { style: string; refs: [string, string][] }> = {
@@ -83,21 +84,27 @@ export async function drawIllustration(input: Ask, spend: () => Promise<void> = 
   const only = register === 'sticker' ? ' Object only: no people, no hands, no faces.' : people ? PEOPLE : ' No people.';
   content.push({ type: 'text', text: `Now draw a NEW illustration. Subject: ${subject}. ${COMMON} ${reg.style}${only}${archy ? ARCHY : ''}` });
 
-  // One more try when the green came out pale (it would not key).
+  // At most two drawings: one more when the green came out pale (it would not key) or the check found a
+  // fault (lib/illustration-check.ts). Failing twice is not kept: the person gets the reasons.
+  const clean = { onePiece: register === 'sticker', smudge: register === 'ink' ? 0.12 : undefined };
   let green: Buffer | null = null;
-  for (let i = 0; i < 2 && !green; i++) {
+  let light: { png: Buffer; width: number; height: number } | null = null;
+  let problems: string[] = [];
+  for (let i = 0; i < 2 && !light; i++) {
     await spend();
     const b = await draw(content, ratio);
-    if (await keyedWell(b)) green = b;
+    if (!(await keyedWell(b))) { problems = ['the background came out a pale green Studio cannot cut out']; continue; }
+    const drawn = await rasterizePng(b, clean);
+    const check = await checkIllustration(drawn.png, { subject, register, archy });
+    if (check.pass) { green = b; light = drawn; } else problems = check.problems;
   }
-  if (!green) throw new Error('The drawing came back on a background Studio cannot cut out. Try again, maybe with a simpler subject.');
-  const light = await rasterizePng(green, { onePiece: register === 'sticker' });
+  if (!green || !light) throw new Error(`The drawing came out wrong twice (${problems.join('; ') || 'no reason given'}). Try again, maybe with a simpler subject, or use one from the library (find_illustrations).`);
   let dark: Drawn['dark'] = null;
   if (people) {
     try {
       await spend();
       const hair = await draw([{ type: 'image', image: green, mediaType: 'image/png' }, { type: 'text', text: HAIR }], ratio);
-      if (await keyedWell(hair)) dark = await rasterizePng(hair);
+      if (await keyedWell(hair)) dark = await rasterizePng(hair, clean);
     } catch {
       // The light file stands on its own; on dark grounds it is drawn as it is.
     }

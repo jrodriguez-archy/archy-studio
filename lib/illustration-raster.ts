@@ -194,11 +194,13 @@ export function rasterizeGreen(rgb: Uint8Array | Buffer, w: number, h: number, o
     for (let p = 0; p < N; p++) if (!near[p]) alpha[p] = 0;
   }
 
-  // 5. crop with a margin
+  // 5. crop to what is really drawn (solid pixels) with a margin; a faint haze beyond it goes, or it would
+  // stretch the crop and leave the drawing small in its box
   let x0 = w, y0 = h, x1 = -1, y1 = -1;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (alpha[y * w + x] > 0.02) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (alpha[y * w + x] > 0.5) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) throw new Error('Nothing was drawn on the green.');
   const pad = 16;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x < x0 - pad || x > x1 + pad || y < y0 - pad || y > y1 + pad) alpha[y * w + x] = 0;
   x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w, x1 + pad); y1 = Math.min(h, y1 + pad);
   const cw = x1 - x0, ch = y1 - y0;
   const data = Buffer.alloc(cw * ch * 4);

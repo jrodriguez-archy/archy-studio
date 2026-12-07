@@ -10,7 +10,11 @@ import { publicFile } from './mascot2d';
 
 export type IllustrationFile = { path: string; width: number; height: number };
 export type Register = 'sticker' | 'ink' | 'fine';
-export type Illustration = { id: string; register: Register; about: string; people: boolean; archy: boolean; files: { light: IllustrationFile; dark?: IllustrationFile } };
+export type Shape = 'wide' | 'tall';
+type Files = { light: IllustrationFile; dark?: IllustrationFile };
+/** `shapes`: the same scene recomposed for a slot of another shape (wide: a low panoramic band, about 2.35:1;
+ *  tall: a bit taller than wide, about 0.85:1), made from it with the same people (scripts/illustration-shapes.ts). */
+export type Illustration = { id: string; register: Register; about: string; people: boolean; archy: boolean; files: Files; shapes?: Partial<Record<Shape, Files>> };
 type Index = { version: string; bucket: string; illustrations: Illustration[] };
 
 export const REGISTERS: Record<Register, string> = {
@@ -26,8 +30,10 @@ const DARK = ['navy', 'dark', 'primary', 'deep-blue', 'tint-800', 'tint-700'];
 const ROYAL = ['royal', 'royal-blue', 'blue', 'sky', 'tint-300'];
 export const GROUNDS_ILLUSTRATION = [...LIGHT, ...DARK];
 
-export function fileForGround(ill: Pick<Illustration, 'files'>, ground: string): { file: IllustrationFile; tone: 'light' | 'dark' } | { problem: string } {
+export function fileForGround(ill: Pick<Illustration, 'files'> & { shapes?: Illustration['shapes'] }, ground: string, shape?: Shape): { file: IllustrationFile; tone: 'light' | 'dark' } | { problem: string } {
   const g = ground.toLowerCase();
+  // The version made for the slot's shape when there is one; the scene as drawn otherwise.
+  if (shape && ill.shapes?.[shape]) ill = { files: ill.shapes[shape]! };
   if (ROYAL.includes(g)) return { problem: 'Illustrations never sit straight on Royal (their own Royal accent disappears): put them on White, Ice, Navy or Primary, or on a white card.' };
   if (DARK.includes(g)) return { file: ill.files.dark ?? ill.files.light, tone: 'dark' };
   if (LIGHT.includes(g)) return { file: ill.files.light, tone: 'light' };

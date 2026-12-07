@@ -158,7 +158,7 @@ export async function prepareFill({ template, format, design, theme, slots: give
       if (!svg) throw new Error(`Unknown icon "${v}" for ${k} (a Hugeicons export name, e.g. Calendar03Icon).`);
       return [k, svg];
     }
-    if (type === 'art') return [k, !v ? v : JSON.stringify(await resolveArt(v, artRules?.[k], artGround(artRules?.[k], combo?.theme ?? manifest.default?.theme ?? null), (x) => resolveImage(template, x, origin)))];
+    if (type === 'art') return [k, !v ? v : JSON.stringify(await resolveArt(v, artRules?.[k], artGround(artRules?.[k], combo?.theme ?? manifest.default?.theme ?? null), (x) => resolveImage(template, x, origin), format))];
     return [k, !v ? v : type === 'logo' ? await resolveLogo(template, v) : type === 'image' ? await resolveImage(template, v, origin) : v];
   })));
   // Where each photo's subject is, so the crop of every format keeps it (scripts/fit.js framePhoto).

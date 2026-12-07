@@ -337,6 +337,32 @@
      "width": 1600,
      "height": 1424
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/hygienist-cleaning-tall-a298ba81.webp",
+      "width": 1354,
+      "height": 1597
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/hygienist-cleaning-tall-dark-8e1029fd.webp",
+      "width": 1355,
+      "height": 1597
+     }
+    },
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/hygienist-cleaning-wide-e27dbdb9.webp",
+      "width": 1600,
+      "height": 650
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/hygienist-cleaning-wide-dark-26fd3e11.webp",
+      "width": 1600,
+      "height": 649
+     }
+    }
    }
   },
   {
@@ -546,6 +572,20 @@
      "width": 1481,
      "height": 1600
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/handshake-tall-7f0b7389.webp",
+      "width": 1272,
+      "height": 1597
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/handshake-tall-dark-09418278.webp",
+      "width": 1273,
+      "height": 1597
+     }
+    }
    }
   },
   {
@@ -583,6 +623,32 @@
      "path": "kit/illustrations/v1/dinner-toast-dark.webp",
      "width": 1600,
      "height": 1236
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/dinner-toast-wide-49a5c80c.webp",
+      "width": 1600,
+      "height": 676
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/dinner-toast-wide-dark-9fff2b8f.webp",
+      "width": 1600,
+      "height": 676
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/dinner-toast-tall-e4c49ded.webp",
+      "width": 1394,
+      "height": 1597
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/dinner-toast-tall-dark-8e1d4afb.webp",
+      "width": 1394,
+      "height": 1597
+     }
     }
    }
   },
@@ -1480,6 +1546,32 @@
      "width": 1600,
      "height": 1224
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/team-celebrates-tall-0788b4c1.webp",
+      "width": 1328,
+      "height": 1597
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/team-celebrates-tall-dark-f68bb9da.webp",
+      "width": 1328,
+      "height": 1597
+     }
+    },
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/team-celebrates-wide-5164bfd0.webp",
+      "width": 1600,
+      "height": 682
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/team-celebrates-wide-dark-5d89af60.webp",
+      "width": 1600,
+      "height": 682
+     }
+    }
    }
   },
   {
@@ -1612,6 +1704,32 @@
      "path": "kit/illustrations/v1/golf-event-dark.webp",
      "width": 1600,
      "height": 1385
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/golf-event-wide-26a0b3c3.webp",
+      "width": 1600,
+      "height": 680
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/golf-event-wide-dark-3ee4bb3c.webp",
+      "width": 1600,
+      "height": 680
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/golf-event-tall-9c354003.webp",
+      "width": 1292,
+      "height": 1598
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/golf-event-tall-dark-54dc04f0.webp",
+      "width": 1292,
+      "height": 1597
+     }
     }
    }
   },

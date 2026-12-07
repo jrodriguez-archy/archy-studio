@@ -1,7 +1,7 @@
 import { POSE_FACE, mascot2dIndex, pickFigure, publicFile, renderFor, type Ask } from './mascot2d';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileForGround, illustrationIndex, illustrationUrl, type Register } from './illustrations';
+import { fileForGround, illustrationIndex, illustrationUrl, type Register, type Shape } from './illustrations';
 import { AGENTS, EXPRESSIONS, POSES, mascotSvg, type Agent, type Expression, type MascotGround, type Pose } from './mascot';
 
 // The art slot (`slot-art-<role>` in Paper): where a template shows a graphic (the mascot, an illustration)
@@ -29,6 +29,9 @@ export type ArtRule = {
   /** The design's box is drawn as it is (Juan placed it, maybe across a margin on purpose): not moved inside
    *  the margins or away from the copy. */
   stay?: boolean;
+  /** The shape of the slot's box per format, when it is far from a scene's (Night Out Scene: a wide band in
+   *  Square, a tall box in OG): the illustration's version made for that shape is drawn. */
+  shapes?: Record<string, Shape>;
   /** Which illustration registers fit here (all when not given): a small box takes a sticker, not a scene. */
   illustration?: Register[];
   /** A small box made for the half-body 2D mascot: a pose asked for becomes its face (the body would not fit). */
@@ -71,7 +74,7 @@ export function parseAsk(spec: string): Ask | { id: string } {
 }
 
 /** The art to draw for a slot value on its ground, or why it cannot be drawn there. */
-export async function resolveArt(value: string, rule: ArtRule | undefined, ground: string, resolveImage: (v: string) => Promise<string>): Promise<ResolvedArt> {
+export async function resolveArt(value: string, rule: ArtRule | undefined, ground: string, resolveImage: (v: string) => Promise<string>, format?: string): Promise<ResolvedArt> {
   const kind = kindOf(value);
   const accepts = rule?.accepts ?? ['mascot', 'mascot-2d', 'image'];
   if (!accepts.includes(kind)) throw new Error(`This art slot takes ${accepts.join(' or ')}${rule?.form === 'head' ? ' (a head off the edge: the flat mascot)' : ''}, not ${kind}.`);
@@ -106,7 +109,7 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     const ill = index.illustrations.find((i) => i.id === id);
     if (!ill) throw new Error(`Illustration: unknown id "${id}" (find_illustrations lists the library).`);
     if (rule?.illustration && !rule.illustration.includes(ill.register)) throw new Error(`This art slot takes ${rule.illustration.join(' or ')} illustrations; "${id}" is ${ill.register}.`);
-    const got = fileForGround(ill, ground);
+    const got = fileForGround(ill, ground, format ? rule?.shapes?.[format] : undefined);
     if ('problem' in got) throw new Error(ground === 'royal' ? onRoyal : got.problem);
     return { kind: 'image', url: illustrationUrl(index, got.file), width: got.file.width, height: got.file.height, figure: `${ill.id}-${got.tone}`, anchor, stay: rule?.stay };
   }

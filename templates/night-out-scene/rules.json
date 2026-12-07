@@ -35,7 +35,11 @@
       ],
       "ground": "navy",
       "anchor": "center",
-      "about": "One ink scene of people enjoying the evening's activity, chosen for this event (bowling, golf, dinner, karaoke...). find_illustrations with register ink and the activity; nothing that fits: make_illustration (register ink)."
+      "about": "One ink scene of people enjoying the evening's activity, chosen for this event (bowling, golf, dinner, karaoke...). find_illustrations with register ink and the activity; nothing that fits: make_illustration (register ink).",
+      "shapes": {
+        "square": "wide",
+        "og": "tall"
+      }
     }
   }
 }

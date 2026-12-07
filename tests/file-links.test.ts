@@ -1,10 +1,18 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { directFileLink, directFileOk } from '@/lib/file-links';
 
 const parts = (link: string) => { const u = new URL(link); return [u.searchParams.get('exp'), u.searchParams.get('sig')] as const; };
 
 describe('file links', () => {
-  afterEach(() => { delete process.env.FILE_LINK_SECRET; delete process.env.SUPABASE_SECRET_KEY; vi.useRealTimers(); });
+  // Each test sets the secrets it needs: the real ones (.env.local) are put aside and given back after.
+  const saved = { own: process.env.FILE_LINK_SECRET, legacy: process.env.SUPABASE_SECRET_KEY };
+  beforeEach(() => { delete process.env.FILE_LINK_SECRET; delete process.env.SUPABASE_SECRET_KEY; });
+  afterEach(() => {
+    delete process.env.FILE_LINK_SECRET; delete process.env.SUPABASE_SECRET_KEY;
+    if (saved.own !== undefined) process.env.FILE_LINK_SECRET = saved.own;
+    if (saved.legacy !== undefined) process.env.SUPABASE_SECRET_KEY = saved.legacy;
+    vi.useRealTimers();
+  });
   it('signs with its own secret and keeps links made before it working', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-10-15T12:00:00Z'));

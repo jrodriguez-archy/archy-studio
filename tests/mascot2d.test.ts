@@ -31,7 +31,7 @@ describe('2D mascot', () => {
     expect(out.problems).toEqual([]);
     const tag = out.page.match(/<div[^>]*data-figure="[^"]*"[^>]*>/)![0];
     expect(tag).toMatch(/data-figure="body-tilt-front-royal"/);
-    expect(tag).toMatch(/kit\/mascot2d\/v1\/body-tilt-front-royal\.webp/);
+    expect(tag).toMatch(/kit\/mascot2d\/v3\/body-tilt-front-royal\.webp/);
     expect(tag).toMatch(/height: \d+(\.\d)?px/);
   });
   it('names a missing ground, a missing width and a figure cut by the margins', async () => {

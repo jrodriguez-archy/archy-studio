@@ -301,18 +301,6 @@
     }
    },
    "shapes": {
-    "wide": {
-     "light": {
-      "path": "kit/illustrations/v1/front-desk-greeting-wide-8d4beab8.webp",
-      "width": 1600,
-      "height": 678
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/front-desk-greeting-wide-dark-3c3b0c3f.webp",
-      "width": 1600,
-      "height": 674
-     }
-    },
     "tall": {
      "light": {
       "path": "kit/illustrations/v1/front-desk-greeting-tall-8552446a.webp",
@@ -466,18 +454,6 @@
       "width": 1330,
       "height": 1600
      }
-    },
-    "wide": {
-     "light": {
-      "path": "kit/illustrations/v1/office-manager-wide-db85cb92.webp",
-      "width": 1600,
-      "height": 681
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/office-manager-wide-dark-08bc545c.webp",
-      "width": 1600,
-      "height": 681
-     }
     }
    }
   },
@@ -498,32 +474,6 @@
      "width": 1539,
      "height": 1600
     }
-   },
-   "shapes": {
-    "wide": {
-     "light": {
-      "path": "kit/illustrations/v1/team-huddle-wide-29e0be6b.webp",
-      "width": 1600,
-      "height": 681
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/team-huddle-wide-dark-bedd3f88.webp",
-      "width": 1600,
-      "height": 683
-     }
-    },
-    "tall": {
-     "light": {
-      "path": "kit/illustrations/v1/team-huddle-tall-fc31db8f.webp",
-      "width": 1295,
-      "height": 1600
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/team-huddle-tall-dark-015d684b.webp",
-      "width": 1295,
-      "height": 1600
-     }
-    }
    }
   },
   {
@@ -542,20 +492,6 @@
      "path": "kit/illustrations/v1/paying-at-desk-dark.webp",
      "width": 1600,
      "height": 1289
-    }
-   },
-   "shapes": {
-    "wide": {
-     "light": {
-      "path": "kit/illustrations/v1/paying-at-desk-wide-d73776bd.webp",
-      "width": 1600,
-      "height": 679
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/paying-at-desk-wide-dark-3d6aefe8.webp",
-      "width": 1600,
-      "height": 679
-     }
     }
    }
   },
@@ -578,18 +514,6 @@
     }
    },
    "shapes": {
-    "wide": {
-     "light": {
-      "path": "kit/illustrations/v1/front-desk-call-wide-bd1a48e9.webp",
-      "width": 1600,
-      "height": 677
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/front-desk-call-wide-dark-2f592ce9.webp",
-      "width": 1600,
-      "height": 678
-     }
-    },
     "tall": {
      "light": {
       "path": "kit/illustrations/v1/front-desk-call-tall-47a684ff.webp",
@@ -634,18 +558,6 @@
       "width": 1316,
       "height": 1600
      }
-    },
-    "wide": {
-     "light": {
-      "path": "kit/illustrations/v1/kid-in-chair-wide-d7c354f2.webp",
-      "width": 1600,
-      "height": 687
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/kid-in-chair-wide-dark-8cb3b802.webp",
-      "width": 1600,
-      "height": 689
-     }
     }
    }
   },
@@ -668,18 +580,6 @@
     }
    },
    "shapes": {
-    "wide": {
-     "light": {
-      "path": "kit/illustrations/v1/archy-helps-desk-wide-f13a29c0.webp",
-      "width": 1600,
-      "height": 671
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/archy-helps-desk-wide-dark-69f2c5d3.webp",
-      "width": 1600,
-      "height": 672
-     }
-    },
     "tall": {
      "light": {
       "path": "kit/illustrations/v1/archy-helps-desk-tall-19e06c27.webp",
@@ -732,18 +632,6 @@
     }
    },
    "shapes": {
-    "wide": {
-     "light": {
-      "path": "kit/illustrations/v1/claim-review-wide-74aba1c2.webp",
-      "width": 1600,
-      "height": 629
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/claim-review-wide-dark-7b0af09e.webp",
-      "width": 1600,
-      "height": 637
-     }
-    },
     "tall": {
      "light": {
       "path": "kit/illustrations/v1/claim-review-tall-465ebd38.webp",
@@ -774,6 +662,20 @@
      "path": "kit/illustrations/v1/owner-growth-dark.webp",
      "width": 1600,
      "height": 1287
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/owner-growth-tall-0df04dd0.webp",
+      "width": 1524,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/owner-growth-tall-dark-09a1d095.webp",
+      "width": 1524,
+      "height": 1600
+     }
     }
    }
   },
@@ -886,6 +788,15 @@
      "width": 1600,
      "height": 1167
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/waiting-room-tall-80cceb01.webp",
+      "width": 1330,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -904,6 +815,20 @@
      "path": "kit/illustrations/v1/patient-waves-bye-dark.webp",
      "width": 1600,
      "height": 1450
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/patient-waves-bye-tall-511a569b.webp",
+      "width": 1299,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/patient-waves-bye-tall-dark-fa2e314a.webp",
+      "width": 1298,
+      "height": 1600
+     }
     }
    }
   },
@@ -942,6 +867,20 @@
      "path": "kit/illustrations/v1/archy-high-five-dark.webp",
      "width": 1338,
      "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/archy-high-five-tall-f5170ea6.webp",
+      "width": 1292,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/archy-high-five-tall-dark-5806d052.webp",
+      "width": 1292,
+      "height": 1600
+     }
     }
    }
   },
@@ -1597,6 +1536,32 @@
      "width": 1600,
      "height": 1436
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/dentist-dictates-tall-4fbd03ba.webp",
+      "width": 1443,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/dentist-dictates-tall-dark-91eb5a3a.webp",
+      "width": 1443,
+      "height": 1600
+     }
+    },
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/dentist-dictates-wide-dedfe3fb.webp",
+      "width": 1600,
+      "height": 691
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/dentist-dictates-wide-dark-3438c132.webp",
+      "width": 1600,
+      "height": 692
+     }
+    }
    }
   },
   {
@@ -1615,6 +1580,32 @@
      "path": "kit/illustrations/v1/perio-voice-dark.webp",
      "width": 1600,
      "height": 1337
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/perio-voice-wide-3374d765.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/perio-voice-wide-dark-12520fd3.webp",
+      "width": 1600,
+      "height": 677
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/perio-voice-tall-0c37ad07.webp",
+      "width": 1325,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/perio-voice-tall-dark-ff54b51c.webp",
+      "width": 1313,
+      "height": 1600
+     }
     }
    }
   },
@@ -1635,6 +1626,20 @@
      "width": 1600,
      "height": 1427
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/ai-xray-tall-a1717152.webp",
+      "width": 1309,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/ai-xray-tall-dark-84bedfca.webp",
+      "width": 1309,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -1653,6 +1658,20 @@
      "path": "kit/illustrations/v1/booking-at-night-dark.webp",
      "width": 1600,
      "height": 1427
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/booking-at-night-tall-0fca9342.webp",
+      "width": 1455,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/booking-at-night-tall-dark-23e585cb.webp",
+      "width": 1454,
+      "height": 1600
+     }
     }
    }
   },
@@ -1673,6 +1692,20 @@
      "width": 1600,
      "height": 1410
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/sending-reminders-tall-8f65e34a.webp",
+      "width": 1457,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/sending-reminders-tall-dark-89bf3b3f.webp",
+      "width": 1457,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -1691,6 +1724,20 @@
      "path": "kit/illustrations/v1/claims-paid-dark.webp",
      "width": 1498,
      "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/claims-paid-tall-d33f03ad.webp",
+      "width": 1360,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/claims-paid-tall-dark-6dab4372.webp",
+      "width": 1360,
+      "height": 1600
+     }
     }
    }
   },
@@ -1711,6 +1758,20 @@
      "width": 1600,
      "height": 1374
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/schedule-screen-tall-22c056cb.webp",
+      "width": 1290,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/schedule-screen-tall-dark-77cd498a.webp",
+      "width": 1290,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -1730,6 +1791,20 @@
      "width": 1600,
      "height": 1357
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/new-hire-training-tall-c2de247a.webp",
+      "width": 1318,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/new-hire-training-tall-dark-128b61e2.webp",
+      "width": 1318,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -1748,6 +1823,32 @@
      "path": "kit/illustrations/v1/owner-at-home-dark.webp",
      "width": 1600,
      "height": 1245
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/owner-at-home-wide-3a7c21eb.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/owner-at-home-wide-dark-8e161db0.webp",
+      "width": 1600,
+      "height": 679
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/owner-at-home-tall-d6e5f1c1.webp",
+      "width": 1290,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/owner-at-home-tall-dark-9e11e8fa.webp",
+      "width": 1290,
+      "height": 1600
+     }
     }
    }
   },
@@ -1813,6 +1914,32 @@
      "width": 1600,
      "height": 1366
     }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/qr-scan-wide-69b95275.webp",
+      "width": 1600,
+      "height": 689
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/qr-scan-wide-dark-e4b60933.webp",
+      "width": 1600,
+      "height": 693
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/qr-scan-tall-9588e4bf.webp",
+      "width": 1296,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/qr-scan-tall-dark-be6aa517.webp",
+      "width": 1296,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -1831,6 +1958,32 @@
      "path": "kit/illustrations/v1/treatment-plan-dark.webp",
      "width": 1600,
      "height": 1506
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/treatment-plan-wide-8d6377ec.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/treatment-plan-wide-dark-179cfdeb.webp",
+      "width": 1600,
+      "height": 679
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/treatment-plan-tall-56958f89.webp",
+      "width": 1304,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/treatment-plan-tall-dark-d0c6f8dc.webp",
+      "width": 1304,
+      "height": 1600
+     }
     }
    }
   },
@@ -1851,6 +2004,20 @@
      "width": 1600,
      "height": 1340
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/waiting-patients-tall-4584909b.webp",
+      "width": 1291,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/waiting-patients-tall-dark-e1649c8b.webp",
+      "width": 1291,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -1869,6 +2036,20 @@
      "path": "kit/illustrations/v1/setup-box-dark.webp",
      "width": 1332,
      "height": 1589
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/setup-box-tall-5fd20ddf.webp",
+      "width": 1291,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/setup-box-tall-dark-4d21d4d1.webp",
+      "width": 1291,
+      "height": 1600
+     }
     }
    }
   },
@@ -1907,6 +2088,20 @@
      "path": "kit/illustrations/v1/webinar-dark.webp",
      "width": 1589,
      "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/webinar-tall-48623ef7.webp",
+      "width": 1369,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/webinar-tall-dark-5381ca99.webp",
+      "width": 1369,
+      "height": 1600
+     }
     }
    }
   },
@@ -1972,6 +2167,32 @@
      "width": 1600,
      "height": 1384
     }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/coffee-at-booth-wide-b397dde8.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/coffee-at-booth-wide-dark-b4aa6452.webp",
+      "width": 1600,
+      "height": 679
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/coffee-at-booth-tall-9ec18674.webp",
+      "width": 1316,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/coffee-at-booth-tall-dark-afd1d7d8.webp",
+      "width": 1316,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -1991,6 +2212,20 @@
      "width": 1600,
      "height": 1509
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/archy-greets-patient-tall-1818f7f5.webp",
+      "width": 1295,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/archy-greets-patient-tall-dark-93cb986f.webp",
+      "width": 1296,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -2009,6 +2244,20 @@
      "path": "kit/illustrations/v1/support-call-dark.webp",
      "width": 1600,
      "height": 1490
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/support-call-tall-83088057.webp",
+      "width": 1301,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/support-call-tall-dark-2ee7e8a1.webp",
+      "width": 1301,
+      "height": 1600
+     }
     }
    }
   },

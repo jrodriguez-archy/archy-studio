@@ -1536,32 +1536,6 @@
      "width": 1600,
      "height": 1436
     }
-   },
-   "shapes": {
-    "tall": {
-     "light": {
-      "path": "kit/illustrations/v1/dentist-dictates-tall-4fbd03ba.webp",
-      "width": 1443,
-      "height": 1600
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/dentist-dictates-tall-dark-91eb5a3a.webp",
-      "width": 1443,
-      "height": 1600
-     }
-    },
-    "wide": {
-     "light": {
-      "path": "kit/illustrations/v1/dentist-dictates-wide-dedfe3fb.webp",
-      "width": 1600,
-      "height": 691
-     },
-     "dark": {
-      "path": "kit/illustrations/v1/dentist-dictates-wide-dark-3438c132.webp",
-      "width": 1600,
-      "height": 692
-     }
-    }
    }
   },
   {

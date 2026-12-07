@@ -1,0 +1,86 @@
+{
+  "id": "night-out-scene",
+  "title": "Night Out Scene",
+  "category": "events",
+  "description": "Hosted social evening with an ink scene of people enjoying its activity",
+  "useWhen": "Archy hosts an evening built around an activity (bowling, golf, dinner, karaoke...) and a lighter, illustrated feel is wanted: the scene shows the people having a good time.",
+  "notWhen": "there is a good venue photo and the place should lead (use `Night Out Photo Fade`), or one object says it better (use `Night Out Illustration`).",
+  "paperFileId": "01M1F9VXX1S3JJETTVWG2H2PCD",
+  "discover": {
+    "page": "Templates",
+    "family": "Night Out Scene"
+  },
+  "guidance": [
+    "Dates follow the house style: \"March 12 – 14, 2026\". Kickers and event names in title case (the design sets uppercase where needed).",
+    "Leave out any fact that does not exist (venue, time): its label goes with it and the layout closes up.",
+    "headline: the invitation line, one white block (\"Pull up a chair, Inland Empire.\"), about two lines. The event page cover splits it into two lines by itself.",
+    "The event page cover shows a photo of the venue in its circle and as its ground: ask for it only when the cover is made.",
+    "art-scene: one ink scene of people enjoying the evening's activity (friends celebrating a strike, a group at a driving range, a long dinner table). Choose it for each event; the bowling scene is the default.",
+    "The headline can play on the activity (\"Strike up a conversation.\" for bowling): when the activity changes, the headline should too."
+  ],
+  "purpose": "hosted-evening",
+  "essential": [
+    "headline",
+    "venue",
+    "date"
+  ],
+  "optional": [
+    "subhead",
+    "city",
+    "time",
+    "cta"
+  ],
+  "facts": {
+    "headline": null,
+    "subhead": null,
+    "cta": null,
+    "venue": "venue",
+    "city": "city",
+    "date": "date",
+    "time": "time",
+    "headline-1": null,
+    "headline-2": null,
+    "image-photo": "venue-photo",
+    "image-venue": "ground-photo",
+    "cover-subhead": null
+  },
+  "coverEssential": [
+    "image-photo",
+    "cover-subhead"
+  ],
+  "derive": {
+    "headline-1": {
+      "from": "headline",
+      "line": 0
+    },
+    "headline-2": {
+      "from": "headline",
+      "line": 1
+    },
+    "cover-subhead": {
+      "from": "subhead"
+    }
+  },
+  "formats": {
+    "post": {
+      "nodeId": "IUO-0",
+      "label": "Post 1080×1350"
+    },
+    "square": {
+      "nodeId": "IM0-0",
+      "label": "Square 1080×1080"
+    },
+    "stories": {
+      "nodeId": "IPB-0",
+      "label": "Stories 1080×1920"
+    },
+    "og": {
+      "nodeId": "ISS-0",
+      "label": "OG 1200×630"
+    },
+    "cover": {
+      "nodeId": "IXJ-0",
+      "label": "Cover 1200×900"
+    }
+  }
+}

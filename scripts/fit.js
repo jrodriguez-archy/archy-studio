@@ -306,7 +306,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
         Object.assign(el.style, { backgroundImage: `url("${art.url}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: art.anchor === 'center' ? 'center' : 'center bottom', backgroundColor: 'transparent' });
         el.dataset.artKind = 'image';
         if (art.figure) el.dataset.figure = art.figure;
-        if (!art.head) keepFigureInside(el);
+        if (!art.head && !art.stay) keepFigureInside(el);
         try { await decoded(art.url); } catch {}
         continue;
       }
@@ -479,6 +479,14 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
   function keepFigureInside(n) {
     n.dataset.figureWhole = '1';
     if (getComputedStyle(n).position !== 'absolute') return;
+    // A box placed with translate (Paper writes it when a rotated frame is moved): folded into left and top
+    // first, or the box would be moved by it twice once it is placed below.
+    const tr = getComputedStyle(n).translate;
+    if (tr && tr !== 'none') {
+      const [tx = 0, ty = 0] = tr.split(' ').map((v) => parseFloat(v) || 0);
+      const cs = getComputedStyle(n);
+      Object.assign(n.style, { left: `${(parseFloat(cs.left) || 0) + tx}px`, top: `${(parseFloat(cs.top) || 0) + ty}px`, translate: 'none' });
+    }
     const R = root.getBoundingClientRect(), k = R.width / 1080;
     const content = root.querySelector('[data-name="Content"]');
     const M = content ? Math.max(40 * k, Math.min(content.getBoundingClientRect().left - R.left, 120 * k)) : 72 * k;

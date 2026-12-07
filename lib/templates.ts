@@ -69,7 +69,7 @@ export async function listTemplates(brand?: Brand, preview = false): Promise<Man
   let ids = (await fs.readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name);
   ids = (await Promise.all(ids.map(async (id) => {
     const c = await loadConfig(id);
-    return (!brand || brandOf(c.brand) === brand) && (preview || !c.preview) ? id : null;
+    return !c.retired && (!brand || brandOf(c.brand) === brand) && (preview || !c.preview) ? id : null;
   }))).filter((id): id is string => !!id);
   return Promise.all(ids.map((id) => loadManifest(id)));
 }
@@ -110,6 +110,8 @@ export type TemplateConfig = {
   brand?: Brand;
   /** A new template still in review: listed only for people with Studio 2.0 (Juan first) until it is approved. */
   preview?: boolean;
+  /** Replaced by another (its id): never listed or matched again, but designs made with it still open and render. */
+  retired?: string;
   title: string;
   description: string;
   useWhen?: string;

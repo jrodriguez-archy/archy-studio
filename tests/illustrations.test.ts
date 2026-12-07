@@ -61,3 +61,21 @@ describe('illustrations', () => {
     expect(out.problems.join(' ')).toMatch(/Royal/);
   });
 });
+
+describe('night out templates', () => {
+  it('retires Night Out Scorecard for Night Out Scene', async () => {
+    const { listTemplates } = await import('@/lib/templates');
+    const ids = (await listTemplates('archy', true)).map((m) => m.id);
+    expect(ids).toContain('night-out-scene');
+    expect(ids).not.toContain('night-out-scorecard');
+  });
+  it('takes a sticker in Night Out Illustration and an ink scene in Night Out Scene', async () => {
+    const { prepareFill } = await import('@/lib/fill');
+    const ill = await prepareFill({ template: 'night-out-illustration', format: 'post', slots: { 'art-illustration': 'illustration:microphone' }, fillDefaults: true });
+    expect(JSON.parse(ill.fill.values['art-illustration']!)).toMatchObject({ figure: 'microphone-dark', stay: true });
+    await expect(prepareFill({ template: 'night-out-illustration', format: 'post', slots: { 'art-illustration': 'illustration:golf-event' }, fillDefaults: true })).rejects.toThrow(/takes sticker/);
+    const scene = await prepareFill({ template: 'night-out-scene', format: 'og', slots: { 'art-scene': 'illustration:golf-event' }, fillDefaults: true });
+    expect(JSON.parse(scene.fill.values['art-scene']!).figure).toBe('golf-event-dark');
+    await expect(prepareFill({ template: 'night-out-scene', format: 'og', slots: { 'art-scene': 'illustration:trophy' }, fillDefaults: true })).rejects.toThrow(/takes ink or fine/);
+  });
+});

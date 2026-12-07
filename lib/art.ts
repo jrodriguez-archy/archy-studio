@@ -26,6 +26,9 @@ export type ArtRule = {
   /** What this slot can show (default: the mascots and an image). Illustrations only where the slot lists them:
    *  a scene needs a slot drawn for a whole figure, not one made for a graphic that bleeds off the edge. */
   accepts?: ArtKind[];
+  /** The design's box is drawn as it is (Juan placed it, maybe across a margin on purpose): not moved inside
+   *  the margins or away from the copy. */
+  stay?: boolean;
   /** Which illustration registers fit here (all when not given): a small box takes a sticker, not a scene. */
   illustration?: Register[];
   /** A small box made for the half-body 2D mascot: a pose asked for becomes its face (the body would not fit). */
@@ -40,7 +43,7 @@ export type ArtRule = {
   about?: string;
 };
 export type ResolvedArt =
-  | { kind: 'image'; url: string; width?: number; height?: number; figure?: string; anchor: 'bottom' | 'center'; head?: boolean }
+  | { kind: 'image'; url: string; width?: number; height?: number; figure?: string; anchor: 'bottom' | 'center'; head?: boolean; stay?: boolean }
   | { kind: 'svg'; svg: string; viewBox: string; head?: boolean };
 
 // A theme key to the ground the art sits on (most themes are named for their ground).
@@ -97,7 +100,7 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
       if (rule?.illustration && made.register && !rule.illustration.includes(made.register)) throw new Error(`This art slot takes ${rule.illustration.join(' or ')} illustrations; "${id}" is ${made.register}.`);
       const got = fileForGround({ files: { light: made.light, dark: made.dark ?? undefined } }, ground);
       if ('problem' in got) throw new Error(ground === 'royal' ? onRoyal : got.problem);
-      return { kind: 'image', url: await resolveImage(`upload:${got.file.path}`), width: got.file.width, height: got.file.height, figure: `${made.id.slice(0, 8)}-${got.tone}`, anchor };
+      return { kind: 'image', url: await resolveImage(`upload:${got.file.path}`), width: got.file.width, height: got.file.height, figure: `${made.id.slice(0, 8)}-${got.tone}`, anchor, stay: rule?.stay };
     }
     const index = await illustrationIndex();
     const ill = index.illustrations.find((i) => i.id === id);
@@ -105,7 +108,7 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     if (rule?.illustration && !rule.illustration.includes(ill.register)) throw new Error(`This art slot takes ${rule.illustration.join(' or ')} illustrations; "${id}" is ${ill.register}.`);
     const got = fileForGround(ill, ground);
     if ('problem' in got) throw new Error(ground === 'royal' ? onRoyal : got.problem);
-    return { kind: 'image', url: illustrationUrl(index, got.file), width: got.file.width, height: got.file.height, figure: `${ill.id}-${got.tone}`, anchor };
+    return { kind: 'image', url: illustrationUrl(index, got.file), width: got.file.width, height: got.file.height, figure: `${ill.id}-${got.tone}`, anchor, stay: rule?.stay };
   }
   if (kind === 'mascot') {
     const parts = value.slice('mascot:'.length).split('/').map((s) => s.trim());

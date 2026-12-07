@@ -2599,6 +2599,426 @@
      "height": 895
     }
    }
+  },
+  {
+   "id": "cocktail",
+   "register": "sticker",
+   "about": "a margarita cocktail glass with a lime wedge on the rim (drinks, happy hour, night out)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/cocktail-6b8db484.webp",
+     "width": 1239,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "golf-ball",
+   "register": "sticker",
+   "about": "a golf ball on a tee with a golf club leaning beside it",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/golf-ball-7e0fc4f5.webp",
+     "width": 1544,
+     "height": 1417
+    }
+   }
+  },
+  {
+   "id": "bowling",
+   "register": "sticker",
+   "about": "two bowling pins and a bowling ball",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/bowling-28367f8f.webp",
+     "width": 1600,
+     "height": 1562
+    }
+   }
+  },
+  {
+   "id": "wine-glasses",
+   "register": "sticker",
+   "about": "two glasses of red wine clinking together (wine tasting, dinner, toast)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/wine-glasses-a4f56219.webp",
+     "width": 1600,
+     "height": 1399
+    }
+   }
+  },
+  {
+   "id": "beer",
+   "register": "sticker",
+   "about": "a pint glass of beer with a foamy head (drinks, happy hour, brewery)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/beer-b61a3833.webp",
+     "width": 945,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "champagne",
+   "register": "sticker",
+   "about": "a champagne bottle popping its cork with two flutes beside it (celebration, toast, New Year, anniversary)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/champagne-a3e2cafb.webp",
+     "width": 1279,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "dinner-plate",
+   "register": "sticker",
+   "about": "a dinner plate with a fork and a knife on each side (dinner, meal, food)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/dinner-plate-78b5e54a.webp",
+     "width": 1600,
+     "height": 1269
+    }
+   }
+  },
+  {
+   "id": "pizza-slice",
+   "register": "sticker",
+   "about": "a slice of pizza with melted cheese",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/pizza-slice-e4b2639d.webp",
+     "width": 1600,
+     "height": 1325
+    }
+   }
+  },
+  {
+   "id": "karaoke-mic",
+   "register": "sticker",
+   "about": "a handheld karaoke microphone with a coiled cable",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/karaoke-mic-047f1c3e.webp",
+     "width": 1395,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "dartboard",
+   "register": "sticker",
+   "about": "a dartboard with two darts in the bullseye",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/dartboard-5fe0ed2d.webp",
+     "width": 1600,
+     "height": 1559
+    }
+   }
+  },
+  {
+   "id": "billiards",
+   "register": "sticker",
+   "about": "a billiard ball and a cue stick crossing",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/billiards-56e8ab71.webp",
+     "width": 1515,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "baseball",
+   "register": "sticker",
+   "about": "a baseball resting in a leather baseball glove",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/baseball-1ea0d902.webp",
+     "width": 1569,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "basketball",
+   "register": "sticker",
+   "about": "a basketball",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/basketball-eda5c0bf.webp",
+     "width": 1558,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "football",
+   "register": "sticker",
+   "about": "an american football",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/football-0b349137.webp",
+     "width": 1600,
+     "height": 1389
+    }
+   }
+  },
+  {
+   "id": "pickleball",
+   "register": "sticker",
+   "about": "a pickleball paddle and a pickleball",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/pickleball-7594e597.webp",
+     "width": 1492,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "poker-chips",
+   "register": "sticker",
+   "about": "a short stack of poker chips and two playing cards showing only suit symbols",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/poker-chips-6bd21f50.webp",
+     "width": 1600,
+     "height": 1534
+    }
+   }
+  },
+  {
+   "id": "axe-target",
+   "register": "sticker",
+   "about": "a throwing axe stuck in a round wooden target, no hand, no person",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/axe-target-943c3150.webp",
+     "width": 1600,
+     "height": 1496
+    }
+   }
+  },
+  {
+   "id": "chef-hat",
+   "register": "sticker",
+   "about": "a chef hat and a wooden spoon (cooking class, dinner)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/chef-hat-5007a742.webp",
+     "width": 1492,
+     "height": 1487
+    }
+   }
+  },
+  {
+   "id": "party-popper",
+   "register": "sticker",
+   "about": "a party popper bursting with confetti (celebration, party, anniversary, milestone)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/party-popper-f04f007c.webp",
+     "width": 1457,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "balloons",
+   "register": "sticker",
+   "about": "a bunch of three party balloons (party, birthday, celebration)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/balloons-7efa92d6.webp",
+     "width": 1289,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "christmas-tree",
+   "register": "sticker",
+   "about": "a small decorated christmas tree with a star on top (Christmas, holidays, holiday party)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/christmas-tree-ca39d89d.webp",
+     "width": 1266,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "turkey",
+   "register": "sticker",
+   "about": "a roast turkey on a platter (Thanksgiving, fall dinner)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/turkey-846e2e81.webp",
+     "width": 1600,
+     "height": 1263
+    }
+   }
+  },
+  {
+   "id": "pumpkin",
+   "register": "sticker",
+   "about": "a round pumpkin with a short stem and one leaf; only the stem and leaf are royal blue (Halloween, fall, autumn)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/pumpkin-d307b61a.webp",
+     "width": 1510,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "snowflake",
+   "register": "sticker",
+   "about": "a large snowflake (winter, holidays)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/snowflake-315559e9.webp",
+     "width": 1451,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "fireworks",
+   "register": "sticker",
+   "about": "fireworks bursting in a starburst (New Year, Fourth of July, celebration)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/fireworks-d6f12be8.webp",
+     "width": 1556,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "heart",
+   "register": "sticker",
+   "about": "a simple valentine love heart shape (the classic symbol, not an anatomical heart), plump and glossy",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/heart-e1be4bb3.webp",
+     "width": 1543,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "shamrock",
+   "register": "sticker",
+   "about": "a four-leaf clover (St. Patrick's Day, luck)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/shamrock-1f1f0fd7.webp",
+     "width": 1375,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "easter-egg",
+   "register": "sticker",
+   "about": "a decorated easter egg (Easter, spring)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/easter-egg-d22ae7da.webp",
+     "width": 1297,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "sun-sunglasses",
+   "register": "sticker",
+   "about": "a smiling sun wearing sunglasses (summer, vacation)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/sun-sunglasses-47635730.webp",
+     "width": 1561,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "hot-cocoa",
+   "register": "sticker",
+   "about": "a mug of hot cocoa with marshmallows (winter, holidays)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/hot-cocoa-a43d61ab.webp",
+     "width": 1427,
+     "height": 1600
+    }
+   }
   }
  ]
 }

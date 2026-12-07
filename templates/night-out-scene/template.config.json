@@ -15,7 +15,7 @@
     "Leave out any fact that does not exist (venue, time): its label goes with it and the layout closes up.",
     "headline: the invitation line, one white block (\"Pull up a chair, Inland Empire.\"), about two lines. The event page cover splits it into two lines by itself.",
     "The event page cover shows a photo of the venue in its circle and as its ground: ask for it only when the cover is made.",
-    "art-scene: one ink scene of people enjoying the evening's activity (friends celebrating a strike, a group at a driving range, a long dinner table). Choose it for each event; the bowling scene is the default.",
+    "art-scene: one ink scene of people enjoying the evening's activity (friends celebrating a strike, a group at a driving range, a long dinner table). Choose it for each event; the bowling scene (bowling-night) is the default.",
     "The headline can play on the activity (\"Strike up a conversation.\" for bowling): when the activity changes, the headline should too."
   ],
   "purpose": "hosted-evening",

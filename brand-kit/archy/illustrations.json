@@ -3019,6 +3019,51 @@
      "height": 1600
     }
    }
+  },
+  {
+   "id": "bowling-night",
+   "register": "ink",
+   "about": "four friends at a bowling alley celebrating a strike, pins flying at the end of the lane (bowling night, team outing)",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/bowling-night-f333251c.webp",
+     "width": 1600,
+     "height": 886
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/bowling-night-dark-64026734.webp",
+     "width": 1600,
+     "height": 886
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/bowling-night-wide-c5b748be.webp",
+      "width": 1600,
+      "height": 682
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/bowling-night-wide-dark-29db5c61.webp",
+      "width": 1600,
+      "height": 686
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/bowling-night-tall-f4d0959a.webp",
+      "width": 1439,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/bowling-night-tall-dark-947ee219.webp",
+      "width": 1439,
+      "height": 1600
+     }
+    }
+   }
   }
  ]
 }

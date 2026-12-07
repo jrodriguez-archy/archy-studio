@@ -13,7 +13,7 @@
       ],
       "ground": "navy",
       "anchor": "center",
-      "about": "One sticker illustration of the evening's activity or drink, chosen for this event: a cocktail for drinks, a golf ball and club for golf, bowling pins for bowling, wine glasses for a dinner (the cocktail is the design's own). find_illustrations with register sticker and the activity; nothing that fits: make_illustration (register sticker).",
+      "about": "One sticker illustration of the evening's activity or drink, chosen for this event: a cocktail for drinks, a golf ball and club for golf, bowling pins for bowling, wine glasses for a dinner (the cocktail is the design's own, the library's `cocktail`). find_illustrations with register sticker and the activity; nothing that fits: make_illustration (register sticker).",
       "stay": true
     }
   }

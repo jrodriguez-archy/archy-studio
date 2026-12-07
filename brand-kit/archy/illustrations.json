@@ -474,6 +474,20 @@
      "width": 1539,
      "height": 1600
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/team-huddle-tall-0350586d.webp",
+      "width": 1295,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/team-huddle-tall-dark-018cbb9e.webp",
+      "width": 1295,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -492,6 +506,20 @@
      "path": "kit/illustrations/v1/paying-at-desk-dark.webp",
      "width": 1600,
      "height": 1289
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/paying-at-desk-tall-88ecb335.webp",
+      "width": 1299,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/paying-at-desk-tall-dark-0a8df545.webp",
+      "width": 1298,
+      "height": 1600
+     }
     }
    }
   },
@@ -611,6 +639,20 @@
      "width": 1600,
      "height": 1160
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/reminder-at-home-tall-d0c606ec.webp",
+      "width": 1369,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/reminder-at-home-tall-dark-a2004727.webp",
+      "width": 1369,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -728,6 +770,20 @@
      "path": "kit/illustrations/v1/trade-show-booth-dark.webp",
      "width": 1600,
      "height": 1562
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/trade-show-booth-tall-72093e4f.webp",
+      "width": 1297,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/trade-show-booth-tall-dark-ccf799c3.webp",
+      "width": 1297,
+      "height": 1600
+     }
     }
    }
   },
@@ -2044,6 +2100,20 @@
      "width": 1600,
      "height": 1273
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/speaker-stage-tall-23e787c8.webp",
+      "width": 1377,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/speaker-stage-tall-dark-e3b82153.webp",
+      "width": 1377,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -2112,14 +2182,14 @@
     },
     "tall": {
      "light": {
-      "path": "kit/illustrations/v1/golf-event-tall-9c354003.webp",
-      "width": 1292,
-      "height": 1598
+      "path": "kit/illustrations/v1/golf-event-tall-8bec3db2.webp",
+      "width": 1294,
+      "height": 1600
      },
      "dark": {
-      "path": "kit/illustrations/v1/golf-event-tall-dark-54dc04f0.webp",
-      "width": 1292,
-      "height": 1597
+      "path": "kit/illustrations/v1/golf-event-tall-dark-38b88b53.webp",
+      "width": 1294,
+      "height": 1600
      }
     }
    }
@@ -3053,13 +3123,13 @@
     },
     "tall": {
      "light": {
-      "path": "kit/illustrations/v1/bowling-night-tall-f4d0959a.webp",
-      "width": 1439,
+      "path": "kit/illustrations/v1/bowling-night-tall-eaab7420.webp",
+      "width": 1373,
       "height": 1600
      },
      "dark": {
-      "path": "kit/illustrations/v1/bowling-night-tall-dark-947ee219.webp",
-      "width": 1439,
+      "path": "kit/illustrations/v1/bowling-night-tall-dark-264310df.webp",
+      "width": 1374,
       "height": 1600
      }
     }

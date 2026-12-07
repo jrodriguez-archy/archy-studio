@@ -3,7 +3,7 @@
 // The light version is recomposed from the library file on green; a scene with people gets its white-hair
 // version from that same drawing, so both tones match. Each goes through the raster's smudge rule and the
 // illustration check (one more try when it fails). Files go next to the library's; the index gets `shapes`.
-//   set -a; source .env.local; set +a; npx tsx --conditions=react-server scripts/illustration-shapes.ts <id>... [--all-ink] [--only=wide|tall] [--dry]
+//   set -a; source .env.local; set +a; npx tsx --conditions=react-server scripts/illustration-shapes.ts <id>... [--all-ink] [--only=wide|tall] [--force] [--dry]
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -50,11 +50,11 @@ async function one(ill: Illustration, shape: Shape) {
   for (let i = 0; i < 2 && !light; i++) {
     const b = await draw(src, `${SHAPES[shape].ask} ${KEEP}`, SHAPES[shape].ratio);
     const r = await rasterizePng(b, { smudge: 0.12 });
-    const c = await checkIllustration(r.png, { subject: ill.about, register: ill.register, archy: ill.archy });
     // It must really have the shape: a scene that cannot spread (two people and nothing around) comes back
-    // as narrow as it was once cropped to the drawing.
+    // as narrow as it was once cropped to the drawing. Measured before the check, which is paid.
     const ratio = r.width / r.height;
     if (shape === 'wide' ? ratio < 1.9 : ratio > 1) { why = `came back ${ratio.toFixed(2)}:1, not ${shape}`; continue; }
+    const c = await checkIllustration(r.png, { subject: ill.about, register: ill.register, archy: ill.archy });
     if (c.pass) { green = b; light = r; } else why = c.problems.join('; ');
   }
   if (!green || !light) throw new Error(`${ill.id} ${shape}: failed twice (${why})`);
@@ -68,7 +68,10 @@ async function one(ill: Illustration, shape: Shape) {
 }
 
 const jobs = ids.flatMap((id) => { const ill = index.illustrations.find((i) => i.id === id); if (!ill) throw new Error(`Unknown illustration ${id}`); const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7) as Shape | undefined;
-  return ((only ? [only] : ['wide', 'tall']) as Shape[]).map((s) => () => one(ill, s)); });
+  // A scene drawn narrower than about square (one or two standing people) never spread into a wide band:
+  // it came back cloned or as narrow as before, two paid drawings each time. --force tries it anyway.
+  const narrow = ill.files.light.width / ill.files.light.height < 1.05 && !process.argv.includes('--force');
+  return ((only ? [only] : ['wide', 'tall']) as Shape[]).filter((s) => { if (s === 'wide' && narrow) { console.log(`skip ${id} wide: the scene is too narrow to spread`); return false; } return true; }).map((s) => () => one(ill, s)); });
 const failed: string[] = [];
 let next = 0;
 await Promise.all(Array.from({ length: 4 }, async () => { while (next < jobs.length) { const j = jobs[next++]; await j().catch((e) => { failed.push((e as Error).message); console.log('FAIL', (e as Error).message); }); } }));

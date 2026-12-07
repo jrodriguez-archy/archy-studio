@@ -91,7 +91,7 @@ export async function drawIllustration(input: Ask, spend: () => Promise<void> = 
     if (await keyedWell(b)) green = b;
   }
   if (!green) throw new Error('The drawing came back on a background Studio cannot cut out. Try again, maybe with a simpler subject.');
-  const light = await rasterizePng(green);
+  const light = await rasterizePng(green, { onePiece: register === 'sticker' });
   let dark: Drawn['dark'] = null;
   if (people) {
     try {

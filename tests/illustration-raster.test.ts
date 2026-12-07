@@ -29,6 +29,17 @@ describe('illustration raster', () => {
     expect(at(110 - off, 81 - off).slice(0, 3)).toEqual([255, 255, 255]);  // line over Royal turned white
     expect(at(0, 0)[3]).toBe(0);                                           // the green is transparent
   });
+  it('keeps a sticker to its one piece: a smudge left on the green goes', () => {
+    const w = 200, h = 160;
+    const { px, fill } = canvas(w, h);
+    fill(20, 20, 120, 120, [0, 0, 0]);
+    fill(26, 26, 114, 114, [255, 255, 255]);
+    fill(150, 100, 180, 130, [60, 120, 60]);     // a dull smudge, apart from the sticker
+    const kept = rasterizeGreen(px, w, h);
+    const one = rasterizeGreen(px, w, h, { onePiece: true });
+    expect(kept.width).toBeGreaterThan(one.width);   // the smudge widened the crop
+    expect(one.width).toBe(100 + 31);
+  });
   it('refuses a drawing with nothing on the green', () => {
     const { px } = canvas(40, 40);
     expect(() => rasterizeGreen(px, 40, 40)).toThrow(/Nothing was drawn/);

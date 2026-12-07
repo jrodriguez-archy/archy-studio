@@ -299,6 +299,32 @@
      "width": 1600,
      "height": 1234
     }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/front-desk-greeting-wide-8d4beab8.webp",
+      "width": 1600,
+      "height": 678
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/front-desk-greeting-wide-dark-3c3b0c3f.webp",
+      "width": 1600,
+      "height": 674
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/front-desk-greeting-tall-8552446a.webp",
+      "width": 1420,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/front-desk-greeting-tall-dark-47e49c90.webp",
+      "width": 1423,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -382,6 +408,32 @@
      "width": 1600,
      "height": 1213
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/xray-review-tall-39525e1b.webp",
+      "width": 1444,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/xray-review-tall-dark-72254770.webp",
+      "width": 1444,
+      "height": 1600
+     }
+    },
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/xray-review-wide-d8410131.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/xray-review-wide-dark-48f1db9d.webp",
+      "width": 1600,
+      "height": 679
+     }
+    }
    }
   },
   {
@@ -400,6 +452,32 @@
      "path": "kit/illustrations/v1/office-manager-dark.webp",
      "width": 1600,
      "height": 1430
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/office-manager-tall-280fbf27.webp",
+      "width": 1330,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/office-manager-tall-dark-8a40de9e.webp",
+      "width": 1330,
+      "height": 1600
+     }
+    },
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/office-manager-wide-db85cb92.webp",
+      "width": 1600,
+      "height": 681
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/office-manager-wide-dark-08bc545c.webp",
+      "width": 1600,
+      "height": 681
+     }
     }
    }
   },
@@ -420,6 +498,32 @@
      "width": 1539,
      "height": 1600
     }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/team-huddle-wide-29e0be6b.webp",
+      "width": 1600,
+      "height": 681
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/team-huddle-wide-dark-bedd3f88.webp",
+      "width": 1600,
+      "height": 683
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/team-huddle-tall-fc31db8f.webp",
+      "width": 1295,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/team-huddle-tall-dark-015d684b.webp",
+      "width": 1295,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -438,6 +542,20 @@
      "path": "kit/illustrations/v1/paying-at-desk-dark.webp",
      "width": 1600,
      "height": 1289
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/paying-at-desk-wide-d73776bd.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/paying-at-desk-wide-dark-3d6aefe8.webp",
+      "width": 1600,
+      "height": 679
+     }
     }
    }
   },
@@ -458,6 +576,32 @@
      "width": 1600,
      "height": 1539
     }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/front-desk-call-wide-bd1a48e9.webp",
+      "width": 1600,
+      "height": 677
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/front-desk-call-wide-dark-2f592ce9.webp",
+      "width": 1600,
+      "height": 678
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/front-desk-call-tall-47a684ff.webp",
+      "width": 1583,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/front-desk-call-tall-dark-e7fbc5c9.webp",
+      "width": 1583,
+      "height": 1600
+     }
+    }
    }
   },
   {
@@ -477,6 +621,32 @@
      "width": 1393,
      "height": 1600
     }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/kid-in-chair-tall-dcfc94cb.webp",
+      "width": 1316,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/kid-in-chair-tall-dark-a398ca0a.webp",
+      "width": 1316,
+      "height": 1600
+     }
+    },
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/kid-in-chair-wide-d7c354f2.webp",
+      "width": 1600,
+      "height": 687
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/kid-in-chair-wide-dark-8cb3b802.webp",
+      "width": 1600,
+      "height": 689
+     }
+    }
    }
   },
   {
@@ -495,6 +665,32 @@
      "path": "kit/illustrations/v1/archy-helps-desk-dark.webp",
      "width": 1552,
      "height": 1600
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/archy-helps-desk-wide-f13a29c0.webp",
+      "width": 1600,
+      "height": 671
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/archy-helps-desk-wide-dark-69f2c5d3.webp",
+      "width": 1600,
+      "height": 672
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/archy-helps-desk-tall-19e06c27.webp",
+      "width": 1322,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/archy-helps-desk-tall-dark-e489ab69.webp",
+      "width": 1322,
+      "height": 1600
+     }
     }
    }
   },
@@ -533,6 +729,32 @@
      "path": "kit/illustrations/v1/claim-review-dark.webp",
      "width": 1600,
      "height": 1433
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/claim-review-wide-74aba1c2.webp",
+      "width": 1600,
+      "height": 629
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/claim-review-wide-dark-7b0af09e.webp",
+      "width": 1600,
+      "height": 637
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/claim-review-tall-465ebd38.webp",
+      "width": 1285,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/claim-review-tall-dark-388ddc7b.webp",
+      "width": 1286,
+      "height": 1600
+     }
     }
    }
   },

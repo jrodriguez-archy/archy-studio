@@ -47,6 +47,27 @@ export function Canvas({ doc }: { doc: boolean }) {
         <li><strong>The brand logo</strong> can only be moved and scaled: its drawing and colours belong to the brand.</li>
       </ul>
 
+      <H2 id="graphic">The mascot or illustration</H2>
+      <p>
+        Many designs have a graphic chosen for each piece: the mascot, a 2D mascot or an illustration. It is listed under Images in
+        Content. Select it and choose <Ui>Change</Ui> in the right panel: you see only what fits that spot, on its own background.
+      </p>
+      <Rows rows={[
+        [<Ui key="i">Illustrations</Ui>, 'Search the library by subject, or filter by style. Illustrations made with Claude show first.'],
+        [<Ui key="2">2D mascot</Ui>, 'The mascot in his poses and faces.'],
+        [<Ui key="m">Mascot</Ui>, 'The flat mascot: poses and the agents with their objects, or just his face where only his head peeks in.'],
+        [<Ui key="b">Back to the design’s own</Ui>, 'The graphic the design came with.'],
+      ]} />
+      <p>
+        Illustrations never sit on Royal: use the design’s White or Navy theme. On dark backgrounds Studio uses the version with white hair.
+        Explorations work the same way: each mascot or illustration Claude placed can be changed.
+      </p>
+      <Callout kind="note">
+        Some spots ask for a wide or tall scene. A scene without that version is placed whole, with an <Ui>ⓘ</Ui>. Where it can be
+        drawn, <Ui>Make a wide version</Ui> (or tall) shows how many AI images it uses before anything is made. It takes about a minute,
+        and once made it is there for the whole team.
+      </Callout>
+
       <H2 id="parts">Move, align and resize</H2>
       <p>
         Drag a part to move it (it stays inside the safe area), or use the arrows and <Ui>Center</Ui> in the right panel. Select several

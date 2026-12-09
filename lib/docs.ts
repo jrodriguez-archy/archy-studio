@@ -55,8 +55,8 @@ export const DOCS: DocSection[] = [
   },
   {
     slug: 'canvas', title: 'Canvas', group: 'Use', summary: 'Fix copy, photos, colours and sizes by hand, or with Claude.',
-    headings: [{ id: 'open', title: 'Open a design' }, { id: 'panels', title: 'The panels' }, { id: 'text', title: 'Edit text' }, { id: 'images', title: 'Photos and logos' }, { id: 'parts', title: 'Move, align and resize' }, { id: 'recolor', title: 'Recolor' }, { id: 'formats', title: 'Formats side by side' }, { id: 'inspector', title: 'The Inspector' }, { id: 'save', title: 'Save and download' }, { id: 'claude', title: 'Edit with Claude' }, { id: 'shortcuts', title: 'Keyboard shortcuts' }],
-    keywords: 'editor edit change text photo reframe zoom color colour recolor align inspector save update download shortcuts undo',
+    headings: [{ id: 'open', title: 'Open a design' }, { id: 'panels', title: 'The panels' }, { id: 'text', title: 'Edit text' }, { id: 'images', title: 'Photos and logos' }, { id: 'graphic', title: 'The mascot or illustration' }, { id: 'parts', title: 'Move, align and resize' }, { id: 'recolor', title: 'Recolor' }, { id: 'formats', title: 'Formats side by side' }, { id: 'inspector', title: 'The Inspector' }, { id: 'save', title: 'Save and download' }, { id: 'claude', title: 'Edit with Claude' }, { id: 'shortcuts', title: 'Keyboard shortcuts' }],
+    keywords: 'editor edit change text photo reframe zoom color colour recolor align inspector save update download shortcuts undo mascot illustration graphic',
   },
   {
     slug: 'assets', title: 'Assets', group: 'Use', summary: 'The team’s images: uploads, cutouts, effects and generated images.',

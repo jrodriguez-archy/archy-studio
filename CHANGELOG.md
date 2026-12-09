@@ -1,5 +1,36 @@
 # Changelog
 
+## archy-studio 0.23.0 (unreleased)
+
+Graphics chosen per piece (everyone)
+- Art slots (`slot-art-<role>`, rules in `rules.json` › `art`): a template's graphic is picked for each piece (flat mascot, 2D mascot, illustration or image) and drawn for its ground and format. Booth Icon List, Booth Photo Band and Speaker Invite's mascot heads, and Night Out Illustration's drawing, are art slots.
+- Night Out Scene replaces Night Out Scorecard (archived in `archive/templates`): an ink scene of the evening's activity, in its wide version on Square and its tall version on OG. Night Out Illustration takes a sticker per activity. Both use the illustration library by default.
+- Canvas: the graphic is listed under Images; **Change** offers only what the slot takes, on its ground (Illustrations with search and style filter, 2D mascot, Mascot, Images; made illustrations first; Royal refuses illustrations; a scene without the box's shape is marked). **Back to the design's own** clears it (`lib/art-options.ts`, `/api/canvas/art`).
+- Canvas on explorations: each mascot or illustration Claude placed is an art slot (`art-<n>`, `lib/exploration-art.ts`); a pick fits the box of what it replaces and keeps its layer. The HTML Claude wrote is kept; picks are drawn over it.
+- Scene shapes on demand: **Make a wide / tall version** in the picker (a free first step shows the AI images it takes), with the script's refusals (stickers, narrow scenes for wide, single figures for tall), a lock so each shape is paid once, kept for everyone (`lib/make-shape.ts`; library shapes in the bucket's `shapes/` folder, made illustrations' as child assets).
+- Fixed: Canvas no longer crashes while the page reloads after an exploration's graphic changes.
+
+Illustration library (everyone in Canvas; Claude's tools with Studio 2.0)
+- 151 pieces (150 offered) in three registers (ink scenes, stickers, fine wide scenes), each with a white-hair file for dark grounds; wide and tall versions for most ink scenes (`brand-kit/archy/illustrations.json`, `scripts/illustration-shapes.ts`, `--dry` spends nothing).
+- Never straight on Royal. dentist-dictates is retired (its Archy's body is deformed): no longer offered, pieces using it still draw.
+- The drawing check describes Archy's body (a horizontal pill, separate from the head), recognises him as "the mascot" or "robot" too, and also checks the white-hair redraw when he is in it.
+
+Photos and renders (everyone)
+- Every format crops on the photo's subject (a vision model finds people and faces once per photo); placeholders are composed for the space all formats show.
+- The Archy logo over a photo takes the colour that photo needs (Royal on light, white on dark), in renders, explorations and Canvas.
+- `render` past 50 s answers that it is still working and finishes on its own.
+
+Explorations (everyone)
+- The brand kit grew from Design's reviews: hierarchy first and measured, copy always capitalised, three label styles, buttons and rulers per ground, Stories spacing, product elements from the Studio Assets pages, the full-day schedule, framed photos and the pixel seam, the 2D mascot (`data-piece="mascot-2d"`).
+
+Studio 2.0 (per-person access, Juan only for now)
+- The web is the library; private by default, shared on request (`share`); admins see everything.
+- Edit any design from chat; photo tools (`edit_photo`); the requester's copy is never rewritten.
+- Brand for any format: `get_brand_pack`, `compose_document` (multi-page PDF), `make_google_doc` and `make_google_slides` from the Doc and Deck masters, `save_to_library`.
+- `archyphoto` and Archybot in the MCP.
+- 28 new template families from Master - Ads in preview (75 designs, 219 design-theme combinations), with icon slots; Claude picks the design and theme by the content.
+- `find_illustrations` and `make_illustration` (new drawings in the library's style, checked before they are kept; `from` + `shape` makes a scene's wide or tall version).
+
 ## archy-studio 0.22.1 (2026-11-03)
 
 Connecting

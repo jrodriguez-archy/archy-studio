@@ -26,6 +26,9 @@ Photos and renders (everyone)
 Explorations (everyone)
 - The brand kit grew from Design's reviews: hierarchy first and measured, copy always capitalised, three label styles, buttons and rulers per ground, Stories spacing, product elements from the Studio Assets pages, the full-day schedule, framed photos and the pixel seam, the 2D mascot (`data-piece="mascot-2d"`).
 
+Daily AI limits, lower (everyone)
+- Per person: generated images 15 (was 30), background removal 30 (60), photo extension 15 (30), images for explorations and illustrations 30 (100; make_illustration and scene shapes count here), archyphoto 20 (50), Archy placements 10 (20) (`DAILY` in `lib/assets.ts`).
+
 Studio 2.0 (per-person access, Juan only for now)
 - The web is the library; private by default, shared on request (`share`); admins see everything.
 - Edit any design from chat; photo tools (`edit_photo`); the requester's copy is never rewritten.

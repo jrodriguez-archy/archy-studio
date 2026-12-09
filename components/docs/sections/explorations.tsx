@@ -60,7 +60,7 @@ export function Explorations({ doc }: { doc: boolean }) {
       ]} />
       <p>A person can be framed large, off the bottom edge, with the logo in the free corner:</p>
       <Shot src="/docs/explore-people.webp" alt="Two person-led explorations" width={1600} height={876} />
-      <Callout kind="note">Each person can generate 100 images a day for explorations (apart from Assets › Generate).</Callout>
+      <Callout kind="note">Each person can generate 30 images a day for explorations and illustrations (apart from Assets › Generate).</Callout>
 
       <H2 id="product">The product</H2>
       <p>

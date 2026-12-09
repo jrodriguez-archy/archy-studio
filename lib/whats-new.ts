@@ -16,6 +16,7 @@ export const RELEASES: Release[] = [
       'Explorations work the same way: each mascot or illustration Claude placed can be changed in Canvas.',
       'When a scene has no wide or tall version for its spot, Make a version shows how many AI images it uses first. Once made, it is there for everyone.',
       'Photos crop on the person in every format, and the Archy logo over a photo takes the colour that photo needs.',
+      'Lower daily AI limits per person: 15 generated images, 30 for explorations and illustrations (Docs › Assets has them all).',
     ],
   },
   {

@@ -180,7 +180,9 @@ async function adoptOldUploads(ownerId: string) {
 // ---- Paid AI calls: counted when they start, so daily limits hold for failures and parallel calls ----
 // explore: images Claude generates for explorations (generate_image), counted apart from Assets → Generate.
 // plate: archyphoto photos (Comfy Cloud credits); archybot: Archy placed in a photo (GPU minutes on Modal).
-export const DAILY = { generate: 30, cutout: 60, outpaint: 30, explore: 100, plate: 50, archybot: 20 } as const;
+// Kept low on purpose (Juan, 2026-12-09): every call is paid, and Studio 2.0 opens these to the whole team.
+// explore also pays make_illustration and scene shapes (each drawing and its check count).
+export const DAILY = { generate: 15, cutout: 30, outpaint: 15, explore: 30, plate: 20, archybot: 10 } as const;
 export async function useAi(userId: string, kind: keyof typeof DAILY): Promise<boolean> {
   const db = supabaseAdmin();
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();

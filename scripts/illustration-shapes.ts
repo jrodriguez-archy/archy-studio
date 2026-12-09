@@ -40,7 +40,7 @@ async function put(png: Buffer, base: string) {
   const key = `kit/illustrations/${index.version}/${name}`;
   const buf = await sharp(png).resize(1600, 1600, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 86, alphaQuality: 92 }).toBuffer();
   const meta = await sharp(buf).metadata();
-  if (!DRY) { const { error } = await db.storage.from(index.bucket).upload(key, buf, { contentType: 'image/webp', cacheControl: '31536000', upsert: false }); if (error && !/exists/i.test(error.message)) throw new Error(`${name}: ${error.message}`); }
+  { const { error } = await db.storage.from(index.bucket).upload(key, buf, { contentType: 'image/webp', cacheControl: '31536000', upsert: false }); if (error && !/exists/i.test(error.message)) throw new Error(`${name}: ${error.message}`); }
   return { path: key, width: meta.width!, height: meta.height! };
 }
 
@@ -53,7 +53,7 @@ async function one(ill: Illustration, shape: Shape) {
     // It must really have the shape: a scene that cannot spread (two people and nothing around) comes back
     // as narrow as it was once cropped to the drawing. Measured before the check, which is paid.
     const ratio = r.width / r.height;
-    if (shape === 'wide' ? ratio < 1.9 : ratio > 1) { why = `came back ${ratio.toFixed(2)}:1, not ${shape}`; continue; }
+    if (shape === 'wide' ? ratio < 1.9 : ratio > 1 || ratio < 0.7) { why = `came back ${ratio.toFixed(2)}:1, not ${shape}`; continue; }
     const c = await checkIllustration(r.png, { subject: ill.about, register: ill.register, archy: ill.archy });
     if (c.pass) { green = b; light = r; } else why = c.problems.join('; ');
   }
@@ -70,10 +70,17 @@ async function one(ill: Illustration, shape: Shape) {
 const jobs = ids.flatMap((id) => { const ill = index.illustrations.find((i) => i.id === id); if (!ill) throw new Error(`Unknown illustration ${id}`); const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7) as Shape | undefined;
   // A scene drawn narrower than about square (one or two standing people) never spread into a wide band:
   // it came back cloned or as narrow as before, two paid drawings each time. --force tries it anyway.
-  const narrow = ill.files.light.width / ill.files.light.height < 1.05 && !process.argv.includes('--force');
-  return ((only ? [only] : ['wide', 'tall']) as Shape[]).filter((s) => { if (s === 'wide' && narrow) { console.log(`skip ${id} wide: the scene is too narrow to spread`); return false; } return true; }).map((s) => () => one(ill, s)); });
+  // A single standing figure (about 0.3 to 0.4:1) already sits right in a tall slot; widening it to 4:5 means
+  // adding people or props, so it came back cloned or unchanged (dentist-portrait). Every good tall came from 0.84 up.
+  const ratio = ill.files.light.width / ill.files.light.height, force = process.argv.includes('--force');
+  return ((only ? [only] : ['wide', 'tall']) as Shape[]).filter((s) => {
+    if (s === 'wide' && ratio < 1.05 && !force) { console.log(`skip ${id} wide: the scene is too narrow to spread`); return false; }
+    if (s === 'tall' && ratio < 0.6 && !force) { console.log(`skip ${id} tall: a single figure already fits a tall slot`); return false; }
+    return true; }).map((s) => () => one(ill, s)); });
+// --dry spends nothing: it lists what would be drawn and stops before any paid call.
+if (DRY) { console.log(`${jobs.length} shapes would be drawn: up to ${jobs.length * 2} drawings and ${jobs.length * 2} checks, plus one hair drawing each for scenes with people (dry run, nothing drawn)`); process.exit(0); }
 const failed: string[] = [];
 let next = 0;
 await Promise.all(Array.from({ length: 4 }, async () => { while (next < jobs.length) { const j = jobs[next++]; await j().catch((e) => { failed.push((e as Error).message); console.log('FAIL', (e as Error).message); }); } }));
-if (!DRY) await fs.writeFile(OUT, JSON.stringify(index, null, 1) + '\n');
-console.log(`${jobs.length - failed.length}/${jobs.length} shapes made${DRY ? ' (dry run)' : ''}`);
+await fs.writeFile(OUT, JSON.stringify(index, null, 1) + '\n');
+console.log(`${jobs.length - failed.length}/${jobs.length} shapes made`);

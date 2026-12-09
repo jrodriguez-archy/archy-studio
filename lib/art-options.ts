@@ -59,7 +59,7 @@ async function optionsFor(rule: ArtRule | undefined, ground: string, shape: Shap
     out.registers = rule?.illustration ?? (Object.keys(REGISTERS) as Register[]);
     const index = await illustrationIndex();
     for (const ill of index.illustrations) {
-      if (!out.registers.includes(ill.register)) continue;
+      if (!out.registers.includes(ill.register) || ill.retired) continue;
       const got = fileForGround(ill, ground, shape ?? undefined);
       if ('problem' in got) { out.illustrationNote = got.problem; break; }
       const shaped = !shape || !!ill.shapes?.[shape];

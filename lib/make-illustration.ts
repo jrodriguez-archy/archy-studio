@@ -74,7 +74,8 @@ export async function drawIllustration(input: Ask, spend: () => Promise<void> = 
   const { subject, register } = input;
   const ratio = input.ratio ?? (register === 'fine' ? '16:9' : register === 'sticker' ? '4:3' : '3:2');
   const people = input.people ?? register !== 'sticker';
-  const archy = input.archy ?? /\bArchy\b/.test(subject);
+  // The mascot by any of his names: each drawing of him is checked against his shape.
+  const archy = input.archy ?? /\b(Archy|mascot|robot)\b/i.test(subject);
 
   const content: Part[] = [];
   const reg = REGISTER[register];
@@ -104,7 +105,11 @@ export async function drawIllustration(input: Ask, spend: () => Promise<void> = 
     try {
       await spend();
       const hair = await draw([{ type: 'image', image: green, mediaType: 'image/png' }, { type: 'text', text: HAIR }], ratio);
-      if (await keyedWell(hair)) dark = await rasterizePng(hair, clean);
+      if (await keyedWell(hair)) {
+        const drawn = await rasterizePng(hair, clean);
+        // Redrawn for the hair, Archy can come back deformed: a dark file with a wrong Archy is not kept.
+        if (!archy || (await checkIllustration(drawn.png, { subject, register, archy })).pass) dark = drawn;
+      }
     } catch {
       // The light file stands on its own; on dark grounds it is drawn as it is.
     }

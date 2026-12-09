@@ -14,7 +14,8 @@ export type Shape = 'wide' | 'tall';
 type Files = { light: IllustrationFile; dark?: IllustrationFile };
 /** `shapes`: the same scene recomposed for a slot of another shape (wide: a low panoramic band, about 2.35:1;
  *  tall: a bit taller than wide, about 0.85:1), made from it with the same people (scripts/illustration-shapes.ts). */
-export type Illustration = { id: string; register: Register; about: string; people: boolean; archy: boolean; files: Files; shapes?: Partial<Record<Shape, Files>> };
+/** `retired`: why it is no longer offered (a wrong Archy); pieces that already use it still draw it. */
+export type Illustration = { id: string; register: Register; about: string; people: boolean; archy: boolean; files: Files; shapes?: Partial<Record<Shape, Files>>; retired?: string };
 type Index = { version: string; bucket: string; illustrations: Illustration[] };
 
 export const REGISTERS: Record<Register, string> = {
@@ -86,7 +87,7 @@ export type Find = { query?: string; register?: Register; people?: boolean; arch
 
 /** Illustrations for a message, best first: words in the query against the id and what it shows. */
 export function findIllustrations(list: Illustration[], ask: Find): Illustration[] {
-  let pool = list;
+  let pool = list.filter((i) => !i.retired);
   if (ask.register) pool = pool.filter((i) => i.register === ask.register);
   if (ask.people !== undefined) pool = pool.filter((i) => i.people === ask.people);
   if (ask.archy !== undefined) pool = pool.filter((i) => i.archy === ask.archy);

@@ -33,8 +33,9 @@ export function shapeRefusal(register: Register | null, ratio: number, shape: Sh
   return null;
 }
 
-/** The most paid calls one shape can take: two drawings and two checks, plus the white-hair drawing. */
-export const MOST_CALLS = (people: boolean) => (people ? 5 : 4);
+/** The most paid calls one shape can take: two drawings and two checks, plus the white-hair drawing (and
+ *  its check when Archy is in it). */
+export const MOST_CALLS = (people: boolean, archy = false) => (people ? (archy ? 6 : 5) : 4);
 
 async function draw(src: Buffer, text: string, ratio: string): Promise<Buffer> {
   const r = await generateText({ model: MODEL, messages: [{ role: 'user', content: [{ type: 'file', data: src, mediaType: 'image/png' }, { type: 'text', text }] }], providerOptions: { google: { imageConfig: { aspectRatio: ratio, imageSize: '2K' } } }, abortSignal: AbortSignal.timeout(150_000) });
@@ -66,7 +67,9 @@ export async function drawShape(source: Buffer, scene: { about: string; register
   if (scene.people) {
     try {
       await spend();
-      dark = await rasterizePng(await draw(green, HAIR, SHAPES[shape].ratio), { smudge: 0.12 });
+      const drawn = await rasterizePng(await draw(green, HAIR, SHAPES[shape].ratio), { smudge: 0.12 });
+      // Redrawn for the hair, Archy can come back deformed: a dark file with a wrong Archy is not kept.
+      if (!scene.archy || (await checkIllustration(drawn.png, { subject: scene.about, register: scene.register, archy: true })).pass) dark = drawn;
     } catch {
       // The light file stands on its own; on dark grounds it is drawn as it is.
     }

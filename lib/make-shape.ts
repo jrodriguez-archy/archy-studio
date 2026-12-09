@@ -47,12 +47,13 @@ export async function makeShape({ ref, shape, requester, dry }: ShapeAsk): Promi
     const no = shapeRefusal(made.register, made.light.width / made.light.height, shape);
     if (no) return { status: 'refused', reason: no };
     const people = !!made.dark;
-    if (dry) return { status: 'would-make', calls: MOST_CALLS(people) };
+    const archy = /\b(Archy|mascot|robot)\b/i.test(made.subject);
+    if (dry) return { status: 'would-make', calls: MOST_CALLS(people, archy) };
     const key = `${shapesDir(index.version)}/locks/asset-${made.id}--${shape}.lock`;
     if (!(await lock(index.bucket, key))) return { status: 'busy' };
     try {
       const source = (await readAsset(made.light.path)).body;
-      const drawn = await drawShape(source, { about: made.subject, register: made.register ?? 'ink', people }, shape, spend);
+      const drawn = await drawShape(source, { about: made.subject, register: made.register ?? 'ink', people, archy }, shape, spend);
       const name = `Illustration · ${made.subject.slice(0, 50)} · ${shape}`;
       await createAsset({ ownerId: made.owner, body: drawn.light.png, type: 'image/png', name, kind: 'generated', parentId: made.id, prompt: `illustration-shape:${shape}:light · ${made.subject}`, brand: 'archy' });
       if (drawn.dark) await createAsset({ ownerId: made.owner, body: drawn.dark.png, type: 'image/png', name: `${name} · dark ground`, kind: 'generated', parentId: made.id, prompt: `illustration-shape:${shape}:dark · ${made.subject}`, brand: 'archy' });
@@ -64,10 +65,11 @@ export async function makeShape({ ref, shape, requester, dry }: ShapeAsk): Promi
 
   const ill = index.illustrations.find((i) => i.id === ref);
   if (!ill) throw new Error(`Unknown illustration "${ref}" (find_illustrations lists the library).`);
+  if (ill.retired) return { status: 'refused', reason: `${ill.id} is no longer used: ${ill.retired}` };
   if (ill.shapes?.[shape]) return { status: 'exists' };
   const no = shapeRefusal(ill.register, ill.files.light.width / ill.files.light.height, shape);
   if (no) return { status: 'refused', reason: no };
-  if (dry) return { status: 'would-make', calls: MOST_CALLS(ill.people) };
+  if (dry) return { status: 'would-make', calls: MOST_CALLS(ill.people, ill.archy) };
   const key = `${shapesDir(index.version)}/locks/${ill.id}--${shape}.lock`;
   if (!(await lock(index.bucket, key))) return { status: 'busy' };
   try {

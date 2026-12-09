@@ -12,6 +12,7 @@ describe('illustration shapes', () => {
     expect(shapeRefusal('ink', 1.11, 'tall')).toBeNull();
     expect(shapeRefusal('fine', 1.6, 'wide')).toBeNull();
     expect(MOST_CALLS(true)).toBe(5);
+    expect(MOST_CALLS(true, true)).toBe(6);
   });
   it('reads the shapes made on demand back from their file names, a light file meaning whole', () => {
     const f = { name: 'x-tall-0a1b2c3d.webp', width: 1280, height: 1600 };
@@ -26,13 +27,14 @@ describe('illustration shapes', () => {
     expect(by('bowling-night')?.canShape).toBeUndefined();
     expect(by('phone-check-in')).toMatchObject({ shaped: false });
     expect(by('phone-check-in')?.canShape).toBeUndefined();
-    if (by('dentist-dictates')?.shaped === false) expect(by('dentist-dictates')?.canShape).toBe(true);
+    expect(by('dentist-dictates')).toBeUndefined();
   });
   it('a dry ask spends nothing and says what it would take', async () => {
     expect(await makeShape({ ref: 'phone-check-in', shape: 'tall', requester: 'nobody', dry: true })).toMatchObject({ status: 'refused' });
     expect(await makeShape({ ref: 'bowling-night', shape: 'tall', requester: 'nobody', dry: true })).toEqual({ status: 'exists' });
-    const a = await makeShape({ ref: 'dentist-dictates', shape: 'tall', requester: 'nobody', dry: true });
-    expect(['would-make', 'exists']).toContain(a.status);
-    if (a.status === 'would-make') expect(a.calls).toBe(5);
+    // Retired (a deformed Archy): never offered, never reshaped.
+    expect(await makeShape({ ref: 'dentist-dictates', shape: 'tall', requester: 'nobody', dry: true })).toMatchObject({ status: 'refused' });
+    const a = await makeShape({ ref: 'archy-over-city', shape: 'wide', requester: 'nobody', dry: true });
+    expect(['would-make', 'exists', 'refused']).toContain(a.status);
   });
 });

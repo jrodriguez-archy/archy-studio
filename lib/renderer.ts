@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import type { Browser } from 'playwright-core';
+import type { Browser, BrowserContext } from 'playwright-core';
 import type { Edits, PhotoFit, RenderReport, Suggestion } from './canvas-shared';
 import { MIME, ORIGIN, prepareFill, type RenderInput } from './fill';
 import { ROOT } from './templates';
@@ -64,6 +64,18 @@ function fontshare(url: string) {
 // A browser busy with other renders (formats drawn side by side) is only slow: it gets more time instead,
 // since closing it would end those renders too.
 async function newContext(options: Parameters<Browser['newContext']>[0]) {
+  return withNameHelper(await openContext(options));
+}
+
+// Functions handed to page.evaluate run in the page as compiled. Run with tsx (the scripts: warm-previews,
+// template review), a named inner function comes wrapped in esbuild's __name helper, which the page does
+// not have: every render failed with "__name is not defined". The page gets a do-nothing one.
+async function withNameHelper(context: BrowserContext) {
+  await context.addInitScript('globalThis.__name = globalThis.__name || ((f) => f);');
+  return context;
+}
+
+async function openContext(options: Parameters<Browser['newContext']>[0]) {
   const browser = await getBrowser();
   const pending = browser.newContext(options);
   const context = await withTimeout(pending, 5000).catch(() => null);

@@ -51,13 +51,19 @@ export type ResolvedArt =
 
 // A theme key to the ground the art sits on (most themes are named for their ground).
 const THEME_GROUND: Record<string, string> = { royal: 'royal', 'royal-blue': 'royal', navy: 'navy', white: 'white', ice: 'ice', deep: 'primary', 'deep-blue': 'primary', primary: 'primary', light: 'white', dark: 'navy' };
-const VECTOR_GROUND: Record<string, MascotGround> = { royal: 'royal', blue: 'royal', sky: 'royal', primary: 'primary', 'deep-blue': 'primary', navy: 'navy', dark: 'navy', white: 'white', light: 'white', ice: 'ice', mist: 'ice', 'tint-300': 'tint-300' };
+export const VECTOR_GROUND: Record<string, MascotGround> = { royal: 'royal', blue: 'royal', sky: 'royal', primary: 'primary', 'deep-blue': 'primary', navy: 'navy', dark: 'navy', white: 'white', light: 'white', ice: 'ice', mist: 'ice', 'tint-300': 'tint-300' };
 
 export function artGround(rule: ArtRule | undefined, theme: string | null | undefined): string {
   const g = rule?.ground;
   if (typeof g === 'string') return g;
   if (g && theme && g[theme]) return g[theme];
   return (theme && THEME_GROUND[theme]) || 'royal';
+}
+
+/** The art rules of a template for a design: its own, then the design's where it places the art differently. */
+export function artRulesOf(rules: unknown, design: string | null | undefined): Record<string, ArtRule> {
+  const r = rules as { art?: Record<string, ArtRule>; designs?: Record<string, { art?: Record<string, ArtRule> }> };
+  return { ...r.art, ...((design && r.designs?.[design]?.art) ?? {}) };
 }
 
 export const kindOf = (value: string): ArtKind => (value.startsWith('mascot-2d:') ? 'mascot-2d' : value.startsWith('mascot:') ? 'mascot' : value.startsWith('illustration:') ? 'illustration' : 'image');

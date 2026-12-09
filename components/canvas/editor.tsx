@@ -309,7 +309,7 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
     const own = (x: string) => {
       const c = comps.find((y) => y.id === x);
       const slot = c?.slot ?? c?.textSlot;
-      return c?.kind === 'archy' || (!!slot && !!slotMeta[slot] && !slotMeta[slot].optional);
+      return c?.kind === 'archy' || (!!slot && !!slotMeta[slot] && !slotMeta[slot].optional && slotMeta[slot].type !== 'art');
     };
     return own(id) || within(comps, id).some(own);
   }, [comps, slotMeta]);
@@ -866,6 +866,11 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
     if (imageTarget.slot) setSlot(imageTarget.slot, value); else editLayer(imageTarget.id, { image: value });
   };
   const pickerImages = (library ? withSession(library.assets).team : []).map((a) => ({ value: a.value, title: a.name, url: a.thumb }));
+  // For an art slot: illustrations made in Studio (by their light file, with their register) and other images.
+  const artImages = (library ? withSession(library.assets).team : []).filter((a) => !/^illustration-dark:/.test(a.prompt ?? '')).map((a) => {
+    const reg = a.prompt?.match(/^illustration:(ink|sticker|fine)?/);
+    return reg ? { value: `illustration:asset:${a.id}`, title: a.name, url: a.thumb, register: reg[1] ?? null } : { value: a.value, title: a.name, url: a.thumb };
+  });
   const allNew = boards.every((b) => b.isNew);
   // The work is kept as it goes; the gallery's images change with "Update images".
   const saveState = allNew ? 'new' : keeping === 'error' ? 'error' : due.length || keeping === 'saving' ? 'saving' : 'saved';
@@ -890,6 +895,8 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
           previews={plan.fill.values}
           tokens={tokens}
           library={pickerImages}
+          artCtx={{ template: plan.template, design: plan.design, theme: plan.theme, format: plan.format }}
+          artImages={artImages}
           onEdit={(id, e, final = true) => (one.kind === 'background' && e.style?.backgroundColor ? pickBackground(id, e.style.backgroundColor) : editLayer(id, e, final, board.ref))}
           onSlot={(k, v) => setSlot(k, v, board.ref)}
           onReset={() => resetIds([one.id])}

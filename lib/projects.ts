@@ -16,8 +16,9 @@ type Who = { id: string; is_admin: boolean; v2?: boolean };
 const clean = (name: string) => name.trim().replace(/\s+/g, ' ').slice(0, 80);
 
 // Once per request, however many parts of the page ask (layout, page, menus).
-// The admin with 2.0 sees every project, personal ones included.
-export const listProjects = async (me: Who, brand?: Brand) => projectsOf(me.id, brand ?? (await currentBrand()), seesAll(me));
+// The lists (sidebar, filters, Claude's list_projects): this person's projects and the team's. Someone
+// else's personal project never shows there, not even to the admin with 2.0: it opens by its link.
+export const listProjects = async (me: Who, brand?: Brand) => projectsOf(me.id, brand ?? (await currentBrand()), false);
 const projectsOf = cache(loadProjects);
 
 async function loadProjects(meId: string, brand: Brand, all = false): Promise<Project[]> {
@@ -39,7 +40,8 @@ async function loadProjects(meId: string, brand: Brand, all = false): Promise<Pr
 
 export async function getProject(me: Who, id: string, brand?: Brand): Promise<Project | null> {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
-  return (await listProjects(me, brand)).find((p) => p.id === id) ?? null;
+  // The admin with 2.0 opens any project, personal ones included.
+  return (await projectsOf(me.id, brand ?? (await currentBrand()), seesAll(me))).find((p) => p.id === id) ?? null;
 }
 
 // By id or by name (case-insensitive), among the projects this person can see.

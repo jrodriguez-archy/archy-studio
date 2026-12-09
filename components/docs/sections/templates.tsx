@@ -9,7 +9,7 @@ export function Templates({ doc }: { doc: boolean }) {
         Templates are the approved designs Studio builds from, prepared by the design team in Paper. Each one exists for a kind of message
         (a booth invite, a reminder, a person spotlight…) and comes in several formats. The catalog groups them by category and purpose:
         for Archy, <strong>Events</strong> (booth invites, day-before reminders, hosted evenings, speaker invites) and <strong>Ads</strong>{' '}
-        (spotlights, photo ads){doc ? '; for DOC, its ads by purpose (claims, numbers, lists, explainers, scroll stoppers, faculty, events)' : ''}.
+        (spotlights, photo ads, feature launches, stats, comparisons, pricing, testimonials and case studies, tips and checklists, hiring, milestones, holidays, referrals and more){doc ? '; for DOC, its ads by purpose (claims, numbers, lists, explainers, scroll stoppers, faculty, events)' : ''}.
       </p>
       <Shot src="/docs/templates.webp" alt="The templates catalog" caption="The catalog: each card stacks a template’s formats." />
 

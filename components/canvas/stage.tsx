@@ -263,7 +263,7 @@ export const Stage = memo(forwardRef<StageHandle, Props>(function Stage({ plan, 
   useImperativeHandle(ref, () => ({
     info: (id) => { const n = el(id); return n ? readInfo(n, live.current.edits[id]?.box?.scale ?? 1) : null; },
     rect: boxOf,
-    alignBox: (id) => win()?.__alignBox(id) ?? null,
+    alignBox: (id) => win()?.__alignBox?.(id) ?? null,
     autofix: (e) => {
       const w = win(), p = live.current.plan;
       return w?.__autofix ? w.__autofix(e, p.fill.rules, p.format, p.imageUrls, p.iconSvgs) : null;
@@ -389,7 +389,7 @@ export const Stage = memo(forwardRef<StageHandle, Props>(function Stage({ plan, 
     // While typing in place the text being typed is not put back to its saved copy; the edits are
     // applied again once the typing ends (with what was typed).
     if (!ready || editing) return;
-    win()?.__applyEdits(edits, plan.imageUrls, plan.iconSvgs);
+    win()?.__applyEdits?.(edits, plan.imageUrls, plan.iconSvgs);
     const doc = frame.current?.contentDocument;
     if (doc && logoColors) paintLogosIn(doc, logoColors);
     // While dragging, check once the layout settles (the next frame).

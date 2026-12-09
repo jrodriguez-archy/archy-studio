@@ -16,8 +16,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!(file instanceof File) || !file.type.startsWith('image/')) return Response.json({ error: 'Choose a photo.' }, { status: 400 });
   if (file.size > MAX) return Response.json({ error: 'The photo is larger than 4 MB.' }, { status: 413 });
   try {
-    const { asset, cutout } = await addPhoto(id, key, me, { body: Buffer.from(await file.arrayBuffer()), type: file.type });
-    return Response.json({ thumb: asset.thumb, cutout });
+    const { asset, cutout, limit } = await addPhoto(id, key, me, { body: Buffer.from(await file.arrayBuffer()), type: file.type });
+    return Response.json({ thumb: asset.thumb, cutout, ...(limit ? { limit } : {}) });
   } catch (e) {
     return Response.json({ error: (e as Error).message }, { status: 400 });
   }

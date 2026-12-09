@@ -1,5 +1,5 @@
 import 'server-only';
-import { MAX_PIXELS, createAsset, getAsset, sourceFor, useAi } from './assets';
+import { MAX_PIXELS, createAsset, getAsset, limitReached, sourceFor, useAi } from './assets';
 import { brandOf, type Brand } from './brands';
 import { removeBackground } from './cutout';
 import { supabaseAdmin } from './supabase/admin';
@@ -53,7 +53,10 @@ export async function addPhoto(id: string, key: string, me: { id: string }, file
   const item = req.items.find((i) => i.key === key);
   if (!item) throw new Error('This photo is not part of the request.');
   let asset = await createAsset({ ownerId: me.id, body: file.body, type: file.type, name: item.label, kind: 'upload', brand: req.brand });
-  if (item.cutout && process.env.FAL_KEY && (await useAi(me.id, 'cutout'))) {
+  // The background is removed when the slot wants it; a daily limit reached keeps the photo as it came, said.
+  let limit: string | null = null;
+  if (item.cutout && process.env.FAL_KEY && !(await useAi(me.id, 'cutout'))) limit = (await limitReached(me.id, 'cutout')).detail;
+  else if (item.cutout && process.env.FAL_KEY) {
     try {
       const png = await removeBackground((await sourceFor({ path: (await getAsset(asset.id))!.path })).url);
       const sharp = (await import('sharp')).default;
@@ -68,5 +71,5 @@ export async function addPhoto(id: string, key: string, me: { id: string }, file
   const items = latest.items.map((i) => (i.key === key ? { ...i, asset_id: asset.id } : i));
   const { error } = await supabaseAdmin().from('photo_requests').update({ items }).eq('id', id);
   if (error) throw new Error(error.message);
-  return { asset, cutout: asset.kind === 'cutout' };
+  return { asset, cutout: asset.kind === 'cutout', ...(limit ? { limit } : {}) };
 }

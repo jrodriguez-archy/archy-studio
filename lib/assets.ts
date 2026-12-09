@@ -5,7 +5,7 @@ import type { Brand } from './brands';
 import { PUBLIC, publicUrl } from './images';
 import { displayName } from './names';
 import { storeUpload } from './renders';
-import { supabaseAdmin } from './supabase/admin';
+import { supabaseAdmin, supabaseConfigured } from './supabase/admin';
 import { hasV2, seesAll, startsShared, type Viewer } from './visibility';
 
 // Assets: the images the team brings to Studio and what Studio makes from them (a cutout, a pixel effect,
@@ -195,6 +195,60 @@ export async function useAi(userId: string, kind: keyof typeof DAILY): Promise<b
   const { count: now } = await db.from('ai_usage').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('kind', kind).gte('created_at', since);
   return (now ?? 0) <= DAILY[kind];
 }
+
+// ---- Reaching a limit: said plainly (which limit, how many a day, when one frees up), never a generic error ----
+export type AiKind = keyof typeof DAILY;
+const LIMIT_LABEL: Record<AiKind, string> = {
+  generate: 'generated images', cutout: 'background removals', outpaint: 'photo extensions',
+  explore: 'AI images for explorations and illustrations', plate: 'archyphoto photos', archybot: 'Archy placements in photos',
+};
+
+/** "in about 3 hours" / "in 20 minutes": when the oldest use of the last 24 hours drops out. */
+export function freesUpIn(resetsAt: Date, now = new Date()): string {
+  const min = Math.max(1, Math.ceil((resetsAt.getTime() - now.getTime()) / 60_000));
+  if (min < 60) return `in ${min} minute${min === 1 ? '' : 's'}`;
+  const h = Math.round(min / 60);
+  return `in about ${h} hour${h === 1 ? '' : 's'}`;
+}
+
+export function limitText(kind: AiKind, resetsAt: Date | null, now = new Date()): string {
+  return `You have used all ${DAILY[kind]} ${LIMIT_LABEL[kind]} a person can make in 24 hours.${resetsAt ? ` One more frees up ${freesUpIn(resetsAt, now)}.` : ' Try again tomorrow.'}`;
+}
+
+/** A daily limit reached: `detail` is the plain sentence for a person (the app shows it under "Daily limit
+ *  reached"); `message` carries the title too, for Claude and logs. */
+export class LimitReached extends Error {
+  constructor(public kind: AiKind, public detail: string, public resetsAt: string | null) {
+    super(`Daily limit reached. ${detail}`);
+    this.name = 'LimitReached';
+  }
+}
+
+/** The limit as reached now for this person: when the next use frees up. */
+export async function limitReached(userId: string, kind: AiKind): Promise<LimitReached> {
+  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const { data } = await supabaseAdmin().from('ai_usage').select('created_at').eq('user_id', userId).eq('kind', kind).gte('created_at', since).order('created_at', { ascending: true }).limit(1);
+  const oldest = data?.[0]?.created_at as string | undefined;
+  const resetsAt = oldest ? new Date(new Date(oldest).getTime() + 24 * 3600 * 1000) : null;
+  return new LimitReached(kind, limitText(kind, resetsAt), resetsAt?.toISOString() ?? null);
+}
+
+/** Counts one paid call, or throws LimitReached when the day's are used. */
+export async function spendAi(userId: string, kind: AiKind): Promise<void> {
+  if (!(await useAi(userId, kind))) throw await limitReached(userId, kind);
+}
+
+/** How many are left now (nothing counted). */
+export async function aiLeft(userId: string, kind: AiKind): Promise<number> {
+  if (!supabaseConfigured()) return DAILY[kind];
+  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const { count } = await supabaseAdmin().from('ai_usage').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('kind', kind).gte('created_at', since);
+  return Math.max(0, DAILY[kind] - (count ?? 0));
+}
+
+/** The app's answer when a limit is reached: 429 with the plain sentence and `limit` set, so the client
+ *  shows a limit notice instead of an error. */
+export const limitResponse = (e: LimitReached) => Response.json({ error: e.detail, limit: { kind: e.kind, max: DAILY[e.kind], resetsAt: e.resetsAt } }, { status: 429 });
 
 // An image as fal.ai or Gemini can read it: a short-lived link, or a PNG drawn from an SVG.
 export async function sourceFor(asset: { path: string }): Promise<{ url: string; body?: Buffer; type: string }> {

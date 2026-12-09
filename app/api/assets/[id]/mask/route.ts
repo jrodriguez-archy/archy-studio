@@ -1,4 +1,4 @@
-import { getAsset } from '@/lib/assets';
+import { LimitReached, getAsset, limitResponse } from '@/lib/assets';
 import { maskFor } from '@/lib/photo-effects';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { currentUser } from '@/lib/team';
@@ -19,8 +19,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     const { data } = await supabaseAdmin().from('assets').select('brand').eq('id', asset.id).maybeSingle();
     png = await maskFor(me, { id: asset.id, path: asset.path, name: asset.name, width: asset.width, height: asset.height, folderId: asset.folderId, brand: data?.brand ?? 'archy' });
   } catch (e) {
-    const msg = (e as Error).message;
-    return Response.json({ error: msg }, { status: /today/.test(msg) ? 429 : 400 });
+    if (e instanceof LimitReached) return limitResponse(e);
+    return Response.json({ error: (e as Error).message }, { status: 400 });
   }
   return new Response(new Uint8Array(png), { headers: {
     'Content-Type': 'image/png', 'Cache-Control': 'private, max-age=31536000, immutable',

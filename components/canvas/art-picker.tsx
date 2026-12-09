@@ -7,6 +7,7 @@ import { ImageUploadIcon, InformationCircleIcon, Search01Icon } from '@hugeicons
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { shrinkImage } from '@/lib/shrink-image';
 import type { ArtOption, ArtOptions } from '@/lib/art-options';
+import { LimitError, isLimit, showFailure, showLimit } from '@/components/limit-notice';
 
 // The art slot's picker (Canvas): the graphic of this piece, chosen from what the slot accepts, each
 // shown on the slot's ground as the design will draw it. Picking sets the slot; Studio draws it.
@@ -238,35 +239,38 @@ function Images({ images, bg, value, onPick }: { images: ArtImage[]; bg: string;
 function MakeShape({ option, shape, onMade }: { option?: ArtOption; shape: string; onMade: () => void }) {
   const [step, setStep] = useState<'idle' | 'asking' | 'confirm' | 'making'>('idle');
   const [calls, setCalls] = useState(0);
+  const [left, setLeft] = useState<number | null>(null);
   if (!option?.canShape) return null;
   const call = async (dry: boolean) => {
     const r = await fetch('/api/canvas/art/shape', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: option.value, shape, dry }) });
     const data = await r.json();
+    if (isLimit(r, data)) throw new LimitError(data.error);
     if (!r.ok) throw new Error(data.error ?? 'Could not reach Studio.');
-    return data as { status: string; calls?: number; reason?: string };
+    return data as { status: string; calls?: number; left?: number; reason?: string; note?: string };
   };
   const ask = async () => {
     setStep('asking');
     try {
       const a = await call(true);
-      if (a.status === 'would-make') { setCalls(a.calls ?? 0); setStep('confirm'); return; }
-      if (a.status === 'exists') onMade(); else if (a.status === 'busy') toast('Someone is making it now. Try again in a minute.'); else if (a.reason) toast(a.reason);
-    } catch (e) { toast.error((e as Error).message); }
+      if (a.status === 'would-make') { setCalls(a.calls ?? 0); setLeft(a.left ?? null); setStep('confirm'); return; }
+      if (a.status === 'limit') showLimit(a.reason ?? '');
+      else if (a.status === 'exists') onMade(); else if (a.status === 'busy') toast('Someone is making it now. Try again in a minute.'); else if (a.reason) toast(a.reason);
+    } catch (e) { showFailure(e); }
     setStep('idle');
   };
   const make = async () => {
     setStep('making');
     try {
       const a = await call(false);
-      if (a.status === 'made' || a.status === 'exists') { toast.success(`The ${shape} version is ready.`); onMade(); }
+      if (a.status === 'made' || a.status === 'exists') { toast.success(`The ${shape} version is ready.`, a.note ? { description: a.note } : undefined); onMade(); }
       else if (a.status === 'busy') toast('Someone is making it now. Try again in a minute.');
       else if (a.reason) toast(a.reason);
-    } catch (e) { toast.error((e as Error).message); }
+    } catch (e) { showFailure(e); }
     setStep('idle');
   };
   if (step === 'confirm') return (
     <div className="flex items-center gap-1.5 rounded-md bg-[#E6F4FF] px-2 py-1.5 text-[11px]">
-      <span className="flex-1 text-foreground/70">Up to {calls} AI images</span>
+      <span className="flex-1 text-foreground/70">Up to {calls} AI images{left != null ? ` · ${left} left today` : ''}</span>
       <button type="button" onClick={make} className="rounded bg-primary px-2 py-0.5 font-medium text-white">Make it</button>
       <button type="button" onClick={() => setStep('idle')} className="px-1 text-foreground/50 hover:text-foreground">Cancel</button>
     </div>

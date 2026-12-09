@@ -1,3 +1,4 @@
+import { LimitReached, limitResponse } from '@/lib/assets';
 import { makeShape } from '@/lib/make-shape';
 import { currentUser } from '@/lib/team';
 
@@ -16,6 +17,7 @@ export async function POST(req: Request) {
   try {
     return Response.json(await makeShape({ ref: id, shape: body.shape, requester: me.id, dry: !!body.dry }));
   } catch (e) {
+    if (e instanceof LimitReached) return limitResponse(e);
     const msg = (e as Error).message;
     return Response.json({ error: /auth|oidc|api key|unauthorized|403|401/i.test(msg) ? 'Image generation is not set up yet (AI Gateway).' : msg }, { status: 400 });
   }

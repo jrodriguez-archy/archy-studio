@@ -1,4 +1,4 @@
-import { DAILY, createAsset, getAsset, readAsset, sourceFor, useAi } from '@/lib/assets';
+import { createAsset, getAsset, limitReached, limitResponse, readAsset, sourceFor, useAi } from '@/lib/assets';
 import { currentBrand } from '@/lib/brand';
 import { RATIOS, generateImage } from '@/lib/generate';
 import { currentUser } from '@/lib/team';
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   if (prompt.length < 3) return Response.json({ error: 'Describe the image you want.' }, { status: 400 });
   const from = body.from ? await getAsset(String(body.from)) : null;
   if (body.from && !from) return Response.json({ error: 'Image not found.' }, { status: 404 });
-  if (!(await useAi(me.id, 'generate'))) return Response.json({ error: `You made ${DAILY.generate} images today. Try again tomorrow.` }, { status: 429 });
+  if (!(await useAi(me.id, 'generate'))) return limitResponse(await limitReached(me.id, 'generate'));
   try {
     // An SVG goes as a PNG (the model reads raster images).
     const source = from ? (/\.svg$/i.test(from.path) ? await sourceFor(from).then((x) => ({ body: x.body!, type: x.type })) : await readAsset(from.path)) : null;

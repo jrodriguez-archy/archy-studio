@@ -1,5 +1,5 @@
 import 'server-only';
-import { DAILY, MAX_PIXELS, createAsset, readAsset, sourceFor, useAi, type Asset } from './assets';
+import { MAX_PIXELS, createAsset, readAsset, sourceFor, spendAi, type Asset } from './assets';
 import { removeBackground } from './cutout';
 import type { Brand } from './brands';
 import { supabaseAdmin } from './supabase/admin';
@@ -38,7 +38,7 @@ export async function maskFor(me: Who, asset: Source): Promise<Buffer> {
   if (cached.data) return Buffer.from(await cached.data.arrayBuffer());
   let job = making.get(asset.id);
   if (!job) {
-    if (!(await useAi(me.id, 'cutout'))) throw new Error(`${DAILY.cutout} backgrounds removed today: try again tomorrow.`);
+    await spendAi(me.id, 'cutout');
     job = (async () => {
       let out = await removeBackground((await sourceFor(asset)).url);
       if (asset.width && asset.height) out = await (await sharpLib())(out, { limitInputPixels: MAX_PIXELS }).resize(asset.width, asset.height, { fit: 'fill' }).png().toBuffer();

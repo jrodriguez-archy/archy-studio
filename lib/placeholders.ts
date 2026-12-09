@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { useAi } from './assets';
+import { limitReached, useAi } from './assets';
 import { RATIOS, generateImage } from './generate';
 import type { PhotoSpace } from './renderer';
 import { supabaseAdmin } from './supabase/admin';
@@ -35,7 +35,8 @@ function queryFor(fact: string, slots: Record<string, string | null>, purpose?: 
   return city ? `${city} city skyline` : evening ? 'restaurant interior evening' : 'convention center hall';
 }
 
-export type Placeholder = { slot: string; value: string; source: 'unsplash' | 'ai' | 'neutral'; credit?: string; query?: string };
+/** `limit`: the AI photo was not made because the person's daily limit is reached (said to them). */
+export type Placeholder = { slot: string; value: string; source: 'unsplash' | 'ai' | 'neutral'; credit?: string; query?: string; limit?: string };
 
 export async function photoPlaceholder(input: { slot: string; fact: string | null; slots: Record<string, string | null>; purpose?: string; userId?: string | null; idea?: string; madeFrom?: Placeholder | null; spaces?: PhotoSpace[] }): Promise<Placeholder> {
   const { slot, fact } = input;
@@ -51,8 +52,10 @@ export async function photoPlaceholder(input: { slot: string; fact: string | nul
   // A scene the brief describes is made with AI first, art-directed like an exploration image (a stock
   // search rarely finds a described moment); a short generic query tries Unsplash first.
   const described = !!input.idea && input.idea.trim().split(/\s+/).length >= 6;
+  let limit: string | null = null;
   const ai = async () => {
-    if (!input.userId || !(await useAi(input.userId, 'generate'))) return null;
+    if (!input.userId) return null;
+    if (!(await useAi(input.userId, 'generate'))) { limit = (await limitReached(input.userId, 'generate')).detail; return null; }
     const source = pairedWith ? await download(pairedWith) : null;
     const prompt = source
       ? `The same place, the same people and the same camera as this photo, the other side of the contrast: ${query}. The same person looks exactly the same: face, hairstyle, clothes and accessories unchanged. Keep the light and the lens; change only what the contrast changes.`
@@ -70,10 +73,10 @@ export async function photoPlaceholder(input: { slot: string; fact: string | nul
   for (const tryOne of described || pairedWith ? [ai, unsplash] : [unsplash, ai]) {
     try {
       const got = await tryOne();
-      if (got) return got;
+      if (got) return limit ? { ...got, limit } : got;
     } catch { /* next source */ }
   }
-  return { slot, value: STATIC.scene, source: 'neutral', query };
+  return { slot, value: STATIC.scene, source: 'neutral', query, ...(limit ? { limit } : {}) };
 }
 
 async function fromUnsplash(query: string): Promise<{ body: Buffer; credit: string } | null> {
@@ -115,7 +118,9 @@ async function store(key: string, source: 'unsplash' | 'ai', body: Buffer): Prom
 export function placeholderNote(list: Placeholder[]) {
   if (!list.length) return '';
   const what = list.map((p) => `${p.slot} (${p.source === 'unsplash' ? `Unsplash, "${p.query}"` : p.source === 'ai' ? `made with AI, "${p.query}"` : 'a neutral placeholder'})`).join(', ');
-  return `Placeholder photos, not the real ones: ${what}. Tell the requester and ask for the real photos: an https link, an image uploaded in Studio → Assets (give its ID), or replaced by hand in Canvas. Photos attached in the chat (Studio cannot read them) or on their computer: give them one link to send them (request_photos), then get_photos. Render again with the same set when they arrive.`;
+  const limited = list.find((p) => p.limit);
+  const limitLine = limited ? ` The AI photo for ${list.filter((p) => p.limit).map((p) => p.slot).join(', ')} was not made: daily limit reached. ${limited.limit} Tell the requester plainly; it is not an error.` : '';
+  return `Placeholder photos, not the real ones: ${what}.${limitLine} Tell the requester and ask for the real photos: an https link, an image uploaded in Studio → Assets (give its ID), or replaced by hand in Canvas. Photos attached in the chat (Studio cannot read them) or on their computer: give them one link to send them (request_photos), then get_photos. Render again with the same set when they arrive.`;
 }
 
 // The shape and composition of a photo made for its space in the design: one image serves every format, so

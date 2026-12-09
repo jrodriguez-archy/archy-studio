@@ -48,7 +48,7 @@ export type Drawn = { png: Buffer; width: number; height: number };
 
 /** Draws one shape of a scene from its light file (any format sharp reads). `spend` is called before each
  *  paid drawing (it throws to stop: the daily limit). At most two tries; failing twice throws the reasons. */
-export async function drawShape(source: Buffer, scene: { about: string; register: Register; archy?: boolean; people: boolean }, shape: Shape, spend: () => Promise<void> = async () => {}): Promise<{ light: Drawn; dark: Drawn | null }> {
+export async function drawShape(source: Buffer, scene: { about: string; register: Register; archy?: boolean; people: boolean }, shape: Shape, spend: () => Promise<void> = async () => {}): Promise<{ light: Drawn; dark: Drawn | null; note?: string }> {
   const src = await sharp(source).flatten({ background: '#00FF00' }).resize(1800, 1800, { fit: 'inside' }).png().toBuffer();
   let green: Buffer | null = null, light: Drawn | null = null, why = '';
   for (let i = 0; i < 2 && !light; i++) {
@@ -64,17 +64,19 @@ export async function drawShape(source: Buffer, scene: { about: string; register
   }
   if (!green || !light) throw new Error(`The ${shape} version came out wrong twice (${why || 'no reason given'}). The scene stays drawn whole in the box.`);
   let dark: Drawn | null = null;
+  let note: string | null = null;
   if (scene.people) {
     try {
       await spend();
       const drawn = await rasterizePng(await draw(green, HAIR, SHAPES[shape].ratio), { smudge: 0.12 });
       // Redrawn for the hair, Archy can come back deformed: a dark file with a wrong Archy is not kept.
       if (!scene.archy || (await checkIllustration(drawn.png, { subject: scene.about, register: scene.register, archy: true })).pass) dark = drawn;
-    } catch {
-      // The light file stands on its own; on dark grounds it is drawn as it is.
+    } catch (e) {
+      // The light file stands on its own; on dark grounds it is drawn as it is. A limit reached is said.
+      if ((e as Error).name === 'LimitReached') note = `No dark-ground file (white hair): ${(e as { detail?: string }).detail ?? (e as Error).message}`;
     }
   }
-  return { light, dark };
+  return { light, dark, ...(note ? { note } : {}) };
 }
 
 /** The library's files: 1600 px webp, named by their content (the bucket caches each name for a year). */

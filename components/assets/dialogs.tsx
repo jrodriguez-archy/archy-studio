@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import type { Asset } from '@/lib/assets';
 import { PALETTES, PIXEL_SIZES, drawPixelBackground, loadImage, swatch, type PaletteKey, type PixelSize } from '@/lib/pixel-effects';
 import { KIND, RATIOS } from './session';
+import { isLimit } from '@/components/limit-notice';
 
 // Generate an image, or edit one with instructions (Nano Banana through the Vercel AI Gateway).
 export function AiDialog({ state, onClose, onRun }: { state: { from: Asset | null } | null; onClose: () => void; onRun: (prompt: string, ratio: string) => void }) {
@@ -91,7 +92,10 @@ export function PixelBackgroundDialog({ asset, onClose, onSave }: { asset: Asset
     (async () => {
       try {
         const res = await fetch(`/api/assets/${asset.id}/mask`);
-        if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? 'Could not separate the person.');
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(isLimit(res, data) ? `Daily limit reached. ${data.error}` : data.error ?? 'Could not separate the person.');
+        }
         // The mask is ready (and cached): the images load from their own links.
         const [photo, mask] = await Promise.all([loadImage(`/api/assets/${asset.id}/file`), loadImage(`/api/assets/${asset.id}/mask`)]);
         if (!gone) setImages({ photo, mask });

@@ -34,6 +34,7 @@ import { merge, within, type Box, type Comp, type Token } from './model';
 import { MultiPanel, PiecePanel, PropertiesPanel, type Align, type SlotMeta } from './properties-panel';
 import { Stage, type SelectMode, type StageHandle } from './stage';
 import { useLiveZoom, useViewport, type Viewport } from './viewport';
+import { isLimit, showLimit } from '@/components/limit-notice';
 
 /** One format of the design on the canvas (a saved design, or a format being added). */
 export type Board = {
@@ -287,6 +288,7 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
     if (!job) { toast.message('The photo already fills its frame.'); return; }
     const res = await fetch('/api/canvas/outpaint', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ template: p.template, image, expand: job.expand }) });
     const out = await res.json().catch(() => ({ error: `The server did not answer (${res.status}).` }));
+    if (isLimit(res, out)) { showLimit(out.error); return; }
     if (!res.ok || !out.value) { toast.error(out.error ?? 'The photo could not be extended. Try again.'); return; }
     const now = docRef.current[ref];
     if (!now) return;

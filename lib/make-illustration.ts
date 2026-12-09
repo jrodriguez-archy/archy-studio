@@ -2,7 +2,7 @@ import 'server-only';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { generateText } from 'ai';
-import { DAILY, createAsset, useAi, type Asset } from './assets';
+import { LimitReached, createAsset, spendAi, type Asset } from './assets';
 import { rasterizePng } from './illustration-raster';
 import { checkIllustration } from './illustration-check';
 import type { Register } from './illustrations';
@@ -66,7 +66,7 @@ async function keyedWell(body: Buffer): Promise<boolean> {
   return green / n > 0.8;
 }
 
-export type Drawn = { light: { png: Buffer; width: number; height: number }; dark: { png: Buffer; width: number; height: number } | null };
+export type Drawn = { light: { png: Buffer; width: number; height: number }; dark: { png: Buffer; width: number; height: number } | null; note?: string };
 type Ask = { subject: string; register: Register; ratio?: Ratio; people?: boolean; archy?: boolean };
 
 /** Draws a new illustration: the light file, and the dark-ground one when it has people. `spend` counts each paid call. */
@@ -101,6 +101,7 @@ export async function drawIllustration(input: Ask, spend: () => Promise<void> = 
   }
   if (!green || !light) throw new Error(`The drawing came out wrong twice (${problems.join('; ') || 'no reason given'}). Try again, maybe with a simpler subject, or use one from the library (find_illustrations).`);
   let dark: Drawn['dark'] = null;
+  let darkNote: string | null = null;
   if (people) {
     try {
       await spend();
@@ -110,22 +111,23 @@ export async function drawIllustration(input: Ask, spend: () => Promise<void> = 
         // Redrawn for the hair, Archy can come back deformed: a dark file with a wrong Archy is not kept.
         if (!archy || (await checkIllustration(drawn.png, { subject, register, archy })).pass) dark = drawn;
       }
-    } catch {
-      // The light file stands on its own; on dark grounds it is drawn as it is.
+    } catch (e) {
+      // The light file stands on its own; on dark grounds it is drawn as it is. A limit reached is said.
+      if (e instanceof LimitReached) darkNote = `No dark-ground file (white hair): ${e.detail}`;
     }
   }
-  return { light, dark };
+  return { light, dark, ...(darkNote ? { note: darkNote } : {}) };
 }
 
-export type Made = { light: Asset; dark: Asset | null; width: number; height: number };
+export type Made = { light: Asset; dark: Asset | null; width: number; height: number; note?: string };
 
 /** Draws a new illustration and keeps it (and its dark-ground file) in the owner's Assets. */
 export async function makeIllustration(input: Ask & { ownerId: string }): Promise<Made> {
   const { ownerId, subject, register } = input;
-  const spend = async () => { if (!(await useAi(ownerId, 'explore'))) throw new Error(`The daily limit of ${DAILY.explore} generated images is reached for this account. Try again tomorrow, or use one from the library (find_illustrations).`); };
+  const spend = () => spendAi(ownerId, 'explore');
   const drawn = await drawIllustration(input, spend);
   const name = `Illustration · ${subject.length > 60 ? `${subject.slice(0, 59)}…` : subject}`;
   const light = await createAsset({ ownerId, body: drawn.light.png, type: 'image/png', name, kind: 'generated', prompt: `illustration:${register} · ${subject}`, brand: 'archy' });
   const dark = drawn.dark ? await createAsset({ ownerId, body: drawn.dark.png, type: 'image/png', name: `${name} · dark ground`, kind: 'generated', parentId: light.id, prompt: `illustration-dark:${register} · ${subject}`, brand: 'archy' }) : null;
-  return { light, dark, width: drawn.light.width, height: drawn.light.height };
+  return { light, dark, width: drawn.light.width, height: drawn.light.height, ...(drawn.note ? { note: drawn.note } : {}) };
 }

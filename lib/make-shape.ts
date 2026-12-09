@@ -1,5 +1,5 @@
 import 'server-only';
-import { DAILY, createAsset, readAsset, useAi } from './assets';
+import { aiLeft, createAsset, limitReached, readAsset, spendAi } from './assets';
 import { findMadeIllustration } from './illustration-assets';
 import { drawShape, libraryWebp, MOST_CALLS, shapeFileName, shapeRefusal, shapesDir } from './illustration-shapes';
 import { forgetMadeShapes, illustrationIndex, illustrationUrl, type Shape } from './illustrations';
@@ -15,8 +15,9 @@ export type ShapeAnswer =
   | { status: 'exists' }
   | { status: 'refused'; reason: string }
   | { status: 'busy' }
-  | { status: 'would-make'; calls: number }
-  | { status: 'made'; width: number; height: number; dark: boolean };
+  | { status: 'would-make'; calls: number; left: number }
+  | { status: 'limit'; reason: string }
+  | { status: 'made'; width: number; height: number; dark: boolean; note?: string };
 
 const LOCK_MINUTES = 6;
 
@@ -38,7 +39,13 @@ async function lock(bucket: string, key: string): Promise<boolean> {
 
 export async function makeShape({ ref, shape, requester, dry }: ShapeAsk): Promise<ShapeAnswer> {
   const index = await illustrationIndex();
-  const spend = async () => { if (!(await useAi(requester, 'explore'))) throw new Error(`The daily limit of ${DAILY.explore} generated images is reached for this account. Try again tomorrow.`); };
+  const spend = () => spendAi(requester, 'explore');
+  // The free first step says it before anything is drawn: none left, or fewer than it may take.
+  const ask = async (calls: number): Promise<ShapeAnswer> => {
+    const left = await aiLeft(requester, 'explore');
+    if (!left) return { status: 'limit', reason: (await limitReached(requester, 'explore')).detail };
+    return { status: 'would-make', calls, left };
+  };
 
   if (ref.startsWith('asset:')) {
     const made = await findMadeIllustration(ref);
@@ -48,7 +55,7 @@ export async function makeShape({ ref, shape, requester, dry }: ShapeAsk): Promi
     if (no) return { status: 'refused', reason: no };
     const people = !!made.dark;
     const archy = /\b(Archy|mascot|robot)\b/i.test(made.subject);
-    if (dry) return { status: 'would-make', calls: MOST_CALLS(people, archy) };
+    if (dry) return ask(MOST_CALLS(people, archy));
     const key = `${shapesDir(index.version)}/locks/asset-${made.id}--${shape}.lock`;
     if (!(await lock(index.bucket, key))) return { status: 'busy' };
     try {
@@ -57,7 +64,7 @@ export async function makeShape({ ref, shape, requester, dry }: ShapeAsk): Promi
       const name = `Illustration · ${made.subject.slice(0, 50)} · ${shape}`;
       await createAsset({ ownerId: made.owner, body: drawn.light.png, type: 'image/png', name, kind: 'generated', parentId: made.id, prompt: `illustration-shape:${shape}:light · ${made.subject}`, brand: 'archy' });
       if (drawn.dark) await createAsset({ ownerId: made.owner, body: drawn.dark.png, type: 'image/png', name: `${name} · dark ground`, kind: 'generated', parentId: made.id, prompt: `illustration-shape:${shape}:dark · ${made.subject}`, brand: 'archy' });
-      return { status: 'made', width: drawn.light.width, height: drawn.light.height, dark: !!drawn.dark };
+      return { status: 'made', width: drawn.light.width, height: drawn.light.height, dark: !!drawn.dark, ...(drawn.note ? { note: drawn.note } : {}) };
     } finally {
       await supabaseAdmin().storage.from(index.bucket).remove([key]).catch(() => {});
     }
@@ -69,7 +76,7 @@ export async function makeShape({ ref, shape, requester, dry }: ShapeAsk): Promi
   if (ill.shapes?.[shape]) return { status: 'exists' };
   const no = shapeRefusal(ill.register, ill.files.light.width / ill.files.light.height, shape);
   if (no) return { status: 'refused', reason: no };
-  if (dry) return { status: 'would-make', calls: MOST_CALLS(ill.people, ill.archy) };
+  if (dry) return ask(MOST_CALLS(ill.people, ill.archy));
   const key = `${shapesDir(index.version)}/locks/${ill.id}--${shape}.lock`;
   if (!(await lock(index.bucket, key))) return { status: 'busy' };
   try {
@@ -86,7 +93,7 @@ export async function makeShape({ ref, shape, requester, dry }: ShapeAsk): Promi
     if (drawn.dark) await put(drawn.dark.png, 'dark');
     const light = await put(drawn.light.png, 'light');
     forgetMadeShapes();
-    return { status: 'made', width: light.width, height: light.height, dark: !!drawn.dark };
+    return { status: 'made', width: light.width, height: light.height, dark: !!drawn.dark, ...(drawn.note ? { note: drawn.note } : {}) };
   } finally {
     await supabaseAdmin().storage.from(index.bucket).remove([key]).catch(() => {});
   }

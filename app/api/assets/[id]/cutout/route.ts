@@ -1,4 +1,4 @@
-import { DAILY, MAX_PIXELS, createAsset, getAsset, sourceFor, useAi } from '@/lib/assets';
+import { MAX_PIXELS, createAsset, getAsset, limitReached, limitResponse, sourceFor, useAi } from '@/lib/assets';
 import { removeBackground } from '@/lib/cutout';
 import { currentUser } from '@/lib/team';
 import { canSee } from '@/lib/visibility';
@@ -14,7 +14,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!process.env.FAL_KEY) return Response.json({ error: 'Remove background is not set up yet (FAL_KEY).' }, { status: 503 });
   const asset = await getAsset((await params).id);
   if (!asset || !(await canSee(me, { owner: asset.ownerId, shared: asset.shared }))) return Response.json({ error: 'Image not found.' }, { status: 404 });
-  if (!(await useAi(me.id, 'cutout'))) return Response.json({ error: `You removed ${DAILY.cutout} backgrounds today. Try again tomorrow.` }, { status: 429 });
+  if (!(await useAi(me.id, 'cutout'))) return limitResponse(await limitReached(me.id, 'cutout'));
   try {
     const png = await removeBackground((await sourceFor(asset)).url);
     const sharp = (await import('sharp')).default;

@@ -13,6 +13,7 @@ import type { Asset, Folder } from '@/lib/assets';
 import { PALETTES, pixelBackground, pixelDissolve, pixelTone, type Tone } from '@/lib/pixel-effects';
 import { AiDialog, AssetViewer, ConfirmDialog, NameDialog, PixelBackgroundDialog, RenameDialog } from './dialogs';
 import { bump, foldersWithSession, session, withSession, type Lists } from './session';
+import { LimitError, isLimit, showFailure } from '@/components/limit-notice';
 
 /** Where the list is: one folder, the images in no folder (null), or every image ('all', the page only). */
 export type Place = string | null | 'all';
@@ -195,7 +196,7 @@ export function useAssetLibrary({ assets, folders: baseFolders, target = null, o
       if (viewerJobRef.current === key) { followJob(null); setViewing(a.id); }
     } catch (e) {
       if (viewerJobRef.current === key) followJob(null);
-      toast.error((e as Error).message);
+      showFailure(e);
     } finally { setWorking((w) => w.filter((x) => x.key !== key)); }
   };
   const send = async (body: FormData) => {
@@ -205,9 +206,18 @@ export function useAssetLibrary({ assets, folders: baseFolders, target = null, o
     if (!res.ok) throw new Error(data.error ?? 'Could not save the image.');
     return data.asset as Asset;
   };
+  // The person's mask is made (and counted) on the server first: a daily limit reached is said as such.
+  const maskReady = async (id: string) => {
+    const res = await fetch(`/api/assets/${id}/mask`);
+    if (res.ok) return;
+    const data = await res.json().catch(() => ({}));
+    if (isLimit(res, data)) throw new LimitError(data.error);
+    throw new Error(data.error ?? 'Could not separate the person.');
+  };
   const post = async (url: string, body?: unknown) => {
     const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body ?? {}) });
     const data = await res.json().catch(() => ({}));
+    if (isLimit(res, data)) throw new LimitError(data.error);
     if (!res.ok) throw new Error(data.error ?? 'Something went wrong. Try again.');
     return data.asset as Asset;
   };
@@ -301,7 +311,7 @@ export function useAssetLibrary({ assets, folders: baseFolders, target = null, o
         const a = pixelBg!;
         const name = PALETTES.find((p) => p.key === palette)!.label.toLowerCase();
         setPixelBg(null);
-        effect(a, `pixel background ${name}`, (src) => pixelBackground(src, `/api/assets/${a.id}/mask`, palette, size));
+        effect(a, `pixel background ${name}`, async (src) => { await maskReady(a.id); return pixelBackground(src, `/api/assets/${a.id}/mask`, palette, size); });
       }} />
       <NameDialog key={naming ? `name:${naming.title}:${naming.initial}` : 'name:none'} state={naming} onClose={() => setNaming(null)} />
       <ConfirmDialog state={confirming} onClose={() => setConfirming(null)} />

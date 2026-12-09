@@ -13,7 +13,7 @@ import { createProject, findProject, listProjects } from '@/lib/projects';
 import { keepSet, resolveSet, saveRender } from '@/lib/renders';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { supabaseConfigured } from '@/lib/supabase/admin';
-import { DAILY, createAsset, getAsset, listAssets, listFolders, readAsset, shareAsset, useAi } from '@/lib/assets';
+import { DAILY, LimitReached, createAsset, getAsset, limitReached, listAssets, listFolders, readAsset, shareAsset, useAi, type AiKind } from '@/lib/assets';
 import { generateForFrame, pixelTone } from '@/lib/generate';
 import { outpaintFor, type Edits, type Framing } from '@/lib/canvas-shared';
 import { directFileLink, DIRECT_DAYS } from '@/lib/file-links';
@@ -52,6 +52,13 @@ import type { ArtRule } from '@/lib/art';
 import { REGISTERS, findIllustrations, illustrationIndex, illustrationUrl } from '@/lib/illustrations';
 
 // An art slot in get_template: what it can show and how to ask for it (lib/art.ts).
+// A daily limit reached: Claude tells the person so (which limit, when one frees up), never as a failure.
+const LIMIT_SAY = 'Tell the requester plainly that they reached their daily limit and when one frees up; it is not an error and nothing is broken.';
+const limitSays = (e: LimitReached, instead = '') => `${e.message} ${LIMIT_SAY}${instead ? ` ${instead}` : ''}`;
+async function limitAnswer(userId: string, kind: AiKind, instead = '') {
+  return { isError: true, content: [{ type: 'text' as const, text: limitSays(await limitReached(userId, kind), instead) }] };
+}
+
 function artHelp(rule: ArtRule | undefined, v2 = false) {
   const accepts = rule?.accepts ?? ['mascot', 'mascot-2d', 'image'];
   // The illustration library is Studio 2.0 for now (find_illustrations is there).
@@ -214,7 +221,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         if (!m) return noTemplate(template, withDoc);
         const c = await loadConfig(template);
         let combo;
-        try { combo = resolveCombo(m, design, theme); } catch (e) { return { isError: true, content: [{ type: 'text', text: (e as Error).message }] }; }
+        try { combo = resolveCombo(m, design, theme); } catch (e) { return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] }; }
         const allRules = await loadRules(template, m).catch(() => null) as { art?: Record<string, ArtRule>; designs?: Record<string, { art?: Record<string, ArtRule> }> } | null;
         const artRules = { ...allRules?.art, ...(combo ? allRules?.designs?.[combo.design]?.art : undefined) };
         // Limits and slot presence of this design × theme, keyed by plain format.
@@ -307,7 +314,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         try {
           return { content: [{ type: 'text', text: await brandKit(brand, { illustrations: v2 }) }] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -330,7 +337,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         if (!EXPLORATION_BRANDS.includes(brand)) return { isError: true, content: [{ type: 'text', text: 'Images for explorations are for Archy only for now.' }] };
         const owner = userIdOf(ctx);
         if (!owner || !supabaseConfigured()) return { isError: true, content: [{ type: 'text', text: 'Generating images needs a signed-in Studio account.' }] };
-        if (!(await useAi(owner, 'explore'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.explore} generated images is reached for this account. Use a team photo (list_assets) or a placeholder, and say so.` }] };
+        if (!(await useAi(owner, 'explore'))) return limitAnswer(owner, 'explore', 'Meanwhile use a team photo (list_assets) or a placeholder, and say so.');
         try {
           const png = await generateForFrame({ prompt, width, height, copySpace, brand });
           const name = prompt.length > 48 ? `${prompt.slice(0, 47)}…` : prompt;
@@ -347,7 +354,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           return { content };
         } catch (e) {
           const msg = (e as Error).message;
-          return { isError: true, content: [{ type: 'text', text: /auth|oidc|api key|unauthorized|403|401/i.test(msg) ? 'Image generation is not set up yet (AI Gateway).' : msg }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : /auth|oidc|api key|unauthorized|403|401/i.test(msg) ? 'Image generation is not set up yet (AI Gateway).' : msg }] };
         }
       },
     );
@@ -386,7 +393,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             { type: 'text', text: `Pixel Tone (${tone}): asset:${shortId(t.id)}, sized for a ${width}×${height} frame (background-size: cover).` },
           ] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -461,11 +468,11 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             const text = a.status === 'exists' ? `${from} already has its ${shape} version: art slots that ask for ${shape} draw it.`
               : a.status === 'refused' ? `Not made (nothing spent): ${a.reason}`
               : a.status === 'busy' ? `Its ${shape} version is being made right now (someone asked for it): try again in a minute.`
-              : a.status === 'made' ? `Made the ${shape} version of ${from} (${a.width}×${a.height}${a.dark ? ', with its dark-ground file' : ''}). Art slots that ask for ${shape} draw it now; render again to see it.` : '';
+              : a.status === 'made' ? `Made the ${shape} version of ${from} (${a.width}×${a.height}${a.dark ? ', with its dark-ground file' : ''}). Art slots that ask for ${shape} draw it now; render again to see it.${a.note ? ` ${a.note} ${LIMIT_SAY}` : ''}` : a.status === 'limit' ? `${a.reason} ${LIMIT_SAY}` : '';
             return { content: [{ type: 'text', text }] };
           } catch (e) {
             const msg = (e as Error).message;
-            return { isError: true, content: [{ type: 'text', text: /auth|oidc|api key|unauthorized|403|401/i.test(msg) ? 'Image generation is not set up yet (AI Gateway).' : msg }] };
+            return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : /auth|oidc|api key|unauthorized|403|401/i.test(msg) ? 'Image generation is not set up yet (AI Gateway).' : msg }] };
           }
         }
         if (!subject || !register) return { isError: true, content: [{ type: 'text', text: 'A new illustration needs subject and register.' }] };
@@ -478,11 +485,11 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           const content: Content[] = [{ type: 'image', data: await show(made.light.value, '#FFFFFF'), mimeType: 'image/jpeg' }];
           if (made.dark) content.push({ type: 'image', data: await show(made.dark.value, '#00004E'), mimeType: 'image/jpeg' });
           const id = `asset:${shortId(made.light.id)}`;
-          content.push({ type: 'text', text: `Made (AI, ${register}): ${id}${made.dark ? ', with its dark-ground file (white hair), picked by itself on Navy and Primary' : ''}. ${made.width}×${made.height}, transparent. Use data-piece="illustration" data-id="${id}" data-ground="<ground>", or illustration:${id} in an art slot that takes ${register}. Look at it first: a wrong detail (an extra hand, text) means make it again. It is in their Assets, private until they share it.` });
+          content.push({ type: 'text', text: `Made (AI, ${register}): ${id}${made.dark ? ', with its dark-ground file (white hair), picked by itself on Navy and Primary' : ''}. ${made.width}×${made.height}, transparent. Use data-piece="illustration" data-id="${id}" data-ground="<ground>", or illustration:${id} in an art slot that takes ${register}. Look at it first: a wrong detail (an extra hand, text) means make it again. It is in their Assets, private until they share it.${made.note ? ` ${made.note} ${LIMIT_SAY}` : ''}` });
           return { content };
         } catch (e) {
           const msg = (e as Error).message;
-          return { isError: true, content: [{ type: 'text', text: /auth|oidc|api key|unauthorized|403|401/i.test(msg) ? 'Image generation is not set up yet (AI Gateway).' : msg }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : /auth|oidc|api key|unauthorized|403|401/i.test(msg) ? 'Image generation is not set up yet (AI Gateway).' : msg }] };
         }
       },
     );
@@ -519,7 +526,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           const link = await saveLink(me, { title, url, projectId: p?.id ?? null, shared: shared ?? (p?.shared || undefined) });
           return { content: [{ type: 'text', text: `Saved in their library: "${link.title}" (${link.kind.replace('_', ' ')})${link.shared ? ', shared with the team' : ', private until they share it'}. ${publicOrigin(ctx)}/` }] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -688,7 +695,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           await reportMissing(userIdOf(ctx), { brand, piece, format, facts, purpose, offered, reason });
           return { content: [{ type: 'text', text: 'Kept for Marketing & Design (Studio → Missing templates). Tell the requester in one line that Design has the request; do not promise a date.' }] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -743,7 +750,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           const req = await createPhotoRequest(me.id, { template: template ?? null, brand, photos });
           return { content: [{ type: 'text', text: `Photo link (valid 1 hour): ${publicOrigin(ctx)}/u/${req.id}\nRequest: ${req.id}\nAsks for: ${req.items.map((i) => `${i.label}${i.slot ? ` (${i.slot})` : ''}${i.cutout ? ', cut out' : ''}`).join('; ')}.` }] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -839,7 +846,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           await shareSet(me, setId, shared);
           return { content: [{ type: 'text', text: shared ? `Shared with the team (every format). Set: ${setId}` : `Private again: only the requester sees it. Set: ${setId}` }] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -858,7 +865,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         const me = await whoIs(ctx);
         if (!me) return { isError: true, content: [{ type: 'text', text: 'This needs a signed-in Studio account.' }] };
         let hits;
-        try { hits = await findDesigns(me.id, { words, withDoc, limit }); } catch (e) { return { isError: true, content: [{ type: 'text', text: (e as Error).message }] }; }
+        try { hits = await findDesigns(me.id, { words, withDoc, limit }); } catch (e) { return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] }; }
         const terms = (words ?? '').trim();
         if (!hits.length) return { content: [{ type: 'text', text: terms ? `None of their designs says "${words}". Try fewer or other words, or no words for the latest.` : 'They have no designs yet.' }] };
         const origin = publicOrigin(ctx);
@@ -918,7 +925,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
           if (args.piece) {
             const me = await whoIs(ctx);
             if (!me) return { isError: true, content: [{ type: 'text', text: 'archyphoto needs a signed-in Studio account.' }] };
-            if (!(await useAi(owner, 'plate'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.plate} archyphoto photos is reached for this account. Use a team photo (list_assets), and say so.` }] };
+            if (!(await useAi(owner, 'plate'))) return limitAnswer(owner, 'plate', 'Meanwhile use a team photo (list_assets), and say so.');
             try {
               const out = await startPiecePhoto({ ...me, doc: withDoc }, { piece: args.piece, photo: args.photo, spec: { scene: args.scene, shot: args.shot, look: args.look, light: args.light, avoid: args.avoid, outside_dental: args.outside_dental, no_people: args.no_people } });
               if (!out.ok) return { isError: true, content: [{ type: 'text', text: out.reason }] };
@@ -927,11 +934,11 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
                 { type: 'text', text: `archyphoto (AI) for ${out.photo.name} of ${out.piece.set_title ?? out.piece.template} (${out.piece.format}, frame ${Math.round(out.frame.width)}×${Math.round(out.frame.height)}), job ${out.job}. The photo's composition: ${out.layout}. Check it against the review list first (a failure: call archy_photo again, never edit it). Then call archy_photo_fit with job "${out.job}" and heads: one [x, y, weight] per visible face, at the centre of the face, in shares of this photo (0 to 1, x from the left, y from the top; the grid marks tenths); weight 1 for the people the photo is about, 0.3 for people in the background; skip faces turned fully away. With people, add lift: per person the photo is about, [[face x, face y], [chest x, chest y]] on this photo; Studio keeps them over the design's shade where it reaches their heads.` },
               ] };
             } catch (e) {
-              return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+              return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
             }
           }
           const size = args.width && args.height ? { width: args.width, height: args.height } : args.ratio ? { ratio: args.ratio } : { format: args.format ?? '4:5' };
-          if (!(await useAi(owner, 'plate'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.plate} archyphoto photos is reached for this account. Use a team photo (list_assets), and say so.` }] };
+          if (!(await useAi(owner, 'plate'))) return limitAnswer(owner, 'plate', 'Meanwhile use a team photo (list_assets), and say so.');
           try {
             const plate = await makePlate({ scene: args.scene, shot: args.shot, look: args.look, light: args.light, avoid: args.avoid, outside_dental: args.outside_dental, no_people: args.no_people, ...size });
             if (plate.status !== 'ok' || !plate.plate_png_b64) return { isError: true, content: [{ type: 'text', text: 'The photo came out unusable twice (black or flat). Try again with the scene written another way.' }] };
@@ -944,7 +951,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
               { type: 'text', text: `archyphoto (AI): asset:${shortId(asset.id)}, ${plate.width}×${plate.height}. Look at it against the checks before using it; in a slot or data-image it fills with background-size: cover.` },
             ] };
           } catch (e) {
-            return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+            return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
           }
         });
       },
@@ -995,7 +1002,7 @@ Look at the photo before you use it, and make a new one (never edit it) if any o
             content.push({ type: 'text', text: lines.join('\n') });
             return { content };
           } catch (e) {
-            return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+            return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
           }
         });
       },
@@ -1077,7 +1084,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           const me = await whoIs(ctx);
           if (!me || !supabaseConfigured()) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo needs a signed-in Studio account.' }] };
           if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo is not set up yet, and say so.' }] };
-          if (!(await useAi(me.id, 'plate'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.plate} archyphoto photos is reached for this account.` }] };
+          if (!(await useAi(me.id, 'plate'))) return limitAnswer(me.id, 'plate');
           const size = args.width && args.height ? { width: args.width, height: args.height } : args.ratio ? { ratio: args.ratio } : { format: args.format ?? '4:5' };
           try {
             const out = await startArchy({ ...me, doc: withDoc }, {
@@ -1093,7 +1100,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
               { type: 'text', text: `archyphoto (AI) for Archy, ${out.plate.width}×${out.plate.height}, job ${out.job}. ${next}` },
             ] };
           } catch (e) {
-            return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+            return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
           }
         });
       },
@@ -1128,11 +1135,11 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           if (!me) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo needs a signed-in Studio account.' }] };
           if (!modalConfigured()) return { isError: true, content: [{ type: 'text', text: 'Archy in a photo is not set up yet.' }] };
           if (vision.heads.length !== vision.people.length) return { isError: true, content: [{ type: 'text', text: 'vision: one people box per head, in the same order.' }] };
-          if (!(await useAi(me.id, 'archybot'))) return { isError: true, content: [{ type: 'text', text: `The daily limit of ${DAILY.archybot} Archy placements is reached for this account.` }] };
+          if (!(await useAi(me.id, 'archybot'))) return limitAnswer(me.id, 'archybot');
           try {
             return await archyAnswer(ctx, await placeArchy({ ...me, doc: withDoc }, { job, vision, waitMs: 120_000 }));
           } catch (e) {
-            return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+            return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
           }
         });
       },
@@ -1154,7 +1161,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           try {
             return await archyAnswer(ctx, await waitArchy({ ...me, doc: withDoc }, job, 120_000));
           } catch (e) {
-            return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+            return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
           }
         });
       },
@@ -1187,7 +1194,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
             { type: 'text', text: `asset:${shortId(made.id)} · "${made.name}" in Assets${made.shared ? '' : ' (private until they share it)'}. Use it as the image slot's value or data-image="asset:${shortId(made.id)}".` },
           ] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -1207,7 +1214,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           const out = await getCanvas({ ...me, doc: withDoc }, piece);
           return { content: [{ type: 'image', data: (await previewOf(out.png, DESIGN)).toString('base64'), mimeType: 'image/jpeg' }, { type: 'text', text: out.text }] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -1257,7 +1264,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           const synced = out.synced.length ? ` While the set is open in Canvas, ${out.syncedSlots.join(', ')} also follow to its other formats (${out.synced.join(', ')}): say so, and check them when the change is only meant for this one.` : '';
           return { content: [{ type: 'image', data: (await previewOf(out.png, DESIGN)).toString('base64'), mimeType: 'image/jpeg' }, { type: 'text', text: `Done in Canvas (${out.piece.set_title ?? out.piece.template}, ${out.piece.format}): ${out.note}. The person sees it live and can undo it.${theirs}${synced}${tips} Save with save_canvas only when they ask.` }] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -1276,7 +1283,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           const saved = await saveCanvas({ ...me, doc: withDoc }, piece);
           return { content: [{ type: 'text', text: `Saved as a new version. ${linksOf(publicOrigin(ctx), saved.id)}\n${LINKS_NOTE}` }] };
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
       },
     );
@@ -1322,7 +1329,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
         const m = await loadManifest(template).catch(() => null);
         if (!m) return noTemplate(template, withDoc);
         let combo;
-        try { combo = resolveCombo(m, design, theme); } catch (e) { return { isError: true, content: [{ type: 'text', text: (e as Error).message }] }; }
+        try { combo = resolveCombo(m, design, theme); } catch (e) { return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] }; }
         const files = comboFormats(m, combo);
         // "All formats" are the social ones: the event page cover is made only when asked for.
         let wanted = formats?.length ? formats : Object.keys(files).filter((f) => f !== 'cover');
@@ -1345,7 +1352,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
             if ((s.type === 'image' || s.type === 'logo') && v && /^https:\/\//i.test(v)) slots = { ...slots, [k]: await keepLinkedImage(v, { ownerId: owner, brand, name: `${k.replace(/^(image|logo)-/, '').replace(/-/g, ' ')} (from a link)` }) };
           }
         } catch (e) {
-          return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
+          return { isError: true, content: [{ type: 'text', text: e instanceof LimitReached ? limitSays(e) : (e as Error).message }] };
         }
         const asked: Record<string, Framing> | undefined = framing && Object.keys(framing).length
           ? Object.fromEntries(Object.entries(framing).map(([k, f]) => [k, { focusX: f.focus_x, focusY: f.focus_y, zoom: f.zoom }])) : undefined;
@@ -1435,7 +1442,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
               if (!at || !plan || !fslots[slot]) continue;
               if (Date.now() - started > 120_000) { made.notes.push(`${format}: ${slot} not extended this time (no time left in this call; render this format again with the same framing)`); continue; }
               const key = JSON.stringify([slot, fslots[slot], plan.expand]);
-              if (!extensions.has(key) && (!owner || !(await useAi(owner, 'outpaint')))) { made.notes.push(`${format}: ${slot} not extended (the daily limit of ${DAILY.outpaint} is reached)`); continue; }
+              if (!extensions.has(key) && (!owner || !(await useAi(owner, 'outpaint')))) { made.notes.push(`${format}: ${slot} not extended. ${owner ? limitSays(await limitReached(owner, 'outpaint')) : 'Extending a photo needs a signed-in account.'}`); continue; }
               try {
                 if (!extensions.has(key)) extensions.set(key, extendPhoto({ template, image: fslots[slot]!, expand: plan.expand, ownerId: owner!, brand }));
                 const ext = await extensions.get(key)!;

@@ -38,7 +38,7 @@ const REGISTER_LABEL: Record<string, string> = { sticker: 'Stickers', ink: 'Ink'
 export function ArtPicker({ ctx, slot, value, resolved, own, images, onPick, onRefresh }: {
   ctx: ArtContext; slot: string; value: string | null; resolved: string | null;
   /** The picture the design draws there now (its own graphic, while nothing is chosen). */
-  own?: string | null;
+  own?: { url?: string; svg?: string } | null;
   images: ArtImage[]; onPick: (v: string | null) => void;
   /** Draw the design again with the same value (a shape of it was just made). */
   onRefresh?: () => void;
@@ -75,7 +75,7 @@ export function ArtPicker({ ctx, slot, value, resolved, own, images, onPick, onR
   const shown = tab && tabs.includes(tab) ? tab : current && tabs.includes(current) ? current : tabs[0] ?? null;
 
   const bg = groundColor(options?.ground ?? 'royal');
-  const now = artPreview(resolved) ?? (own ? { url: own } : null);
+  const now = artPreview(resolved) ?? own ?? null;
   const made = images.filter((i) => i.register !== undefined);
   const plain = images.filter((i) => i.register === undefined);
 

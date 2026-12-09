@@ -900,6 +900,7 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
           artCtx={{ template: plan.template, design: plan.design, theme: plan.theme, format: plan.format, ...(plan.template === 'exploration' ? { piece: board.ref } : {}) }}
           artImages={artImages}
           onArtRefresh={() => { delete planned.current[board.ref]; setPlanRetry((n) => n + 1); }}
+          ownPicture={(id) => stage.current?.picture(id) ?? null}
           onEdit={(id, e, final = true) => (one.kind === 'background' && e.style?.backgroundColor ? pickBackground(id, e.style.backgroundColor) : editLayer(id, e, final, board.ref))}
           onSlot={(k, v) => setSlot(k, v, board.ref)}
           onReset={() => resetIds([one.id])}
@@ -965,7 +966,8 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
             <ContentPanel comps={comps} edits={snap.edits} slots={snap.slots} slotMeta={slotMeta} previews={plan?.fill.values ?? {}} preset={piece.preset} recolor={brand !== 'doc'}
               selected={selected} hover={hover} onHover={setHover} onSelect={(id) => select([id], 'replace')}
               onSlotToggle={toggleSlot} onSlot={(k, v) => setSlot(k, v, board.ref)} onHide={(id) => hideMany([id], !snap.edits[id]?.hidden)} onPreset={setPreset} onAdvanced={() => setAllLayers(true)}
-              onLogoColors={(id, colors) => editLayer(id, { colors }, true, board.ref)} onSlotRemove={removeSlot} />
+              onLogoColors={(id, colors) => editLayer(id, { colors }, true, board.ref)} onSlotRemove={removeSlot}
+              ownPicture={(id) => stage.current?.picture(id) ?? null} />
           )}
           {tab === 'layers' && allLayers && (
             <>

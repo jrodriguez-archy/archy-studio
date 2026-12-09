@@ -47,6 +47,8 @@ export type StageHandle = {
   scaled: (id: string, zoom: number) => Crop | null;
   /** A photo smaller than its frame: what to paint around it to fill the frame (null when it already fills it). */
   outpaint: (id: string) => Outpaint | null;
+  /** The picture a layer draws (its own image, or its drawing), for a thumbnail: an art slot's own graphic. */
+  picture: (id: string) => { url?: string; svg?: string } | null;
 };
 
 export type SelectMode = 'replace' | 'toggle';
@@ -264,6 +266,23 @@ export const Stage = memo(forwardRef<StageHandle, Props>(function Stage({ plan, 
     info: (id) => { const n = el(id); return n ? readInfo(n, live.current.edits[id]?.box?.scale ?? 1) : null; },
     rect: boxOf,
     alignBox: (id) => win()?.__alignBox?.(id) ?? null,
+    picture: (id) => {
+      const n = el(id), w = win();
+      if (!n || !w) return null;
+      for (const e of [n, ...n.querySelectorAll<HTMLElement>('*')]) {
+        if (e.tagName === 'IMG' && (e as HTMLImageElement).currentSrc) return { url: (e as HTMLImageElement).currentSrc };
+        const bg = w.getComputedStyle(e).backgroundImage.match(/url\("?(.*?)"?\)/)?.[1];
+        if (bg) return { url: bg };
+      }
+      const found = n.tagName.toLowerCase() === 'svg' ? n : n.querySelector('svg');
+      if (!found) return null;
+      // Shown as an image: without its place on the artboard (which would push it out of the frame), and
+      // with the namespace a standalone SVG needs.
+      const svg = found.cloneNode(true) as Element;
+      svg.removeAttribute('style');
+      if (!svg.getAttribute('xmlns')) svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      return { svg: svg.outerHTML };
+    },
     autofix: (e) => {
       const w = win(), p = live.current.plan;
       return w?.__autofix ? w.__autofix(e, p.fill.rules, p.format, p.imageUrls, p.iconSvgs) : null;

@@ -2,6 +2,9 @@
 
 ## archy-studio 0.23.0 (unreleased)
 
+28 new templates (everyone)
+- 28 template families from Master - Ads (75 designs, 219 design-theme combinations): feature launches, stats, comparisons, pricing, testimonials, case studies, tips, checklists, hiring, milestones, holidays, referrals and more. Icon slots (`slot-icon-<n>`, a Hugeicons name per item); Claude picks the design and theme by the content. Out of preview: listed for everyone.
+
 Graphics chosen per piece (everyone)
 - Art slots (`slot-art-<role>`, rules in `rules.json` › `art`): a template's graphic is picked for each piece (flat mascot, 2D mascot, illustration or image) and drawn for its ground and format. Booth Icon List, Booth Photo Band and Speaker Invite's mascot heads, and Night Out Illustration's drawing, are art slots.
 - Night Out Scene replaces Night Out Scorecard (archived in `archive/templates`): an ink scene of the evening's activity, in its wide version on Square and its tall version on OG. Night Out Illustration takes a sticker per activity. Both use the illustration library by default.
@@ -28,7 +31,6 @@ Studio 2.0 (per-person access, Juan only for now)
 - Edit any design from chat; photo tools (`edit_photo`); the requester's copy is never rewritten.
 - Brand for any format: `get_brand_pack`, `compose_document` (multi-page PDF), `make_google_doc` and `make_google_slides` from the Doc and Deck masters, `save_to_library`.
 - `archyphoto` and Archybot in the MCP.
-- 28 new template families from Master - Ads in preview (75 designs, 219 design-theme combinations), with icon slots; Claude picks the design and theme by the content.
 - `find_illustrations` and `make_illustration` (new drawings in the library's style, checked before they are kept; `from` + `shape` makes a scene's wide or tall version).
 
 ## archy-studio 0.22.1 (2026-11-03)

@@ -7,8 +7,9 @@ export type Release = { version: string; date: string; title: string; notes: str
 export const RELEASES: Release[] = [
   // Draft, not published yet: the date is set on the day it goes out.
   {
-    version: '0.23.0', date: '2026-12-09', title: 'Pick the mascot or illustration for each piece',
+    version: '0.23.0', date: '2026-12-09', title: '28 new templates, and the mascot or illustration picked for each piece',
     notes: [
+      '28 new templates for ads: feature launches, stats, comparisons, pricing, testimonials, case studies, tips, checklists, hiring, milestones, holidays, referrals and more. Most come in several designs and themes; Claude picks the one that suits your content.',
       'Designs with a mascot or drawing now choose it for each piece. In Canvas, select it under Images and choose Change: you see only what fits that spot, on its own background.',
       'An illustration library in the Archy style: scenes, stickers and wide scenes, searchable by subject. On dark backgrounds they use a version with white hair.',
       'Night Out Scene replaces Night Out Scorecard: a scene of the evening’s activity, drawn wide on Square and tall on OG.',

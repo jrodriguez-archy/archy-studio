@@ -23,3 +23,10 @@ describe('daily AI limits', () => {
     expect(note).toMatch(/The AI photo for image-photo was not made: daily limit reached\. You have used all 15/);
   });
 });
+
+describe('AI usage estimate', () => {
+  it('prices the counted calls, leaving the GPU ones out', async () => {
+    const { costOf } = await import('@/lib/ai-usage');
+    expect(costOf({ explore: 10, cutout: 10, plate: 5 })).toBeCloseTo(1.1);
+  });
+});

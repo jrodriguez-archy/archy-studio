@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { artOptions } from '@/lib/art-options';
-import { MOST_CALLS, shapeFileName, shapeRefusal, shapesFromNames } from '@/lib/illustration-shapes';
+import { MOST_IMAGES, shapeFileName, shapeRefusal, shapesFromNames } from '@/lib/illustration-shapes';
 import { makeShape } from '@/lib/make-shape';
 
 // A scene's wide or tall version, made when someone asks (paid) and kept for everyone. Nothing here draws.
@@ -11,8 +11,8 @@ describe('illustration shapes', () => {
     expect(shapeRefusal('ink', 0.32, 'tall')).toMatch(/single standing figure/);
     expect(shapeRefusal('ink', 1.11, 'tall')).toBeNull();
     expect(shapeRefusal('fine', 1.6, 'wide')).toBeNull();
-    expect(MOST_CALLS(true)).toBe(5);
-    expect(MOST_CALLS(true, true)).toBe(6);
+    expect(MOST_IMAGES(true)).toBe(3);
+    expect(MOST_IMAGES(false)).toBe(2);
   });
   it('reads the shapes made on demand back from their file names, a light file meaning whole', () => {
     const f = { name: 'x-tall-0a1b2c3d.webp', width: 1280, height: 1600 };

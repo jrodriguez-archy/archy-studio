@@ -33,9 +33,10 @@ export function shapeRefusal(register: Register | null, ratio: number, shape: Sh
   return null;
 }
 
-/** The most paid calls one shape can take: two drawings and two checks, plus the white-hair drawing (and
- *  its check when Archy is in it). */
-export const MOST_CALLS = (people: boolean, archy = false) => (people ? (archy ? 6 : 5) : 4);
+/** The most AI images one shape takes from the daily limit: the drawing and, when it fails a check, one
+ *  more try; then the white-hair version when there are people. The checks are a small vision model, not
+ *  images: they cost cents and are not counted. */
+export const MOST_IMAGES = (people: boolean) => (people ? 3 : 2);
 
 async function draw(src: Buffer, text: string, ratio: string): Promise<Buffer> {
   const r = await generateText({ model: MODEL, messages: [{ role: 'user', content: [{ type: 'file', data: src, mediaType: 'image/png' }, { type: 'text', text }] }], providerOptions: { google: { imageConfig: { aspectRatio: ratio, imageSize: '2K' } } }, abortSignal: AbortSignal.timeout(150_000) });

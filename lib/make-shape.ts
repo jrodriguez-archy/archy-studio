@@ -1,7 +1,7 @@
 import 'server-only';
 import { aiLeft, createAsset, limitReached, readAsset, spendAi } from './assets';
 import { findMadeIllustration } from './illustration-assets';
-import { drawShape, libraryWebp, MOST_CALLS, shapeFileName, shapeRefusal, shapesDir } from './illustration-shapes';
+import { drawShape, libraryWebp, MOST_IMAGES, shapeFileName, shapeRefusal, shapesDir } from './illustration-shapes';
 import { forgetMadeShapes, illustrationIndex, illustrationUrl, type Shape } from './illustrations';
 import { supabaseAdmin } from './supabase/admin';
 
@@ -55,7 +55,7 @@ export async function makeShape({ ref, shape, requester, dry }: ShapeAsk): Promi
     if (no) return { status: 'refused', reason: no };
     const people = !!made.dark;
     const archy = /\b(Archy|mascot|robot)\b/i.test(made.subject);
-    if (dry) return ask(MOST_CALLS(people, archy));
+    if (dry) return ask(MOST_IMAGES(people));
     const key = `${shapesDir(index.version)}/locks/asset-${made.id}--${shape}.lock`;
     if (!(await lock(index.bucket, key))) return { status: 'busy' };
     try {
@@ -76,7 +76,7 @@ export async function makeShape({ ref, shape, requester, dry }: ShapeAsk): Promi
   if (ill.shapes?.[shape]) return { status: 'exists' };
   const no = shapeRefusal(ill.register, ill.files.light.width / ill.files.light.height, shape);
   if (no) return { status: 'refused', reason: no };
-  if (dry) return ask(MOST_CALLS(ill.people, ill.archy));
+  if (dry) return ask(MOST_IMAGES(ill.people));
   const key = `${shapesDir(index.version)}/locks/${ill.id}--${shape}.lock`;
   if (!(await lock(index.bucket, key))) return { status: 'busy' };
   try {

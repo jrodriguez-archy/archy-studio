@@ -4,7 +4,7 @@
   "category": "events",
   "description": "Hosted social evening led by a photo of the venue that dissolves into the navy ground",
   "useWhen": "Archy hosts an evening at a named venue and there is a good photo of the venue's outside or inside.",
-  "notWhen": "there is no venue photo (use `Night Out Illustration` or `Night Out Scorecard`).",
+  "notWhen": "there is no venue photo (use `Night Out Illustration` or `Night Out Scene`).",
   "paperFileId": "01M1F9VXX1S3JJETTVWG2H2PCD",
   "discover": {
     "page": "Templates",

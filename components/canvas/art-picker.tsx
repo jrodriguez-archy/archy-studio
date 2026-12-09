@@ -34,11 +34,13 @@ type Tab = 'illustration' | 'mascot' | 'mascot-2d' | 'image';
 const TAB_LABEL: Record<Tab, string> = { illustration: 'Illustrations', mascot: 'Mascot', 'mascot-2d': '2D mascot', image: 'Images' };
 const REGISTER_LABEL: Record<string, string> = { sticker: 'Stickers', ink: 'Ink', fine: 'Fine' };
 
-export function ArtPicker({ ctx, slot, value, resolved, own, images, onPick }: {
+export function ArtPicker({ ctx, slot, value, resolved, own, images, onPick, onRefresh }: {
   ctx: ArtContext; slot: string; value: string | null; resolved: string | null;
   /** The picture the design draws there now (its own graphic, while nothing is chosen). */
   own?: string | null;
   images: ArtImage[]; onPick: (v: string | null) => void;
+  /** Draw the design again with the same value (a shape of it was just made). */
+  onRefresh?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState<ArtOptions | null>(null);
@@ -46,7 +48,8 @@ export function ArtPicker({ ctx, slot, value, resolved, own, images, onPick }: {
   const [tab, setTab] = useState<Tab | null>(null);
   const [q, setQ] = useState('');
   const [register, setRegister] = useState<string | null>(null);
-  const key = `${ctx.template}|${ctx.design}|${ctx.theme}|${ctx.format}|${ctx.piece}|${slot}`;
+  const [reload, setReload] = useState(0);
+  const key = `${ctx.template}|${ctx.design}|${ctx.theme}|${ctx.format}|${ctx.piece}|${slot}|${reload}`;
 
   useEffect(() => {
     let stale = false;
@@ -96,6 +99,10 @@ export function ArtPicker({ ctx, slot, value, resolved, own, images, onPick }: {
           <span className="text-[11px] text-white/70 mix-blend-difference">The design&rsquo;s own</span>
         )}
       </div>
+      {options?.shape && value && (
+        <MakeShape option={options.illustrations.find((o) => o.value === value)} shape={options.shape}
+          onMade={() => { setReload((n) => n + 1); onRefresh?.(); }} />
+      )}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger className="flex h-7 w-full items-center justify-center rounded-md bg-foreground/[0.05] font-medium text-foreground/80 hover:bg-foreground/[0.09] hover:text-foreground">
           Change
@@ -223,5 +230,51 @@ function Images({ images, bg, value, onPick }: { images: ArtImage[]; bg: string;
       {images.length > 0 && <Grid>{images.map((a) => <Tile key={a.value} title={a.title} bg={bg} active={value === a.value} onClick={() => onPick(a.value)}><Img src={a.url} /></Tile>)}</Grid>}
       <input ref={input} type="file" accept="image/png,image/webp,image/svg+xml" hidden onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
     </div>
+  );
+}
+
+// A library scene with no version for this box's shape: made when the person asks (paid, about a minute),
+// then kept for everyone. A first click asks what it costs (nothing is drawn); the second makes it.
+function MakeShape({ option, shape, onMade }: { option?: ArtOption; shape: string; onMade: () => void }) {
+  const [step, setStep] = useState<'idle' | 'asking' | 'confirm' | 'making'>('idle');
+  const [calls, setCalls] = useState(0);
+  if (!option?.canShape) return null;
+  const call = async (dry: boolean) => {
+    const r = await fetch('/api/canvas/art/shape', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: option.value, shape, dry }) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error ?? 'Could not reach Studio.');
+    return data as { status: string; calls?: number; reason?: string };
+  };
+  const ask = async () => {
+    setStep('asking');
+    try {
+      const a = await call(true);
+      if (a.status === 'would-make') { setCalls(a.calls ?? 0); setStep('confirm'); return; }
+      if (a.status === 'exists') onMade(); else if (a.status === 'busy') toast('Someone is making it now. Try again in a minute.'); else if (a.reason) toast(a.reason);
+    } catch (e) { toast.error((e as Error).message); }
+    setStep('idle');
+  };
+  const make = async () => {
+    setStep('making');
+    try {
+      const a = await call(false);
+      if (a.status === 'made' || a.status === 'exists') { toast.success(`The ${shape} version is ready.`); onMade(); }
+      else if (a.status === 'busy') toast('Someone is making it now. Try again in a minute.');
+      else if (a.reason) toast(a.reason);
+    } catch (e) { toast.error((e as Error).message); }
+    setStep('idle');
+  };
+  if (step === 'confirm') return (
+    <div className="flex items-center gap-1.5 rounded-md bg-[#E6F4FF] px-2 py-1.5 text-[11px]">
+      <span className="flex-1 text-foreground/70">Up to {calls} AI images</span>
+      <button type="button" onClick={make} className="rounded bg-primary px-2 py-0.5 font-medium text-white">Make it</button>
+      <button type="button" onClick={() => setStep('idle')} className="px-1 text-foreground/50 hover:text-foreground">Cancel</button>
+    </div>
+  );
+  return (
+    <button type="button" disabled={step !== 'idle'} onClick={ask} title={`This scene has no ${shape} version yet: it is placed whole.`}
+      className="flex h-7 w-full items-center justify-center rounded-md ring-1 ring-primary/30 text-[12px] font-medium text-primary hover:bg-[#E6F4FF] disabled:opacity-60">
+      {step === 'making' ? 'Drawing… about a minute' : step === 'asking' ? '…' : `Make a ${shape} version`}
+    </button>
   );
 }

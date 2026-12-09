@@ -107,7 +107,7 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
       const made = await findMadeIllustration(id);
       if (!made) throw new Error(`Illustration: unknown asset "${id}" (make_illustration gives the id).`);
       if (rule?.illustration && made.register && !rule.illustration.includes(made.register)) throw new Error(`This art slot takes ${rule.illustration.join(' or ')} illustrations; "${id}" is ${made.register}.`);
-      const got = fileForGround({ files: { light: made.light, dark: made.dark ?? undefined } }, ground);
+      const got = fileForGround({ files: { light: made.light, dark: made.dark ?? undefined }, shapes: made.shapes }, ground, format ? rule?.shapes?.[format] : undefined);
       if ('problem' in got) throw new Error(ground === 'royal' ? onRoyal : got.problem);
       return { kind: 'image', url: await resolveImage(`upload:${got.file.path}`), width: got.file.width, height: got.file.height, figure: `${made.id.slice(0, 8)}-${got.tone}`, anchor, stay: rule?.stay };
     }

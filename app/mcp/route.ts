@@ -440,17 +440,35 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
       'make_illustration',
       {
         title: 'Make a new illustration',
-        description: 'Draw a new illustration in Archy\'s style when nothing in the library (find_illustrations) says the message: same hand, registers and colours, on a transparent ground, kept in the requester\'s Assets. A drawing with people also gets a dark-ground file (white hair) that Studio uses on Navy and Primary by itself. Takes about a minute: Studio checks each drawing (smudges, text, broken hands, cut edges, the wrong subject, a wrong Archy) and draws it again once when it fails. Still look at it before using it; it goes where a library id goes: data-piece="illustration" data-id="asset:<id>", or illustration:asset:<id> in an art slot that takes its register. Search the library first: making one spends the daily image limit.',
+        description: 'Draw a new illustration in Archy\'s style when nothing in the library (find_illustrations) says the message: same hand, registers and colours, on a transparent ground, kept in the requester\'s Assets. A drawing with people also gets a dark-ground file (white hair) that Studio uses on Navy and Primary by itself. Takes about a minute: Studio checks each drawing (smudges, text, broken hands, cut edges, the wrong subject, a wrong Archy) and draws it again once when it fails. Still look at it before using it; it goes where a library id goes: data-piece="illustration" data-id="asset:<id>", or illustration:asset:<id> in an art slot that takes its register. Search the library first: making one spends the daily image limit. With from and shape instead, it makes the wide or tall version of a scene that has none (an art slot whose box asks for that shape draws it then): only when the person asks for it, since it is paid; once made it is kept for everyone.',
         inputSchema: z.object({
-          subject: z.string().min(8).max(300).describe('What it shows, concretely and in English: who, doing what, with which objects ("a front desk team member handing a patient a tablet to sign forms"). One idea; no text in the drawing.'),
-          register: z.enum(['ink', 'sticker', 'fine']).describe('ink: people and scenes (the main picture); sticker: one object (an accent, a small space); fine: a wide calm scene (a band, a header).'),
+          subject: z.string().min(8).max(300).optional().describe('What it shows, concretely and in English: who, doing what, with which objects ("a front desk team member handing a patient a tablet to sign forms"). One idea; no text in the drawing. Needed unless from is given.'),
+          register: z.enum(['ink', 'sticker', 'fine']).optional().describe('ink: people and scenes (the main picture); sticker: one object (an accent, a small space); fine: a wide calm scene (a band, a header). Needed unless from is given.'),
+          from: z.string().optional().describe('A scene already made: a library id (find_illustrations) or asset:<id>. With shape, makes that scene\'s version in the shape instead of a new drawing.'),
+          shape: z.enum(['wide', 'tall']).optional().describe('With from: wide (a low panoramic band, about 2.35:1) or tall (a bit taller than wide, about 0.85:1).'),
           ratio: z.enum(['1:1', '4:3', '3:2', '16:9', '3:4']).optional().describe('The drawing\'s shape (default: ink 3:2, sticker 4:3, fine 16:9).'),
           people: z.boolean().optional().describe('Whether people are in it (default: yes for ink and fine, no for sticker). With people it also gets the dark-ground file.'),
         }),
       },
-      async ({ subject, register, ratio, people }, ctx) => {
+      async ({ subject, register, ratio, people, from, shape }, ctx) => {
         const owner = userIdOf(ctx);
         if (!owner || !supabaseConfigured()) return { isError: true, content: [{ type: 'text', text: 'Making illustrations needs a signed-in Studio account.' }] };
+        if (from || shape) {
+          if (!from || !shape) return { isError: true, content: [{ type: 'text', text: 'A shape needs both from (the scene) and shape (wide or tall).' }] };
+          try {
+            const { makeShape } = await import('@/lib/make-shape');
+            const a = await makeShape({ ref: from.replace(/^illustration:/, ''), shape, requester: owner });
+            const text = a.status === 'exists' ? `${from} already has its ${shape} version: art slots that ask for ${shape} draw it.`
+              : a.status === 'refused' ? `Not made (nothing spent): ${a.reason}`
+              : a.status === 'busy' ? `Its ${shape} version is being made right now (someone asked for it): try again in a minute.`
+              : a.status === 'made' ? `Made the ${shape} version of ${from} (${a.width}×${a.height}${a.dark ? ', with its dark-ground file' : ''}). Art slots that ask for ${shape} draw it now; render again to see it.` : '';
+            return { content: [{ type: 'text', text }] };
+          } catch (e) {
+            const msg = (e as Error).message;
+            return { isError: true, content: [{ type: 'text', text: /auth|oidc|api key|unauthorized|403|401/i.test(msg) ? 'Image generation is not set up yet (AI Gateway).' : msg }] };
+          }
+        }
+        if (!subject || !register) return { isError: true, content: [{ type: 'text', text: 'A new illustration needs subject and register.' }] };
         try {
           const { makeIllustration } = await import('@/lib/make-illustration');
           const made = await makeIllustration({ ownerId: owner, subject, register, ratio, people });

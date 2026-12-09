@@ -1,6 +1,7 @@
 import 'server-only';
 import { artGround, artRulesOf, resolveArt, type ArtKind, type ArtRule } from './art';
 import { artPiecesOf, takesOnlyFaces } from './exploration-art';
+import { shapeRefusal } from './illustration-shapes';
 import { fileForGround, illustrationIndex, REGISTERS, type Register, type Shape } from './illustrations';
 import { AGENTS, EXPRESSIONS, POSES } from './mascot';
 import { mascot2dIndex, NOT_OFFERED, renderFor } from './mascot2d';
@@ -10,7 +11,9 @@ import { loadManifest, loadRules, resolveCombo } from './templates';
 // rules), each drawn as it would be on the slot's ground. Picking one sets the slot's value; the fill
 // draws it, as it does for Claude's picks.
 
-export type ArtOption = { value: string; label: string; thumb?: string; svg?: string; register?: Register; about?: string; shaped?: boolean };
+export type ArtOption = { value: string; label: string; thumb?: string; svg?: string; register?: Register; about?: string; shaped?: boolean;
+  /** Its version for this box's shape can be made on request (lib/make-shape.ts). */
+  canShape?: boolean };
 export type ArtOptions = {
   ground: string;
   accepts: ArtKind[];
@@ -59,7 +62,9 @@ async function optionsFor(rule: ArtRule | undefined, ground: string, shape: Shap
       if (!out.registers.includes(ill.register)) continue;
       const got = fileForGround(ill, ground, shape ?? undefined);
       if ('problem' in got) { out.illustrationNote = got.problem; break; }
-      out.illustrations.push({ value: `illustration:${ill.id}`, label: words(ill.id), about: ill.about, register: ill.register, thumb: thumbOf(got.file.path), shaped: !shape || !!ill.shapes?.[shape] });
+      const shaped = !shape || !!ill.shapes?.[shape];
+      const canShape = !shaped && !shapeRefusal(ill.register, ill.files.light.width / ill.files.light.height, shape!);
+      out.illustrations.push({ value: `illustration:${ill.id}`, label: words(ill.id), about: ill.about, register: ill.register, thumb: thumbOf(got.file.path), shaped, ...(canShape ? { canShape } : {}) });
     }
   }
 

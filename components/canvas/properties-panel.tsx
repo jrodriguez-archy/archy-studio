@@ -62,6 +62,8 @@ type Props = {
   scaled?: (id: string, zoom: number) => Crop | null;
   /** The template, design, theme and format drawn: what an art slot offers depends on them. */
   artCtx?: ArtContext;
+  /** Draw the design again with the same slots (a shape of its art was just made). */
+  onArtRefresh?: () => void;
   /** Images (and illustrations made in Studio) from Assets, for an art slot. */
   artImages?: ArtImage[];
 };
@@ -70,7 +72,7 @@ const NUDGE = 8;
 
 // Right column: what the selected component lets you change, inside the brand (palette colours, the
 // template's weights, sizes within the slot's limits).
-export function PropertiesPanel({ comp, alignIn, preset, onPreset, recolor = true, info, edits, slots, slotMeta, previews, tokens, library, onEdit, onSlot, onReset, onAlign, essential, designFontSize, advanced, onAdvanced, onOutpaint, scaled, artCtx, artImages = [] }: Props) {
+export function PropertiesPanel({ comp, alignIn, preset, onPreset, recolor = true, info, edits, slots, slotMeta, previews, tokens, library, onEdit, onSlot, onReset, onAlign, essential, designFontSize, advanced, onAdvanced, onOutpaint, scaled, artCtx, artImages = [], onArtRefresh }: Props) {
   const edit = edits[comp.id];
   const [extending, setExtending] = useState(false);
   const box = edit?.box ?? {};
@@ -141,7 +143,7 @@ export function PropertiesPanel({ comp, alignIn, preset, onPreset, recolor = tru
 
       {comp.kind === 'decoration' && comp.slot && slot?.meta?.type === 'art' && artCtx && (
         <Section title="Graphic">
-          <ArtPicker ctx={artCtx} slot={comp.slot} value={slot.value} resolved={slot.preview} own={me?.image ?? null} images={artImages} onPick={(v) => onSlot(comp.slot!, v)} />
+          <ArtPicker ctx={artCtx} slot={comp.slot} value={slot.value} resolved={slot.preview} own={me?.image ?? null} images={artImages} onPick={(v) => onSlot(comp.slot!, v)} onRefresh={onArtRefresh} />
         </Section>
       )}
 

@@ -867,7 +867,7 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
   };
   const pickerImages = (library ? withSession(library.assets).team : []).map((a) => ({ value: a.value, title: a.name, url: a.thumb }));
   // For an art slot: illustrations made in Studio (by their light file, with their register) and other images.
-  const artImages = (library ? withSession(library.assets).team : []).filter((a) => !/^illustration-dark:/.test(a.prompt ?? '')).map((a) => {
+  const artImages = (library ? withSession(library.assets).team : []).filter((a) => !/^illustration-(dark|shape):/.test(a.prompt ?? '')).map((a) => {
     const reg = a.prompt?.match(/^illustration:(ink|sticker|fine)?/);
     return reg ? { value: `illustration:asset:${a.id}`, title: a.name, url: a.thumb, register: reg[1] ?? null } : { value: a.value, title: a.name, url: a.thumb };
   });
@@ -897,6 +897,7 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
           library={pickerImages}
           artCtx={{ template: plan.template, design: plan.design, theme: plan.theme, format: plan.format, ...(plan.template === 'exploration' ? { piece: board.ref } : {}) }}
           artImages={artImages}
+          onArtRefresh={() => { delete planned.current[board.ref]; setPlanRetry((n) => n + 1); }}
           onEdit={(id, e, final = true) => (one.kind === 'background' && e.style?.backgroundColor ? pickBackground(id, e.style.backgroundColor) : editLayer(id, e, final, board.ref))}
           onSlot={(k, v) => setSlot(k, v, board.ref)}
           onReset={() => resetIds([one.id])}

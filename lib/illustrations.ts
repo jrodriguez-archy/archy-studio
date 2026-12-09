@@ -41,10 +41,38 @@ export function fileForGround(ill: Pick<Illustration, 'files'> & { shapes?: Illu
 }
 
 let cached: Promise<Index> | null = null;
-export function illustrationIndex(root = process.cwd()): Promise<Index> {
+function baseIndex(root: string): Promise<Index> {
   if (cached && process.env.NODE_ENV === 'production') return cached;
   cached = fs.readFile(path.join(root, 'brand-kit/archy/illustrations.json'), 'utf8').then(JSON.parse).catch(() => ({ version: '', bucket: '', illustrations: [] }));
   return cached;
+}
+
+// The shapes made on demand (lib/illustration-shapes.ts) live in the bucket, not in the index file: read
+// with one listing, kept for half a minute (a shape just made is seen at once where it was made).
+let made: { at: number; names: Promise<string[]> } | null = null;
+export const forgetMadeShapes = () => { made = null; };
+async function madeShapeNames(index: Index): Promise<string[]> {
+  if (!index.bucket || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) return [];
+  if (!made || Date.now() - made.at > 30_000) {
+    const names = (async () => {
+      const { supabaseAdmin } = await import('./supabase/admin');
+      const { shapesDir } = await import('./illustration-shapes');
+      const { data } = await supabaseAdmin().storage.from(index.bucket).list(shapesDir(index.version), { limit: 1000 });
+      return (data ?? []).map((f) => f.name);
+    })().catch(() => [] as string[]);
+    made = { at: Date.now(), names };
+  }
+  return made.names;
+}
+
+/** The library, with the shapes made on demand where the index file has none. */
+export async function illustrationIndex(root = process.cwd()): Promise<Index> {
+  const index = await baseIndex(root);
+  const names = await madeShapeNames(index);
+  if (!names.length) return index;
+  const { shapesFromNames } = await import('./illustration-shapes');
+  const extra = shapesFromNames(index.version, names);
+  return { ...index, illustrations: index.illustrations.map((i) => (extra[i.id] ? { ...i, shapes: { ...extra[i.id], ...i.shapes } } : i)) };
 }
 
 export const illustrationUrl = (index: Index, file: IllustrationFile) => publicFile(index.bucket, file.path);

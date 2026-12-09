@@ -1,7 +1,5 @@
 # Changelog
 
-Versions before 2.0.0 were numbered 0.x until 2026-12-09; they are listed here as 1.x (0.22.1 is 1.22.1).
-
 ## archy-studio 2.0.0 (unreleased)
 
 28 new templates (everyone)

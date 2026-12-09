@@ -9,6 +9,7 @@ import { supabaseAdmin } from './supabase/admin';
 import { brandOf } from './brands';
 import { EXPLORATION } from './compose';
 import type { Exploration } from './fill';
+import { artSlotsOf } from './exploration-art';
 import { comboFormats, loadConfig, loadLibrary, loadManifest, resolveCombo, templateBrand, type Manifest, type TemplateConfig } from './templates';
 
 // Canvas: open a finished piece from its source (template + format + slots + edits), change it by hand
@@ -30,6 +31,9 @@ export type PieceSource = {
 };
 
 // What an exploration is drawn from (lib/compose.ts); undefined for a template's piece.
+// An exploration's slots are the graphics Claude placed (null: as placed) and the picks saved over them.
+const withArtSlots = (p: PieceSource): PieceSource => (p.template === EXPLORATION && p.html ? { ...p, slots: { ...artSlotsOf(p.html), ...p.slots } } : p);
+
 export const explorationOf = (p: PieceSource): Exploration | undefined =>
   p.template === EXPLORATION && p.html ? { html: p.html, width: p.width, height: p.height, brand: brandOf(p.brand ?? undefined) } : undefined;
 
@@ -69,7 +73,7 @@ export const loadSource = cache(async (ref: string): Promise<PieceSource | null>
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const { data } = await supabaseAdmin().from('renders').select(COLUMNS).eq('id', id).maybeSingle();
   if (!data) return null;
-  return { ...(data as PieceSource), slots: data.slots ?? {}, edits: data.edits ?? {} };
+  return withArtSlots({ ...(data as PieceSource), slots: data.slots ?? {}, edits: data.edits ?? {} });
 });
 
 export const isNew = (piece: PieceSource) => piece.id.startsWith('new:');
@@ -104,7 +108,7 @@ export async function loadSet(piece: PieceSource) {
       // per format (an event format and the cover never share a key).
       if (seen.has(r.format) || !files[r.template]?.[r.format] || (r.template === piece.template && comboKey(manifests[r.template], r) !== mine)) continue;
       seen.add(r.format);
-      siblings.push({ ...(r as PieceSource), slots: r.slots ?? {}, edits: r.edits ?? {} });
+      siblings.push(withArtSlots({ ...(r as PieceSource), slots: r.slots ?? {}, edits: r.edits ?? {} }));
     }
   }
   siblings = [piece, ...siblings].sort((a, b) => order.indexOf(slotOf(a)) - order.indexOf(slotOf(b)));
@@ -130,7 +134,7 @@ async function loadExplorationSet(piece: PieceSource) {
     for (const r of data ?? []) {
       if (seen.has(r.format)) continue;
       seen.add(r.format);
-      siblings.push({ ...(r as PieceSource), slots: r.slots ?? {}, edits: r.edits ?? {} });
+      siblings.push(withArtSlots({ ...(r as PieceSource), slots: r.slots ?? {}, edits: r.edits ?? {} }));
     }
   }
   siblings = siblings.sort((a, b) => b.width * b.height - a.width * a.height);
@@ -149,13 +153,16 @@ export async function canReplace(me: Who, piece: PieceSource) {
 // its size limits.
 export type SlotInfo = { type: 'text' | 'image' | 'logo' | 'art' | 'icon'; optional: boolean; fontSize?: { min: number; max: number } };
 
+// An exploration's graphics, each an art slot that can be left as Claude placed it.
+const artInfo = (p: PieceSource): Record<string, SlotInfo> => Object.fromEntries(Object.keys(artSlotsOf(p.html ?? '')).map((k) => [k, { type: 'art' as const, optional: true }]));
+
 export async function editorContext(piece: PieceSource) {
   if (piece.template === EXPLORATION) {
     const brand = brandOf(piece.brand ?? undefined);
     const set = await loadExplorationSet(piece);
     return {
-      title: 'Exploration', formatLabel: formatLabel(piece.format), slots: {} as Record<string, SlotInfo>,
-      slotsByFormat: Object.fromEntries(set.pieces.map((p) => [p.format, {} as Record<string, SlotInfo>])),
+      title: 'Exploration', formatLabel: formatLabel(piece.format), slots: artInfo(piece),
+      slotsByFormat: Object.fromEntries(set.pieces.map((p) => [p.format, artInfo(p)])),
       brand, combo: null,
       library: (await loadLibrary()).filter((a) => brandOf(a.brand) === brand).map((a) => ({ id: a.id, title: a.title, kind: a.kind, url: `/api/template-files/library/${a.file}` })),
     };

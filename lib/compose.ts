@@ -274,7 +274,9 @@ export async function compose(input: { html: string; width: number; height: numb
       const drop = (why: string) => { problems.push(why); html = html.replace(whole, `<${tag} data-missing="mascot-2d" style="display: none"></${tag}>`); };
       if (!kind) { drop(`The 2D mascot needs data-ground, the ground right behind him (${GROUNDS_2D.join(', ')}).`); continue; }
       if (!index.figures.length) { drop('The 2D mascot library is not in the kit yet.'); continue; }
-      const got = pickFigure(index.figures, { form: attr('form'), pose: attr('pose'), expression: attr('expression'), move: attr('move'), camera: attr('camera'), facing: attr('facing') });
+      // data-fig: one render by its id (a pick in Canvas); otherwise the figure that answers the words.
+      const byId = attr('fig') ? index.figures.find((f) => f.id === attr('fig')) : undefined;
+      const got = byId ? { figure: byId } : pickFigure(index.figures, { form: attr('form'), pose: attr('pose'), expression: attr('expression'), move: attr('move'), camera: attr('camera'), facing: attr('facing') });
       if ('problem' in got) { drop(got.problem); continue; }
       const file = got.figure.files[kind];
       const style = attrs.match(/\bstyle="([^"]*)"/i)?.[1] ?? '';
@@ -681,9 +683,13 @@ function cells(kind: 'pixel-dissolve' | 'pixels-behind', w: number, h: number, c
 // An exploration as a fill plan (lib/fill.ts): the page itself instead of a template file, no slots
 // (all of its copy and images are layers, changed in Canvas as hand edits), and the edited images and
 // icons resolved like a template's.
-export async function explorationPlan(input: { html: string; width: number; height: number; brand?: Brand; format: string; edits: Edits }, origin = ORIGIN): Promise<FillPlan> {
+export async function explorationPlan(input: { html: string; width: number; height: number; brand?: Brand; format: string; edits: Edits; slots?: Record<string, string | null> }, origin = ORIGIN): Promise<FillPlan> {
   const { width, height, format, edits } = input;
-  const comp = await compose({ html: input.html, width, height, brand: input.brand ?? 'archy' }, origin);
+  // The graphics the person picked in Canvas, drawn over what Claude placed (lib/exploration-art.ts).
+  const { applyArt, artPreviews } = await import('./exploration-art');
+  const slots = input.slots ?? {};
+  const html = await applyArt(input.html, slots);
+  const comp = await compose({ html, width, height, brand: input.brand ?? 'archy' }, origin);
   const imageUrls: Record<string, string> = {};
   const iconSvgs: Record<string, string> = {};
   const images = [...new Set(Object.values(edits).flatMap((e) => [e.image, e.lift?.image]).filter(Boolean) as string[])];
@@ -692,11 +698,11 @@ export async function explorationPlan(input: { html: string; width: number; heig
     ...images.map(async (i) => { imageUrls[i] = await resolveImage(EXPLORATION, i, origin); }),
     ...icons.map(async (i) => { const svg = await iconMarkup(i); if (!svg) throw new Error(`Unknown icon: ${i}`); iconSvgs[i] = svg; }),
   ]);
-  const key = createHash('sha1').update(input.html).digest('hex').slice(0, 12);
+  const key = createHash('sha1').update(html).digest('hex').slice(0, 12);
   return {
-    template: EXPLORATION, format, design: null, theme: null, variant: null, slots: {}, placeholders: [],
+    template: EXPLORATION, format, design: null, theme: null, variant: null, slots, placeholders: [],
     html: `exploration/${format}-${key}`, page: comp.page, width, height,
-    fill: { format, formats: [format], values: {}, rules: { slots: {} }, limits: {} }, imageUrls, iconSvgs,
+    fill: { format, formats: [format], values: artPreviews(comp.page), rules: { slots: {} }, limits: {} }, imageUrls, iconSvgs,
   };
 }
 

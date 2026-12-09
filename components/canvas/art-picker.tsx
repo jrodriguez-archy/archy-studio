@@ -11,7 +11,7 @@ import type { ArtOption, ArtOptions } from '@/lib/art-options';
 // The art slot's picker (Canvas): the graphic of this piece, chosen from what the slot accepts, each
 // shown on the slot's ground as the design will draw it. Picking sets the slot; Studio draws it.
 
-export type ArtContext = { template: string; design: string | null; theme: string | null; format: string };
+export type ArtContext = { template: string; design: string | null; theme: string | null; format: string; /** Explorations: the piece, whose HTML holds its graphics. */ piece?: string };
 /** An image from Assets for an art slot: a picture, or an illustration made in Studio (with its register). */
 export type ArtImage = { value: string; title: string; url: string; register?: string | null };
 
@@ -46,12 +46,12 @@ export function ArtPicker({ ctx, slot, value, resolved, own, images, onPick }: {
   const [tab, setTab] = useState<Tab | null>(null);
   const [q, setQ] = useState('');
   const [register, setRegister] = useState<string | null>(null);
-  const key = `${ctx.template}|${ctx.design}|${ctx.theme}|${ctx.format}|${slot}`;
+  const key = `${ctx.template}|${ctx.design}|${ctx.theme}|${ctx.format}|${ctx.piece}|${slot}`;
 
   useEffect(() => {
     let stale = false;
     setOptions(null); setError(null);
-    const params = new URLSearchParams({ template: ctx.template, format: ctx.format, slot, ...(ctx.design ? { design: ctx.design } : {}), ...(ctx.theme ? { theme: ctx.theme } : {}) });
+    const params = new URLSearchParams({ template: ctx.template, format: ctx.format, slot, ...(ctx.design ? { design: ctx.design } : {}), ...(ctx.theme ? { theme: ctx.theme } : {}), ...(ctx.piece ? { piece: ctx.piece } : {}) });
     fetch(`/api/canvas/art?${params}`).then(async (r) => {
       const data = await r.json();
       if (stale) return;

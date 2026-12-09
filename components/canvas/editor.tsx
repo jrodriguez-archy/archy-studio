@@ -895,7 +895,7 @@ function Editor({ title, backHref, active: firstActive, boards: firstBoards, gho
           previews={plan.fill.values}
           tokens={tokens}
           library={pickerImages}
-          artCtx={{ template: plan.template, design: plan.design, theme: plan.theme, format: plan.format }}
+          artCtx={{ template: plan.template, design: plan.design, theme: plan.theme, format: plan.format, ...(plan.template === 'exploration' ? { piece: board.ref } : {}) }}
           artImages={artImages}
           onEdit={(id, e, final = true) => (one.kind === 'background' && e.style?.backgroundColor ? pickBackground(id, e.style.backgroundColor) : editLayer(id, e, final, board.ref))}
           onSlot={(k, v) => setSlot(k, v, board.ref)}

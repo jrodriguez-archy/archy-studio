@@ -1,5 +1,6 @@
 import 'server-only';
-import { artGround, artRulesOf, resolveArt, type ArtKind } from './art';
+import { artGround, artRulesOf, resolveArt, type ArtKind, type ArtRule } from './art';
+import { artPiecesOf, takesOnlyFaces } from './exploration-art';
 import { fileForGround, illustrationIndex, REGISTERS, type Register, type Shape } from './illustrations';
 import { AGENTS, EXPRESSIONS, POSES } from './mascot';
 import { mascot2dIndex, NOT_OFFERED, renderFor } from './mascot2d';
@@ -34,8 +35,21 @@ export async function artOptions({ template, design, theme, format, slot }: { te
   const combo = resolveCombo(manifest, design ?? null, theme ?? null);
   const rule = artRulesOf(await loadRules(template, manifest), combo?.design)[slot];
   const ground = artGround(rule, combo?.theme ?? manifest.default?.theme ?? null);
+  return optionsFor(rule, ground, rule?.shapes?.[format] ?? null);
+}
+
+// An exploration's graphic (lib/exploration-art.ts): anything standing on the piece can become an
+// illustration or either mascot standing whole, on the ground Claude gave it; a head off an edge takes
+// another face.
+export async function explorationArtOptions(html: string, slot: string): Promise<ArtOptions> {
+  const piece = artPiecesOf(html).find((p) => p.key === slot);
+  if (!piece) throw new Error(`${slot} is not a graphic of this exploration.`);
+  const rule: ArtRule = takesOnlyFaces(piece) ? { accepts: ['mascot'], form: 'head' } : { accepts: ['illustration', 'mascot-2d', 'mascot'], form: 'body' };
+  return optionsFor(rule, piece.ground || 'white', null);
+}
+
+async function optionsFor(rule: ArtRule | undefined, ground: string, shape: Shape | null): Promise<ArtOptions> {
   const accepts = rule?.accepts ?? ['mascot', 'mascot-2d', 'image'];
-  const shape = rule?.shapes?.[format] ?? null;
   const out: ArtOptions = { ground, accepts, shape, registers: [], illustrations: [], mascot2d: [], mascot: [] };
 
   if (accepts.includes('illustration')) {

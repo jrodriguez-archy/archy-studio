@@ -73,9 +73,12 @@ export class MissingRequired extends Error {
 export async function prepareFill({ template, format, design, theme, slots: given, fillDefaults = false, edits = {}, smallerText = false, exploration }: Omit<RenderInput, 'scale'>, origin = ORIGIN, slotsOnly = false): Promise<FillPlan> {
   if (template === 'exploration') {
     if (!exploration) throw new Error('This exploration has no design to draw (its HTML was not kept).');
-    if (slotsOnly) return { slots: {} } as FillPlan;
+    // Its slots are the graphics Claude placed (lib/exploration-art.ts): null draws them as placed.
+    const { artSlotsOf } = await import('./exploration-art');
+    const art = Object.fromEntries(Object.keys(artSlotsOf(exploration.html)).map((k) => [k, given?.[k] ?? null]));
+    if (slotsOnly) return { slots: art } as FillPlan;
     const { explorationPlan } = await import('./compose');
-    return explorationPlan({ ...exploration, format, edits }, origin);
+    return explorationPlan({ ...exploration, format, edits, slots: art }, origin);
   }
   const [manifest, config] = await Promise.all([loadManifest(template), loadConfig(template)]);
   const combo = resolveCombo(manifest, design, theme);

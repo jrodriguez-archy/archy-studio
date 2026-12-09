@@ -28,6 +28,7 @@ Explorations (everyone)
 
 Daily AI limits, lower (everyone)
 - Per person: generated images 15 (was 30), background removal 30 (60), photo extension 15 (30), images for explorations and illustrations 30 (100; make_illustration and scene shapes count here), archyphoto 20 (50), Archy placements 10 (20) (`DAILY` in `lib/assets.ts`).
+- Reaching one is said plainly, never as a generic error: which limit, how many a day, and when one frees up. The app shows a "Daily limit reached" notice (Assets, Canvas, the scene-shape button before anything is drawn, the photo-drop page); Claude tells the person the same through the MCP, including AI placeholders and dark-ground files skipped by the limit (`LimitReached`, `limitResponse` in `lib/assets.ts`).
 
 Studio 2.0 (per-person access, Juan only for now)
 - The web is the library; private by default, shared on request (`share`); admins see everything.

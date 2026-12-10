@@ -32,6 +32,8 @@ export default {
     '/api/preview/[template]/[format]': ['./templates/*/manifest.json', './scripts/fit.js', './scripts/edits.js'],
     // The Canvas editor reads the asset library list and every template's files (fill plan, editor context).
     ...Object.fromEntries(canvasPages.map((r) => [r, canvasFiles])),
+    // Brand › Logo draws every file from the master logo.
+    '/api/brand/logo': ['./brand-kit/archy/logo.svg'], '/api/brand/logos': ['./brand-kit/archy/logo.svg'],
   },
   // Paper references and sources are for designers, never read by the app: no function carries them.
   outputFileTracingExcludes: { '**': notNeeded, ...Object.fromEntries(listing.map((r) => [r, noImages])) },

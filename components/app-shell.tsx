@@ -18,10 +18,10 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   const me = await currentUser();
   // Studio 2.0: the app is the person's library (the work happens in Claude); Canvas stays for hand edits.
   const sections: NavSection[] = me?.v2 ? [
-    { label: 'Library', items: [{ href: '/', label: 'Designs', icon: 'gallery' }, { href: '/assets', label: 'Assets', icon: 'assets' }, { href: '/templates', label: 'Templates', icon: 'templates' }, { href: '/archive', label: 'Archive', icon: 'archive' }] },
+    { label: 'Library', items: [{ href: '/', label: 'Designs', icon: 'gallery' }, { href: '/assets', label: 'Assets', icon: 'assets' }, { href: '/templates', label: 'Templates', icon: 'templates' }, { href: '/brand', label: 'Brand', icon: 'brand' }, { href: '/archive', label: 'Archive', icon: 'archive' }] },
     { label: 'Edit', items: [{ href: '/canvas', label: 'Canvas', icon: 'canvas' }] },
   ] : [
-    { label: 'Library', items: [{ href: '/', label: 'Gallery', icon: 'gallery' }, { href: '/templates', label: 'Templates', icon: 'templates' }, { href: '/archive', label: 'Archive', icon: 'archive' }] },
+    { label: 'Library', items: [{ href: '/', label: 'Gallery', icon: 'gallery' }, { href: '/templates', label: 'Templates', icon: 'templates' }, { href: '/brand', label: 'Brand', icon: 'brand' }, { href: '/archive', label: 'Archive', icon: 'archive' }] },
     { label: 'Create', items: [{ href: '/canvas', label: 'Canvas', icon: 'canvas' }, { href: '/assets', label: 'Assets', icon: 'assets' }] },
   ];
   // Less used, at the bottom of the rail: Install, Admin (admins only, in a menu) and the account.

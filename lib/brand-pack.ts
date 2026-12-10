@@ -63,7 +63,8 @@ export const MASTERS: { medium: Medium; name: string; driveId: string; use: stri
   },
 ];
 
-const COLOUR_ROLES = [
+/** The palette with each colour's role (Brand › Colors shows it too). */
+export const COLOUR_ROLES = [
   { name: 'Royal Blue', hex: '#013DF5', use: 'the accent: links, buttons, key numbers, the logo on white' },
   { name: 'Navy (Blue Tint 800)', hex: '#00004E', use: 'text on light grounds, dark grounds, table headers' },
   { name: 'Primary Blue', hex: '#0000C9', use: 'top of the blue gradient ground' },

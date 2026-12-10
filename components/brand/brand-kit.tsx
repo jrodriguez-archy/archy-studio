@@ -13,7 +13,7 @@ export type Swatch = { name: string; hex: string; use: string };
 const SIZES = [512, 1024, 2048, 4096];
 const GROUND_LABEL: Record<string, string> = { white: 'White', navy: 'Navy', royal: 'Royal' };
 
-function Seg<T extends string | number>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
+export function Seg<T extends string | number>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex h-7 items-center rounded-[5px] bg-foreground/[0.05] p-0.5">
       {options.map((o) => (

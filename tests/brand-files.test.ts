@@ -28,3 +28,24 @@ describe('brand logo files', () => {
     expect([corner[0], corner[1], corner[2]]).toEqual([1, 61, 245].map((v) => expect.closeTo(v, -1)) as unknown as number[]);
   });
 });
+
+describe('brand mascot and kit files', () => {
+  it('draws an agent whole, with his objects, trimmed to him', async () => {
+    const { mascotFile, mascotFileSvg } = await import('@/lib/brand-files');
+    const svg = await mascotFileSvg({ form: 'body', agent: 'revenue', ground: 'royal', format: 'svg' });
+    expect(svg).toContain('data-part="props"');
+    const png = await mascotFile({ form: 'body', agent: 'revenue', ground: 'royal', format: 'png', size: 512 });
+    const m = await sharp(png.body).metadata();
+    expect(Math.max(m.width!, m.height!)).toBe(512);
+    expect(png.name).toBe('archy-mascot-agent-revenue-for-royal-512.png');
+  });
+  it('serves the kit backgrounds and refuses anything else', async () => {
+    const { kitFile } = await import('@/lib/brand-files');
+    const bg = await kitFile('texture:navy', 'jpg', { size: 1080 });
+    expect((await sharp(bg.body).metadata()).width).toBe(1080);
+    expect(bg.name).toBe('archy-background-navy-1080.jpg');
+    await expect(kitFile('texture:../secrets', 'png')).rejects.toThrow();
+    await expect(kitFile('kit/../../etc/passwd.webp', 'png')).rejects.toThrow();
+    await expect(kitFile('uploads/someone/photo.webp', 'png')).rejects.toThrow();
+  });
+});

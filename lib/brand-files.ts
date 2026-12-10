@@ -84,3 +84,88 @@ export async function logosZip(): Promise<Buffer> {
   }
   return Buffer.from(zipSync(files, { level: 6 }));
 }
+
+// ---- Brand › Mascot: the flat mascot drawn for the ground he will sit on (his antenna and edges follow it) ----
+
+export const MASCOT_GROUNDS = { white: '#FFFFFF', ice: '#E6F4FF', royal: '#013DF5', navy: '#00004E' } as const;
+export type MascotGroundKey = keyof typeof MASCOT_GROUNDS;
+export type MascotAsk = { form: 'head' | 'body'; expression?: string; pose?: string; agent?: string; ground: MascotGroundKey; format: LogoFormat; size?: number };
+
+/** The mascot's SVG for a download: his viewBox opened up so a pose or an agent's objects are never cut. */
+export async function mascotFileSvg(ask: MascotAsk): Promise<string> {
+  const { AGENTS, EXPRESSIONS, POSES, HEAD, BODY, mascotSvg } = await import('./mascot');
+  const agent = ask.agent && ask.agent in AGENTS ? (ask.agent as keyof typeof AGENTS) : undefined;
+  const pose = !agent && ask.pose && ask.pose in POSES ? (ask.pose as keyof typeof POSES) : undefined;
+  const form = agent || pose ? 'body' : ask.form;
+  const expression = (EXPRESSIONS as readonly string[]).includes(ask.expression ?? '') ? ask.expression as (typeof EXPRESSIONS)[number]
+    : agent ? AGENTS[agent].face : pose ? POSES[pose].face : 'happy';
+  const props = agent ? (await fs.readFile(path.join(process.cwd(), 'brand-kit/archy/mascot', `props-${agent}.svg`), 'utf8')).replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '') : undefined;
+  const svg = mascotSvg({ id: 'm', form, expression, ground: ask.ground, raise: false, pose, props: props && `<g data-part="props">${props}</g>` });
+  const box = form === 'body' ? BODY : HEAD;
+  const m = Math.round(box.w * 0.12);
+  const [vw, vh] = [box.w + 2 * m, box.h + 2 * m].map((n) => +n.toFixed(2));
+  return svg.replace(/viewBox="[^"]*"/, `viewBox="${-m} ${-m} ${vw} ${vh}"`).replace(/width="100%" height="100%"/, `width="${vw}" height="${vh}"`);
+}
+
+export function mascotName(ask: MascotAsk) {
+  const what = ask.agent ? `agent-${ask.agent}` : ask.pose ? `${ask.pose}` : `${ask.form}-${ask.expression ?? 'happy'}`;
+  return ['archy-mascot', what, `for-${ask.ground}`, ask.format === 'svg' ? null : ask.size].filter(Boolean).join('-') + `.${ask.format}`;
+}
+
+/** The mascot file: SVG; PNG transparent and trimmed to him; JPG on his ground with some air around. */
+export async function mascotFile(ask: MascotAsk): Promise<{ body: Buffer; type: string; name: string }> {
+  const svg = await mascotFileSvg(ask);
+  if (ask.format === 'svg') return { body: Buffer.from(svg), type: 'image/svg+xml', name: mascotName(ask) };
+  const size = LOGO_SIZES.includes(ask.size as (typeof LOGO_SIZES)[number]) ? ask.size! : 2048;
+  const sharp = (await import('sharp')).default;
+  const vw = Number(svg.match(/width="([\d.]+)"/)![1]);
+  // Drawn large, then trimmed to the mascot and brought to the asked long side.
+  const big = await sharp(Buffer.from(svg), { density: Math.ceil((72 * size * 1.3) / vw) }).png().toBuffer();
+  const trimmed = await sharp(big).trim({ threshold: 1 }).png().toBuffer();
+  const meta = await sharp(trimmed).metadata();
+  const long = Math.max(meta.width!, meta.height!);
+  if (ask.format === 'png') {
+    const body = await sharp(trimmed).resize({ width: meta.width! >= meta.height! ? size : undefined, height: meta.height! > meta.width! ? size : undefined }).png().toBuffer();
+    return { body, type: 'image/png', name: mascotName({ ...ask, size }) };
+  }
+  const inner = Math.round(size * 0.8);
+  const fit = await sharp(trimmed).resize({ width: meta.width! === long ? inner : undefined, height: meta.height! === long ? inner : undefined }).png().toBuffer();
+  const fm = await sharp(fit).metadata();
+  const body = await sharp({ create: { width: size, height: size, channels: 3, background: MASCOT_GROUNDS[ask.ground] } })
+    .composite([{ input: fit, left: Math.round((size - fm.width!) / 2), top: Math.round((size - fm.height!) / 2) }]).jpeg({ quality: 92 }).toBuffer();
+  return { body, type: 'image/jpeg', name: mascotName({ ...ask, size }) };
+}
+
+// ---- Brand › 2D mascot, Illustrations, Backgrounds: the kit's own files, converted when asked ----
+
+const KIT_FILE = /^kit\/(illustrations|mascot2d)\/[a-z0-9/._-]+\.webp$/i;
+const TEXTURES = ['white', 'pure-white', 'mist', 'ice', 'sky', 'royal-blue', 'primary', 'deep-blue', 'navy'] as const;
+export const BACKGROUNDS = TEXTURES;
+export type KitFormat = 'png' | 'jpg' | 'webp';
+
+/** A kit file (kit/… in the public bucket, or texture:<name>) as PNG, JPG or WebP, at its size or smaller. */
+export async function kitFile(src: string, format: KitFormat, opts: { size?: number; name?: string; ground?: string } = {}): Promise<{ body: Buffer; type: string; name: string }> {
+  const sharp = (await import('sharp')).default;
+  let input: Buffer;
+  let base: string;
+  const texture = src.match(/^texture:([a-z-]+)$/)?.[1];
+  if (texture) {
+    if (!(TEXTURES as readonly string[]).includes(texture)) throw new Error('Unknown background.');
+    input = await fs.readFile(path.join(process.cwd(), 'brand-kit/archy/textures', `${texture}.png`));
+    base = `archy-background-${texture}`;
+  } else {
+    if (!KIT_FILE.test(src) || src.includes('..')) throw new Error('Not a brand file.');
+    const { illustrationIndex } = await import('./illustrations');
+    const { publicFile } = await import('./mascot2d');
+    const res = await fetch(publicFile((await illustrationIndex()).bucket || 'thumbs', src), { signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error('This file is not available right now.');
+    input = Buffer.from(await res.arrayBuffer());
+    base = `archy-${src.split('/').pop()!.replace(/\.webp$/, '').replace(/-[0-9a-f]{8}$/, '')}`;
+  }
+  const name = (opts.name?.replace(/[^a-z0-9-]/gi, '').toLowerCase() || base) + (opts.size ? `-${opts.size}` : '') + `.${format}`;
+  let img = sharp(input);
+  if (opts.size) img = img.resize(opts.size, opts.size, { fit: 'inside', withoutEnlargement: true });
+  if (format === 'png') return { body: await img.png().toBuffer(), type: 'image/png', name };
+  if (format === 'webp') return { body: await img.webp({ quality: 90 }).toBuffer(), type: 'image/webp', name };
+  return { body: await img.flatten({ background: opts.ground && /^#[0-9a-f]{6}$/i.test(opts.ground) ? opts.ground : '#FFFFFF' }).jpeg({ quality: 92 }).toBuffer(), type: 'image/jpeg', name };
+}

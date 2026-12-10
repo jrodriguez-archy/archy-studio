@@ -64,6 +64,11 @@ export const DOCS: DocSection[] = [
     keywords: 'images photos upload folder remove background cutout pixel generate ai edit id',
   },
   {
+    slug: 'brand-kit', title: 'Brand files', group: 'Use', summary: 'The logo, colors, type, mascot, illustrations and product, to download.',
+    headings: [{ id: 'whats-there', title: 'What’s there' }, { id: 'formats', title: 'Formats' }, { id: 'right-file', title: 'The right file for the background' }],
+    keywords: 'brand logo download svg png jpg colors hex type font onest inter satoshi mascot illustration product background zip',
+  },
+  {
     slug: 'brands', title: 'Archy and DOC', group: 'Reference', summary: 'Two brands in one Studio, never mixed.', doc: true,
     headings: [{ id: 'switch', title: 'Switch brand' }, { id: 'separate', title: 'What each brand keeps' }, { id: 'doc-templates', title: 'DOC templates' }, { id: 'doc-rules', title: 'DOC rules' }],
     keywords: 'dental ownership collective brand switch tracks foundations startup acquisition',

@@ -20,12 +20,12 @@ function Bar({ children }: { children: React.ReactNode }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return <div className="flex items-center gap-2"><span className="text-[12px] text-foreground/45">{label}</span>{children}</div>;
 }
-function Tile({ bg, img, contain = true, label, href }: { bg: string; img: string; contain?: boolean; label: string; href: string }) {
+function Tile({ bg, img, contain = true, wide = false, label, href }: { bg: string; img: string; contain?: boolean; wide?: boolean; label: string; href: string }) {
   return (
     <div className="group overflow-hidden rounded-lg border">
-      <div className="relative flex aspect-square items-center justify-center" style={{ background: bg }}>
+      <div className={`relative flex items-center justify-center ${wide ? 'aspect-[16/10]' : 'aspect-square'}`} style={{ background: bg }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img} alt={label} loading="lazy" className={contain ? 'max-h-[78%] max-w-[78%] object-contain' : 'h-full w-full object-cover'} />
+        <img src={img} alt={label} loading="lazy" className={contain ? (wide ? 'max-h-[86%] max-w-[90%] object-contain' : 'max-h-[78%] max-w-[78%] object-contain') : 'h-full w-full object-cover'} />
         <a href={href} download title="Download" aria-label={`Download ${label}`}
           className="absolute right-2 bottom-2 flex size-8 items-center justify-center rounded-md bg-background/95 text-foreground/70 opacity-0 shadow-sm ring-1 ring-foreground/10 transition-opacity group-hover:opacity-100 hover:text-foreground focus:opacity-100">
           <HugeiconsIcon icon={Download04Icon} className="size-4" strokeWidth={1.8} />
@@ -174,6 +174,36 @@ export function BackgroundSection({ names }: { names: { key: string; label: stri
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
         {names.map((n) => <Tile key={n.key} bg="#F4F4F5" contain={false} img={`/api/brand/file?src=texture:${n.key}&format=webp&size=400&view=1`} label={n.label} href={href(n.key)} />)}
       </div>
+    </div>
+  );
+}
+
+// ---- The product: whole screens and the single pieces cut from them ----
+export type ProductItem = { file: string; label: string; about: string; kind: 'screen' | 'element'; dark: boolean };
+
+export function ProductSection({ items }: { items: ProductItem[] }) {
+  const [kind, setKind] = useState<'element' | 'screen'>('element');
+  const [format, setFormat] = useState<'png' | 'jpg' | 'webp'>('png');
+  const [shown, setShown] = useState(24);
+  const list = items.filter((i) => i.kind === kind);
+  const href = (i: ProductItem) => `/api/brand/file?${new URLSearchParams({ src: `product:${i.file}`, format, ...(format === 'jpg' ? { ground: i.dark ? '#00004E' : '#FFFFFF' } : {}) })}`;
+  return (
+    <div className="space-y-4">
+      <Bar>
+        <Field label="Format"><Seg label="Format" value={format} onChange={setFormat} options={[{ value: 'png', label: 'PNG' }, { value: 'jpg', label: 'JPG' }, { value: 'webp', label: 'WebP' }]} /></Field>
+      </Bar>
+      <Chips value={kind} onChange={(v) => { setKind(v as 'element' | 'screen'); setShown(24); }} options={[
+        { value: 'element', label: `Pieces (${items.filter((i) => i.kind === 'element').length})` },
+        { value: 'screen', label: `Screens (${items.filter((i) => i.kind === 'screen').length})` },
+      ]} />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {list.slice(0, shown).map((i) => (
+          <div key={i.file} title={i.about}>
+            <Tile wide bg={i.dark ? '#00004E' : '#F3F9FF'} img={`/api/brand/file?src=product:${encodeURIComponent(i.file)}&format=webp&size=800&view=1`} label={i.label} href={href(i)} />
+          </div>
+        ))}
+      </div>
+      <More shown={shown} total={list.length} onMore={() => setShown((n) => n + 48)} />
     </div>
   );
 }

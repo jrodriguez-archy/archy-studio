@@ -33,9 +33,9 @@ export default {
     // The Canvas editor reads the asset library list and every template's files (fill plan, editor context).
     ...Object.fromEntries(canvasPages.map((r) => [r, canvasFiles])),
     // Brand › Logo draws every file from the master logo.
-    '/api/brand/logo': ['./brand-kit/archy/logo.svg'], '/api/brand/logos': ['./brand-kit/archy/logo.svg'],
+    '/api/brand/logo': ['./brand-kit/archy/logo.svg', './brand-kit/doc/lockup.svg'], '/api/brand/logos': ['./brand-kit/archy/logo.svg', './brand-kit/doc/lockup.svg'],
     // Brand › Mascot draws him with his agents' objects; Backgrounds are the kit's pixel textures.
-    '/api/brand/mascot': ['./brand-kit/archy/mascot/*.svg'], '/brand': ['./brand-kit/archy/mascot2d.json', './brand-kit/archy/illustrations.json'], '/api/brand/file': ['./brand-kit/archy/textures/*.png', './brand-kit/archy/illustrations.json'],
+    '/api/brand/mascot': ['./brand-kit/archy/mascot/*.svg'], '/brand': ['./brand-kit/archy/mascot2d.json', './brand-kit/archy/illustrations.json', './brand-kit/archy/product.json'], '/api/brand/file': ['./brand-kit/archy/textures/*.png', './brand-kit/archy/illustrations.json', './brand-kit/archy/product/**/*.webp'],
   },
   // Paper references and sources are for designers, never read by the app: no function carries them.
   outputFileTracingExcludes: { '**': notNeeded, ...Object.fromEntries(listing.map((r) => [r, noImages])) },

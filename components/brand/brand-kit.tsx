@@ -7,11 +7,11 @@ import { Copy01Icon, Download04Icon } from '@hugeicons/core-free-icons';
 
 // Brand: the brand's pieces to download and use anywhere (lib/brand-files.ts draws the logo files).
 
-export type LogoCard = { kind: string; kindLabel: string; color: string; colorLabel: string; on: string; preview: string; grounds: { key: string; hex: string }[] };
+export type LogoCard = { brand: string; kind: string; kindLabel: string; color: string; colorLabel: string; on: string; preview: string; grounds: { key: string; hex: string }[] };
 export type Swatch = { name: string; hex: string; use: string };
 
 const SIZES = [512, 1024, 2048, 4096];
-const GROUND_LABEL: Record<string, string> = { white: 'White', navy: 'Navy', royal: 'Royal' };
+const GROUND_LABEL: Record<string, string> = { white: 'White', navy: 'Navy', royal: 'Royal', cream: 'Cream', red: 'Red', dark: 'Dark', startup: 'Startup', acquisition: 'Acquisition' };
 
 export function Seg<T extends string | number>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
   return (
@@ -31,12 +31,12 @@ export function LogoTile({ logo }: { logo: LogoCard }) {
   const [size, setSize] = useState(2048);
   const [ground, setGround] = useState(logo.grounds[0].key);
   const bg = format === 'jpg' ? logo.grounds.find((g) => g.key === ground)!.hex : logo.grounds[0].hex;
-  const params = new URLSearchParams({ kind: logo.kind, color: logo.color, format, ...(format !== 'svg' ? { size: String(size) } : {}), ...(format === 'jpg' ? { ground } : {}) });
+  const params = new URLSearchParams({ brand: logo.brand, kind: logo.kind, color: logo.color, format, ...(format !== 'svg' ? { size: String(size) } : {}), ...(format === 'jpg' ? { ground } : {}) });
   return (
     <div className="overflow-hidden rounded-lg border">
       <div className="flex h-40 items-center justify-center" style={{ background: bg }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo.preview} alt={`${logo.kindLabel}, ${logo.colorLabel}`} className={logo.kind === 'symbol' ? 'h-16' : 'h-14'} />
+        <img src={logo.preview} alt={`${logo.kindLabel}, ${logo.colorLabel}`} className={logo.kind === 'symbol' ? 'h-16' : logo.kind === 'lockup' ? 'h-16' : 'h-14'} />
       </div>
       <div className="space-y-3 p-3">
         <div>

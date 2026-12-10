@@ -2,6 +2,9 @@
 
 ## archy-studio 2.0.0 (unreleased)
 
+Brand files (everyone)
+- Library › Brand: the logo (Archy's wordmark and symbol in Royal Blue and white; DOC's lockup and symbol in its allowed colourways, for people with DOC), the palette, the type, the flat and 2D mascot, the illustrations, product pieces and screens, and the pixel gradients, to download as SVG, PNG, JPG or WebP at several sizes, with a ZIP of all logos. Files are drawn or converted from the brand's masters when asked (`lib/brand-files.ts`, `/api/brand/*`; DOC's lockup master in `brand-kit/doc/lockup.svg`). Docs › Brand files.
+
 28 new templates (everyone)
 - 28 template families from Master - Ads (75 designs, 219 design-theme combinations): feature launches, stats, comparisons, pricing, testimonials, case studies, tips, checklists, hiring, milestones, holidays, referrals and more. Icon slots (`slot-icon-<n>`, a Hugeicons name per item); Claude picks the design and theme by the content. Out of preview: listed for everyone.
 

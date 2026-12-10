@@ -49,3 +49,20 @@ describe('brand mascot and kit files', () => {
     await expect(kitFile('uploads/someone/photo.webp', 'png')).rejects.toThrow();
   });
 });
+
+describe('DOC logo files', () => {
+  it('offers only the colourways DOC allows, the symbol without the ink one', async () => {
+    const { LOGOS, colorsOf, isLogo } = await import('@/lib/brand-files');
+    expect(Object.keys(LOGOS.doc.colors)).toEqual(['ink-red', 'red', 'cream']);
+    expect(colorsOf('doc', 'symbol')).toEqual(['red', 'cream']);
+    expect(isLogo('doc', 'symbol', 'ink-red')).toBe(false);
+    expect(isLogo('doc', 'lockup', 'navy')).toBe(false);
+  });
+  it('paints the square and the wordmark of the ink-and-red lockup apart', async () => {
+    const { logoSvg } = await import('@/lib/brand-files');
+    const svg = await logoSvg('lockup', 'ink-red', 'doc');
+    expect(svg.match(/fill="#ED0606"/g)?.length).toBe(1);
+    expect(svg.match(/fill="#222222"/g)?.length).toBe(25);
+    expect(svg).not.toMatch(/SQUARE|WORDMARK|<!--/);
+  });
+});

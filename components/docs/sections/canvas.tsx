@@ -62,6 +62,7 @@ export function Canvas({ doc }: { doc: boolean }) {
         Illustrations never sit on Royal: use the design’s White or Navy theme. On dark backgrounds Studio uses the version with white hair.
         Explorations work the same way: each mascot or illustration Claude placed can be changed.
       </p>
+      <Shot src="/docs/canvas-art-picker.webp" alt="The graphic picker in Canvas" caption="Change: only what fits that spot, on its own background." />
       <Callout kind="note">
         Some spots ask for a wide or tall scene. A scene without that version is placed whole, with an <Ui>ⓘ</Ui>. Where it can be
         drawn, <Ui>Make a wide version</Ui> (or tall) shows how many AI images it uses before anything is made. It takes about a minute,

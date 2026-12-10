@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Briefs, Callout, H2, Rows, Ui } from '../ui';
+import { Briefs, Callout, H2, Rows, Shot, Ui } from '../ui';
 
 export function MascotIllustrations() {
   return (
@@ -15,6 +15,8 @@ export function MascotIllustrations() {
         <li><strong>Ask for one</strong> in your brief or afterwards: “use the 2D Archy jumping”, “use the golf scene”, “Archy with the Scribe objects”.</li>
         <li><strong>Change it in Canvas:</strong> select it under Images and choose <Ui>Change</Ui>. You see only what fits that spot, on its own background. <Link href="/docs/canvas#graphic">Canvas</Link></li>
       </ul>
+
+      <Shot src="/docs/canvas-art-picker.webp" alt="Changing the graphic in Canvas" caption="In Canvas, Change shows only what fits that spot: here, the ink scenes for Night Out Scene, on its Navy background." />
 
       <H2 id="mascot">Archy, the mascot</H2>
       <Rows rows={[

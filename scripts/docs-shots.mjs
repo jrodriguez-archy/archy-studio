@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // Screenshots for the Docs (public/docs/*.webp), taken from the running app. Opens its own Chromium
 // window with a separate profile (.docs-shots/): sign in there the first time; later runs reuse it.
+// Captures: gallery (your library, Mine), set-panel, templates, template-panel, canvas, canvas-inspector,
+// archive-select, brand, canvas-art-picker, brand-menu (and photo-link with PHOTO_LINK).
 // Without --examples it only looks: nothing is created or changed.
-// Usage: node scripts/docs-shots.mjs [baseUrl] (default http://localhost:3001). PHOTO_LINK=<request id> adds
+// Run it with --examples for pictures the whole team can see: a real account's designs and docs can carry
+// client names and prices. Usage: node scripts/docs-shots.mjs [baseUrl] (default http://localhost:3001). PHOTO_LINK=<request id> adds
 // the photo link page. --examples (run with node --env-file=.env.local): first makes a few example sets from
 // templates in Canvas (their sample copy) so the gallery has something to show, archives two of them for the
 // Archive picture, and deletes them all at the end, even if something fails (files and records): only what it made.
@@ -19,7 +22,9 @@ const TEMPLATES = ['booth-icon-list', 'countdown-mascot', 'speaker-invite', 'nig
 await fs.mkdir(OUT, { recursive: true });
 
 const db = EXAMPLES ? (await import('@supabase/supabase-js')).createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SECRET_KEY) : null;
-const ctx = await chromium.launchPersistentContext(path.resolve('.docs-shots'), { headless: false, viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+// Playwright's own Chromium when it is installed (npx playwright install chromium); otherwise Google Chrome.
+const open = (channel) => chromium.launchPersistentContext(path.resolve('.docs-shots'), { headless: false, viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, ...(channel ? { channel } : {}) });
+const ctx = await open().catch(() => open('chrome'));
 const page = ctx.pages()[0] ?? (await ctx.newPage());
 const wait = (ms) => page.waitForTimeout(ms);
 const made = []; // ids of the example designs saved
@@ -72,11 +77,16 @@ try {
     await db.from('renders').update({ archived_at: new Date().toISOString() }).in('set_id', data.map((r) => r.set_id));
   }
 
-  // Gallery (the team's), and the set with the most formats open.
-  await page.goto(`${BASE}/?all=1`); await wait(3000); await shot('gallery');
+  // Your library (Mine, templates only: the examples first; never someone's private designs, and no Docs & links,
+  // which hold real client documents), and an example set open (never a real client's design).
+  await page.goto(`${BASE}/?made=template`); await wait(3000); await shot('gallery');
   const cards = page.locator('figure button[aria-label^="Open "]');
-  const counts = await cards.evaluateAll((els) => els.map((e) => Number(e.getAttribute('aria-label').match(/(\d+) formats?$/)?.[1] ?? 1)));
-  await cards.nth(counts.indexOf(Math.max(...counts))).click(); await wait(2500); await shot('set-panel');
+  if (EXAMPLES) await cards.first().click();
+  else {
+    const counts = await cards.evaluateAll((els) => els.map((e) => Number(e.getAttribute('aria-label').match(/(\d+) formats?$/)?.[1] ?? 1)));
+    await cards.nth(counts.indexOf(Math.max(...counts))).click();
+  }
+  await wait(2500); await shot('set-panel');
   const canvasHref = await page.locator('a[href^="/canvas/"]').first().getAttribute('href');
 
   // Templates: the catalog and one template's details.
@@ -97,8 +107,18 @@ try {
   await wait(800); await shot('archive-select');
   await page.keyboard.press('Escape');
 
-  // The brand menu, open.
-  await page.goto(`${BASE}/`); await wait(1500);
+  // Brand: the brand files to download.
+  await page.goto(`${BASE}/brand`); await wait(3500); await shot('brand');
+
+  // Canvas: a template's graphic, with its picker open (a new design, never saved).
+  await page.goto(`${BASE}/canvas/new?template=night-out-scene&format=post`); await wait(9000);
+  await page.getByText('Scene', { exact: true }).first().click({ timeout: 5000 }).catch(() => {}); await wait(1200);
+  await page.getByRole('button', { name: 'Change', exact: true }).click({ timeout: 5000 }).catch(() => {}); await wait(3500);
+  await shot('canvas-art-picker');
+  await page.keyboard.press('Escape');
+
+  // The brand menu, open (over the Brand page: the library behind it would show real documents).
+  await page.goto(`${BASE}/brand`); await wait(2500);
   await page.locator('button[aria-label^="Brand:"]').click(); await wait(600); await shot('brand-menu');
   await page.keyboard.press('Escape');
 

@@ -1,4 +1,4 @@
-import { Callout, H2, Rows, Ui } from '../ui';
+import { Callout, H2, Rows, Shot, Ui } from '../ui';
 
 export function BrandKit({ doc }: { doc: boolean }) {
   return (
@@ -8,6 +8,8 @@ export function BrandKit({ doc }: { doc: boolean }) {
         email, a sign, a partner’s page. Every file is made from the brand’s own masters when you download it, so it is always the
         current one.
       </p>
+
+      <Shot src="/docs/brand.webp" alt="The Brand page" caption="Brand: the logo, colors, type, mascot, illustrations, product and backgrounds, ready to download." />
 
       <H2 id="whats-there">What’s there</H2>
       <Rows rows={[

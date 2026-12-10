@@ -50,13 +50,18 @@ export const DOCS: DocSection[] = [
   },
   {
     slug: 'templates', title: 'Templates', group: 'Use', summary: 'The approved designs Studio builds from.',
-    headings: [{ id: 'catalog', title: 'The catalog' }, { id: 'formats', title: 'Formats' }, { id: 'designs-themes', title: 'Designs and themes' }, { id: 'template-page', title: 'A template’s page' }, { id: 'use', title: 'Use a template' }],
+    headings: [{ id: 'catalog', title: 'The catalog' }, { id: 'formats', title: 'Formats' }, { id: 'designs-themes', title: 'Designs and themes' }, { id: 'per-piece', title: 'Chosen for each piece' }, { id: 'template-page', title: 'A template’s page' }, { id: 'use', title: 'Use a template' }],
     keywords: 'catalog layout post square stories og cover theme design slot limits room',
   },
   {
     slug: 'explorations', title: 'Explorations', group: 'Use', summary: 'New designs in the brand when no template fits.',
-    headings: [{ id: 'what', title: 'What an exploration is' }, { id: 'when', title: 'When Claude explores' }, { id: 'ask', title: 'How to ask' }, { id: 'references', title: 'References and Notion briefs' }, { id: 'kinds', title: 'Two kinds of piece' }, { id: 'images', title: 'Images' }, { id: 'product', title: 'The product' }, { id: 'mascot', title: 'The mascot' }, { id: 'checks', title: 'What Studio checks' }, { id: 'change', title: 'Change it' }, { id: 'propose', title: 'Propose it as a template' }, { id: 'not-yet', title: 'Not yet', doc: true }],
+    headings: [{ id: 'what', title: 'What an exploration is' }, { id: 'when', title: 'When Claude explores' }, { id: 'ask', title: 'How to ask' }, { id: 'references', title: 'References and Notion briefs' }, { id: 'kinds', title: 'Two kinds of piece' }, { id: 'images', title: 'Images' }, { id: 'product', title: 'The product' }, { id: 'mascot', title: 'The mascot and illustrations' }, { id: 'checks', title: 'What Studio checks' }, { id: 'change', title: 'Change it' }, { id: 'propose', title: 'Propose it as a template' }, { id: 'not-yet', title: 'Not yet', doc: true }],
     keywords: 'explore exploration new design no template banner linkedin email flyer reference notion generated ai image mascot robot agent pose product screen scrim propose',
+  },
+  {
+    slug: 'mascot-illustrations', title: 'Mascot and illustrations', group: 'Use', summary: 'Archy, his 2D version and the illustrations: chosen for each piece, and new ones on request.',
+    headings: [{ id: 'choose', title: 'The graphic of each piece' }, { id: 'mascot', title: 'Archy, the mascot' }, { id: 'mascot-2d', title: 'The 2D mascot' }, { id: 'illustrations', title: 'Illustrations' }, { id: 'new', title: 'A new illustration' }, { id: 'shapes', title: 'Wide and tall versions' }, { id: 'download', title: 'Download them' }],
+    keywords: 'mascot archy 2d 3d pose face agent illustration sticker scene drawing draw new wide tall change graphic',
   },
   {
     slug: 'canvas', title: 'Canvas', group: 'Use', summary: 'Fix copy, photos, colours and sizes by hand, or with Claude.',

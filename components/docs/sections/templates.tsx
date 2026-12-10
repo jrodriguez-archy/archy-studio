@@ -30,6 +30,15 @@ export function Templates({ doc }: { doc: boolean }) {
         {doc && ' Every DOC template comes in Foundations, Startup, Acquisition, Dark and Light.'}
       </p>
 
+      <H2 id="per-piece">Chosen for each piece</H2>
+      <p>Some parts of a template are picked for your message every time, so two pieces from the same template never look alike:</p>
+      <Rows rows={[
+        ['The graphic', 'The mascot, the 2D mascot or an illustration, chosen for what the piece says (a bowling scene for a bowling night). Change it in Canvas, or ask Claude.'],
+        ['Icons', 'Templates with a list (Feature Grid, Checklist…) take an icon per item, chosen for its topic.'],
+        ['Design and theme', 'Claude picks the layout and colors that suit the content; name one to choose it yourself.'],
+      ]} />
+      <p><Link href="/docs/mascot-illustrations">Mascot and illustrations</Link></p>
+
       <H2 id="template-page">A template’s page</H2>
       <p>Click a card to see its details, or open its full page:</p>
       <Rows rows={[

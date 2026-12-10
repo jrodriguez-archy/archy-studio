@@ -20,7 +20,7 @@ export type DocSection = {
 export const DOCS: DocSection[] = [
   {
     slug: '', title: 'Overview', group: 'Start', summary: 'What Archy Studio does and where to start.',
-    headings: [{ id: 'what', title: 'What Studio does' }, { id: 'ways', title: 'Three ways to work' }, { id: 'brands', title: 'Archy and DOC', doc: true }, { id: 'start', title: 'Start here' }],
+    headings: [{ id: 'what', title: 'What Studio does' }, { id: 'ways', title: 'Ways to work' }, { id: 'brands', title: 'Archy and DOC', doc: true }, { id: 'start', title: 'Start here' }],
     keywords: 'intro welcome getting started',
   },
   {
@@ -30,18 +30,23 @@ export const DOCS: DocSection[] = [
   },
   {
     slug: 'make-designs', title: 'Make designs with Claude', group: 'Use', summary: 'Brief Claude in your own words and get finished designs in every format.',
-    headings: [{ id: 'brief', title: 'Write a brief' }, { id: 'examples', title: 'Example briefs' }, { id: 'what-happens', title: 'What Claude does' }, { id: 'formats', title: 'Formats and covers' }, { id: 'options', title: 'Options, designs and themes' }, { id: 'fit', title: 'When copy does not fit' }, { id: 'left-out', title: 'Details left out' }, { id: 'sets', title: 'Sets and new versions' }, { id: 'projects', title: 'Projects' }, { id: 'from-studio', title: 'Start from Studio' }],
-    keywords: 'brief prompt render ask request copy headline shorter smaller text option version set project cover',
+    headings: [{ id: 'brief', title: 'Write a brief' }, { id: 'examples', title: 'Example briefs' }, { id: 'what-happens', title: 'What Claude does' }, { id: 'formats', title: 'Formats and covers' }, { id: 'options', title: 'Options, designs and themes' }, { id: 'fit', title: 'When copy does not fit' }, { id: 'left-out', title: 'Details left out' }, { id: 'sets', title: 'Sets and new versions' }, { id: 'change', title: 'Change a design by asking' }, { id: 'find', title: 'Find a design' }, { id: 'projects', title: 'Projects' }, { id: 'from-studio', title: 'Start from Studio' }],
+    keywords: 'brief prompt render ask request copy headline shorter smaller text option version set project cover change edit chat find search placeholder',
   },
   {
-    slug: 'photos-logos', title: 'Photos and logos', group: 'Use', summary: 'Real photos, placeholders, photo links and partner logos.',
-    headings: [{ id: 'people', title: 'Photos of people' }, { id: 'placeholders', title: 'Placeholder photos' }, { id: 'photo-links', title: 'Send photos with a photo link' }, { id: 'from-assets', title: 'Use a photo from Assets' }, { id: 'links', title: 'Photos as links' }, { id: 'logos', title: 'Partner and sponsor logos' }],
-    keywords: 'image picture headshot portrait cutout attach upload link silhouette logo partner sponsor',
+    slug: 'documents', title: 'Docs, decks and documents', group: 'Use', summary: 'Google Docs, Google Slides and PDF documents in the brand, made by Claude.',
+    headings: [{ id: 'google', title: 'Connect Google once' }, { id: 'google-docs', title: 'Google Docs' }, { id: 'google-slides', title: 'Google Slides' }, { id: 'pdf', title: 'PDF documents' }, { id: 'anything', title: 'The brand for anything else' }, { id: 'words', title: 'Your words and facts' }, { id: 'library', title: 'In your library' }],
+    keywords: 'google doc docs slides deck presentation pdf document one-pager recap proposal report drive connect brand pack artifact',
   },
   {
-    slug: 'gallery', title: 'Gallery, sets and projects', group: 'Use', summary: 'Find, download and organise everything Studio made.',
-    headings: [{ id: 'gallery', title: 'The gallery' }, { id: 'open-set', title: 'Open a set' }, { id: 'download', title: 'Download' }, { id: 'set-menu', title: 'The set menu' }, { id: 'projects', title: 'Projects' }, { id: 'archive', title: 'Archive' }, { id: 'who', title: 'Who can change what' }],
-    keywords: 'download zip png move rename archive delete restore link share folder project',
+    slug: 'photos-logos', title: 'Photos and logos', group: 'Use', summary: 'Real photos, archyphoto, Archy in a photo, photo tools and partner logos.',
+    headings: [{ id: 'people', title: 'Photos of people' }, { id: 'placeholders', title: 'Placeholder photos' }, { id: 'photo-links', title: 'Send photos with a photo link' }, { id: 'from-assets', title: 'Use a photo from Assets' }, { id: 'links', title: 'Photos as links' }, { id: 'archyphoto', title: 'archyphoto: photos made for Archy' }, { id: 'archy-in-photo', title: 'Archy in the photo' }, { id: 'photo-tools', title: 'Photo tools in the chat' }, { id: 'framing', title: 'How photos are framed' }, { id: 'logos', title: 'Partner and sponsor logos' }],
+    keywords: 'image picture headshot portrait cutout attach upload link silhouette logo partner sponsor archyphoto ai photo archybot mascot scene remove background pixel tone crop',
+  },
+  {
+    slug: 'gallery', title: 'Your library and sharing', group: 'Use', summary: 'Your designs and docs, private until you share them; download and organise them.',
+    headings: [{ id: 'gallery', title: 'Your library' }, { id: 'sharing', title: 'Private until you share' }, { id: 'open-set', title: 'Open a set' }, { id: 'download', title: 'Download' }, { id: 'set-menu', title: 'The set menu' }, { id: 'projects', title: 'Projects' }, { id: 'archive', title: 'Archive' }, { id: 'who', title: 'Who can change what' }],
+    keywords: 'library designs mine shared everyone private share team make private download zip png pdf move rename archive delete restore link folder project docs links',
   },
   {
     slug: 'templates', title: 'Templates', group: 'Use', summary: 'The approved designs Studio builds from.',

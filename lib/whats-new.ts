@@ -24,6 +24,12 @@ export const RELEASES: Release[] = [
         ],
       },
       {
+        title: 'Brand files',
+        notes: [
+          'Everything Archy, ready to download: the logo, colors, type, the mascot in 2D and flat, illustrations, product pieces and backgrounds, as SVG, PNG or JPG in the size you need.',
+        ],
+      },
+      {
         title: 'Docs, decks and documents in the brand',
         notes: [
           'Google Docs: Claude writes a branded Doc from the Archy Doc master (cover, sections, tables, checklists) straight into your Google Drive, and checks every page before handing it over.',

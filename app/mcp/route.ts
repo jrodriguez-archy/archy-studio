@@ -191,6 +191,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             template: m.id,
             title: c.title,
             category: c.category,
+            purpose: c.purpose,
             description: c.description,
             use_when: c.useWhen,
             not_when: c.notWhen,
@@ -279,7 +280,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         description: 'Which templates can be made with the facts a brief brings, best first, and what each other template is missing. Call it after reading the brief, and again after asking for missing facts.',
         inputSchema: z.object({
           facts: z.array(z.enum(factsFor(withDoc))).describe(`Facts the brief brings. person = the name of the person featured; ground-photo = a city or venue photo for an event page cover background; guest-photo = people enjoying a venue; ad-photo = a scene photo that shows a product claim (photo-led ads)${withDoc ? '; stat = a real, sourced figure (DOC); object-photo = a staged photo that is the idea of a DOC ad' : ''}.`),
-          purpose: z.enum(purposesFor(withDoc)).optional().describe('What the design is for, when clear from the brief.'),
+          purpose: z.enum(purposesFor(withDoc)).optional().describe('What the design is for (list_templates gives each template\'s purpose). Always pass it for an ad (a testimonial, an offer, a stat, a holiday...): most ads need no fact beyond their copy, so without it they all look equally eligible.'),
           brand: z.enum(BRAND_IDS).default('archy').describe('archy (default) or doc: the brand the requester is working for. DOC = Dental Ownership Collective, a separate brand.'),
           formats: z.array(z.string()).optional().describe('Formats that will be rendered, as in render (e.g. ["post", "cover"]); photos_to_ask_for lists the photos they draw. Default: as render (all but the cover; the cover alone for event-cover).'),
         }),
@@ -1504,7 +1505,8 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           if (variant) notes.push(`${m.variants?.[variant]?.label ?? variant} version`);
           const derived = Object.entries(used).filter(([k, v]) => v && !fslots[k] && m.slots[k].type === 'text').map(([k, v]) => `${k} "${v}" (derived)`);
           if (derived.length) notes.push(...derived);
-          const left = Object.entries(report.slots).filter(([, s]) => s.status === 'removed').map(([k]) => k);
+          // An art or icon slot left empty keeps the design's own graphic: nothing is left out.
+          const left = Object.entries(report.slots).filter(([k, s]) => s.status === 'removed' && m.slots[k]?.type !== 'art' && m.slots[k]?.type !== 'icon').map(([k]) => k);
           if (left.length) notes.push(`left out: ${left.join(', ')}`);
           const fitted = Object.entries(report.slots)
             .filter(([, s]) => s.status !== 'removed' && ((s.scale && s.scale < 1) || s.wrapped || s.groupWrapped))

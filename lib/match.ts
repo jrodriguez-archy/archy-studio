@@ -8,11 +8,22 @@ export const FACTS = [
   'person', 'person-title', 'person-photo', 'ad-photo', 'stat', 'object-photo',
 ] as const;
 
-export const PURPOSES = ['booth-invite', 'reminder', 'hosted-evening', 'speaker-invite', 'event-cover', 'spotlight', 'photo-claim', 'claim', 'stat', 'list', 'explainer', 'scroll-stopper', 'faculty', 'event'] as const;
+// Every template's config.purpose must be here, or match_templates can never be asked for it
+// (scripts/check-purposes.mjs checks it).
+export const PURPOSES = [
+  // Events
+  'booth-invite', 'reminder', 'hosted-evening', 'speaker-invite', 'event-cover', 'workshop', 'event-thanks',
+  // Ads
+  'spotlight', 'photo-claim', 'stat', 'testimonial', 'offer', 'pricing', 'case-study', 'feature-launch', 'features',
+  'product-update', 'comparison', 'checklist', 'tip', 'myth-fact', 'social-quote', 'poll', 'messaging', 'demo-reminder',
+  'patient-survey', 'referral', 'integration', 'milestone', 'holiday', 'hiring', 'team',
+  // DOC
+  'claim', 'list', 'explainer', 'scroll-stopper', 'faculty', 'event',
+] as const;
 
 // Facts and purposes only DOC templates use: people without DOC never see them.
 const DOC_FACTS: readonly string[] = ['stat', 'object-photo'];
-const DOC_PURPOSES: readonly string[] = ['claim', 'stat', 'list', 'explainer', 'scroll-stopper', 'faculty', 'event'];
+const DOC_PURPOSES: readonly string[] = ['claim', 'list', 'explainer', 'scroll-stopper', 'faculty', 'event'];
 export const factsFor = (withDoc: boolean) => (withDoc ? FACTS : FACTS.filter((f) => !DOC_FACTS.includes(f))) as unknown as typeof FACTS;
 export const purposesFor = (withDoc: boolean) => (withDoc ? PURPOSES : PURPOSES.filter((p) => !DOC_PURPOSES.includes(p))) as unknown as typeof PURPOSES;
 

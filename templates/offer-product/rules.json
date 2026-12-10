@@ -1,5 +1,5 @@
 {
-  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review. CTA: kept clear of the product image (Panel), where a long CTA would run onto it.",
   "slots": {
     "badge": {
       "maxLines": 1,
@@ -15,7 +15,14 @@
     },
     "cta": {
       "maxLines": 1,
-      "minScale": 0.85
+      "minScale": 0.85,
+      "block": "CTA Button",
+      "avoid": [
+        {
+          "node": "slot-image-product",
+          "gap": 24
+        }
+      ]
     },
     "offer": {
       "maxLines": 1,

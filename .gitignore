@@ -14,3 +14,4 @@ next-env.d.ts
 # Local Claude Code files (preview server, plugin on for this folder)
 .claude/launch.json
 .claude/settings.json
+scripts/mcp-local.mjs

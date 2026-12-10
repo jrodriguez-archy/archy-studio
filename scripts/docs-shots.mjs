@@ -30,8 +30,13 @@ const wait = (ms) => page.waitForTimeout(ms);
 const made = []; // ids of the example designs saved
 
 // Everything visible loaded (images, fonts), then the picture, as WebP. No dev-tools badge.
+// The pictures show Studio as most of the team sees it: no brand switcher (only people with DOC have it,
+// and for the others DOC does not exist), no Admin and no Everyone tab (admins only). The brand menu's own
+// picture keeps the switcher: it is on a page only people with DOC see.
+const ADMIN = 'button[aria-label="Admin"],a[href="/?all=1"],a[href^="/?all=1&"]{display:none!important}';
+const SWITCHER = 'button[aria-label^="Brand:"]{display:none!important}';
 async function shot(name) {
-  await page.addStyleTag({ content: 'nextjs-portal{display:none!important}' }).catch(() => {});
+  await page.addStyleTag({ content: `nextjs-portal{display:none!important}${ADMIN}${name === 'brand-menu' ? '' : SWITCHER}` }).catch(() => {});
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].filter((i) => i.getBoundingClientRect().top < innerHeight).map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))));

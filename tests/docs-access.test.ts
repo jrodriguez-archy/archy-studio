@@ -26,7 +26,7 @@ describe('Docs by access', () => {
   it('never says DOC in the text of the sections people without it see', () => {
     for (const d of docsFor(true, false)) {
       const html = renderToStaticMarkup(createElement(SECTIONS[d.slug], { doc: false }));
-      expect(html, d.slug || 'overview').not.toMatch(/\bDOC\b|Dental Ownership/);
+      expect(html, d.slug || 'overview').not.toMatch(/\bDOC\b|Dental Ownership|Satoshi|Foundations|Acquisition track|Startup track/);
     }
   });
 

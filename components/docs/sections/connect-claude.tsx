@@ -8,7 +8,7 @@ export function ConnectClaude() {
     <>
       <p>
         Archy Studio works inside Claude as a plugin. You add it once; after that, any conversation can make designs, and they land in
-        your Studio gallery with your name.
+        your Studio library with your name.
       </p>
 
       <H2 id="claude-app">In the Claude app</H2>
@@ -38,7 +38,7 @@ export function ConnectClaude() {
       <p>When you click <Ui>Allow</Ui>, Claude can do these things in Studio, always as you:</p>
       <Rows rows={[
         ['Templates', 'List them, read what each needs and its length limits, and pick the best one for your brief.'],
-        ['Designs', 'Make designs in every format and save them to the gallery, in a set.'],
+        ['Designs', 'Make designs in every format and save them to the library, in a set.'],
         ['Images', 'Read the team’s images in Assets, and send you a link to upload photos.'],
         ['Projects', 'List projects and create one when you ask to file designs in it.'],
         ['Canvas', 'See the design you have open and edit it live, as you watch. You can undo every change.'],
@@ -99,7 +99,7 @@ export function ConnectClaude() {
       <ul>
         <li>Start a <strong>new conversation</strong>: tools added during a conversation may not appear in it.</li>
         <li>Check the plugin is installed and enabled under <Ui>Plugins</Ui>. If it is not, <a href="#reinstall">install it again</a>.</li>
-        <li>Your email must be on the Studio team list. If sign-in says it is not, ask an admin (<Link href="/docs/admin">For admins</Link>).</li>
+        <li>Your email must be on the Studio team list. If sign-in says it is not, ask an admin to add you.</li>
       </ul>
 
       <H2 id="connect-greyed">If Connect is greyed out</H2>

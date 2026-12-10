@@ -64,13 +64,13 @@ export const DOCS: DocSection[] = [
     keywords: 'mascot archy 2d 3d pose face agent illustration sticker scene drawing draw new wide tall change graphic',
   },
   {
-    slug: 'canvas', title: 'Canvas', group: 'Use', summary: 'Fix copy, photos, colours and sizes by hand, or with Claude.',
+    slug: 'canvas', title: 'Canvas', group: 'Use', summary: 'Fix copy, photos, colors and sizes by hand, or with Claude.',
     headings: [{ id: 'open', title: 'Open a design' }, { id: 'panels', title: 'The panels' }, { id: 'text', title: 'Edit text' }, { id: 'images', title: 'Photos and logos' }, { id: 'graphic', title: 'The mascot or illustration' }, { id: 'parts', title: 'Move, align and resize' }, { id: 'recolor', title: 'Recolor' }, { id: 'formats', title: 'Formats side by side' }, { id: 'inspector', title: 'The Inspector' }, { id: 'save', title: 'Save and download' }, { id: 'claude', title: 'Edit with Claude' }, { id: 'shortcuts', title: 'Keyboard shortcuts' }],
-    keywords: 'editor edit change text photo reframe zoom color colour recolor align inspector save update download shortcuts undo mascot illustration graphic',
+    keywords: 'editor edit change text photo reframe zoom color color recolor align inspector save update download shortcuts undo mascot illustration graphic',
   },
   {
-    slug: 'assets', title: 'Assets', group: 'Use', summary: 'The team’s images: uploads, cutouts, effects and generated images.',
-    headings: [{ id: 'upload', title: 'Upload' }, { id: 'folders', title: 'Folders' }, { id: 'find', title: 'Find images' }, { id: 'effects', title: 'Effects' }, { id: 'generate', title: 'Generate an image' }, { id: 'limits', title: 'Daily limits' }, { id: 'use', title: 'Use an image' }],
+    slug: 'assets', title: 'Assets', group: 'Use', summary: 'Your images and the team’s: uploads, cutouts, effects and generated images.',
+    headings: [{ id: 'upload', title: 'Upload' }, { id: 'folders', title: 'Folders' }, { id: 'find', title: 'Find images' }, { id: 'share', title: 'Share an image' }, { id: 'effects', title: 'Effects' }, { id: 'generate', title: 'Generate an image' }, { id: 'limits', title: 'Daily limits' }, { id: 'use', title: 'Use an image' }],
     keywords: 'images photos upload folder remove background cutout pixel generate ai edit id',
   },
   {
@@ -87,11 +87,6 @@ export const DOCS: DocSection[] = [
     slug: 'rules', title: 'Rules and FAQ', group: 'Reference', summary: 'What Studio always does, and answers to common questions.',
     headings: [{ id: 'rules', title: 'The rules' }, { id: 'faq', title: 'Questions' }, { id: 'trouble', title: 'Troubleshooting' }, { id: 'account', title: 'Your account' }],
     keywords: 'faq help problem error not working password english facts',
-  },
-  {
-    slug: 'admin', title: 'For admins', group: 'Reference', summary: 'Who can sign in, reviewing new templates, and what the team asks for.', admin: true,
-    headings: [{ id: 'team', title: 'Team' }, { id: 'review', title: 'Template review' }, { id: 'missing', title: 'Missing templates' }, { id: 'proposals', title: 'Template proposals' }],
-    keywords: 'admin team add person reset password remove review approve',
   },
   {
     slug: 'whats-new', title: 'What’s new', group: 'Reference', summary: 'What changed in each version of Studio.',

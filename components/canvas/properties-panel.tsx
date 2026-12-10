@@ -219,7 +219,7 @@ export function PropertiesPanel({ comp, alignIn, preset, onPreset, recolor = tru
       )}
 
       {(comp.kind === 'tag' || comp.kind === 'line' || comp.kind === 'background') && (
-        <Section title={comp.kind === 'background' ? 'Fill' : 'Colour'}>
+        <Section title={comp.kind === 'background' ? 'Fill' : 'Color'}>
           <ColorField tokens={tokens} current={me?.backgroundColor ?? ''} onPick={(v) => onEdit(comp.id, { style: { backgroundColor: v } })} />
           {comp.kind === 'background' && edit?.style?.backgroundColor && (
             <button type="button" onClick={() => onEdit(comp.id, { style: { backgroundColor: undefined } })} className="text-[12px] text-foreground/50 underline-offset-4 hover:text-foreground hover:underline">
@@ -603,7 +603,7 @@ function ColorField({ tokens, current, onPick }: { tokens: Token[]; current: str
         <span className="min-w-0 flex-1 truncate">{t?.name ?? (current || 'None')}</span>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[248px] p-3">
-        <p className="pb-2.5 text-[12px]"><span className="font-medium">{t?.name ?? 'Colour'}</span> <span className="text-foreground/40">{current}</span></p>
+        <p className="pb-2.5 text-[12px]"><span className="font-medium">{t?.name ?? 'Color'}</span> <span className="text-foreground/40">{current}</span></p>
         <Swatches tokens={tokens} current={current} onPick={onPick} />
       </PopoverContent>
     </Popover>

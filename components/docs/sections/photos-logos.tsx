@@ -78,8 +78,8 @@ export function PhotosLogos({ doc }: { doc: boolean }) {
 
       <H2 id="logos">Partner and sponsor logos</H2>
       <p>
-        Give partner and sponsor logos as a link (PNG or SVG). Studio sets them in the design’s colour at a size balanced with the brand
-        logo. In Canvas, a logo has a <Ui>Mono</Ui> / <Ui>Color</Ui> switch to show its own colours instead.
+        Give partner and sponsor logos as a link (PNG or SVG). Studio sets them in the design’s color at a size balanced with the brand
+        logo. In Canvas, a logo has a <Ui>Mono</Ui> / <Ui>Color</Ui> switch to show its own colors instead.
       </p>
       <Callout kind="note">You can always swap a photo or logo later in Canvas: select it and choose <Ui>Upload</Ui> or <Ui>Assets</Ui>.</Callout>
     </>

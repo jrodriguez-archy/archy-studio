@@ -38,7 +38,7 @@ export function MakeDesigns({ doc }: { doc: boolean }) {
         <Step><strong>Writes the copy</strong> to fit each format’s space, and renders every format.</Step>
         <Step><strong>Delivers</strong> the images with a download link and an <Ui>Edit in Canvas</Ui> link, says which template it chose and why, what was left out, and which photos are placeholders.</Step>
       </Steps>
-      <Shot src="/docs/set-panel.webp" alt="A set open in the gallery" caption="What you get: a set in the gallery, with every format, the copy and the template used." />
+      <Shot src="/docs/set-panel.webp" alt="A set open in the library" caption="What you get: a set in the library, with every format, the copy and the template used." />
 
       <H2 id="formats">Formats and covers</H2>
       <p>“All formats” means the social ones the template has:</p>
@@ -58,7 +58,7 @@ export function MakeDesigns({ doc }: { doc: boolean }) {
       <H2 id="options">Options, designs and themes</H2>
       <p>
         Ask for options (“give me two options”) and each one is a <strong>different template, design or theme</strong>, not the same
-        design with other words. Some templates come in several <strong>designs</strong> (layouts) and <strong>themes</strong> (colour
+        design with other words. Some templates come in several <strong>designs</strong> (layouts) and <strong>themes</strong> (color
         grounds, like Navy or Royal Blue{doc ? ' for Archy, or the three tracks, Dark and Light for DOC' : ''}). Claude picks the one that suits your
         message; ask for one by name to choose it yourself: “the Navy theme”, “the Grid Card design”.
       </p>
@@ -76,11 +76,11 @@ export function MakeDesigns({ doc }: { doc: boolean }) {
 
       <H2 id="sets">Sets and new versions</H2>
       <p>
-        Everything made from one brief is a <strong>set</strong>: its formats, retries and options stack as one card in the gallery. Ask for
+        Everything made from one brief is a <strong>set</strong>: its formats, retries and options stack as one card in the library. Ask for
         changes in the same conversation (“make the headline shorter”, “now the Navy theme”) and they join the same set.
       </p>
       <p>
-        To continue later, in another conversation, open the set in the gallery, choose <Ui>New version with Claude</Ui> in its menu, and
+        To continue later, in another conversation, open the set in the library, choose <Ui>New version with Claude</Ui> in its menu, and
         paste the prompt in Claude: it carries the template, the brief and the set.
       </p>
 

@@ -12,7 +12,6 @@ export function Gallery() {
       <Rows rows={[
         [<Ui key="m">Mine</Ui>, 'What you made, private and shared.'],
         [<Ui key="s">Shared</Ui>, 'What the team has shared.'],
-        [<Ui key="e">Everyone</Ui>, 'Admins only: every design, private ones included.'],
       ]} />
       <p>
         Filter by format with <Ui>Post</Ui>, <Ui>Story</Ui>, <Ui>OG</Ui> or <Ui>Cover</Ui>, and by origin with <Ui>Templates</Ui> or{' '}
@@ -38,8 +37,8 @@ export function Gallery() {
 
       <H2 id="open-set">Open a set</H2>
       <p>Click a card to open the set. Switch formats in the strip under the image; move between sets with the arrow keys; close with <strong>Esc</strong>. The panel shows its formats and sizes, the template, the project, who made it, and the copy.</p>
-      <Shot src="/docs/set-panel.webp" alt="A set open in the gallery" caption="An open set: formats, downloads and details." />
-      <Callout kind="note">The address changes when a set is open: share that link with someone who can see the design (a shared one, or with an admin).</Callout>
+      <Shot src="/docs/set-panel.webp" alt="A set open in the library" caption="An open set: formats, downloads and details." />
+      <Callout kind="note">The address changes when a set is open: share that link with anyone on the team once the design is shared.</Callout>
 
       <H2 id="download">Download</H2>
       <Rows rows={[

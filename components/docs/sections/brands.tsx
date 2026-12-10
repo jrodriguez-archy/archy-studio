@@ -6,7 +6,7 @@ export function Brands() {
       <H2 id="switch">Switch brand</H2>
       <p>
         At the bottom of the sidebar, the brand row shows the brand you are working in. Click it and choose <strong>Archy</strong> or{' '}
-        <strong>DOC</strong>. Studio opens that brand’s gallery, and remembers your choice. Opening a link to a design, project or template
+        <strong>DOC</strong>. Studio opens that brand’s library, and remembers your choice. Opening a link to a design, project or template
         of the other brand switches for you.
       </p>
       <Shot src="/docs/brand-menu.webp" alt="The brand menu" caption="The brand menu at the bottom of the sidebar." width={1440} height={900} />
@@ -14,7 +14,7 @@ export function Brands() {
       <H2 id="separate">What each brand keeps</H2>
       <Rows rows={[
         ['Templates', 'Each brand has its own catalog.'],
-        ['Gallery and Archive', 'Designs show only in their brand.'],
+        ['Library and Archive', 'Designs show only in their brand.'],
         ['Projects', 'A project belongs to one brand.'],
         ['Assets', 'Images and folders belong to one brand.'],
       ]} />
@@ -22,7 +22,7 @@ export function Brands() {
 
       <H2 id="doc-templates">DOC templates</H2>
       <p>
-        DOC, the Dental Ownership Collective, has its own identity: Satoshi type, cream and red, and its three track colours. Every DOC
+        DOC, the Dental Ownership Collective, has its own identity: Satoshi type, cream and red, and its three track colors. Every DOC
         template comes in five themes: <strong>Foundations</strong> (red), <strong>Startup</strong> (purple), <strong>Acquisition</strong>{' '}
         (green), <strong>Dark</strong> and <strong>Light</strong>. Use the track the piece is about; Dark and Light speak for the collective as a
         whole. The templates cover claims, numbers, lists, explainers (myth and fact, glossary), scroll stoppers, faculty and events.

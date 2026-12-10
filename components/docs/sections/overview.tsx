@@ -39,7 +39,7 @@ export function Overview({ doc }: { doc: boolean }) {
           <H2 id="brands">Archy and DOC</H2>
           <p>
             Studio works for two brands: <strong>Archy</strong> (the default) and <strong>DOC</strong>, the Dental Ownership Collective. Each
-            has its own templates, images, gallery and projects, and they never mix. Switch brand at the bottom of the sidebar.{' '}
+            has its own templates, images, library and projects, and they never mix. Switch brand at the bottom of the sidebar.{' '}
             <Link href="/docs/brands">Archy and DOC</Link>
           </p>
         </>

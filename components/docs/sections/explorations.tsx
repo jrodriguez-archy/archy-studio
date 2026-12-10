@@ -35,9 +35,9 @@ export function Explorations({ doc }: { doc: boolean }) {
 
       <H2 id="references">References and Notion briefs</H2>
       <p>
-        <strong>Paste a reference</strong>: a mock-up you made, or an image from another generator, with other fonts and colours.
+        <strong>Paste a reference</strong>: a mock-up you made, or an image from another generator, with other fonts and colors.
         Claude takes the idea (the message, the composition, the kind of image) and rebuilds it in the brand. It never copies the
-        reference’s fonts, colours, logos or made-up text.
+        reference’s fonts, colors, logos or made-up text.
       </p>
       <p>
         <strong>A brief in Notion</strong>: paste its text, or share the page if Claude has the Notion connector. Its images work as
@@ -48,7 +48,7 @@ export function Explorations({ doc }: { doc: boolean }) {
       <H2 id="kinds">Two kinds of piece</H2>
       <Rows rows={[
         ['With an image', 'The photo fills the whole piece and is the subject. The copy sits on its calm part, on a scrim (white behind dark text, navy behind white text).'],
-        ['Typographic', 'No photo: the headline is the design and holds the centre, on a colour ground or a pixel texture.'],
+        ['Typographic', 'No photo: the headline is the design and holds the centre, on a color ground or a pixel texture.'],
       ]} />
       <Shot src="/docs/explore-kinds.webp" alt="An image-led post and a typographic post" width={1464} height={900} caption="Image-led (left) and typographic (right)." />
 
@@ -89,10 +89,10 @@ export function Explorations({ doc }: { doc: boolean }) {
         ['Contrast', 'Text or logo hard to read, measured on what is really behind it.'],
         ['Photos', 'Text on a photo without a scrim; a generated photo that does not fill the piece; a photo cut across the piece.'],
         ['Layout', 'A hole in a typographic piece; copy on a person, the product or the mascot.'],
-        ['Colour', 'Sky as a ground.'],
+        ['Color', 'Sky as a ground.'],
       ]} />
       <H3>Flagged</H3>
-      <p>Outside the safe area, colours outside the brand, shadows or blurs, a headline with room to grow, a small person or product.</p>
+      <p>Outside the safe area, colors outside the brand, shadows or blurs, a headline with room to grow, a small person or product.</p>
 
       <H2 id="change">Change it</H2>
       <p>

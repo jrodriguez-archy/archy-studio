@@ -25,7 +25,7 @@ export function Templates({ doc }: { doc: boolean }) {
 
       <H2 id="designs-themes">Designs and themes</H2>
       <p>
-        Some templates offer several <strong>designs</strong> (layouts) and <strong>themes</strong> (colour grounds) with the same content.
+        Some templates offer several <strong>designs</strong> (layouts) and <strong>themes</strong> (color grounds) with the same content.
         AE Spotlight, for example, has five designs (Meet Name, The Arch, Grid Card, Mosaic, Forum) in White, Royal Blue and Navy.
         {doc && ' Every DOC template comes in Foundations, Startup, Acquisition, Dark and Light.'}
       </p>

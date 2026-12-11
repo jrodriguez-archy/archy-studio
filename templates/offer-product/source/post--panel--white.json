@@ -168,10 +168,10 @@
     },
     "aRWM": {
       "position": "absolute",
-      "left": "540px",
+      "left": "520px",
       "top": "520px",
-      "width": "620px",
-      "height": "870px",
+      "width": "480px",
+      "height": "750px",
       "boxSizing": "border-box",
       "backgroundImage": "url(https://app.paper.design/file-assets/01M4697421B4576AVJ6RKSRGE3/1NKV9V8GFTVZG5V9HVVHMG4HX8.png)",
       "backgroundSize": "contain",

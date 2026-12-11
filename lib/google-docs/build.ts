@@ -1,5 +1,5 @@
 import 'server-only';
-import { studioImage } from '../studio-image';
+import { productPicture, studioImage } from '../studio-image';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
@@ -119,7 +119,16 @@ async function background(file: string | Buffer) {
 // A picture from a link or anything Studio has (lib/studio-image.ts), with its type and size.
 async function fetchImage(url: string): Promise<{ data: Buffer; type: 'png' | 'jpg'; w: number; h: number; art?: boolean } | null> {
   const got = await studioImage(url, 'white');
-  return 'problem' in got ? null : { data: got.data, type: got.type, w: got.width, h: got.height, art: got.kind === 'art' };
+  if ('problem' in got) return null;
+  // The product with Archy's frame (rounded corners, hairline border, soft shadow), at most 2000 px wide.
+  if (got.kind === 'screen' || got.kind === 'ui') {
+    // Nearly the text width: only room for the shadow around it.
+    const k = Math.min(1, 1900 / got.width);
+    const w = Math.round(got.width * k * 1.04), h = Math.round(got.height * k * 1.06);
+    const data = await productPicture(got, w, h, 'contain', 0.96);
+    return { data, type: 'png', w, h, art: got.kind === 'ui' };
+  }
+  return { data: got.data, type: got.type, w: got.width, h: got.height, art: got.kind === 'art' };
 }
 // A cover whose photo area takes the requester's photo (cover, from the centre) instead of the master's.
 async function withPhoto(file: string, photo: string, box: [number, number, number, number], notes: string[]): Promise<string | Buffer> {

@@ -1,6 +1,6 @@
 import 'server-only';
 import { PORTRAITS, staticPlaceholder } from '../placeholders';
-import { groundOf, studioImage, type Ground } from '../studio-image';
+import { groundOf, productPicture, studioImage, type Ground } from '../studio-image';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
@@ -241,8 +241,14 @@ async function framed(value: string, slot: { x: number; y: number; w: number; h:
   const k = Math.min(2, MAX_PX / Math.max(slot.w, slot.h));
   const w = Math.round(slot.w * k), h = Math.round(slot.h * k);
   if (got.kind === 'photo') return { data: new Uint8Array(await sharp(got.data).resize(w, h, { fit: 'cover', position: 'centre' }).jpeg({ quality: 86, mozjpeg: true }).toBuffer()), type: 'jpg' };
-  // A product screen fills its frame from its left edge (a frame that runs off the slide cuts its right side, like a capture).
-  if (got.kind === 'screen') return { data: new Uint8Array(await sharp(got.data).resize(w, h, { fit: 'cover', position: 'left top' }).png({ compressionLevel: 9 }).toBuffer()), type: 'png' };
+  // The product as Archy shows it (rounded, hairline border, soft shadow): a whole screen as a window running off
+  // the frame's right and bottom, a piece of it (a crop, an element) contained in the part on the slide.
+  if (got.kind === 'screen' || got.kind === 'ui') {
+    const visW = Math.round(Math.max(1, Math.min(slot.w, SLIDE.w - 96 - slot.x)) * k), visH = Math.round(Math.max(1, Math.min(slot.h, SLIDE.h - 72 - slot.y)) * k);
+    const pic = await productPicture(got, got.kind === 'screen' ? w : visW, got.kind === 'screen' ? h : visH, got.kind === 'screen' ? 'window' : 'contain');
+    const out = got.kind === 'screen' ? pic : await sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: pic, left: 0, top: 0 }]).png().toBuffer();
+    return { data: new Uint8Array(out), type: 'png' };
+  }
   // Art keeps its whole shape inside the part of the frame that is on the slide (a frame running off the
   // right or bottom edge keeps a margin's room from it), with a little air.
   const visW = Math.round(Math.max(1, Math.min(slot.w, SLIDE.w - 96 - slot.x)) * k), visH = Math.round(Math.max(1, Math.min(slot.h, SLIDE.h - 72 - slot.y)) * k);

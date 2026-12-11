@@ -415,6 +415,19 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
     report.push({ layout: lay.layout, slot_notes: slotNotes });
   }
 
+  // A divider that counts its part ("Part 1 of 3 · 8 slides") is checked against the slides up to the next
+  // divider or the closing: a count written by hand is easy to get wrong.
+  const divider = (l: string) => /^(Section Divider|Section Preview|Chapter Split|Session Divider)/i.test(l);
+  input.slides.forEach((sl, i) => {
+    if (!divider(sl.layout)) return;
+    const said = Object.values(sl.text).join(' ').match(/(\d+)\s+slides?\b/i);
+    if (!said) return;
+    let end = i + 1;
+    while (end < input.slides.length && !divider(input.slides[end].layout) && !/^Closing/i.test(input.slides[end].layout)) end++;
+    const real = end - i - 1;
+    if (real !== +said[1]) report[i].slot_notes.push(`It says ${said[1]} slides, but its part has ${real} (slides ${i + 2}–${end}): fix the count.`);
+  });
+
   // The deck's slide list, relationships and content types.
   const count = input.slides.length;
   let pres = strFromU8(files['ppt/presentation.xml']);

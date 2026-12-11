@@ -32,7 +32,17 @@
       "name": "Scribe: the visit in Mandarin",
       "v1": "3cd87868-3d85-43ff-a883-ea959d312d88",
       "v2": "ce9ebea0-fab4-4e73-a4ee-9a048aec70d4",
-      "template": "6743720b-49df-4a6d-9c43-4b762186f26e"
+      "template": "6743720b-49df-4a6d-9c43-4b762186f26e",
+      "also": [
+        "agent-quote"
+      ],
+      "slotsFor": {
+        "agent-quote": {
+          "subline": null,
+          "quote": "\"I conducted the entire visit in Mandarin, and Archy Scribe posted a perfectly detailed SOAP note.\"",
+          "quote-name": "Archy Scribe user"
+        }
+      }
     },
     {
       "name": "Practice Makeover Sweepstakes",

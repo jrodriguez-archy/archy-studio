@@ -1,3 +1,4 @@
+import { placeholderFile } from './placeholders';
 import 'server-only';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -434,7 +435,7 @@ export async function compose(input: { html: string; width: number; height: numb
 
   // Images: data-image on a block (its background), or <img src>. asset:, upload: and https values.
   const resolve = async (v: string) => {
-    if (v.startsWith('placeholder:')) return `${origin}/library/placeholders/${v.slice(12) === 'person' ? 'person' : 'scene'}.png`;
+    if (v.startsWith('placeholder:')) return `${origin}/library/placeholders/${placeholderFile(v)}`;
     if (!/^(asset:|upload:|https:\/\/)/.test(v)) throw new Error(`"${v}" is not an image Studio can open (use asset:<id>, upload:<path> or an https link).`);
     return resolveImage(EXPLORATION, v, origin);
   };

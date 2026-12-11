@@ -106,7 +106,8 @@ Templates:
 - Keep the template's fixed text and design; only the slots change.
 
 Photos and logos:
-- People are always the person's real photo: from the team's images (list_assets; a cutout without background works best) or an https link to a cutout PNG. Never generate a person or use someone else's photo; a neutral silhouette holds the place until it comes. A photo attached in the chat (Studio cannot read it) or on their computer: make the design with its placeholder, give one link for every photo still missing (request_photos), and when they say they are done, get_photos and render again with the same set.
+- People are always the person's real photo: from the team's images (list_assets; a cutout without background works best) or an https link to a cutout PNG. Never generate a person or pass someone else's photo as theirs; until it comes, a generic stand-in portrait holds the place: say plainly that the face is a placeholder, so nobody posts it. A photo attached in the chat (Studio cannot read it) or on their computer: make the design with its placeholder, give one link for every photo still missing (request_photos), and when they say they are done, get_photos and render again with the same set.
+- A product or scene photo goes in a design where it runs edge to edge (Photo Product, Photo Headline, a full-bleed ground); a small photo in a box beside the copy looks unfinished. When the piece has no strong photo, pick a design with an art slot and an illustration instead.
 - An https image (Notion, Drive or another signed link) is kept in Assets on first use, so the design outlives the link; if the link no longer opens, request_photos.
 - Partner and sponsor logos come as https links (PNG or SVG), set in the design's colour at an optically balanced size.
 - Framing: a photo is cropped to its frame from its centre. Look at every render: when what matters (a face, a tattoo, a product) is cut off or hidden behind the design (a pixel band, the copy), render again with framing for that slot: focus_x / focus_y (0–100 %, where the subject is, across and down) keep it at the frame's centre as far as the photo allows; zoom above 1 comes closer. When the photo is too tall or too wide to show the subject whole, zoom below 1 with fill_around: true: AI paints the rest of the scene around it (it can invent details: look, and say it was extended). Canvas opens the framing as rendered.
@@ -1299,7 +1300,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
       'render',
       {
         title: 'Render a design',
-        description: 'Fill a template with the information available and render it as PNG at the exact format size. Missing optional copy is left out and the layout adapts. A missing photo never stops it: a placeholder photo close to the brief takes its place (a neutral silhouette for a person) and the answer lists them, to ask for the real ones. Essential copy not given prints as a visible [placeholder] to fill later. Copy that does not fit at the normal size is set smaller (down to 70%) and delivered, and the answer says so, to offer a shorter version.',
+        description: 'Fill a template with the information available and render it as PNG at the exact format size. Missing optional copy is left out and the layout adapts. A missing photo never stops it: a placeholder photo close to the brief takes its place (a generic stand-in portrait for a person, never to be posted as them) and the answer lists them, to ask for the real ones. Essential copy not given prints as a visible [placeholder] to fill later. Copy that does not fit at the normal size is set smaller (down to 70%) and delivered, and the answer says so, to offer a shorter version.',
         inputSchema: z.object({
           template: z.string().describe('Template id, e.g. "ae-spotlight"'),
           formats: z.array(z.string()).optional().describe('Formats to render, e.g. ["post", "stories"], or ["cover"] for the event page cover. Default: all but the cover.'),
@@ -1347,7 +1348,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
         const badSlots = Object.keys(slots).filter((k) => !m.slots[k]);
         if (badSlots.length) return { isError: true, content: [{ type: 'text', text: `${template} has no slot ${badSlots.join(', ')}. Slots: ${Object.keys(m.slots).join(', ')}.` }] };
         // Photos the brief does not have yet: placeholders close to it (Unsplash, else AI, else neutral; a
-        // person's photo is a neutral silhouette), for the formats asked for. The real ones replace them later.
+        // person's photo is a generic stand-in portrait), for the formats asked for. The real ones replace them later.
         const config = await loadConfig(template);
         const optionalSlots = new Set(config.optional ?? []);
         // Photos and logos given as links are kept in Assets first: a signed link expires, the design stays.

@@ -8,7 +8,8 @@ import { supabaseAdmin } from './supabase/admin';
 // Placeholder photos: a design never waits for a photo. A missing city, venue or guest photo is filled
 // with a photo close to the brief (Unsplash, else one made with AI, else a neutral image), and the answer
 // says which ones are placeholders so the real ones can be sent, uploaded to Assets or swapped in Canvas.
-// A photo of a specific person (an AE, a speaker) is never a stand-in: a neutral silhouette holds its place.
+// A photo of a specific person (an AE, a speaker) is never searched or made from the brief: a generic
+// stand-in portrait holds its place, and the answer says it must be replaced.
 
 // Neutral images in library/placeholders (the last resort, and every person's photo).
 export const STATIC: Record<'scene' | 'person', string> = { scene: 'placeholder:scene', person: 'placeholder:person' };
@@ -18,9 +19,24 @@ const NEUTRAL = new Set(['object-photo']);
 // Stored placeholders live apart from the team's images (never in Assets).
 const DIR = 'placeholders';
 
+/** The seed of a person's stand-in: the slot and the first name given in the piece. */
+export const seedFor = (slot: string, slots: Record<string, string | null | undefined>) => `${slot}|${Object.entries(slots).find(([k, v]) => /name/.test(k) && v)?.[1] ?? ''}`;
 export const isPhotoFact = (fact: string | null | undefined) => !!fact && /-photo$/.test(fact);
 export const isPlaceholder = (v: string | null | undefined) => !!v && (v.startsWith('placeholder:') || v.startsWith(`upload:${DIR}/`));
-export const staticPlaceholder = (fact: string | null | undefined) => (fact && PERSON.has(fact) ? STATIC.person : STATIC.scene);
+// A person's stand-in is one of four generic portraits (library/placeholders/person-<n>.jpg; DOC keeps its
+// grey silhouette), picked from the seed (the person's name) so the same name keeps the same face.
+export const PORTRAITS = 4;
+export const staticPlaceholder = (fact: string | null | undefined, seed = '') => {
+  if (!(fact && PERSON.has(fact))) return STATIC.scene;
+  const n = (parseInt(crypto.createHash('sha1').update(seed).digest('hex').slice(0, 8), 16) % PORTRAITS) + 1;
+  return `${STATIC.person}-${n}`;
+};
+/** The file a placeholder value shows (`placeholder:person-2`, `placeholder:scene`), in the brand's look. */
+export const placeholderFile = (v: string, doc = false) => {
+  const name = v.slice('placeholder:'.length);
+  if (name.startsWith('person')) return doc ? 'person-doc.png' : /^person-[1-9]$/.test(name) ? `${name}.jpg` : 'person-1.jpg';
+  return doc ? 'scene-doc.png' : 'scene.png';
+};
 
 // What to look for: the place and the kind of moment, from the facts the brief brought.
 function queryFor(fact: string, slots: Record<string, string | null>, purpose?: string, idea?: string) {
@@ -40,7 +56,7 @@ export type Placeholder = { slot: string; value: string; source: 'unsplash' | 'a
 
 export async function photoPlaceholder(input: { slot: string; fact: string | null; slots: Record<string, string | null>; purpose?: string; userId?: string | null; idea?: string; madeFrom?: Placeholder | null; spaces?: PhotoSpace[] }): Promise<Placeholder> {
   const { slot, fact } = input;
-  if (!fact || PERSON.has(fact) || NEUTRAL.has(fact)) return { slot, value: staticPlaceholder(fact), source: 'neutral' };
+  if (!fact || PERSON.has(fact) || NEUTRAL.has(fact)) return { slot, value: staticPlaceholder(fact, seedFor(slot, input.slots)), source: 'neutral' };
   const query = queryFor(fact, input.slots, input.purpose, input.idea);
   // The second photo of a pair (Split's After) is made from the first: same place, people and camera.
   const pairedWith = input.madeFrom?.source === 'ai' && input.madeFrom.value.startsWith('upload:') ? input.madeFrom.value.slice(7) : null;
@@ -117,7 +133,7 @@ async function store(key: string, source: 'unsplash' | 'ai', body: Buffer): Prom
 // One line for the answer: which photos are placeholders and how to replace them.
 export function placeholderNote(list: Placeholder[]) {
   if (!list.length) return '';
-  const what = list.map((p) => `${p.slot} (${p.source === 'unsplash' ? `Unsplash, "${p.query}"` : p.source === 'ai' ? `made with AI, "${p.query}"` : 'a neutral placeholder'})`).join(', ');
+  const what = list.map((p) => `${p.slot} (${p.source === 'unsplash' ? `Unsplash, "${p.query}"` : p.source === 'ai' ? `made with AI, "${p.query}"` : p.value.startsWith('placeholder:person-') ? 'a stand-in portrait of a made-up person: it must be replaced before posting' : 'a neutral placeholder'})`).join(', ');
   const limited = list.find((p) => p.limit);
   const limitLine = limited ? ` The AI photo for ${list.filter((p) => p.limit).map((p) => p.slot).join(', ')} was not made: daily limit reached. ${limited.limit} Tell the requester plainly; it is not an error.` : '';
   return `Placeholder photos, not the real ones: ${what}.${limitLine} Tell the requester and ask for the real photos: an https link, an image uploaded in Studio → Assets (give its ID), or replaced by hand in Canvas. Photos attached in the chat (Studio cannot read them) or on their computer: give them one link to send them (request_photos), then get_photos. Render again with the same set when they arrive.`;

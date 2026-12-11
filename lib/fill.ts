@@ -4,7 +4,7 @@ import type { Edits, FillPlan, Framing } from './canvas-shared';
 import { artGround, artRulesOf, resolveArt } from './art';
 import { boothLike, splitHeadline } from './canvas-sync';
 import { iconMarkup } from './icons';
-import { STATIC, isPlaceholder, staticPlaceholder } from './placeholders';
+import { STATIC, isPlaceholder, placeholderFile, seedFor, staticPlaceholder } from './placeholders';
 import { supabaseAdmin } from './supabase/admin';
 import { findAsset } from './asset-ids';
 import { uploadLink } from './upload-links';
@@ -121,10 +121,10 @@ export async function prepareFill({ template, format, design, theme, slots: give
   // A missing photo never holds a design back: a neutral placeholder takes its place until the real one
   // comes (the MCP's render brings one closer to the brief first; see lib/placeholders.ts).
   // A QR code nobody gave keeps the template's own (it opens archy.com): never a photo placeholder in its place.
-  if (!fillDefaults) for (const k of missingEssential) if (manifest.slots[k].type === 'image') slots[k] = config.facts?.[k] === 'qr-code' ? sampleOf(k) : staticPlaceholder(config.facts?.[k]);
+  if (!fillDefaults) for (const k of missingEssential) if (manifest.slots[k].type === 'image') slots[k] = config.facts?.[k] === 'qr-code' ? sampleOf(k) : staticPlaceholder(config.facts?.[k], seedFor(k, slots));
   // An optional photo that belongs to something given (a second speaker's name): a placeholder too, so the
   // speaker never shows without a face; with nothing given, it goes with its block.
-  if (!fillDefaults) for (const [k, by] of Object.entries(config.photoWith ?? {})) if (!slots[k] && slots[by] && manifest.slots[k]) slots[k] = staticPlaceholder(config.facts?.[k]);
+  if (!fillDefaults) for (const [k, by] of Object.entries(config.photoWith ?? {})) if (!slots[k] && slots[by] && manifest.slots[k]) slots[k] = staticPlaceholder(config.facts?.[k], `${k}|${slots[by]}`);
   const stillMissing = missingEssential.filter((k) => !slots[k]);
   if (stillMissing.length && !fillDefaults) throw new MissingRequired(stillMissing);
 
@@ -225,7 +225,7 @@ const signed = new Map<string, { url: string; until: number }>();
 
 export async function resolveImage(template: string, v: string, origin = ORIGIN): Promise<string> {
   // Neutral stand-ins in the template's brand (DOC's are grey, never Archy blue).
-  if (v.startsWith('placeholder:')) return `${origin}/library/placeholders/${v.slice(12) === 'person' ? 'person' : 'scene'}${(await templateBrand(template)) === 'doc' ? '-doc' : ''}.png`;
+  if (v.startsWith('placeholder:')) return `${origin}/library/placeholders/${placeholderFile(v, (await templateBrand(template)) === 'doc')}`;
   if (v.startsWith('asset:')) {
     const id = v.slice(6).trim();
     const asset = (await loadLibrary()).find((a) => a.id === id);

@@ -151,7 +151,7 @@
       "height": "1920px",
       "position": "absolute",
       "flexDirection": "column",
-      "left": 16240,
+      "left": "12760px",
       "top": 0,
       "backgroundColor": "var(--color-blue-tint-800)"
     },

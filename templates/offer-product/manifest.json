@@ -24,19 +24,19 @@
   },
   "variants": {},
   "slots": {
-    "image-product": {
-      "type": "image",
-      "default": "assets/4TZ7T37BMXZ1VH549C9E39BW0F.webp",
+    "art-product": {
+      "type": "art",
+      "default": null,
       "perFormat": {
-        "post": {
-          "nodes": 1
-        },
-        "square": {
-          "nodes": 1
-        },
-        "stories": {
-          "nodes": 1
-        }
+        "post": {},
+        "square": {},
+        "stories": {},
+        "post--panel--navy": {},
+        "square--panel--navy": {},
+        "stories--panel--navy": {},
+        "post--panel--white": {},
+        "square--panel--white": {},
+        "stories--panel--white": {}
       }
     },
     "badge": {
@@ -2099,18 +2099,6 @@
         }
       }
     },
-    "art-product": {
-      "type": "art",
-      "default": null,
-      "perFormat": {
-        "post--panel--navy": {},
-        "square--panel--navy": {},
-        "stories--panel--navy": {},
-        "post--panel--white": {},
-        "square--panel--white": {},
-        "stories--panel--white": {}
-      }
-    },
     "offer": {
       "type": "text",
       "default": "3",
@@ -2898,7 +2886,7 @@
   },
   "default": {
     "design": "panel",
-    "theme": "royal"
+    "theme": "navy"
   },
   "combos": {
     "panel--navy": {
@@ -3191,9 +3179,9 @@
     }
   },
   "holes": {
-    "post": 0.16,
-    "square": 0.15,
-    "stories": 0.12,
+    "post": 0.18,
+    "square": 0.13,
+    "stories": 0.15,
     "post--panel--navy": 0.18,
     "square--panel--navy": 0.13,
     "stories--panel--navy": 0.15,

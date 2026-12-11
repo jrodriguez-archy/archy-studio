@@ -42,7 +42,8 @@ for (const id of ids) {
     about: 'Archy for this message: the face and pose carry the mood. Any 2D render, the flat mascot or an agent; an illustration later.',
   };
   // A head that peeks in off an edge takes the flat mascot only (a 2D render is never cut by the trim).
-  for (const d of HEAD_BLEED[id] ?? []) for (const [k, s] of slots) if (s.type === 'art') {
+  // Only the art slots that design has (its combos are named <format>--<design>--<theme>).
+  for (const d of HEAD_BLEED[id] ?? []) for (const [k, s] of slots) if (s.type === 'art' && (!s.perFormat || Object.keys(s.perFormat).some((f) => f.includes(`--${d}--`)))) {
     ((rules.designs ??= {})[d] ??= {}).art ??= {};
     rules.designs[d].art[k] ??= { accepts: ['mascot'], form: 'head', about: 'Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral).' };
   }

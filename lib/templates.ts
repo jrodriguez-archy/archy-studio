@@ -115,6 +115,8 @@ export type TemplateConfig = {
   preview?: boolean;
   /** Replaced by another (its id): never listed or matched again, but designs made with it still open and render. */
   retired?: string;
+  /** Slots a redesign took away (Offer Product's boxed photo): values saved with older designs are ignored, not refused. */
+  retiredSlots?: string[];
   title: string;
   description: string;
   useWhen?: string;

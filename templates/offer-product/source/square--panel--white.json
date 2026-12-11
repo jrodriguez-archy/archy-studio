@@ -151,7 +151,7 @@
       "height": "1080px",
       "position": "absolute",
       "flexDirection": "column",
-      "left": 12760,
+      "left": "3480px",
       "top": 0,
       "backgroundColor": "var(--color-white)"
     },

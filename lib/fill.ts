@@ -86,6 +86,8 @@ export async function prepareFill({ template, format, design, theme, slots: give
   if (!files[format]) throw new Error(`Template ${template} has no format "${format}". Formats: ${Object.keys(files).join(', ')}`);
   // Files of this format and combo are keyed `<format>--<design>--<theme>` (just `<format>` for the default).
   const fileKey = combo?.key ? `${format}--${combo.key}` : format;
+  // A slot a redesign took away is dropped from older designs' values, so they still render.
+  for (const k of config.retiredSlots ?? []) if (!manifest.slots[k] && k in given) { given = { ...given }; delete given[k]; }
   const unknown = Object.keys(given).filter((k) => !manifest.slots[k]);
   if (unknown.length) throw new Error(`Unknown slots: ${unknown.join(', ')}. Slots: ${Object.keys(manifest.slots).join(', ')}`);
 

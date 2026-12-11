@@ -7,15 +7,15 @@
   "paperPage": "Offer Product",
   "formats": {
     "post": {
-      "nodeId": "61I-0",
+      "nodeId": "aRSU",
       "label": "Post 1080×1350"
     },
     "square": {
-      "nodeId": "8WS-0",
+      "nodeId": "aRXY",
       "label": "Square 1080×1080"
     },
     "stories": {
-      "nodeId": "8XF-0",
+      "nodeId": "aRYL",
       "label": "Stories 1080×1920"
     }
   },
@@ -57,7 +57,7 @@
   },
   "default": {
     "design": "panel",
-    "theme": "royal"
+    "theme": "navy"
   },
   "combos": {
     "panel--navy": {
@@ -288,7 +288,6 @@
   ],
   "purpose": "offer",
   "essential": [
-    "image-product",
     "headline",
     "cta",
     "offer",
@@ -302,7 +301,6 @@
     "art-mascot"
   ],
   "facts": {
-    "image-product": "ad-photo",
     "badge": null,
     "headline": null,
     "subline": null,
@@ -311,5 +309,8 @@
     "offer-unit": null,
     "image-screen": "ad-photo"
   },
-  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for.",
+  "retiredSlots": [
+    "image-product"
+  ]
 }

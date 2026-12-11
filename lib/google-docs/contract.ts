@@ -50,7 +50,7 @@ export const docInput = z.object({
     figure_caption: z.string().max(120).optional().describe('royal-figure only: what the number is.'),
     contents: z.array(z.object({ number: text(3), title: text(40), page: z.string().max(12).optional() })).length(3).optional().describe('editorial only: the three-part contents row.'),
     photo: z.string().min(6).optional().describe('photo-band and photo-top only: the cover\'s photo instead of the master\'s (the Offsite team, the CDA booth): an archy_photo result or another Assets image (asset:<id>), or an https link. A photo of the occasion; it fills the photo area. The photo-top area is about 3:2 (967 × 612) and photo-band wide (about 3:2, full width): best a photo made for it (archy_photo with width and height, subject in the middle).'),
-    photo_focus: z.object({ x: z.number().min(0).max(1).optional(), y: z.number().min(0).max(1).optional() }).optional().describe('Where the photo\'s subject is (0–1 across and down) so the crop keeps it; the centre when not given. A photo made for the area needs none.'),
+    photo_focus: z.object({ x: z.number().min(0).max(1).optional(), y: z.number().min(0).max(1).optional() }).optional().describe('Where the photo\'s subject is (0–1 across and down) so the crop keeps it; a little above the middle when not given (where faces usually are). Look at the cover in the page image and set it when a head or the subject is cut. A photo made for the area needs none.'),
   }),
   sections: z.array(z.object({
     eyebrow: z.string().max(60).optional().describe('Small label over the heading ("01 · What we heard").'),

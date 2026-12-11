@@ -136,10 +136,11 @@ async function withPhoto(file: string, photo: string, box: [number, number, numb
   if ('problem' in got) { notes.push(`The cover photo was not used (${got.problem}); the master's photo stays.`); return file; }
   const sharp = (await import('sharp')).default;
   const [x, y, w, h] = box;
-  // The photo is cropped to the area around its focus (the subject: 0–1 across and down; the centre when not given).
+  // The photo is cropped to the area around its focus (the subject: 0–1 across and down).
   const k = Math.max(w / got.width, h / got.height);
   const cw = Math.round(w / k), ch = Math.round(h / k);
-  const fx = focus?.x ?? 0.5, fy = focus?.y ?? 0.5;
+  // Without a focus the crop sits a little above the middle: in a photo of people the faces are usually in its upper part.
+  const fx = focus?.x ?? 0.5, fy = focus?.y ?? 0.42;
   const left = Math.round(Math.min(Math.max(fx * got.width - cw / 2, 0), got.width - cw)), top = Math.round(Math.min(Math.max(fy * got.height - ch / 2, 0), got.height - ch));
   const kept = (cw * ch) / (got.width * got.height);
   if (kept < 0.55) notes.push(`The cover photo is a different shape from its area (${w > h ? 'wide' : 'tall and narrow'}): only ${Math.round(kept * 100)}% of it shows. Look at the cover; a photo made for the area (archy_photo with width ${w} and height ${h}, the subject in the middle) shows it whole, or set photo_focus on the subject.`);

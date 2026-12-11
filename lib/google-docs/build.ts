@@ -397,7 +397,7 @@ async function cover(c: Cover, notes: string[]): Promise<ISectionOptions | null>
     case 'split-photo': // the old name: made as photo-top
     case 'photo-top':
       kicker(c.kicker, 968, C.royal);
-      title(1026, 84, 90 / 84, 975, 270, C.navy, C.grey);
+      title(1026, 76, 82 / 76, 975, 246, C.navy, C.grey);
       sub(c.subtitle, cur.y + 32, 29, 42, 975, C.grey);
       foot(1466, C.grey);
       return coverSection(c.photo ? await withPhoto('bg-cover-photo-top.jpg', c.photo, [308, 576, 1934, 1224], notes, c.photo_focus) : 'bg-cover-photo-top.jpg', kids);

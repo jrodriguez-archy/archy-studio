@@ -108,6 +108,43 @@ const clusters = (vals: number[], tol: number) => {
 
 // `master`: the master slide's shapes (before any text left or rows were copied), which give the
 // layout's own rows and columns. `ok: false` when the layout is not a list of rows this can reflow.
+/** A list numbered down its columns (Agenda: 01–04 on the left, 05–08 on the right) given more items than
+ *  one column holds but fewer than all: the items are spread evenly over the columns (five as three and
+ *  two), so a full column never stands beside an almost empty one. Returns the text keyed to its new
+ *  slots, or null when the list is not like that. */
+export function balanceColumns(master: Shape[], text: Record<string, string>): Record<string, string> | null {
+  const groups = [...new Set(master.map((s) => groupOf(s.name)).filter(Boolean) as string[])];
+  const fams = new Map<string, string[]>();
+  for (const g of groups) fams.set(familyOf(g), [...(fams.get(familyOf(g)) ?? []), g]);
+  const [, fam] = [...fams.entries()].sort((a, b) => b[1].length - a[1].length)[0] ?? [];
+  if (!fam || fam.length < 4) return null;
+  const ordered = [...fam].sort((a, b) => numberOf(a) - numberOf(b));
+  const box = new Map(ordered.map((g) => [g, boxOf(master.filter((s) => groupOf(s.name) === g))]));
+  const colsX = clusters(ordered.map((g) => box.get(g)!.x), 40);
+  const rowsY = clusters(ordered.map((g) => box.get(g)!.y), 24);
+  const cols = colsX.length, rows = rowsY.length;
+  if (cols < 2 || cols * rows !== ordered.length) return null;
+  const colOf = (g: string) => colsX.findIndex((x, i) => box.get(g)!.x >= x - 40 && (i === cols - 1 || box.get(g)!.x < colsX[i + 1] - 40));
+  const rowOf = (g: string) => rowsY.findIndex((y, i) => box.get(g)!.y >= y - 24 && (i === rows - 1 || box.get(g)!.y < rowsY[i + 1] - 24));
+  // Numbered down the columns: the first column holds the first `rows` items.
+  if (!ordered.slice(0, rows).every((g) => colOf(g) === 0)) return null;
+  const given = ordered.filter((g) => Object.entries(text).some(([k, v]) => v && groupOf(k) === g));
+  const n = given.length;
+  if (n <= rows || n >= cols * rows || given.some((g, i) => g !== ordered[i])) return null;
+  const perCol = Math.ceil(n / cols);
+  if (perCol === rows) return null;
+  const at = (c: number, r: number) => ordered.find((g) => colOf(g) === c && rowOf(g) === r)!;
+  const to = new Map(given.map((g, i) => [g, at(Math.floor(i / perCol), i % perCol)]));
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(text)) {
+    const g = groupOf(k);
+    const target = g ? to.get(g) : undefined;
+    if (!g || !target || !fam.includes(g)) { if (!(g && fam.includes(g) && !to.has(g))) out[k] = v; continue; }
+    out[target + k.slice(g.length)] = v;
+  }
+  return out;
+}
+
 export function reflow(p: { head: string; shapes: Shape[]; tail: string }, master: Shape[], kept: (group: string) => boolean): { ok: boolean; note?: string } {
   const masterGroups = new Set(master.map((s) => groupOf(s.name)).filter(Boolean) as string[]);
   const all = [...new Set([...p.shapes, ...master].map((s) => groupOf(s.name)).filter(Boolean) as string[])];
@@ -131,9 +168,11 @@ export function reflow(p: { head: string; shapes: Shape[]; tail: string }, maste
   // Which shape: rows (whole rows kept) or one column (only the first column kept, a list in columns).
   const keptOriginal = keep.filter((g) => masterGroups.has(g));
   const oneColumn = colsX.length > 1 && keptOriginal.every((g) => colOf(g) === 0) && !added.length;
+  // Whole rows, except that the last row with items may be partly filled (five items over two columns).
+  const lastKeptRow = Math.max(...rowsY.map((_, r) => (original.some((g) => rowOf(g) === r && kept(g)) ? r : -1)));
   const wholeRows = rowsY.every((_, r) => {
     const inRow = original.filter((g) => rowOf(g) === r);
-    return inRow.every(kept) || !inRow.some(kept);
+    return inRow.every(kept) || !inRow.some(kept) || r === lastKeptRow;
   }) && (colsX.length === 1 || !added.length);
   if (!oneColumn && !wholeRows) return { ok: false };
 

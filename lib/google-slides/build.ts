@@ -4,7 +4,7 @@ import path from 'node:path';
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { DeckInput } from './contract';
 import { findIcon, iconPng, inkColor } from './icons';
-import { addGroups, closeEmptyBand, groupOf as itemOf, joinShapes, parseShapes, place, reflow } from './reflow';
+import { addGroups, balanceColumns, closeEmptyBand, groupOf as itemOf, joinShapes, parseShapes, place, reflow } from './reflow';
 
 // A Google Slides deck in the brand, built as a .pptx from the Deck Master (archy-marketing
 // slides-export, every shape named after its Paper layer) and its slot catalog (layouts.json). Each
@@ -268,6 +268,11 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
 
     // More items than the layout holds: the last item is copied and numbered on before filling.
     const masterShapes = parseShapes(xml).shapes;
+    // A list numbered down its columns, given fewer items than it holds: spread evenly over the columns.
+    {
+      const spread = balanceColumns(masterShapes, text);
+      if (spread) { for (const k of Object.keys(text)) delete text[k]; Object.assign(text, spread); }
+    }
     {
       const pp = parseShapes(xml);
       const made = addGroups(pp, new Set(Object.keys(text)));

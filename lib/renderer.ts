@@ -527,3 +527,48 @@ const MEASURE = `(only) => {
   style.remove();
   return res;
 }`;
+
+// ---- A Google Doc or deck as Claude can look at it ----
+// Google's own PDF export drawn with pdf.js inside the shared Chromium (no canvas package on the server),
+// every page side by side on one grey sheet: what the requester will see, so the agent can check it.
+const PDFJS = path.join(ROOT, 'node_modules/pdfjs-dist/build');
+export async function pdfContactSheet(pdf: Uint8Array, opts: { cols?: number; width?: number; maxPages?: number } = {}): Promise<Buffer | null> {
+  const [lib, worker] = await Promise.all([fs.readFile(path.join(PDFJS, 'pdf.min.mjs'), 'utf8'), fs.readFile(path.join(PDFJS, 'pdf.worker.min.mjs'), 'utf8')]).catch(() => [null, null]);
+  if (!lib || !worker) return null;
+  const context = await newContext({ viewport: { width: 800, height: 600 } });
+  try {
+    const page = await context.newPage();
+    await page.setContent('<!doctype html><html><body style="margin:0"></body></html>');
+    const dataUrl = await page.evaluate(async ({ lib, worker, data, cols, width, maxPages }) => {
+      const url = (code: string) => URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+      const pdfjs = await import(/* webpackIgnore: true */ url(lib));
+      pdfjs.GlobalWorkerOptions.workerSrc = url(worker);
+      const doc = await pdfjs.getDocument({ data: Uint8Array.from(atob(data), (c) => c.charCodeAt(0)) }).promise;
+      const n = Math.min(doc.numPages, maxPages);
+      const gap = 12, tile = Math.floor((width - gap * (cols + 1)) / cols);
+      const canvases: HTMLCanvasElement[] = [];
+      for (let i = 1; i <= n; i++) {
+        const p = await doc.getPage(i);
+        const vp = p.getViewport({ scale: tile / p.getViewport({ scale: 1 }).width });
+        const c = document.createElement('canvas');
+        c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+        await p.render({ canvasContext: c.getContext('2d')!, viewport: vp }).promise;
+        canvases.push(c);
+      }
+      const rowH = Math.max(...canvases.map((c) => c.height));
+      const rows = Math.ceil(n / cols);
+      const sheet = document.createElement('canvas');
+      sheet.width = width; sheet.height = rows * rowH + gap * (rows + 1);
+      const g = sheet.getContext('2d')!;
+      g.fillStyle = '#8a8f99'; g.fillRect(0, 0, sheet.width, sheet.height);
+      canvases.forEach((c, i) => g.drawImage(c, gap + (i % cols) * (tile + gap), gap + Math.floor(i / cols) * (rowH + gap)));
+      return sheet.toDataURL('image/jpeg', 0.72);
+    }, { lib, worker, data: Buffer.from(pdf).toString('base64'), cols: opts.cols ?? 4, width: opts.width ?? 1600, maxPages: opts.maxPages ?? 16 });
+    return Buffer.from(dataUrl.split(',')[1], 'base64');
+  } catch (e) {
+    console.error('pdfContactSheet:', (e as Error).message);
+    return null;
+  } finally {
+    await context.close().catch(() => {});
+  }
+}

@@ -2,7 +2,7 @@ import { createMcpHandler, withMcpAuth } from 'mcp-handler';
 import { verifyMcpToken } from '@/lib/mcp-auth';
 import { z } from 'zod';
 import { editCanvas, getCanvas, saveCanvas } from '@/lib/canvas-claude';
-import { MissingRequired, photoSpaces, prepareFill, render, renderComposition, type PhotoSpace } from '@/lib/renderer';
+import { MissingRequired, pdfContactSheet, photoSpaces, prepareFill, render, renderComposition, type PhotoSpace } from '@/lib/renderer';
 import { isTextPlaceholder } from '@/lib/fill';
 import { EXPLORATION, EXPLORATION_BRANDS, MAX_HTML, SIZE, brandKit, checksFor, compose, differingFigures, fixCase, withStableIds } from '@/lib/compose';
 import { randomUUID } from 'node:crypto';
@@ -607,7 +607,11 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           if (built.checklists.length && !lists) built.notes.push(`The checklist stayed as plain lines: ${/SERVICE_DISABLED|has not been used|is disabled/i.test(listError) ? 'the Google Docs API is not enabled in Studio\'s Google Cloud project (tell Marketing & Design)' : listError ? `Google answered: ${listError.slice(0, 160)}` : 'its lines were not found in the Doc'}.`);
           // The page check reads Google's own layout (its PDF).
           const pdf = await exportPdf(token, file.id);
+          // pdf.js hands the bytes it reads to its worker (they are gone after): the sheet gets its own copy.
+          const pages = pdf ? pdf.slice() : null;
           const check = pdf ? await checkPages(pdf).catch(() => null) : null;
+          // Every page as Google lays it out, for the agent to look at before delivering.
+          const sheet = pages ? await pdfContactSheet(pages, { cols: Math.min(4, Math.max(2, check?.pages.length ?? 4)) }).catch(() => null) : null;
           const replaced = !updated && oldId && oldId !== file.id ? await trashDoc(token, oldId) : false;
           // The replaced Doc leaves their library too.
           if (replaced) await supabaseAdmin().from('library_links').update({ archived_at: new Date().toISOString() }).eq('owner_id', me.id).like('url', `%${oldId}%`).is('archived_at', null);
@@ -621,8 +625,9 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             built.notes.length ? `Adapted: ${built.notes.join(' ')}` : '',
             replace ? (updated ? 'Rewritten in place: the same link, its sharing kept.' : replaced ? 'A new Doc (the earlier one could not be rewritten); the earlier version is in their Drive trash: give the new link.' : 'A new Doc: the earlier version could not be rewritten or moved to the trash (only Docs this tool made can be); it is still in their Drive. Give the new link.') : '',
             `Saved in their Studio library${link.shared ? ', shared with the team' : ', private until they share it'}.`,
+            sheet ? 'Its pages, as Google lays them out, are in the image: look at every one before delivering (a cover that promises what the Doc does not keep, a cramped or broken table, a nearly empty page, words that read wrong) and fix what the requester would notice with replace.' : '',
           ];
-          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }] };
+          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }, ...(sheet ? [{ type: 'image' as const, data: sheet.toString('base64'), mimeType: 'image/jpeg' }] : [])] };
         } catch (e) {
           return { isError: true, content: [{ type: 'text', text: `The Doc could not be made: ${(e as Error).message}` }] };
         }
@@ -658,7 +663,11 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           const file = updated ?? (await uploadAsSlides(token, deck.title, built.buffer));
           // The slide check reads Google's own layout (its PDF).
           const pdf = await exportPdf(token, file.id);
+          // pdf.js hands the bytes it reads to its worker (they are gone after): the sheet gets its own copy.
+          const pages = pdf ? pdf.slice() : null;
           const check = pdf ? await checkSlides(pdf).catch(() => null) : null;
+          // Every slide as Google lays it out, for the agent to look at before delivering.
+          const sheet = pages ? await pdfContactSheet(pages, { cols: 3, maxPages: 24 }).catch(() => null) : null;
           const replaced = !updated && oldId && oldId !== file.id ? await trashDoc(token, oldId) : false;
           if (replaced) await supabaseAdmin().from('library_links').update({ archived_at: new Date().toISOString() }).eq('owner_id', me.id).like('url', `%${oldId}%`).is('archived_at', null);
           const link = await saveLink(me, { title: deck.title, url: file.url, projectId: p?.id ?? null, shared: shared ?? (p?.shared || undefined) });
@@ -678,8 +687,9 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             replace ? (updated ? 'Rewritten in place: the same link, its sharing kept.' : replaced ? 'A new deck (the earlier one could not be rewritten); the earlier version is in their Drive trash: give the new link.' : 'A new deck: the earlier version could not be rewritten or moved to the trash (only decks this tool made can be); it is still in their Drive. Give the new link.') : '',
             `Saved in their Studio library${link.shared ? ', shared with the team' : ', private until they share it'}.`,
             built.slides.some((sl) => sl.slot_notes.some((t) => /placeholder picture/.test(t))) ? 'Placeholder pictures that stay are named above: tell the requester which slides to swap in Google Slides (right-click, Replace image), or call again with photo links.' : '',
+            sheet ? 'Its slides, as Google lays them out, are in the image (in order, three per row): look at every one before delivering (text that crowds or overlaps, an empty slot, a placeholder left, a title that promises what the deck does not keep) and fix what the audience would notice with replace.' : '',
           ];
-          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }] };
+          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }, ...(sheet ? [{ type: 'image' as const, data: sheet.toString('base64'), mimeType: 'image/jpeg' }] : [])] };
         } catch (e) {
           return { isError: true, content: [{ type: 'text', text: `The deck could not be made: ${(e as Error).message}` }] };
         }

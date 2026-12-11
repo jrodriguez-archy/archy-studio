@@ -8,6 +8,8 @@ const renderFiles = [
   './templates/**/*', './fonts/**/*', './library/**/*', './scripts/fit.js', './scripts/edits.js', './scripts/components.js',
   './brand-kit/**/*', './scripts/explore-check.js',
   './node_modules/@sparticuz/chromium/bin/**', './node_modules/playwright-core/**',
+  // pdf.js drawn inside Chromium (lib/renderer.ts pdfContactSheet): the page sheets of a Google Doc or deck.
+  './node_modules/pdfjs-dist/build/pdf.min.mjs', './node_modules/pdfjs-dist/build/pdf.worker.min.mjs',
 ];
 // Routes that render with Chromium (Canvas export and save go through /api/canvas).
 const rendering = ['/api/render', '/mcp', '/api/preview-render/[template]/[format]', '/api/canvas'];

@@ -86,11 +86,11 @@ const instructions = (withDoc: boolean) => `Archy Studio turns a marketing brief
 
 Core steps:
 1. A template ID ("booth-icon-list", copied from the Studio app) or a /templates?t=<id> link: use that template (no match_templates), get_template, ask once only for its missing essential facts, render. "Keep it in set <id>" renders in that set.
-2. Otherwise read the whole brief, list the facts it brings (event name, city, venue, date, time, booth, photos, logos, speaker...; match_templates' fact names) and call match_templates (with the purpose when clear).
+2. Otherwise read the whole brief, list the facts it brings (event name, city, venue, date, time, booth, photos, logos, speaker...; match_templates' fact names) and call match_templates with the purpose (an ad needs it: a testimonial, an offer, a stat, a holiday...; list_templates gives each template's purpose).
 3. Ask once, in one short message, for what is missing or would unlock a better template (the partner logo, the time). Never invent facts. A date without a year is the next time it comes: say which year you used when you deliver. Photos never hold a design back: templates with photos are made with placeholders close to the brief (pass render photo_ideas: per photo slot, the scene from the brief written as an art director), and the real photos are asked for in that same message (photos_to_ask_for).
 4. With the answers, match_templates again and pick the best eligible template (offer two when equally good). Options are different templates, designs or themes, never the same design with other copy. None eligible: say what is missing; never force one.
 5. get_template for slots and limits, then render. Essential content is always filled; an optional detail you lack is left out.
-6. Copy that does not fit at the normal size is set smaller and delivered: say so and offer a shorter version you write (same facts, their wording) that keeps the normal size.
+6. Copy that does not fit at the normal size is set smaller and delivered: say so and offer a shorter version you write (same facts, their wording) that keeps the normal size. When the answer says some copy is too small to read on a phone, first render the design or template it suggests in the same set and deliver the one where the copy reads best.
 7. Deliver: the images, the links, which template and why in one line, what was left out, which photos are placeholders. Pass "Set: <id>" as set to every later render of the same brief.
 All copy on designs in US English. "Explore", or no template fits: an exploration (get_brand_kit, then compose).
 
@@ -163,6 +163,8 @@ const V2_INSTRUCTIONS = `
 Changes from the chat: most people never open Canvas; they ask you. When they ask to change a design they made (by its link, its name, or "the last one"), you make it: get_canvas with its Canvas id or link ("latest" for their newest design; it lists the other formats of the design with their ids), edit_canvas the change in every format of the design (formats do not follow each other outside Canvas), look at each result, then save_canvas each one and deliver the new links. A change Canvas cannot make (another template, design or layout) is a new render or compose with the same set.
 
 Their words: the requester owns what the design says. Facts and copy they give (names, dates, prices, claims, the headline they wrote) go in exactly as written; you never reword, shorten or "improve" them on your own. When you think a line could be better (it runs long, it reads unclear), deliver theirs and suggest yours next to it, for them to choose. Copy you write yourself (a headline from a brief that had none) is fair to shape.
+
+Images that tell the message: the designs that beat the old ones carry an image of the brief's own moment (a team in new scrubs for a scrubs offer, a family dinner for "spend the holidays with your family", the three prizes of a sweepstakes), not a generic scene or an empty ground. When the brief brings no image, prefer the design with a photo or art slot that can show its moment over the plain one by habit, and make that image: photo_ideas in render written from the brief, archy_photo, an illustration from find_illustrations (make_illustration when nothing fits). Look at it before delivering. Never for a named person (always their real photo).
 
 Photos: a photo of people or of a practice (a hygienist with a patient, a front desk moment, owners at an event) is made with archy_photo, Archy's own photo style; generate_image stays for what is not a photo of people (an object, a still life, a texture). Archy (the mascot) inside a photo, on its own or in a design's photo: archybot_plate, then archybot_place. edit_photo removes a background, puts the pixel grain behind a person (pixels_behind) or turns a place into the grain (pixel_tone), and saves the result in Assets. Use it when they ask, and when a person photo they bring should be a cutout for the design. A photo attached in the chat: request_photos first, then edit_photo the asset that arrives.
 
@@ -1421,7 +1423,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
         // Each format drawn once, at 2x (the file kept); Claude's preview is a light JPEG of it. Formats are
         // drawn side by side (three at a time), and one that fails never takes the others with it.
         const hiRes = supabaseConfigured();
-        type Made = { content: Content[]; refused?: string; smaller?: string; notes: string[]; coverNeeds?: string[]; missing?: MissingRequired; failed?: string; saved?: boolean };
+        type Made = { content: Content[]; refused?: string; smaller?: string; smallest?: number; notes: string[]; coverNeeds?: string[]; missing?: MissingRequired; failed?: string; saved?: boolean };
         // fill_around: the same extension asked by two formats is made once, and none starts this late in
         // the call (each can take two minutes; the call has five).
         const started = Date.now();
@@ -1480,6 +1482,9 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           const png = await previewOf(out.png, DESIGN);
           if (!report.ok) made.refused = `${format}: ` + report.errors.map((e) => `${e.slot ?? e.node}: ${e.message}`).join(' | ');
           else if (shrunkToFit && !smallerText) made.smaller = format;
+          // The smallest copy on it (a quote at 70 % stops reading on a phone).
+          const scales = Object.values(report.slots).filter((s) => s.status !== 'removed' && s.scale).map((s) => s.scale as number);
+          if (scales.length) made.smallest = Math.min(...scales);
           // The 2x file goes to the shared gallery (Supabase) and the link is a signed download.
           // Without Supabase configured, the link re-renders the same piece (every decision explicit).
           const saved = hiRes
@@ -1547,6 +1552,15 @@ Look at the photo before going on and make a new one if it fails: natural (no de
         if (failed.length) {
           if (!content.length && !refused.length && !coverNeeds) return { isError: true, content: [{ type: 'text', text: `Could not render: ${failed.join(' | ')}. Try again in a moment.` }] };
           content.push({ type: 'text', text: `Not made this time (a server error, not the copy): ${failed.join(' | ')}. Render only ${failed.length > 1 ? 'those formats' : 'that format'} again, with the same set.` });
+        }
+        // Copy set much smaller (under 80 %) reads poorly on a phone: another design of this template, or
+        // another template, often holds it at full size (8 recreations: real quotes on Wall and Feature Launch).
+        const smallest = Math.min(...results.map((r) => r.smallest ?? 1));
+        if (smallest < 0.8 && !smallerText) {
+          const c = await loadConfig(template).catch(() => null);
+          const used = combo?.design ?? m.default?.design;
+          const others = Object.entries(c?.designs ?? {}).filter(([k]) => k !== used).map(([k, v]) => `${k} (${v.bestFor ?? v.label})`);
+          content.push({ type: 'text', text: `Some copy is at ${Math.round(smallest * 100)}%: too small to read on a phone. Before delivering, try what holds it at full size${others.length ? `: another design of this template (${others.join('; ')})` : ''}, another template for this purpose, or an exploration; render it in the same set and deliver the one where the copy reads best. Never shorten their words to make it fit; offer a shorter version as an option.` });
         }
         if (smallerOption.length) content.push({ type: 'text', text: `Copy set smaller to fit as written (${smallerOption.join(', ')}). Delivered as it is; also offer a shorter version you write (same facts, their wording) that keeps the normal size.` });
         if (refused.length) content.push({ type: 'text', text: `Delivered, but the copy still runs over its room even at the smallest size; say so and offer a shorter version within these limits (same facts), rendered with the same set:\n${refused.join('\n')}` });

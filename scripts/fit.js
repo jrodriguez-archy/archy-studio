@@ -613,6 +613,12 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     }
     return Math.max(0, Math.ceil(over) - (base.tol ?? 0));
   }
+  // One-line text wider than its own fixed box (a number column) spills over its neighbour without
+  // moving the box: measured on the text itself, for the slot being fitted only (8 recreations:
+  // "10–20%" over its label).
+  function spill(el) {
+    return /^(pre|nowrap)$/.test(getComputedStyle(el).whiteSpace) && el.clientWidth > 0 ? Math.max(0, el.scrollWidth - el.clientWidth - 2) : 0;
+  }
   function intersects(b, x, gap = 0) {
     return b.left < x.right + gap && b.right > x.left - gap && b.top < x.bottom + gap && b.bottom > x.top - gap;
   }
@@ -677,7 +683,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const roomy = () => lines(el) <= (r.sampleLines ?? maxLines)
       || (lines(el) <= (r.sampleLines ?? maxLines) + 1 && !(frame?.el.isConnected && frame.el.contains(el) && usedOf(frame.el) > frame.area + 0.5)
         && below().every(([k, r2, e]) => overflow(k, r2, e) <= (baseline.get(k)?.tol ?? 0) + 0.5));
-    const fits = () => overflow(role, r, el) === 0 && lines(el) <= maxLines && containersFine() && wordsWhole(el) && noOrphan(el) && roomy();
+    const fits = () => overflow(role, r, el) === 0 && spill(el) === 0 && lines(el) <= maxLines && containersFine() && wordsWhole(el) && noOrphan(el) && roomy();
     const state = { status: 'fit', scale: 1, wrapped: false };
 
     // scaleGroup: every text node in that layer scales with the slot, so a headline stays one unit
@@ -762,8 +768,8 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       let lo = 0, hi = text.length - 1;
       while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (tryFit(text.slice(0, mid))) lo = mid; else hi = mid - 1; }
       tryFit(text); // leave the full copy at the smallest size for the preview
-      const over = overflow(role, r, el);
-      const reason = lines(el) > maxLines ? 'lines' : overflow.reason;
+      const over = Math.max(overflow(role, r, el), spill(el));
+      const reason = lines(el) > maxLines ? 'lines' : overflow.reason ?? (spill(el) ? 'width' : null);
       Object.assign(state, { status: 'overflow', scale: minScale });
       report.ok = false;
       report.errors.push({

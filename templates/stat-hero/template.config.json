@@ -201,7 +201,8 @@
   "notWhen": "The number is a company milestone (milestone) or belongs to one customer's story (case-study).",
   "guidance": [
     "Designs: big-number (One huge number with what it means in the headline. The number up to 5 characters (\"98%\", \"3x\").) stat-product (The number next to a product screen: when the number comes from a feature people can see.) three-stats (Two or three numbers side by side with a label each, under a headline.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
-    "source: where the number comes from, small; leave it out if there is none.",
+    "The number that leads is the brief's hook: the one the message is about or that surprises (a time saved, a before and after), not the first figure in the copy. \"53 claims in 12 minutes, it used to take two hours\": the hook is 12 minutes against two hours. When the hook is longer than Big Number holds (\"12 min\"), or the point is a before and after, use Three Stats (\"12 min\" next to \"2 hrs\", each with its label).",
+    "source: where the number comes from (a study, a practice, a period), small; leave it out if there is none. A second claim is not a source: it goes in the headline or in another stat.",
     "Never invent numbers.",
     "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
   ],

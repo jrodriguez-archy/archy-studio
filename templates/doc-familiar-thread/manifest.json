@@ -2802,5 +2802,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.09,
+    "square": 0.06,
+    "stories": 0.11,
+    "post--familiar-thread--startup": 0.11,
+    "square--familiar-thread--startup": 0.07,
+    "stories--familiar-thread--startup": 0.11,
+    "post--familiar-thread--acquisition": 0.09,
+    "square--familiar-thread--acquisition": 0.06,
+    "stories--familiar-thread--acquisition": 0.11,
+    "post--familiar-thread--dark": 0.13,
+    "square--familiar-thread--dark": 0.06,
+    "stories--familiar-thread--dark": 0.11,
+    "post--familiar-thread--light": 0.13,
+    "square--familiar-thread--light": 0.07,
+    "stories--familiar-thread--light": 0.11
   }
 }

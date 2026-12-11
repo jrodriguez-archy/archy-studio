@@ -2802,5 +2802,40 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.18,
+    "square": 0.16,
+    "stories": 0.24,
+    "post--bulb--navy": 0.18,
+    "square--bulb--navy": 0.16,
+    "stories--bulb--navy": 0.24,
+    "post--bulb--royal": 0.18,
+    "square--bulb--royal": 0.16,
+    "stories--bulb--royal": 0.24,
+    "post--bulb--white": 0.18,
+    "square--bulb--white": 0.16,
+    "stories--bulb--white": 0.24,
+    "post--shown--white": 0.12,
+    "square--shown--white": 0.12,
+    "stories--shown--white": 0.2,
+    "post--shown--navy": 0.12,
+    "square--shown--navy": 0.12,
+    "stories--shown--navy": 0.2,
+    "post--shown--royal": 0.12,
+    "square--shown--royal": 0.12,
+    "stories--shown--royal": 0.2,
+    "post--shown-note--deep": 0.13,
+    "square--shown-note--deep": 0.18,
+    "stories--shown-note--deep": 0.15,
+    "post--shown-note--navy": 0.13,
+    "square--shown-note--navy": 0.18,
+    "stories--shown-note--navy": 0.15,
+    "post--shown-note--royal": 0.13,
+    "square--shown-note--royal": 0.18,
+    "stories--shown-note--royal": 0.15,
+    "post--shown-note--white": 0.13,
+    "square--shown-note--white": 0.18,
+    "stories--shown-note--white": 0.15
   }
 }

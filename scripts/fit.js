@@ -413,6 +413,18 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       }
     }
   }
+  // A frame left with nothing in it once its text went (the "New" tag of a badge whose tag was left out)
+  // goes too: an empty filled box reads as a mistake (benchmark: Feature Launch Agent with no badge-tag).
+  for (const parent of new Set(touchedParents)) {
+    if (!parent?.isConnected || parent === root || parent.children.length || parent.textContent.trim() || parent.dataset.slot) continue;
+    const pc = getComputedStyle(parent), fill = pc.backgroundColor.match(/[\d.]+/g);
+    const shows = (fill && (fill[3] === undefined || +fill[3] > 0.05)) || parseFloat(pc.borderTopWidth) > 0 || pc.backgroundImage !== 'none';
+    if (!shows) continue;
+    const grand = parent.parentElement;
+    parent.remove();
+    touchedParents.push(grand);
+    report.removedBlocks = [...(report.removedBlocks ?? []), parent.dataset.name];
+  }
   // Separators (Ruler / Divider) left at the start, the end or doubled in a stack that lost items go too.
   for (const parent of new Set(touchedParents)) {
     if (!parent?.isConnected) continue;
@@ -897,6 +909,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
 
   balance();
   keepLinesTidy();
+  matchSiblings();
   clearIllustrations();
   centerLoneLogo();
   breathe();
@@ -924,8 +937,94 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     report.errors.push({ code: 'container_overflow', ...c, message: `${c.node} ${c.reason ?? 'overflows'} by ${c.overflowPx}px. Shorten the longest slot inside it.` });
   }
   if (isExploration(root)) await sizeExplorationPhotos(root);
+  if (!isExploration(root)) report.hole = measureHole();
   if (report.errors.length) report.ok = false;
   return report;
+
+  // Numbered copy designed at one size (quote-1/2/3, stat-1/2/3, label-1/2/3) stays at one size: one set
+  // smaller takes its siblings down with it (8 recreations: three reviews at three sizes read as a mistake).
+  function matchSiblings() {
+    const groups = new Map();
+    for (const [role, b] of baseline) {
+      const m = role.match(/^(.+)-(\d+)$/);
+      const el = m && root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
+      if (!el?.isConnected || !b.fontSize || getComputedStyle(el).display === 'none' || !el.textContent.trim()) continue;
+      if (!groups.has(m[1])) groups.set(m[1], []);
+      groups.get(m[1]).push({ role, el, b });
+    }
+    for (const list of groups.values()) {
+      const sizes = list.map((x) => x.b.fontSize);
+      if (list.length < 2 || Math.max(...sizes) - Math.min(...sizes) > 0.5) continue;
+      const k = (x) => parseFloat(getComputedStyle(x.el).fontSize) / x.b.fontSize;
+      const min = Math.min(...list.map(k));
+      for (const x of list) {
+        if (k(x) - min < 0.02) continue;
+        x.el.style.fontSize = `${(x.b.fontSize * min).toFixed(2)}px`;
+        x.el.style.lineHeight = `${Math.round(x.b.lineHeight * min)}px`;
+        const s = report.slots[x.role];
+        if (s) Object.assign(s, { scale: Math.round(min * 100) / 100, fontSize: Math.round(x.b.fontSize * min * 10) / 10, matched: true });
+      }
+    }
+  }
+
+  // The largest empty rectangle inside the margins (80 px on a 1080 piece), as a share of that area:
+  // a long empty side reads as a design with something missing (8 recreations: Big Offer with half the
+  // piece empty). Ground textures do not count as content; a photo or art does.
+  function measureHole() {
+    const R = rectOf(root), m = 80 * (R.width / 1080), cell = 12;
+    const S = { l: R.left + m, t: R.top + m, r: R.right - m, b: R.bottom - m };
+    const cols = Math.floor((S.r - S.l) / cell), rows = Math.floor((S.b - S.t) / cell);
+    if (cols < 4 || rows < 4) return null;
+    const full = Array.from({ length: rows }, () => new Uint8Array(cols));
+    const mark = (b) => {
+      const x0 = Math.max(0, Math.floor((b.left - S.l) / cell)), x1 = Math.min(cols, Math.ceil((b.right - S.l) / cell));
+      const y0 = Math.max(0, Math.floor((b.top - S.t) / cell)), y1 = Math.min(rows, Math.ceil((b.bottom - S.t) / cell));
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) full[y][x] = 1;
+    };
+    const big = R.width * R.height * 0.5;
+    const shown = (el) => { for (let n = el; n && n !== root; n = n.parentElement) { const c = getComputedStyle(n); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0) return false; } return true; };
+    for (const el of root.querySelectorAll('*')) {
+      if (!shown(el) || (el.closest('svg') && el.tagName.toLowerCase() !== 'svg')) continue;
+      const b = el.getBoundingClientRect();
+      if (!b.width || !b.height) continue;
+      const cs = getComputedStyle(el);
+      const name = el.dataset.name || '';
+      if (el.tagName.toLowerCase() === 'svg' || el.tagName.toLowerCase() === 'img') { if (b.width * b.height < big) mark(b); continue; }
+      if (cs.backgroundImage !== 'none' && !/ground|texture/i.test(name)) { mark(b); continue; }
+      const bg = cs.backgroundColor.match(/[\d.]+/g);
+      if (bg && (bg[3] === undefined || +bg[3] > 0.05) && b.width * b.height < big && el !== root) { mark(b); continue; }
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        for (const g of rg.getClientRects()) if (g.width) mark(g);
+      }
+    }
+    // Largest all-empty rectangle (histogram method).
+    const h = new Array(cols).fill(0);
+    let best = { area: 0 };
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) h[x] = full[y][x] ? 0 : h[x] + 1;
+      const st = [];
+      for (let x = 0; x <= cols; x++) {
+        const hx = x < cols ? h[x] : 0;
+        let start = x;
+        while (st.length && st[st.length - 1][1] >= hx) {
+          const [s0, hh] = st.pop();
+          const area = hh * (x - s0);
+          if (area > best.area) best = { area, x: s0, y: y - hh + 1, w: x - s0, h: hh };
+          start = s0;
+        }
+        st.push([start, hx]);
+      }
+    }
+    if (!best.area) return { share: 0 };
+    return {
+      share: Math.round((best.area / (cols * rows)) * 100) / 100,
+      x: Math.round(S.l - R.left + best.x * cell), y: Math.round(S.t - R.top + best.y * cell),
+      width: best.w * cell, height: best.h * cell,
+      across: Math.round((best.w / cols) * 100) / 100, down: Math.round((best.h / rows) * 100) / 100,
+    };
+  }
 
   // A detail left out at the top of the column (a kicker pill) pulls the copy up into a decoration it
   // stayed clear of in the design (a mascot in the corner). The column starts lower instead, by just

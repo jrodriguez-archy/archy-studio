@@ -1927,5 +1927,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.25,
+    "square": 0.27,
+    "stories": 0.25,
+    "post--definition--startup": 0.25,
+    "square--definition--startup": 0.21,
+    "stories--definition--startup": 0.25,
+    "post--definition--acquisition": 0.25,
+    "square--definition--acquisition": 0.2,
+    "stories--definition--acquisition": 0.25,
+    "post--definition--dark": 0.21,
+    "square--definition--dark": 0.16,
+    "stories--definition--dark": 0.23,
+    "post--definition--light": 0.22,
+    "square--definition--light": 0.17,
+    "stories--definition--light": 0.23
   }
 }

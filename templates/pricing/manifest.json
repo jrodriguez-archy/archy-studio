@@ -3110,5 +3110,25 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.09,
+    "square": 0.12,
+    "stories": 0.14,
+    "post--plan-card--navy": 0.09,
+    "square--plan-card--navy": 0.12,
+    "stories--plan-card--navy": 0.14,
+    "post--plan-card--white": 0.09,
+    "square--plan-card--white": 0.12,
+    "stories--plan-card--white": 0.14,
+    "post--all-in--navy": 0.15,
+    "square--all-in--navy": 0.16,
+    "stories--all-in--navy": 0.18,
+    "post--all-in--royal": 0.15,
+    "square--all-in--royal": 0.16,
+    "stories--all-in--royal": 0.18,
+    "post--all-in--white": 0.15,
+    "square--all-in--white": 0.16,
+    "stories--all-in--white": 0.18
   }
 }

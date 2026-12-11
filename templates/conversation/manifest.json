@@ -2023,5 +2023,28 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.16,
+    "square": 0.21,
+    "stories": 0.14,
+    "post--thread--navy": 0.16,
+    "square--thread--navy": 0.21,
+    "stories--thread--navy": 0.14,
+    "post--thread--royal": 0.16,
+    "square--thread--royal": 0.21,
+    "stories--thread--royal": 0.14,
+    "post--thread--white": 0.16,
+    "square--thread--white": 0.21,
+    "stories--thread--white": 0.14,
+    "post--inbox--navy": 0.19,
+    "square--inbox--navy": 0.2,
+    "stories--inbox--navy": 0.16,
+    "post--inbox--royal": 0.19,
+    "square--inbox--royal": 0.2,
+    "stories--inbox--royal": 0.16,
+    "post--inbox--white": 0.19,
+    "square--inbox--white": 0.2,
+    "stories--inbox--white": 0.16
   }
 }

@@ -2747,5 +2747,25 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.09,
+    "square": 0.13,
+    "stories": 0.16,
+    "post--results--royal": 0.09,
+    "square--results--royal": 0.13,
+    "stories--results--royal": 0.16,
+    "post--results--white": 0.09,
+    "square--results--white": 0.13,
+    "stories--results--white": 0.16,
+    "post--quote-numbers--white": 0.14,
+    "square--quote-numbers--white": 0.12,
+    "stories--quote-numbers--white": 0.19,
+    "post--quote-numbers--navy": 0.14,
+    "square--quote-numbers--navy": 0.12,
+    "stories--quote-numbers--navy": 0.19,
+    "post--quote-numbers--royal": 0.14,
+    "square--quote-numbers--royal": 0.12,
+    "stories--quote-numbers--royal": 0.19
   }
 }

@@ -2244,5 +2244,25 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.14,
+    "square": 0.16,
+    "stories": 0.15,
+    "post--agenda--royal": 0.14,
+    "square--agenda--royal": 0.16,
+    "stories--agenda--royal": 0.15,
+    "post--agenda--white": 0.14,
+    "square--agenda--white": 0.16,
+    "stories--agenda--white": 0.15,
+    "post--agent--royal": 0.09,
+    "square--agent--royal": 0.2,
+    "stories--agent--royal": 0.13,
+    "post--agent--navy": 0.09,
+    "square--agent--navy": 0.2,
+    "stories--agent--navy": 0.13,
+    "post--agent--white": 0.09,
+    "square--agent--white": 0.2,
+    "stories--agent--white": 0.13
   }
 }

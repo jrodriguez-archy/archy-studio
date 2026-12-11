@@ -2154,5 +2154,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.12,
+    "square": 0.08,
+    "stories": 0.17,
+    "post--index--startup": 0.13,
+    "square--index--startup": 0.09,
+    "stories--index--startup": 0.18,
+    "post--index--acquisition": 0.12,
+    "square--index--acquisition": 0.08,
+    "stories--index--acquisition": 0.17,
+    "post--index--dark": 0.13,
+    "square--index--dark": 0.1,
+    "stories--index--dark": 0.18,
+    "post--index--light": 0.13,
+    "square--index--light": 0.09,
+    "stories--index--light": 0.18
   }
 }

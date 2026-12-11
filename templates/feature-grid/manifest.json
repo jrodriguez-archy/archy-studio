@@ -4516,5 +4516,34 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.15,
+    "square": 0.13,
+    "stories": 0.16,
+    "post--grid--navy": 0.15,
+    "square--grid--navy": 0.13,
+    "stories--grid--navy": 0.16,
+    "post--grid--royal": 0.15,
+    "square--grid--royal": 0.13,
+    "stories--grid--royal": 0.16,
+    "post--list--royal": 0.11,
+    "square--list--royal": 0.13,
+    "stories--list--royal": 0.14,
+    "post--list--navy": 0.11,
+    "square--list--navy": 0.13,
+    "stories--list--navy": 0.14,
+    "post--list--white": 0.11,
+    "square--list--white": 0.13,
+    "stories--list--white": 0.14,
+    "post--chips--navy": 0.18,
+    "square--chips--navy": 0.17,
+    "stories--chips--navy": 0.16,
+    "post--chips--royal": 0.18,
+    "square--chips--royal": 0.17,
+    "stories--chips--royal": 0.16,
+    "post--chips--white": 0.18,
+    "square--chips--white": 0.17,
+    "stories--chips--white": 0.16
   }
 }

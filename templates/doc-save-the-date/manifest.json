@@ -1147,5 +1147,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.2,
+    "square": 0.13,
+    "stories": 0.22,
+    "post--save-the-date--startup": 0.2,
+    "square--save-the-date--startup": 0.13,
+    "stories--save-the-date--startup": 0.22,
+    "post--save-the-date--acquisition": 0.2,
+    "square--save-the-date--acquisition": 0.13,
+    "stories--save-the-date--acquisition": 0.22,
+    "post--save-the-date--dark": 0.2,
+    "square--save-the-date--dark": 0.14,
+    "stories--save-the-date--dark": 0.22,
+    "post--save-the-date--light": 0.2,
+    "square--save-the-date--light": 0.13,
+    "stories--save-the-date--light": 0.22
   }
 }

@@ -2546,5 +2546,34 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.08,
+    "square": 0.16,
+    "stories": 0.12,
+    "post--agent--navy": 0.08,
+    "square--agent--navy": 0.16,
+    "stories--agent--navy": 0.12,
+    "post--agent--white": 0.08,
+    "square--agent--white": 0.16,
+    "stories--agent--white": 0.12,
+    "post--agent-product--navy": 0.08,
+    "square--agent-product--navy": 0.13,
+    "stories--agent-product--navy": 0.09,
+    "post--agent-product--royal": 0.08,
+    "square--agent-product--royal": 0.13,
+    "stories--agent-product--royal": 0.09,
+    "post--agent-product--white": 0.08,
+    "square--agent-product--white": 0.13,
+    "stories--agent-product--white": 0.09,
+    "post--agent-quote--white": 0.15,
+    "square--agent-quote--white": 0.11,
+    "stories--agent-quote--white": 0.05,
+    "post--agent-quote--royal": 0.15,
+    "square--agent-quote--royal": 0.11,
+    "stories--agent-quote--royal": 0.05,
+    "post--agent-quote--navy": 0.15,
+    "square--agent-quote--navy": 0.11,
+    "stories--agent-quote--navy": 0.05
   }
 }

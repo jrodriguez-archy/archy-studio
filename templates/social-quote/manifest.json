@@ -1808,5 +1808,25 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.11,
+    "square": 0.17,
+    "stories": 0.16,
+    "post--post-card--navy": 0.11,
+    "square--post-card--navy": 0.17,
+    "stories--post-card--navy": 0.16,
+    "post--post-card--white": 0.11,
+    "square--post-card--white": 0.17,
+    "stories--post-card--white": 0.16,
+    "post--plain--navy": 0.24,
+    "square--plain--navy": 0.22,
+    "stories--plain--navy": 0.18,
+    "post--plain--royal": 0.24,
+    "square--plain--royal": 0.22,
+    "stories--plain--royal": 0.18,
+    "post--plain--white": 0.24,
+    "square--plain--white": 0.22,
+    "stories--plain--white": 0.18
   }
 }

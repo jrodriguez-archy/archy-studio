@@ -2474,5 +2474,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.15,
+    "square": 0.11,
+    "stories": 0.19,
+    "post--checklist--startup": 0.15,
+    "square--checklist--startup": 0.11,
+    "stories--checklist--startup": 0.19,
+    "post--checklist--acquisition": 0.15,
+    "square--checklist--acquisition": 0.11,
+    "stories--checklist--acquisition": 0.19,
+    "post--checklist--dark": 0.15,
+    "square--checklist--dark": 0.11,
+    "stories--checklist--dark": 0.19,
+    "post--checklist--light": 0.15,
+    "square--checklist--light": 0.11,
+    "stories--checklist--light": 0.19
   }
 }

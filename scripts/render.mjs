@@ -65,7 +65,25 @@ async function settle(page) {
   });
 }
 
-if (args.includes('--calibrate')) {
+if (args.includes('--holes')) {
+  // The empty area each design leaves with its own sample copy (fit.js measureHole): the render answer
+  // mentions a hole only when real copy leaves clearly more than the design's own air.
+  const holes = {};
+  const jobs = formats.map((format) => ({ format, combo: null }));
+  for (const [combo, c] of Object.entries(manifest.combos ?? {})) for (const format of Object.keys(c.formats)) jobs.push({ format, combo });
+  for (const { format, combo } of jobs) {
+    const page = await open(format, null, combo);
+    await settle(page);
+    const key = combo ? `${format}--${combo}` : format;
+    const limits = Object.fromEntries(Object.entries(manifest.slots).map(([k, v]) => [k, v.limits && { [format]: v.limits[key] }]));
+    const report = await page.evaluate((a) => window.__fill(a), { format, formats: Object.keys(manifest.formats), values: {}, rules: rulesFor(null, combo), limits });
+    holes[key] = report.hole?.share ?? 0;
+    await page.close();
+  }
+  manifest.holes = holes;
+  await fs.writeFile(path.join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2));
+  console.log(JSON.stringify(holes));
+} else if (args.includes('--calibrate')) {
   const limits = {};
   const jobs = formats.map((format) => ({ format, variant: null, combo: null }));
   for (const [variant, v] of Object.entries(manifest.variants ?? {})) for (const format of Object.keys(v.formats)) jobs.push({ format, variant, combo: null });

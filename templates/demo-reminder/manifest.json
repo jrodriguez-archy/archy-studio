@@ -2205,5 +2205,28 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.18,
+    "square": 0.2,
+    "stories": 0.18,
+    "post--calendar--navy": 0.18,
+    "square--calendar--navy": 0.2,
+    "stories--calendar--navy": 0.18,
+    "post--calendar--white": 0.18,
+    "square--calendar--white": 0.2,
+    "stories--calendar--white": 0.18,
+    "post--host--ice": 0.18,
+    "square--host--ice": 0.19,
+    "stories--host--ice": 0.13,
+    "post--host--navy": 0.18,
+    "square--host--navy": 0.19,
+    "stories--host--navy": 0.13,
+    "post--host--royal": 0.18,
+    "square--host--royal": 0.19,
+    "stories--host--royal": 0.13,
+    "post--host--white": 0.18,
+    "square--host--white": 0.19,
+    "stories--host--white": 0.13
   }
 }

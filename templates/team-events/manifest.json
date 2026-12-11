@@ -1193,5 +1193,28 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.06,
+    "square": 0.09,
+    "stories": 0.13,
+    "post--recap-grid--royal": 0.06,
+    "square--recap-grid--royal": 0.09,
+    "stories--recap-grid--royal": 0.13,
+    "post--recap-grid--white": 0.06,
+    "square--recap-grid--white": 0.09,
+    "stories--recap-grid--white": 0.13,
+    "post--team-photo--ice": 0.06,
+    "square--team-photo--ice": 0.08,
+    "stories--team-photo--ice": 0.24,
+    "post--team-photo--navy": 0.06,
+    "square--team-photo--navy": 0.08,
+    "stories--team-photo--navy": 0.24,
+    "post--team-photo--royal": 0.06,
+    "square--team-photo--royal": 0.08,
+    "stories--team-photo--royal": 0.24,
+    "post--team-photo--white": 0.06,
+    "square--team-photo--white": 0.08,
+    "stories--team-photo--white": 0.24
   }
 }

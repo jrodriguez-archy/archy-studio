@@ -496,5 +496,12 @@
         "booth"
       ]
     }
+  },
+  "holes": {
+    "post": 0.05,
+    "square": 0.1,
+    "stories": 0.17,
+    "og": 0.06,
+    "cover": 0
   }
 }

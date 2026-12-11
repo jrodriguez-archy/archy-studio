@@ -1937,5 +1937,28 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.2,
+    "square": 0.25,
+    "stories": 0.2,
+    "post--stacked--navy": 0.2,
+    "square--stacked--navy": 0.25,
+    "stories--stacked--navy": 0.2,
+    "post--stacked--royal": 0.2,
+    "square--stacked--royal": 0.25,
+    "stories--stacked--royal": 0.2,
+    "post--stacked--white": 0.2,
+    "square--stacked--white": 0.25,
+    "stories--stacked--white": 0.2,
+    "post--stamp--navy": 0.3,
+    "square--stamp--navy": 0.34,
+    "stories--stamp--navy": 0.21,
+    "post--stamp--royal": 0.3,
+    "square--stamp--royal": 0.34,
+    "stories--stamp--royal": 0.21,
+    "post--stamp--white": 0.3,
+    "square--stamp--white": 0.34,
+    "stories--stamp--white": 0.21
   }
 }

@@ -579,5 +579,12 @@
         "cover-subhead"
       ]
     }
+  },
+  "holes": {
+    "post": 0.08,
+    "square": 0.13,
+    "stories": 0.15,
+    "og": 0.09,
+    "cover": 0
   }
 }

@@ -3215,5 +3215,37 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.17,
+    "square": 0.19,
+    "stories": 0.19,
+    "post--peek--royal": 0.17,
+    "square--peek--royal": 0.19,
+    "stories--peek--royal": 0.19,
+    "post--peek--white": 0.17,
+    "square--peek--white": 0.19,
+    "stories--peek--white": 0.19,
+    "post--peek-mascot-2d--navy": 0.2,
+    "square--peek-mascot-2d--navy": 0.25,
+    "stories--peek-mascot-2d--navy": 0.18,
+    "post--peek-mascot-2d--royal": 0.2,
+    "square--peek-mascot-2d--royal": 0.25,
+    "stories--peek-mascot-2d--royal": 0.18,
+    "post--peek-mascot-2d--white": 0.2,
+    "square--peek-mascot-2d--white": 0.25,
+    "stories--peek-mascot-2d--white": 0.18,
+    "post--numbers--ice": 0.21,
+    "square--numbers--ice": 0.24,
+    "stories--numbers--ice": 0.18,
+    "post--numbers--navy": 0.21,
+    "square--numbers--navy": 0.24,
+    "stories--numbers--navy": 0.18,
+    "post--numbers--royal": 0.21,
+    "square--numbers--royal": 0.24,
+    "stories--numbers--royal": 0.18,
+    "post--numbers--white": 0.21,
+    "square--numbers--white": 0.24,
+    "stories--numbers--white": 0.18
   }
 }

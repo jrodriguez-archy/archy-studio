@@ -1951,5 +1951,37 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.04,
+    "stories": 0.07,
+    "post--meet-name--royal": 0.04,
+    "stories--meet-name--royal": 0.07,
+    "post--meet-name--navy": 0.04,
+    "stories--meet-name--navy": 0.07,
+    "post--the-arch--white": 0.03,
+    "stories--the-arch--white": 0.07,
+    "post--the-arch--royal": 0.03,
+    "stories--the-arch--royal": 0.07,
+    "post--the-arch--navy": 0.03,
+    "stories--the-arch--navy": 0.07,
+    "post--grid-card--white": 0.07,
+    "stories--grid-card--white": 0.07,
+    "post--grid-card--royal": 0.07,
+    "stories--grid-card--royal": 0.07,
+    "post--grid-card--navy": 0.07,
+    "stories--grid-card--navy": 0.07,
+    "post--mosaic--white": 0.03,
+    "stories--mosaic--white": 0.07,
+    "post--mosaic--royal": 0.03,
+    "stories--mosaic--royal": 0.07,
+    "post--mosaic--navy": 0.03,
+    "stories--mosaic--navy": 0.07,
+    "post--forum--white": 0.03,
+    "stories--forum--white": 0.07,
+    "post--forum--royal": 0.03,
+    "stories--forum--royal": 0.07,
+    "post--forum--navy": 0.03,
+    "stories--forum--navy": 0.07
   }
 }

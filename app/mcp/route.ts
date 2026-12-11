@@ -90,7 +90,7 @@ Core steps:
 3. Ask once, in one short message, for what is missing or would unlock a better template (the partner logo, the time). Never invent facts. A date without a year is the next time it comes: say which year you used when you deliver. Photos never hold a design back: templates with photos are made with placeholders close to the brief (pass render photo_ideas: per photo slot, the scene from the brief written as an art director), and the real photos are asked for in that same message (photos_to_ask_for).
 4. With the answers, match_templates again and pick the best eligible template (offer two when equally good). Options are different templates, designs or themes, never the same design with other copy. None eligible: say what is missing; never force one.
 5. get_template for slots and limits, then render. Essential content is always filled; an optional detail you lack is left out.
-6. Copy that does not fit at the normal size is set smaller and delivered: say so and offer a shorter version you write (same facts, their wording) that keeps the normal size. When the answer says some copy is too small to read on a phone, first render the design or template it suggests in the same set and deliver the one where the copy reads best.
+6. Copy that does not fit at the normal size is set smaller and delivered: say so and offer a shorter version you write (same facts, their wording) that keeps the normal size. When the answer says some copy is too small to read on a phone, first render the design or template it suggests in the same set and deliver the one where the copy reads best. When it says a large area is empty, look at the image: if something seems missing there, render a design with art or a photo in that place (or another template) in the same set and deliver the fuller one.
 7. Deliver: the images, the links, which template and why in one line, what was left out, which photos are placeholders. Pass "Set: <id>" as set to every later render of the same brief.
 All copy on designs in US English. "Explore", or no template fits: an exploration (get_brand_kit, then compose).
 
@@ -128,6 +128,10 @@ const linksOf = (origin: string, id: string) => `Download (2x PNG): ${origin}/ap
 // How Claude reads a photo for Archy, and reviews the result (from the Archybot handoff).
 const ARCHY_READING = 'The vision, all coordinates in shares of the image (0 to 1, x from the left, y from the top; the grid marks tenths): heads, one [x, y] per person at the centre of the face (not the hair or the top of the head; check each one, a point that misses the face breaks the person masks); people, one tight box [x0, y0, x1, y1] per person in the same order (overlapping people: each box only that person); hands, a box around every visible hand or pair of hands; keepout, tight boxes around objects Archy must not stand on (laptops, keyboards, cups, plants, papers, sinks, monitors); target, [x, y] on the surface where their attention is and where Archy could stand (the free spot of the table or counter); light (window, flash or night) and light_side (left, right or front); mode, look (they look at or toward Archy) or busy (their own work).';
 const ARCHY_REVIEW = 'Archy faces and looks at the people or what they do, never a wall; real scale, about 30 cm, never giant, never a speck, never cut by the edge; on a real surface (counter, desk, table, shelf) or floating at the people\'s depth, never on the floor, a person, hands, keyboards or screens, his face never covered; behind people he is covered cleanly (no ghosting); one shadow, on the real surface, ending at its edge, never darker than the real shadows nearby; his light matches the photo; in a design, never under its text, logo, button, shade or panel. The photo itself: natural hands and faces, no invented text.';
+// Share of the room inside the margins left empty in one block before the render answer mentions it.
+// On every template's sample copy only Big Offer (29-36 %, the side the 8 recreations found empty) and the
+// DOC designs built on emptiness (40-55 %, HOLE_INTENDED) pass 30 %.
+const HOLE_SHARE = 0.3, HOLE_INTENDED = 0.4, HOLE_OVER = 0.12;
 const LINKS_NOTE = `Links: "Download (2x PNG)" lasts (for people signed in to Studio): the one to share. "File" works without signing in for ${DIRECT_DAYS} days: use it to save the PNG. "Edit in Canvas" is where the requester changes copy, colours, images or sizes by hand.`;
 
 // DOC is only for the people an admin turned it on for (Admin › Team). Everyone else gets a server where
@@ -1423,7 +1427,7 @@ Look at the photo before going on and make a new one if it fails: natural (no de
         // Each format drawn once, at 2x (the file kept); Claude's preview is a light JPEG of it. Formats are
         // drawn side by side (three at a time), and one that fails never takes the others with it.
         const hiRes = supabaseConfigured();
-        type Made = { content: Content[]; refused?: string; smaller?: string; smallest?: number; notes: string[]; coverNeeds?: string[]; missing?: MissingRequired; failed?: string; saved?: boolean };
+        type Made = { content: Content[]; refused?: string; smaller?: string; smallest?: number; hole?: { share: number; where: string; format: string }; notes: string[]; coverNeeds?: string[]; missing?: MissingRequired; failed?: string; saved?: boolean };
         // fill_around: the same extension asked by two formats is made once, and none starts this late in
         // the call (each can take two minutes; the call has five).
         const started = Date.now();
@@ -1485,6 +1489,16 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           // The smallest copy on it (a quote at 70 % stops reading on a phone).
           const scales = Object.values(report.slots).filter((s) => s.status !== 'removed' && s.scale).map((s) => s.scale as number);
           if (scales.length) made.smallest = Math.min(...scales);
+          // The biggest empty area inside the margins (scripts/fit.js measureHole) and where it sits.
+          const hole = (report as { hole?: { share: number; x: number; y: number; width: number; height: number } | null }).hole;
+          if (hole?.share) {
+            const cx = (hole.x + hole.width / 2) / out.width, cy = (hole.y + hole.height / 2) / out.height;
+            const where = hole.width > hole.height * 1.4 ? (cy < 0.4 ? 'across the top' : cy > 0.6 ? 'across the bottom' : 'across the middle') : cx > 0.6 ? 'on the right' : cx < 0.4 ? 'on the left' : cy > 0.6 ? 'at the bottom' : 'in the middle';
+            // A design whose emptiness is the idea (40 % or more with its own sample copy: DOC Apology) is
+            // mentioned only when real copy leaves clearly more; any other from 30 % (Big Offer's empty side).
+            const own = m.holes?.[combo?.key ? `${format}--${combo.key}` : format] ?? 0;
+            if (hole.share >= (own >= HOLE_INTENDED ? own + HOLE_OVER : HOLE_SHARE)) made.hole = { share: hole.share, where, format };
+          }
           // The 2x file goes to the shared gallery (Supabase) and the link is a signed download.
           // Without Supabase configured, the link re-renders the same piece (every decision explicit).
           const saved = hiRes
@@ -1561,6 +1575,15 @@ Look at the photo before going on and make a new one if it fails: natural (no de
           const used = combo?.design ?? m.default?.design;
           const others = Object.entries(c?.designs ?? {}).filter(([k]) => k !== used).map(([k, v]) => `${k} (${v.bestFor ?? v.label})`);
           content.push({ type: 'text', text: `Some copy is at ${Math.round(smallest * 100)}%: too small to read on a phone. Before delivering, try what holds it at full size${others.length ? `: another design of this template (${others.join('; ')})` : ''}, another template for this purpose, or an exploration; render it in the same set and deliver the one where the copy reads best. Never shorten their words to make it fit; offer a shorter version as an option.` });
+        }
+        // A big empty area reads as something missing (8 recreations: Big Offer with half the piece empty).
+        const holes = results.map((r) => r.hole).filter((h): h is NonNullable<typeof h> => !!h);
+        if (holes.length) {
+          const h = holes.reduce((a, b) => (b.share > a.share ? b : a));
+          const c = await loadConfig(template).catch(() => null);
+          const used = combo?.design ?? m.default?.design;
+          const others = Object.entries(c?.designs ?? {}).filter(([k]) => k !== used).map(([k, v]) => `${k} (${v.bestFor ?? v.label})`);
+          content.push({ type: 'text', text: `${h.format}: about ${Math.round(h.share * 100)}% of the space inside the margins is empty ${h.where}; it can read as if something is missing. Look at it before delivering: if it does, render ${others.length ? `another design of this template that puts art or a photo there (${others.join('; ')})` : 'another template with art or a photo there'} in the same set, or give the copy more to say; deliver the fuller one.` });
         }
         if (smallerOption.length) content.push({ type: 'text', text: `Copy set smaller to fit as written (${smallerOption.join(', ')}). Delivered as it is; also offer a shorter version you write (same facts, their wording) that keeps the normal size.` });
         if (refused.length) content.push({ type: 'text', text: `Delivered, but the copy still runs over its room even at the smallest size; say so and offer a shorter version within these limits (same facts), rendered with the same set:\n${refused.join('\n')}` });

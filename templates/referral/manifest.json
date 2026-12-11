@@ -2743,5 +2743,28 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.09,
+    "square": 0.15,
+    "stories": 0.13,
+    "post--celebrate--navy": 0.09,
+    "square--celebrate--navy": 0.15,
+    "stories--celebrate--navy": 0.13,
+    "post--celebrate--white": 0.09,
+    "square--celebrate--white": 0.15,
+    "stories--celebrate--white": 0.13,
+    "post--give-get--ice": 0.13,
+    "square--give-get--ice": 0.18,
+    "stories--give-get--ice": 0.13,
+    "post--give-get--navy": 0.13,
+    "square--give-get--navy": 0.18,
+    "stories--give-get--navy": 0.13,
+    "post--give-get--royal": 0.13,
+    "square--give-get--royal": 0.18,
+    "stories--give-get--royal": 0.13,
+    "post--give-get--white": 0.13,
+    "square--give-get--white": 0.18,
+    "stories--give-get--white": 0.13
   }
 }

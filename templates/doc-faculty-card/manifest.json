@@ -1216,5 +1216,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.09,
+    "square": 0.1,
+    "stories": 0.08,
+    "post--faculty-card--startup": 0.09,
+    "square--faculty-card--startup": 0.1,
+    "stories--faculty-card--startup": 0.07,
+    "post--faculty-card--acquisition": 0.09,
+    "square--faculty-card--acquisition": 0.1,
+    "stories--faculty-card--acquisition": 0.07,
+    "post--faculty-card--dark": 0.09,
+    "square--faculty-card--dark": 0.1,
+    "stories--faculty-card--dark": 0.07,
+    "post--faculty-card--light": 0.09,
+    "square--faculty-card--light": 0.1,
+    "stories--faculty-card--light": 0.07
   }
 }

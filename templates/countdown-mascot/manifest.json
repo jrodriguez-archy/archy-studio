@@ -775,5 +775,15 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.11,
+    "square": 0.1,
+    "stories": 0.22,
+    "og": 0.09,
+    "post--mascot--royal": 0.11,
+    "square--mascot--royal": 0.13,
+    "stories--mascot--royal": 0.22,
+    "og--mascot--royal": 0.09
   }
 }

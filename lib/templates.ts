@@ -26,6 +26,9 @@ export type Manifest = {
   combos?: Record<string, { design: string; theme: string; formats: Record<string, { label: string; width: number; height: number; html: string }> }>;
   slots: Record<string, { type: 'text' | 'image' | 'logo' | 'art' | 'icon'; default: string; perFormat?: Record<string, unknown>; limits?: Record<string, SlotLimits> }>;
   optionals: Record<string, { contains: string[] }>;
+  /** Share of the room inside the margins each format leaves empty with its sample copy, keyed like limits
+   *  (scripts/render.mjs --holes): the design's own air, never reported as a hole. */
+  holes?: Record<string, number>;
 };
 
 export type Rules = Record<string, unknown> & {

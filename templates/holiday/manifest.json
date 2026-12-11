@@ -1579,5 +1579,43 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.19,
+    "square": 0.18,
+    "stories": 0.16,
+    "post--peek--royal": 0.19,
+    "square--peek--royal": 0.18,
+    "stories--peek--royal": 0.16,
+    "post--peek--white": 0.19,
+    "square--peek--white": 0.18,
+    "stories--peek--white": 0.16,
+    "post--corner--royal": 0.13,
+    "square--corner--royal": 0.21,
+    "stories--corner--royal": 0.2,
+    "post--corner--navy": 0.13,
+    "square--corner--navy": 0.21,
+    "stories--corner--navy": 0.2,
+    "post--corner--white": 0.13,
+    "square--corner--white": 0.21,
+    "stories--corner--white": 0.2,
+    "post--peek-mascot-2d--navy": 0.13,
+    "square--peek-mascot-2d--navy": 0.16,
+    "stories--peek-mascot-2d--navy": 0.14,
+    "post--peek-mascot-2d--royal": 0.13,
+    "square--peek-mascot-2d--royal": 0.16,
+    "stories--peek-mascot-2d--royal": 0.14,
+    "post--peek-mascot-2d--white": 0.13,
+    "square--peek-mascot-2d--white": 0.16,
+    "stories--peek-mascot-2d--white": 0.14,
+    "post--corner-mascot-2d--navy": 0.2,
+    "square--corner-mascot-2d--navy": 0.25,
+    "stories--corner-mascot-2d--navy": 0.18,
+    "post--corner-mascot-2d--royal": 0.2,
+    "square--corner-mascot-2d--royal": 0.25,
+    "stories--corner-mascot-2d--royal": 0.18,
+    "post--corner-mascot-2d--white": 0.2,
+    "square--corner-mascot-2d--white": 0.25,
+    "stories--corner-mascot-2d--white": 0.18
   }
 }

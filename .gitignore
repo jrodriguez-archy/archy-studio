@@ -15,3 +15,4 @@ next-env.d.ts
 .claude/launch.json
 .claude/settings.json
 scripts/mcp-local.mjs
+bench/out/

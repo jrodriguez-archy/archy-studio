@@ -1189,5 +1189,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.21,
+    "square": 0.17,
+    "stories": 0.23,
+    "post--stat-hero--startup": 0.22,
+    "square--stat-hero--startup": 0.17,
+    "stories--stat-hero--startup": 0.24,
+    "post--stat-hero--acquisition": 0.22,
+    "square--stat-hero--acquisition": 0.18,
+    "stories--stat-hero--acquisition": 0.24,
+    "post--stat-hero--dark": 0.2,
+    "square--stat-hero--dark": 0.16,
+    "stories--stat-hero--dark": 0.23,
+    "post--stat-hero--light": 0.2,
+    "square--stat-hero--light": 0.16,
+    "stories--stat-hero--light": 0.24
   }
 }

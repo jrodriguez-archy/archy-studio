@@ -4239,5 +4239,43 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.18,
+    "square": 0.16,
+    "stories": 0.2,
+    "post--big-number--royal": 0.18,
+    "square--big-number--royal": 0.16,
+    "stories--big-number--royal": 0.2,
+    "post--big-number--white": 0.18,
+    "square--big-number--white": 0.16,
+    "stories--big-number--white": 0.2,
+    "post--stat-product--royal": 0.17,
+    "square--stat-product--royal": 0.14,
+    "stories--stat-product--royal": 0.1,
+    "post--stat-product--navy": 0.17,
+    "square--stat-product--navy": 0.14,
+    "stories--stat-product--navy": 0.1,
+    "post--stat-product--white": 0.17,
+    "square--stat-product--white": 0.14,
+    "stories--stat-product--white": 0.1,
+    "post--three-stats--white": 0.09,
+    "square--three-stats--white": 0.17,
+    "stories--three-stats--white": 0.14,
+    "post--three-stats--navy": 0.09,
+    "square--three-stats--navy": 0.17,
+    "stories--three-stats--navy": 0.14,
+    "post--three-stats--royal": 0.09,
+    "square--three-stats--royal": 0.17,
+    "stories--three-stats--royal": 0.14,
+    "post--three-stats-stacked--white": 0.17,
+    "square--three-stats-stacked--white": 0.16,
+    "stories--three-stats-stacked--white": 0.16,
+    "post--three-stats-stacked--royal": 0.17,
+    "square--three-stats-stacked--royal": 0.16,
+    "stories--three-stats-stacked--royal": 0.16,
+    "post--three-stats-stacked--navy": 0.17,
+    "square--three-stats-stacked--navy": 0.16,
+    "stories--three-stats-stacked--navy": 0.16
   }
 }

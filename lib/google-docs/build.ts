@@ -393,12 +393,13 @@ async function cover(c: Cover, notes: string[]): Promise<ISectionOptions | null>
       foot(1461, small, AlignmentType.RIGHT);
       return coverSection(bg, kids);
     }
-    case 'split-photo':
-      kicker(c.kicker, 561, C.royal, undefined, 495);
-      title(619, 84, 90 / 84, 480, 360, C.navy, C.grey, 495);
-      sub(c.subtitle, cur.y + 32, 29, 42, 480, C.grey);
-      foot(1466, C.grey, undefined, 495);
-      return coverSection(c.photo ? await withPhoto('bg-cover-split-photo.jpg', c.photo, [1440, 0, 1110, 3300], notes, c.photo_focus) : 'bg-cover-split-photo.jpg', kids);
+    case 'split-photo': // the old name: made as photo-top
+    case 'photo-top':
+      kicker(c.kicker, 968, C.royal);
+      title(1026, 84, 90 / 84, 975, 270, C.navy, C.grey);
+      sub(c.subtitle, cur.y + 32, 29, 42, 975, C.grey);
+      foot(1466, C.grey);
+      return coverSection(c.photo ? await withPhoto('bg-cover-photo-top.jpg', c.photo, [308, 576, 1934, 1224], notes, c.photo_focus) : 'bg-cover-photo-top.jpg', kids);
     case 'editorial': {
       kicker(c.kicker, 172, C.grey, AlignmentType.RIGHT);
       title(470, 140, 1, 975, 280, C.navy, C.royal);

@@ -6,7 +6,8 @@ import { z } from 'zod';
 const text = (max: number) => z.string().trim().min(1).max(max);
 const lead = z.union([text(400), z.object({ lead: text(60).describe('A short bold lead-in, with its colon ("The driver:").'), text: text(400) })]);
 
-export const COVERS = ['navy-pixel', 'photo-band', 'royal-figure', 'mascot-navy', 'mascot-royal', 'mascot-white', 'split-photo', 'editorial'] as const;
+// split-photo was replaced by photo-top (2026-12): still accepted from older calls and made as photo-top.
+export const COVERS = ['navy-pixel', 'photo-band', 'royal-figure', 'mascot-navy', 'mascot-royal', 'mascot-white', 'photo-top', 'split-photo', 'editorial'] as const;
 export const CLOSINGS = ['next-steps', 'contact', 'thank-you'] as const;
 
 export const block = z.discriminatedUnion('type', [
@@ -39,7 +40,7 @@ const meta = z.object({ prepared_for: z.string().max(60).optional(), prepared_by
 export const docInput = z.object({
   title: text(120).describe('The Doc\'s name in Drive.'),
   cover: z.object({
-    design: z.enum([...COVERS, 'none']).describe('navy-pixel: a client document from one person (demo recap). photo-band: an event or team recap (a photo band on top: send photo, else the Offsite team). royal-figure: a report led by one number. mascot-navy / mascot-royal / mascot-white: internal and friendly (onboarding, guides). split-photo: a program or partner guide (a photo on the right: send photo, else the CDA booth). editorial: a formal proposal with a three-part contents row. none: no cover.'),
+    design: z.enum([...COVERS, 'none']).describe('navy-pixel: a client document from one person (demo recap). photo-band: an event or team recap (a photo band on top: send photo, else the Offsite team). royal-figure: a report led by one number. mascot-navy / mascot-royal / mascot-white: internal and friendly (onboarding, guides). photo-top: a program, partner or onboarding guide with one photo: the wordmark, a wide photo in a Royal frame, the words below (send photo, else the CDA booth). (split-photo is an old name for it.) editorial: a formal proposal with a three-part contents row. none: no cover.'),
     kicker: z.string().max(60).optional().describe('The small label ("Demo recap · Senoia Dental").'),
     title: z.array(text(60)).min(1).max(2).describe('One or two lines; the second line is set in the second colour.'),
     subtitle: z.string().max(200).optional(),
@@ -48,7 +49,7 @@ export const docInput = z.object({
     figure: z.string().max(6).optional().describe('royal-figure only: the big number ("3.4×").'),
     figure_caption: z.string().max(120).optional().describe('royal-figure only: what the number is.'),
     contents: z.array(z.object({ number: text(3), title: text(40), page: z.string().max(12).optional() })).length(3).optional().describe('editorial only: the three-part contents row.'),
-    photo: z.string().min(6).optional().describe('photo-band and split-photo only: the cover\'s photo instead of the master\'s (the Offsite team, the CDA booth): an archy_photo result or another Assets image (asset:<id>), or an https link. A photo of the occasion; it fills the photo area. The split-photo area is tall and narrow (about 1:3) and photo-band wide (about 3:2): best a photo made for it (archy_photo with width and height, subject in the middle).'),
+    photo: z.string().min(6).optional().describe('photo-band and photo-top only: the cover\'s photo instead of the master\'s (the Offsite team, the CDA booth): an archy_photo result or another Assets image (asset:<id>), or an https link. A photo of the occasion; it fills the photo area. The photo-top area is about 3:2 (967 × 612) and photo-band wide (about 3:2, full width): best a photo made for it (archy_photo with width and height, subject in the middle).'),
     photo_focus: z.object({ x: z.number().min(0).max(1).optional(), y: z.number().min(0).max(1).optional() }).optional().describe('Where the photo\'s subject is (0–1 across and down) so the crop keeps it; the centre when not given. A photo made for the area needs none.'),
   }),
   sections: z.array(z.object({

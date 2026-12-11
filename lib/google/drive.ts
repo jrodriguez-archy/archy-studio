@@ -27,6 +27,22 @@ async function uploadConverted(token: string, name: string, file: Buffer, from: 
   });
   return { id: f.id, url: f.webViewLink ?? `${edit}${f.id}/edit` };
 }
+// A file this app made, rewritten in place from a new Office file: the same id and link, its sharing and
+// folder kept (a fixed version the requester may already have sent around). drive.file reaches only files
+// Studio created, so another id fails and the caller makes a new one instead.
+async function updateConverted(token: string, id: string, name: string, file: Buffer, from: string, edit: string): Promise<{ id: string; url: string }> {
+  const boundary = `studio${Date.now()}`;
+  const body = Buffer.concat([
+    Buffer.from(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name })}\r\n--${boundary}\r\nContent-Type: ${from}\r\n\r\n`),
+    file, Buffer.from(`\r\n--${boundary}--`),
+  ]);
+  const f = await google<{ id: string; webViewLink: string }>(token, `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=multipart&fields=id,webViewLink`, {
+    method: 'PATCH', headers: { 'content-type': `multipart/related; boundary=${boundary}` }, body,
+  });
+  return { id: f.id, url: f.webViewLink ?? `${edit}${f.id}/edit` };
+}
+export const updateDoc = (token: string, id: string, name: string, docx: Buffer) => updateConverted(token, id, name, docx, DOCX, 'https://docs.google.com/document/d/');
+export const updateSlides = (token: string, id: string, name: string, pptx: Buffer) => updateConverted(token, id, name, pptx, PPTX, 'https://docs.google.com/presentation/d/');
 export const uploadAsDoc = (token: string, name: string, docx: Buffer) =>
   uploadConverted(token, name, docx, DOCX, 'application/vnd.google-apps.document', 'https://docs.google.com/document/d/');
 export const uploadAsSlides = (token: string, name: string, pptx: Buffer) =>

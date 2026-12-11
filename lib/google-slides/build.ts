@@ -259,6 +259,8 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
     if (!lay) throw new Error(`No layout "${s.layout}". Layouts: ${layouts.map((l) => l.layout).join(', ')}.`);
     const slotNotes: string[] = [];
     let xml = strFromU8(master[`ppt/slides/slide${lay.slide}.xml`]);
+    // The master's footer carries the year it was drawn in ("Archy © 2026"): the deck says this year.
+    xml = xml.replace(/(©|&#169;|&#xA9;)(\s*)20\d\d/g, `$1$2${new Date().getFullYear()}`);
     let rels = strFromU8(master[`ppt/slides/_rels/slide${lay.slide}.xml.rels`]).replace(/<Relationship [^>]*notesSlide[^>]*\/>/g, '');
     const bySlot = new Map(lay.slots.map((sl) => [sl.name, sl]));
     const text = Object.fromEntries(Object.entries(s.text).map(([k, v]) => [k.trim(), v.replace(/\r/g, '').trim()]));
@@ -413,6 +415,17 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
     files[`ppt/slides/slide${n}.xml`] = strToU8(xml);
     files[`ppt/slides/_rels/slide${n}.xml.rels`] = strToU8(rels);
     report.push({ layout: lay.layout, slot_notes: slotNotes });
+  }
+
+  // Light slides carry the content; three dark or Royal slides in a row read heavy (the brand keeps them for a
+  // cover, a divider or one emphasis): said on the third, with the run.
+  const dark = input.slides.map((sl) => !/^light/i.test(findLayout(layouts, sl.layout)?.ground ?? 'Light'));
+  for (let i = 0; i < dark.length; i++) {
+    if (!dark[i] || (i > 0 && dark[i - 1])) continue;
+    let end = i;
+    while (end + 1 < dark.length && dark[end + 1]) end++;
+    if (end - i >= 2) report[i + 2].slot_notes.push(`Slides ${i + 1}–${end + 1} are all dark or Royal in a row: put a light slide between them or move one (dark is for a cover, a divider or one emphasis).`);
+    i = end;
   }
 
   // A divider that counts its part ("Part 1 of 3 · 8 slides") is checked against the slides up to the next

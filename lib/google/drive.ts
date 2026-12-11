@@ -80,6 +80,25 @@ export async function makeChecklists(token: string, id: string, items: string[])
   return ranges.length;
 }
 
+// When Studio last wrote a file, kept on the file itself (Drive appProperties, private to this app): a
+// fixed version may rewrite it only while nobody has changed it by hand since.
+export async function stampWritten(token: string, id: string): Promise<void> {
+  await google(token, `https://www.googleapis.com/drive/v3/files/${id}?fields=id`, {
+    method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ appProperties: { studioWrittenAt: new Date().toISOString() } }),
+  }).catch(() => {});
+}
+/** Changed in Google after Studio's last write (two minutes of slack for Google's own processing)? null: unknown. */
+export async function editedSinceStudio(token: string, id: string): Promise<{ edited: boolean; at: string } | null> {
+  try {
+    const f = await google<{ modifiedTime?: string; appProperties?: { studioWrittenAt?: string } }>(token, `https://www.googleapis.com/drive/v3/files/${id}?fields=modifiedTime,appProperties`);
+    const wrote = f.appProperties?.studioWrittenAt;
+    if (!wrote || !f.modifiedTime) return null;
+    return { edited: Date.parse(f.modifiedTime) - Date.parse(wrote) > 120_000, at: f.modifiedTime };
+  } catch {
+    return null;
+  }
+}
+
 // The Doc or deck as Google lays it out (its PDF export), for the page or slide check.
 export async function exportPdf(token: string, id: string): Promise<Uint8Array | null> {
   try {

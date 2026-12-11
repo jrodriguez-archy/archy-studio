@@ -34,7 +34,7 @@ import { cutout, pixelTone as pixelToneAsset, pixelsBehind, type PhotoSource } f
 import { docInput } from '@/lib/google-docs/contract';
 import { buildDoc } from '@/lib/google-docs/build';
 import { googleAccess, googleConfigured } from '@/lib/google/oauth';
-import { docIdOf, exportPdf, makeChecklists, slidesIdOf, trashDoc, updateDoc, updateSlides, uploadAsDoc, uploadAsSlides } from '@/lib/google/drive';
+import { docIdOf, editedSinceStudio, exportPdf, makeChecklists, stampWritten, slidesIdOf, trashDoc, updateDoc, updateSlides, uploadAsDoc, uploadAsSlides } from '@/lib/google/drive';
 import { checkPages } from '@/lib/google/pages';
 import { deckInput } from '@/lib/google-slides/contract';
 import { buildDeck } from '@/lib/google-slides/build';
@@ -578,11 +578,12 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
       'make_google_doc',
       {
         title: 'Make a Google Doc',
-        description: 'A Google Doc in the brand, in the requester\'s own Google Drive, made by Studio from the Doc master\'s designs: you send the content and its structure (a cover, sections of blocks, a closing), never fonts, sizes or colours. Use it for any Google Doc (a demo recap, a proposal, a guide, a plan, a report) instead of building one with the Docs API yourself. Blocks are the master\'s components: paragraph, subheading, bullets, numbered, checklist, table, callout, stats, stat_band, quote, band, tip, image, page_break. Their facts and words go in as given; never invent figures, prices, dates or claims. Copy they ask for without wording it (a sentence per topic, a short description per category, a headline) is yours to write from the brief, in plain words, and you say which you wrote; [brackets] only for a fact nobody gave (a figure, a date, a name). Words that read right: the cover never promises what the Doc does not deliver ("in one page", "in 5 minutes"); Archy\'s own people are "we" and "our team", the reader\'s are "you" and "your team"; what someone said (a client, a doctor) goes in a quote block with their name and role, never in a callout. The first time, the person connects Google (the answer gives the link); then call it again. The Doc is saved in their Studio library, private until they share it.',
+        description: 'A Google Doc in the brand, in the requester\'s own Google Drive, made by Studio from the Doc master\'s designs: you send the content and its structure (a cover, sections of blocks, a closing), never fonts, sizes or colours. Use it for any Google Doc (a demo recap, a proposal, a guide, a plan, a report) instead of building one with the Docs API yourself. Blocks are the master\'s components: paragraph, subheading, bullets, numbered, checklist, table, callout, stats, stat_band, quote, band, tip, image, page_break. Their facts and words go in as given; never invent figures, prices, dates or claims. Copy they ask for without wording it (a sentence per topic, a short description per category, a headline) is yours to write from the brief, in plain words, and you say which you wrote; [brackets] only for a fact nobody gave (a figure, a date, a name). Words that read right: the cover never promises what the Doc does not deliver ("in one page", "in 5 minutes"); Archy\'s own people are "we" and "our team", the reader\'s are "you" and "your team"; what someone said (a client, a doctor) goes in a quote block with their name and role, never in a callout. Each figure lands once: a number already given is not repeated in another block or section. The first time, the person connects Google (the answer gives the link); then call it again. The Doc is saved in their Studio library, private until they share it.',
         inputSchema: docInput.extend({
           project: z.string().optional().describe('Project to file it in (name or id from list_projects). Only when the requester mentions one.'),
           shared: z.boolean().optional().describe('true only when the requester asks to share it with the team.'),
-          replace: z.string().optional().describe('The link of a Doc this tool made earlier in the conversation, when this call is a fixed version of it: that same Doc is rewritten, so its link and sharing stay.'),
+          replace: z.string().optional().describe('The link of a Doc this tool made earlier in the conversation, when this call is a fixed version of it: that same Doc is rewritten, so its link and sharing stay. If someone has edited it by hand since, Studio stops and says so.'),
+          overwrite_edits: z.boolean().optional().describe('true only when the requester said to rewrite a Doc that was edited by hand (their edits are lost).'),
         }),
       },
       async (args, ctx) => {
@@ -593,7 +594,11 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         const token = await googleAccess(me.id).catch(() => null);
         if (!token) return { content: [{ type: 'text', text: `Google is not connected for this person yet (once). Give them these steps, numbered: 1) open ${origin}/google/connect in the browser where they use Studio; 2) choose their Archy Google account and click Allow (Studio only sees the files it creates); 3) come back and say they are done. Then call make_google_doc again with the same content.` }] };
         try {
-          const { project, shared, replace, ...doc } = args;
+          const { project, shared, replace, overwrite_edits, ...doc } = args;
+          // A Doc someone has changed by hand since Studio wrote it is not rewritten over their changes unasked.
+          const editedId = replace && !overwrite_edits ? docIdOf(replace) : null;
+          const edited = editedId ? await editedSinceStudio(token, editedId) : null;
+          if (edited?.edited) return { content: [{ type: 'text', text: `Not changed: the Doc was edited in Google Docs after Studio made it (last change ${edited.at}). Rewriting it would lose those edits. Ask the requester: rewrite it anyway (call again with overwrite_edits: true), make the fix as a new Doc (call again without replace), or make the change by hand in the Doc.` }] };
           const p = project ? await findProject(me, project) : null;
           if (project && !p) return { isError: true, content: [{ type: 'text', text: `No project "${project}" for this account. Call list_projects, or create_project first.` }] };
           const built = await buildDoc(doc);
@@ -612,6 +617,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           const check = pdf ? await checkPages(pdf).catch(() => null) : null;
           // Every page as Google lays it out, for the agent to look at before delivering.
           const sheet = pages ? await pdfContactSheet(pages, { cols: Math.min(4, Math.max(2, check?.pages.length ?? 4)) }).catch(() => null) : null;
+          await stampWritten(token, file.id);
           const replaced = !updated && oldId && oldId !== file.id ? await trashDoc(token, oldId) : false;
           // The replaced Doc leaves their library too.
           if (replaced) await supabaseAdmin().from('library_links').update({ archived_at: new Date().toISOString() }).eq('owner_id', me.id).like('url', `%${oldId}%`).is('archived_at', null);
@@ -638,11 +644,12 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
       'make_google_slides',
       {
         title: 'Make a Google Slides deck',
-        description: 'A Google Slides deck in the brand, in the requester\'s own Google Drive, made by Studio from the Deck Master: you pick a layout for each slide by the content in hand and send the words (and photo links) for its slots, and for a layout with icons an icon per item chosen for its topic (icons: a Hugeicons name each); Studio copies the layouts, fills them, fits the text, removes slots left out, makes a list fill its slide when it has fewer or more items than the layout, and numbers the slides. Never fonts, sizes or colours. Read the layouts first: get_brand_pack with medium "google_slides" (its layouts: each one\'s slots and about how many characters each holds). Use it for any Google Slides deck instead of building one with the Slides API yourself. Their facts and words go in as given; never invent figures, prices, dates or claims. Copy they ask for without wording it (a sentence per topic, a short description per category, a headline) is yours to write from the brief, in plain words, and you say which you wrote; [brackets] only for a fact nobody gave (a figure, a date, a name). Words that read right: a title never promises what the deck does not deliver; Archy\'s own people are "we" and "our team", the audience\'s are "you" and "your team"; what someone said goes in a quote layout (Quotes, Hero Testimonial, Quote Statement) with their name and role. The first time, the person connects Google (the answer gives the link); then call it again. The deck is saved in their Studio library, private until they share it.',
+        description: 'A Google Slides deck in the brand, in the requester\'s own Google Drive, made by Studio from the Deck Master: you pick a layout for each slide by the content in hand and send the words (and photo links) for its slots, and for a layout with icons an icon per item chosen for its topic (icons: a Hugeicons name each); Studio copies the layouts, fills them, fits the text, removes slots left out, makes a list fill its slide when it has fewer or more items than the layout, and numbers the slides. Never fonts, sizes or colours. Read the layouts first: get_brand_pack with medium "google_slides" (its layouts: each one\'s slots and about how many characters each holds). Use it for any Google Slides deck instead of building one with the Slides API yourself. Their facts and words go in as given; never invent figures, prices, dates or claims. Copy they ask for without wording it (a sentence per topic, a short description per category, a headline) is yours to write from the brief, in plain words, and you say which you wrote; [brackets] only for a fact nobody gave (a figure, a date, a name). Words that read right: a title never promises what the deck does not deliver; Archy\'s own people are "we" and "our team", the audience\'s are "you" and "your team"; what someone said goes in a quote layout (Quotes, Hero Testimonial, Quote Statement) with their name and role. Each figure lands once: a number already shown is not shown again on another slide (one recap slide only in a long deck, said as a recap). Light slides carry the content; a dark or Royal slide is a cover, a divider or one emphasis, so never three in a row. The first time, the person connects Google (the answer gives the link); then call it again. The deck is saved in their Studio library, private until they share it.',
         inputSchema: deckInput.extend({
           project: z.string().optional().describe('Project to file it in (name or id from list_projects). Only when the requester mentions one.'),
           shared: z.boolean().optional().describe('true only when the requester asks to share it with the team.'),
-          replace: z.string().optional().describe('The link of a deck this tool made earlier in the conversation, when this call is a fixed version of it: that same deck is rewritten, so its link and sharing stay.'),
+          replace: z.string().optional().describe('The link of a deck this tool made earlier in the conversation, when this call is a fixed version of it: that same deck is rewritten, so its link and sharing stay. If someone has edited it by hand since, Studio stops and says so.'),
+          overwrite_edits: z.boolean().optional().describe('true only when the requester said to rewrite a deck that was edited by hand (their edits are lost).'),
         }),
       },
       async (args, ctx) => {
@@ -653,7 +660,11 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         const token = await googleAccess(me.id).catch(() => null);
         if (!token) return { content: [{ type: 'text', text: `Google is not connected for this person yet (once). Give them these steps, numbered: 1) open ${origin}/google/connect in the browser where they use Studio; 2) choose their Archy Google account and click Allow (Studio only sees the files it creates); 3) come back and say they are done. Then call make_google_slides again with the same content.` }] };
         try {
-          const { project, shared, replace, ...deck } = args;
+          const { project, shared, replace, overwrite_edits, ...deck } = args;
+          // A deck someone has changed by hand since Studio wrote it is not rewritten over their changes unasked.
+          const editedId = replace && !overwrite_edits ? slidesIdOf(replace) : null;
+          const edited = editedId ? await editedSinceStudio(token, editedId) : null;
+          if (edited?.edited) return { content: [{ type: 'text', text: `Not changed: the deck was edited in Google Slides after Studio made it (last change ${edited.at}). Rewriting it would lose those edits. Ask the requester: rewrite it anyway (call again with overwrite_edits: true), make the fix as a new deck (call again without replace), or make the change by hand in the deck.` }] };
           const p = project ? await findProject(me, project) : null;
           if (project && !p) return { isError: true, content: [{ type: 'text', text: `No project "${project}" for this account. Call list_projects, or create_project first.` }] };
           const built = await buildDeck(deck);
@@ -668,6 +679,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           const check = pdf ? await checkSlides(pdf).catch(() => null) : null;
           // Every slide as Google lays it out, for the agent to look at before delivering.
           const sheet = pages ? await pdfContactSheet(pages, { cols: 3, maxPages: 24 }).catch(() => null) : null;
+          await stampWritten(token, file.id);
           const replaced = !updated && oldId && oldId !== file.id ? await trashDoc(token, oldId) : false;
           if (replaced) await supabaseAdmin().from('library_links').update({ archived_at: new Date().toISOString() }).eq('owner_id', me.id).like('url', `%${oldId}%`).is('archived_at', null);
           const link = await saveLink(me, { title: deck.title, url: file.url, projectId: p?.id ?? null, shared: shared ?? (p?.shared || undefined) });

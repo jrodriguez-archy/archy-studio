@@ -1,4 +1,5 @@
 import 'server-only';
+import { studioImage } from '../studio-image';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
@@ -95,10 +96,10 @@ const art = async (file: string) => readFile(path.join(ART, file));
 async function inline(data: Buffer, type: 'png' | 'jpg', w: number, h: number) {
   return new ImageRun({ type, data, transformation: { width: img(w), height: img(h) }, altText: { title: 'Image', description: 'Image', name: 'image' } });
 }
-async function background(file: string) {
+async function background(file: string | Buffer) {
   return new ImageRun({
-    type: 'jpg', data: await art(file), transformation: { width: img(1275), height: img(1650) },
-    altText: { title: 'Background', description: 'Page background', name: file },
+    type: 'jpg', data: typeof file === 'string' ? await art(file) : file, transformation: { width: img(1275), height: img(1650) },
+    altText: { title: 'Background', description: 'Page background', name: typeof file === 'string' ? file : 'cover' },
     floating: {
       horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 },
       verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 },
@@ -106,23 +107,19 @@ async function background(file: string) {
     },
   });
 }
-// A picture from a link: its type and size come from its bytes (PNG and JPEG only).
-async function fetchImage(url: string): Promise<{ data: Buffer; type: 'png' | 'jpg'; w: number; h: number } | null> {
-  try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!r.ok) return null;
-    const data = Buffer.from(await r.arrayBuffer());
-    if (data[0] === 0x89 && data[1] === 0x50) return { data, type: 'png', w: data.readUInt32BE(16), h: data.readUInt32BE(20) };
-    if (data[0] === 0xff && data[1] === 0xd8) {
-      for (let i = 2; i < data.length - 9;) {
-        if (data[i] !== 0xff) { i++; continue; }
-        const m = data[i + 1], len = data.readUInt16BE(i + 2);
-        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { data, type: 'jpg', h: data.readUInt16BE(i + 5), w: data.readUInt16BE(i + 7) };
-        i += 2 + len;
-      }
-    }
-  } catch {}
-  return null;
+// A picture from a link or anything Studio has (lib/studio-image.ts), with its type and size.
+async function fetchImage(url: string): Promise<{ data: Buffer; type: 'png' | 'jpg'; w: number; h: number; art?: boolean } | null> {
+  const got = await studioImage(url, 'white');
+  return 'problem' in got ? null : { data: got.data, type: got.type, w: got.width, h: got.height, art: got.kind === 'art' };
+}
+// A cover whose photo area takes the requester's photo (cover, from the centre) instead of the master's.
+async function withPhoto(file: string, photo: string, box: [number, number, number, number], notes: string[]): Promise<string | Buffer> {
+  const got = await studioImage(photo, 'white');
+  if ('problem' in got) { notes.push(`The cover photo was not used (${got.problem}); the master's photo stays.`); return file; }
+  const sharp = (await import('sharp')).default;
+  const [x, y, w, h] = box;
+  const fill = await sharp(got.data).resize(w, h, { fit: 'cover', position: 'attention' }).jpeg({ quality: 88 }).toBuffer();
+  return sharp(await art(file)).composite([{ input: fill, left: x, top: y }]).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
 }
 
 // ------------------------------------------------------------------ tables
@@ -161,7 +158,7 @@ function cursor() {
   let y = COVER_TOP;
   return { at(target: number) { const b = Math.max(0, target - y); y = Math.max(y, target); return b; }, add(h: number) { y += h; }, get y() { return y; } };
 }
-async function coverSection(bg: string, children: (Paragraph | Table)[]): Promise<ISectionOptions> {
+async function coverSection(bg: string | Buffer, children: (Paragraph | Table)[]): Promise<ISectionOptions> {
   return {
     properties: { page: { size: LETTER, margin: { top: tw(COVER_TOP), bottom: tw(60), left: tw(150), right: tw(150), header: tw(30), footer: tw(30) } } },
     headers: { default: new Header({ children: [empty()] }) }, footers: { default: new Footer({ children: [empty()] }) },
@@ -268,9 +265,10 @@ async function addBlock(b: Block, out: Out) {
     case 'image': {
       const im = await fetchImage(b.url);
       if (!im) { out.notes.push(`The image ${b.url} could not be read (a JPG or PNG link is needed); it was left out.`); break; }
-      const h = Math.min(b.height ?? Math.round((975 * im.h) / im.w), 1100);
+      // Art (an illustration, Archy, a screen) sits at a modest size unless a height is given; a photo spans the text width.
+      const h = Math.min(b.height ?? (im.art ? Math.min(460, Math.round((975 * im.h) / im.w)) : Math.round((975 * im.h) / im.w)), 1100);
       const w = Math.min(975, Math.round((h * im.w) / im.h));
-      k.push(p(await inline(im.data, im.type, w, h), { after: b.caption ? 14 : 36 }));
+      k.push(p(await inline(im.data, im.type, w, h), { after: b.caption ? 14 : 36, ...(im.art ? { align: AlignmentType.CENTER } : {}) }));
       if (b.caption) k.push(block(rich(b.caption, 21, F.inter, C.grey), 21, 30, F.inter, C.grey, { after: 36 }));
       break;
     }
@@ -348,7 +346,7 @@ async function cover(c: Cover, notes: string[]): Promise<ISectionOptions | null>
       title(1026, 88, 94 / 88, 975, 188 + 60, C.navy, C.grey);
       sub(c.subtitle, cur.y + 20, 27, 38, 975, C.grey);
       foot(1482, C.grey);
-      return coverSection('bg-cover-photo-band.jpg', kids);
+      return coverSection(c.photo ? await withPhoto('bg-cover-photo-band.jpg', c.photo, [0, 0, 2550, 1748], notes) : 'bg-cover-photo-band.jpg', kids);
     case 'royal-figure':
       kicker(c.kicker, 172, C.white, AlignmentType.RIGHT);
       if (c.figure) {
@@ -373,7 +371,7 @@ async function cover(c: Cover, notes: string[]): Promise<ISectionOptions | null>
       title(619, 84, 90 / 84, 480, 360, C.navy, C.grey, 495);
       sub(c.subtitle, cur.y + 32, 29, 42, 480, C.grey);
       foot(1466, C.grey, undefined, 495);
-      return coverSection('bg-cover-split-photo.jpg', kids);
+      return coverSection(c.photo ? await withPhoto('bg-cover-split-photo.jpg', c.photo, [1440, 0, 1110, 3300], notes) : 'bg-cover-split-photo.jpg', kids);
     case 'editorial': {
       kicker(c.kicker, 172, C.grey, AlignmentType.RIGHT);
       title(470, 140, 1, 975, 280, C.navy, C.royal);

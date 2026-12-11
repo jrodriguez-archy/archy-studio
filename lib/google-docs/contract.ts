@@ -29,7 +29,7 @@ export const block = z.discriminatedUnion('type', [
   z.object({ type: z.literal('quote'), text: text(300), by: z.string().max(100).optional().describe('"Name · Role, Practice"; the name before " · " is set bold.') }),
   z.object({ type: z.literal('band'), number: z.string().max(3).optional(), label: z.string().max(40).optional(), title: text(60).describe('The Royal section band.') }),
   z.object({ type: z.literal('tip'), label: z.string().max(30).optional(), text: text(240).describe('The Archy tip: the mascot peeking into a grey box.') }),
-  z.object({ type: z.literal('image'), url: z.string().url().describe('https link to a JPG or PNG (an Assets file link works).'), caption: z.string().max(200).optional(), height: z.number().min(100).max(1200).optional().describe('Height in page units (the text width is 975).') }),
+  z.object({ type: z.literal('image'), url: z.string().min(6).describe('The picture: an https link to a JPG or PNG, an Assets image (asset:<id>, also what archy_photo and generate_image give), illustration:<id> or illustration:asset:<id>, mascot:<face>[/<pose>] (the flat Archy, whole body), mascot-2d:<figure or pose=…,facing=…>, product:<screen>[/<crop>] or element:<id> (get_brand_kit). Art keeps its whole shape on the white page.'), caption: z.string().max(200).optional(), height: z.number().min(100).max(1200).optional().describe('Height in page units (the text width is 975).') }),
   z.object({ type: z.literal('page_break') }),
 ]);
 export type Block = z.infer<typeof block>;
@@ -39,7 +39,7 @@ const meta = z.object({ prepared_for: z.string().max(60).optional(), prepared_by
 export const docInput = z.object({
   title: text(120).describe('The Doc\'s name in Drive.'),
   cover: z.object({
-    design: z.enum([...COVERS, 'none']).describe('navy-pixel: a client document from one person (demo recap). photo-band: an event or team recap (its photo is the Offsite team, fixed). royal-figure: a report led by one number. mascot-navy / mascot-royal / mascot-white: internal and friendly (onboarding, guides). split-photo: a program or partner guide (its photo is the CDA booth, fixed). editorial: a formal proposal with a three-part contents row. none: no cover.'),
+    design: z.enum([...COVERS, 'none']).describe('navy-pixel: a client document from one person (demo recap). photo-band: an event or team recap (a photo band on top: send photo, else the Offsite team). royal-figure: a report led by one number. mascot-navy / mascot-royal / mascot-white: internal and friendly (onboarding, guides). split-photo: a program or partner guide (a photo on the right: send photo, else the CDA booth). editorial: a formal proposal with a three-part contents row. none: no cover.'),
     kicker: z.string().max(60).optional().describe('The small label ("Demo recap · Senoia Dental").'),
     title: z.array(text(60)).min(1).max(2).describe('One or two lines; the second line is set in the second colour.'),
     subtitle: z.string().max(200).optional(),
@@ -48,6 +48,7 @@ export const docInput = z.object({
     figure: z.string().max(6).optional().describe('royal-figure only: the big number ("3.4×").'),
     figure_caption: z.string().max(120).optional().describe('royal-figure only: what the number is.'),
     contents: z.array(z.object({ number: text(3), title: text(40), page: z.string().max(12).optional() })).length(3).optional().describe('editorial only: the three-part contents row.'),
+    photo: z.string().min(6).optional().describe('photo-band and split-photo only: the cover\'s photo instead of the master\'s (the Offsite team, the CDA booth): an archy_photo result or another Assets image (asset:<id>), or an https link. A photo of the occasion; it fills the photo area.'),
   }),
   sections: z.array(z.object({
     eyebrow: z.string().max(60).optional().describe('Small label over the heading ("01 · What we heard").'),

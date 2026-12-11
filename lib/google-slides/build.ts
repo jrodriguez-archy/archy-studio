@@ -1,4 +1,6 @@
 import 'server-only';
+import { PORTRAITS, staticPlaceholder } from '../placeholders';
+import { groundOf, studioImage, type Ground } from '../studio-image';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
@@ -227,19 +229,26 @@ export function trimGrid(xml: string, lay: Layout, given: (name: string) => bool
   return xml;
 }
 
-// A photo cropped to its frame (cover, from the centre), as a JPEG at 2x the frame.
-async function framed(url: string, slot: Slot): Promise<Uint8Array | null> {
-  try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!r.ok) return null;
-    const sharp = (await import('sharp')).default;
-    const buf = Buffer.from(await r.arrayBuffer());
-    const out = await sharp(buf).rotate().resize(Math.round(slot.w * 2), Math.round(slot.h * 2), { fit: 'cover', position: 'centre' }).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
-    return new Uint8Array(out);
-  } catch {
-    return null;
-  }
+// A picture for an image slot, drawn at 2x the frame: a photo fills it (cover, from the centre, JPEG); art
+// (an illustration, Archy, a product screen) keeps its whole shape, centred on a transparent frame (PNG).
+async function framed(value: string, slot: Slot, ground: Ground): Promise<{ data: Uint8Array; type: 'jpg' | 'png' } | { problem: string }> {
+  const got = await studioImage(value, ground);
+  if ('problem' in got) return got;
+  const sharp = (await import('sharp')).default;
+  const w = Math.round(slot.w * 2), h = Math.round(slot.h * 2);
+  if (got.kind === 'photo') return { data: new Uint8Array(await sharp(got.data).resize(w, h, { fit: 'cover', position: 'centre' }).jpeg({ quality: 86, mozjpeg: true }).toBuffer()), type: 'jpg' };
+  // A product screen fills its frame from its left edge (a frame that runs off the slide cuts its right side, like a capture).
+  if (got.kind === 'screen') return { data: new Uint8Array(await sharp(got.data).resize(w, h, { fit: 'cover', position: 'left top' }).png({ compressionLevel: 9 }).toBuffer()), type: 'png' };
+  // Art keeps its whole shape inside the part of the frame that is on the slide (a frame running off the
+  // right or bottom edge keeps a margin's room from it), with a little air.
+  const visW = Math.max(1, Math.min(slot.w, SLIDE.w - 96 - slot.x)) * 2, visH = Math.max(1, Math.min(slot.h, SLIDE.h - 72 - slot.y)) * 2;
+  const inner = await sharp(got.data).resize(Math.round(visW * 0.92), Math.round(visH * 0.92), { fit: 'inside' }).png().toBuffer();
+  const m = await sharp(inner).metadata();
+  const out = await sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: inner, left: Math.round((visW - (m.width ?? visW)) / 2), top: Math.round((visH - (m.height ?? visH)) / 2) }]).png({ compressionLevel: 9 }).toBuffer();
+  return { data: new Uint8Array(out), type: 'png' };
 }
+const SLIDE = { w: 1920, h: 1080 };
 
 // ------------------------------------------------------------------ the deck
 export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; notes: string[]; slides: { layout: string; slot_notes: string[] }[] }> {
@@ -267,6 +276,7 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
     const unknown = Object.keys(text).filter((k) => bySlot.get(k)?.kind !== 'text');
     if (unknown.length) slotNotes.push(`No text slot ${unknown.map((u) => `"${u}"`).join(', ')} on ${lay.layout} (its slots: ${lay.slots.filter((x) => x.kind === 'text').map((x) => x.name).join(', ')}); left out.`);
     const photos = s.photos ?? {};
+    const faces = new Set<string>();
 
     // More items than the layout holds: the last item is copied and numbered on before filling.
     const masterShapes = parseShapes(xml).shapes;
@@ -346,13 +356,21 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
         if (!url && sh.name === 'Partner Logo' && bySlot.has('Plus')) { xml = xml.slice(0, sh.start) + xml.slice(sh.end); noPartner = true; continue; }
         // Logos that only decorate a cell (a market map's vendors) leave when none are sent.
         if (!url && OPTIONAL_PICTURES[lay.layout]?.test(sh.name)) { xml = xml.slice(0, sh.start) + xml.slice(sh.end); logosOut++; continue; }
-        if (!url) { slotNotes.push(`"${sh.name}" keeps its placeholder picture.`); continue; }
-        const img = await framed(url, slot);
-        if (!img) { slotNotes.push(`The photo for "${sh.name}" could not be read (a JPG or PNG link is needed); its placeholder stays.`); continue; }
+        // A person's portrait with no photo sent: a generic stand-in face (never the grey placeholder), picked by
+        // their name so the same person keeps the same face; the requester is told to send the real one.
+        const prefix = sh.name.replace(/\s*Portrait$/, '');
+        let stand = !url && /Portrait$/.test(sh.name) ? staticPlaceholder('person-photo', `${sh.name}|${text[`${prefix} Name`] ?? text['Attribution Name'] ?? ''}`) : null;
+        // Two people on one slide never share a stand-in face.
+        for (let k = 0; stand && faces.has(stand) && k < PORTRAITS; k++) stand = stand.replace(/\d+$/, (d) => String((+d % PORTRAITS) + 1));
+        if (stand) faces.add(stand);
+        if (!url && !stand) { slotNotes.push(`"${sh.name}" keeps its placeholder picture.`); continue; }
+        if (stand) slotNotes.push(`"${sh.name}" shows a stand-in portrait of a made-up person (a placeholder picture): send the real photo before it is shown.`);
+        const img = await framed(url ?? stand!, slot, groundOf(lay.ground));
+        if ('problem' in img) { slotNotes.push(`The picture for "${sh.name}" was not used: ${img.problem} Its placeholder stays.`); continue; }
         const rid = sh.xml.match(/r:embed="([^"]+)"/)?.[1];
         if (!rid) continue;
-        const file = `studio-${n}-${++media}.jpg`;
-        files[`ppt/media/${file}`] = img;
+        const file = `studio-${n}-${++media}.${img.type}`;
+        files[`ppt/media/${file}`] = img.data;
         rels = rels.replace(new RegExp(`(<Relationship Id="${rid}"[^>]*Target=")[^"]+(")`), `$1../media/${file}$2`);
       }
     }
@@ -451,6 +469,7 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
   files['ppt/_rels/presentation.xml.rels'] = strToU8(prels);
   let types = strFromU8(files['[Content_Types].xml']).replace(/<Override PartName="\/ppt\/(slides\/slide|notesSlides\/notesSlide)\d+\.xml"[^>]*\/>/g, '');
   if (!/Extension="jpg"/i.test(types)) types = types.replace('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">', '$&<Default Extension="jpg" ContentType="image/jpeg"/>');
+  if (!/Extension="png"/i.test(types)) types = types.replace('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">', '$&<Default Extension="png" ContentType="image/png"/>');
   types = types.replace('</Types>', `${Array.from({ length: count }, (_, i) => `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join('')}</Types>`);
   files['[Content_Types].xml'] = strToU8(types);
   if (files['docProps/core.xml']) files['docProps/core.xml'] = strToU8(strFromU8(files['docProps/core.xml']).replace(/<dc:title>[\s\S]*?<\/dc:title>/, `<dc:title>${esc(input.title)}</dc:title>`));

@@ -50,6 +50,19 @@ export type ResolvedArt =
   | { kind: 'image'; url: string; width?: number; height?: number; figure?: string; anchor: 'bottom' | 'center' | 'corner'; head?: boolean; stay?: boolean }
   | { kind: 'svg'; svg: string; viewBox: string; head?: boolean };
 
+// How much solid black a made drawing keeps, per file (lib/illustration-check.ts solidInk), measured once.
+const DARK_SOLID = 0.06;
+const solidCache = new Map<string, Promise<number>>();
+function darkSolid(path: string): Promise<number> {
+  if (!solidCache.has(path)) solidCache.set(path, (async () => {
+    const { supabaseAdmin } = await import('./supabase/admin');
+    const { solidInk } = await import('./illustration-check');
+    const { data } = await supabaseAdmin().storage.from('uploads').download(path);
+    return data ? solidInk(Buffer.from(await data.arrayBuffer())) : 0;
+  })().catch(() => 0));
+  return solidCache.get(path)!;
+}
+
 // A theme key to the ground the art sits on (most themes are named for their ground).
 const THEME_GROUND: Record<string, string> = { royal: 'royal', 'royal-blue': 'royal', navy: 'navy', white: 'white', ice: 'ice', deep: 'primary', 'deep-blue': 'primary', primary: 'primary', light: 'white', dark: 'navy' };
 export const VECTOR_GROUND: Record<string, MascotGround> = { royal: 'royal', blue: 'royal', sky: 'royal', primary: 'primary', 'deep-blue': 'primary', navy: 'navy', dark: 'navy', white: 'white', light: 'white', ice: 'ice', mist: 'ice', 'tint-300': 'tint-300' };
@@ -110,6 +123,8 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
       if (rule?.illustration && made.register && !rule.illustration.includes(made.register)) throw new Error(`This art slot takes ${rule.illustration.join(' or ')} illustrations; "${id}" is ${made.register}.`);
       const got = fileForGround({ files: { light: made.light, dark: made.dark ?? undefined }, shapes: made.shapes }, ground, format ? rule?.shapes?.[format] : undefined);
       if ('problem' in got) throw new Error(ground === 'royal' ? onRoyal : got.problem);
+      // A made drawing that keeps big solid black areas (a black uniform) disappears on a dark ground.
+      if (got.tone === 'dark' && made.register !== 'sticker' && (await darkSolid(got.file.path)) > DARK_SOLID) throw new Error(`Illustration ${id} keeps large solid black areas that disappear on ${ground}: render this design in the White theme, or make the drawing again (make_illustration draws garments white or royal blue now).`);
       return { kind: 'image', url: await resolveImage(`upload:${got.file.path}`), width: got.file.width, height: got.file.height, figure: `${made.id.slice(0, 8)}-${got.tone}`, anchor, stay: rule?.stay };
     }
     const index = await illustrationIndex();

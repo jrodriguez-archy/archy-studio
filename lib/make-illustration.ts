@@ -4,7 +4,7 @@ import path from 'node:path';
 import { generateText } from 'ai';
 import { LimitReached, createAsset, spendAi, type Asset } from './assets';
 import { rasterizePng } from './illustration-raster';
-import { checkIllustration } from './illustration-check';
+import { checkIllustration, solidInk } from './illustration-check';
 import type { Register } from './illustrations';
 
 // A new illustration made the way the library was (Diseño › Paper › _scripts › illustration): Nano Banana 2
@@ -21,7 +21,7 @@ const COMMON = 'Archy brand illustration. Pure black ink (#000000) line drawing 
 // people are the library's cast inside a scene. The cast sheet itself is a lineup, and the model copies it.
 const REGISTER: Record<Register, { style: string; refs: [string, string][] }> = {
   ink: {
-    style: 'Register Ink: medium-bold line with a slight hand wobble, generous dot screen on the sides turned away from the light (light from the top left), one solid black shadow on the ground under the subject, lower right. Black and white; a nurse or hygienist may wear royal blue #013DF5 scrubs. The people are shown large and whole, from head to feet (never cut at the waist): the group fills most of the picture height.',
+    style: 'Register Ink: medium-bold line with a slight hand wobble, generous dot screen on the sides turned away from the light (light from the top left), one solid black shadow on the ground under the subject, lower right. Black and white; a nurse or hygienist may wear royal blue #013DF5 scrubs. Clothes are white paper with dot shading (or royal blue): solid black only for hair, shoes, small details and the ground shadow, never a whole garment; dark or navy uniforms are drawn royal blue. The people are shown large and whole, from head to feet (never cut at the waist): the group fills most of the picture height.',
     refs: [['ink-scene-1', 'Style reference: a finished piece of this series. Match its hand, people, line and dots; not its subject.'], ['ink-scene-2', 'Style reference: another finished piece of this series; not its subject.']],
   },
   sticker: {
@@ -35,7 +35,11 @@ const REGISTER: Record<Register, { style: string; refs: [string, string][] }> = 
 };
 const PEOPLE = ' Only the people the subject names, drawn like the people in the style references: same faces, proportions and solid black hair.';
 const ARCHY = ' Archy, the brand mascot, is drawn exactly like the mascot references: a round robot head with a solid black visor showing two happy curved white eyes, round ear discs and a short antenna, floating just above a separate rounded royal blue pill-shaped body with a clean white letter A like the logo; no arms, no legs, no neck.';
-const HAIR = "Exactly the same image as this one, same drawing, same people, same pose, same colours and same green background, with one change only: every person's hair is now white paper with a black outline and a few black strand lines inside, instead of solid black hair. Do not change anything else.";
+const HAIR = "Exactly the same image as this one, same drawing, same people, same pose, same colours and same green background, with one change only: every person's hair is now white paper with a black outline and a few black strand lines inside, instead of solid black hair, and every solid black garment, shoe or object on the people is now white paper with its black outline and dot shading. Royal blue areas stay exactly the same royal blue. Do not change anything else.";
+// The most solid black a dark-ground file may keep (lib/illustration-check.ts solidInk).
+const DARK_SOLID = 0.06;
+// The most a light file may keep: the library's stay under 8%.
+const LIGHT_SOLID = 0.15;
 export const RATIOS = ['1:1', '4:3', '3:2', '16:9', '3:4'] as const;
 export type Ratio = (typeof RATIOS)[number];
 
@@ -96,6 +100,8 @@ export async function drawIllustration(input: Ask, spend: () => Promise<void> = 
     const b = await draw(content, ratio);
     if (!(await keyedWell(b))) { problems = ['the background came out a pale green Studio cannot cut out']; continue; }
     const drawn = await rasterizePng(b, clean);
+    // A whole garment in solid black reads as a hole on any ground but white: drawn again.
+    if (register !== 'sticker' && (await solidInk(drawn.png)) > LIGHT_SOLID) { problems = ['large solid black areas (a black garment or object)']; continue; }
     const check = await checkIllustration(drawn.png, { subject, register, archy });
     if (check.pass) { green = b; light = drawn; } else problems = check.problems;
   }
@@ -109,7 +115,9 @@ export async function drawIllustration(input: Ask, spend: () => Promise<void> = 
       if (await keyedWell(hair)) {
         const drawn = await rasterizePng(hair, clean);
         // Redrawn for the hair, Archy can come back deformed: a dark file with a wrong Archy is not kept.
-        if (!archy || (await checkIllustration(drawn.png, { subject, register, archy })).pass) dark = drawn;
+        // Solid black areas left (a black uniform) would sink into Navy: such a file is not kept.
+        if ((await solidInk(drawn.png)) > DARK_SOLID) darkNote = 'No dark-ground file: the drawing keeps large solid black areas that would disappear on Navy. Use it on White or Ice.';
+        else if (!archy || (await checkIllustration(drawn.png, { subject, register, archy })).pass) dark = drawn;
       }
     } catch (e) {
       // The light file stands on its own; on dark grounds it is drawn as it is. A limit reached is said.

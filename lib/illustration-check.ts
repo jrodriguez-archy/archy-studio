@@ -42,3 +42,28 @@ export async function checkIllustration(png: Buffer, ask: { subject: string; reg
     return { pass: true, problems: [] };
   }
 }
+
+/** The share of the drawing that is solid black (not lines: areas wider than about 9px at 512 wide). A whole
+ *  black garment or object sinks into Navy and Primary: the library's dark-ground files stay under 3% and its
+ *  light files under 8% (measured 2026-12-11); a drawing of people in black scrubs came out near 40%. */
+export async function solidInk(png: Buffer): Promise<number> {
+  const sharp = (await import('sharp')).default;
+  const { data, info } = await sharp(png).ensureAlpha().resize(512, null, { fit: 'inside' }).raw().toBuffer({ resolveWithObject: true });
+  const w = info.width, h = info.height, black = new Uint8Array(w * h);
+  let opaque = 0;
+  for (let i = 0; i < w * h; i++) {
+    if (data[i * 4 + 3] <= 128) continue;
+    opaque++;
+    if (0.3 * data[i * 4] + 0.59 * data[i * 4 + 1] + 0.11 * data[i * 4 + 2] < 60) black[i] = 1;
+  }
+  if (!opaque) return 0;
+  // Summed-area table: a pixel is solid when its whole 9×9 window is black (a line is thinner than that).
+  const W = w + 1, S = new Uint32Array(W * (h + 1));
+  for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += black[y * w + x]; S[(y + 1) * W + x + 1] = S[y * W + x + 1] + row; } }
+  const k = 4, full = (2 * k + 1) ** 2;
+  let solid = 0;
+  for (let y = k; y < h - k; y++) for (let x = k; x < w - k; x++) {
+    if (S[(y + k + 1) * W + x + k + 1] - S[(y - k) * W + x + k + 1] - S[(y + k + 1) * W + x - k] + S[(y - k) * W + x - k] === full) solid++;
+  }
+  return solid / opaque;
+}

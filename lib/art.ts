@@ -40,13 +40,14 @@ export type ArtRule = {
   form?: 'head' | 'body';
   /** The ground right behind the art, per theme key (the theme's ground when not given). */
   ground?: Record<string, string> | string;
-  /** Where the graphic sits in its box: its feet on the bottom (default) or centred. */
-  anchor?: 'bottom' | 'center';
+  /** Where the graphic sits in its box: its feet on the bottom (default), centred, or in the bottom-right
+   *  corner (a box that bleeds off the right and bottom edges: the drawing is cut by the edge, on purpose). */
+  anchor?: 'bottom' | 'center' | 'corner';
   /** One line for Claude: what goes well here (the message it carries). */
   about?: string;
 };
 export type ResolvedArt =
-  | { kind: 'image'; url: string; width?: number; height?: number; figure?: string; anchor: 'bottom' | 'center'; head?: boolean; stay?: boolean }
+  | { kind: 'image'; url: string; width?: number; height?: number; figure?: string; anchor: 'bottom' | 'center' | 'corner'; head?: boolean; stay?: boolean }
   | { kind: 'svg'; svg: string; viewBox: string; head?: boolean };
 
 // A theme key to the ground the art sits on (most themes are named for their ground).
@@ -137,5 +138,5 @@ export async function resolveArt(value: string, rule: ArtRule | undefined, groun
     const svg = mascotSvg({ id: `art${Math.random().toString(36).slice(2, 7)}`, form, expression, ground: VECTOR_GROUND[ground] ?? 'royal', raise: form === 'head', pose: pose as Pose | undefined });
     return { kind: 'svg', svg, viewBox: svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 670.54 444', head: form === 'head' };
   }
-  return { kind: 'image', url: await resolveImage(value), anchor };
+  return { kind: 'image', url: await resolveImage(value), anchor, stay: rule?.stay };
 }

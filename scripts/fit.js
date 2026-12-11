@@ -303,7 +303,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
           el.setAttribute('style', n.getAttribute('style') || '');
           n.replaceWith(el);
         } else el.replaceChildren();
-        Object.assign(el.style, { backgroundImage: `url("${art.url}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: art.anchor === 'center' ? 'center' : 'center bottom', backgroundColor: 'transparent' });
+        Object.assign(el.style, { backgroundImage: `url("${art.url}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: art.anchor === 'center' ? 'center' : art.anchor === 'corner' ? 'right bottom' : 'center bottom', backgroundColor: 'transparent' });
         el.dataset.artKind = 'image';
         if (art.figure) el.dataset.figure = art.figure;
         if (!art.head && !art.stay) keepFigureInside(el);

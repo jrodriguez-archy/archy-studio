@@ -49,8 +49,9 @@ async function prepared(buf: Buffer, kind?: 'photo' | 'art', crop?: number[]): P
     for (let i = 3; i < data.length; i += 4) if (data[i] < 200) clear++;
     art = clear / (info.width * info.height) > 0.02;
   }
-  // At most 2400 px on the long side: sharp in a Doc or a slide, light in the file.
-  img = img.resize(2400, 2400, { fit: 'inside', withoutEnlargement: true });
+  // At most 2000 px on the long side: Google Docs and Slides shrink anything larger to about 2048 px with a
+  // crude filter (edges turn to stairs), so the picture goes in already at a size they keep.
+  img = img.resize(2000, 2000, { fit: 'inside', withoutEnlargement: true, kernel: 'lanczos3' });
   const out = art ? await img.png({ compressionLevel: 9 }).toBuffer() : await img.flatten({ background: '#ffffff' }).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
   const m = await sharp(out).metadata();
   return { data: out, type: art ? 'png' : 'jpg', width: m.width ?? 1000, height: m.height ?? 1000, kind: art ? 'art' : 'photo' };
@@ -72,7 +73,7 @@ export async function studioImage(value: string, ground: Ground = 'white'): Prom
       const art = await resolveArt(v, { accepts: [kind], form: 'body', anchor: 'center' }, ground, resolve);
       if (art.kind === 'svg') {
         const sharp = (await import('sharp')).default;
-        const svg = art.svg.replace(/<svg\b([^>]*)>/, (_m, a: string) => `<svg${a.replace(/\s(width|height)="[^"]*"/g, '')} width="1600">`);
+        const svg = art.svg.replace(/<svg\b([^>]*)>/, (_m, a: string) => `<svg${a.replace(/\s(width|height)="[^"]*"/g, '')} width="2000">`);
         return prepared(await sharp(Buffer.from(svg), { density: 300 }).png().toBuffer(), 'art');
       }
       const buf = await bytes(art.url);

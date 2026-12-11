@@ -231,24 +231,37 @@ export function trimGrid(xml: string, lay: Layout, given: (name: string) => bool
 
 // A picture for an image slot, drawn at 2x the frame: a photo fills it (cover, from the centre, JPEG); art
 // (an illustration, Archy, a product screen) keeps its whole shape, centred on a transparent frame (PNG).
-async function framed(value: string, slot: Slot, ground: Ground): Promise<{ data: Uint8Array; type: 'jpg' | 'png' } | { problem: string }> {
+// Drawn at 2x the frame, but never past 2000 px on the long side: Google Slides and Docs shrink anything
+// larger to about 2048 px with a crude filter (edges turn to stairs), so Studio sends the final size itself.
+const MAX_PX = 2000;
+async function framed(value: string, slot: { x: number; y: number; w: number; h: number }, ground: Ground): Promise<{ data: Uint8Array; type: 'jpg' | 'png' } | { problem: string }> {
   const got = await studioImage(value, ground);
   if ('problem' in got) return got;
   const sharp = (await import('sharp')).default;
-  const w = Math.round(slot.w * 2), h = Math.round(slot.h * 2);
+  const k = Math.min(2, MAX_PX / Math.max(slot.w, slot.h));
+  const w = Math.round(slot.w * k), h = Math.round(slot.h * k);
   if (got.kind === 'photo') return { data: new Uint8Array(await sharp(got.data).resize(w, h, { fit: 'cover', position: 'centre' }).jpeg({ quality: 86, mozjpeg: true }).toBuffer()), type: 'jpg' };
   // A product screen fills its frame from its left edge (a frame that runs off the slide cuts its right side, like a capture).
   if (got.kind === 'screen') return { data: new Uint8Array(await sharp(got.data).resize(w, h, { fit: 'cover', position: 'left top' }).png({ compressionLevel: 9 }).toBuffer()), type: 'png' };
   // Art keeps its whole shape inside the part of the frame that is on the slide (a frame running off the
   // right or bottom edge keeps a margin's room from it), with a little air.
-  const visW = Math.max(1, Math.min(slot.w, SLIDE.w - 96 - slot.x)) * 2, visH = Math.max(1, Math.min(slot.h, SLIDE.h - 72 - slot.y)) * 2;
-  const inner = await sharp(got.data).resize(Math.round(visW * 0.92), Math.round(visH * 0.92), { fit: 'inside' }).png().toBuffer();
+  const visW = Math.round(Math.max(1, Math.min(slot.w, SLIDE.w - 96 - slot.x)) * k), visH = Math.round(Math.max(1, Math.min(slot.h, SLIDE.h - 72 - slot.y)) * k);
+  const inner = await sharp(got.data).resize(Math.round(visW * 0.92), Math.round(visH * 0.92), { fit: 'inside', kernel: 'lanczos3' }).png().toBuffer();
   const m = await sharp(inner).metadata();
   const out = await sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([{ input: inner, left: Math.round((visW - (m.width ?? visW)) / 2), top: Math.round((visH - (m.height ?? visH)) / 2) }]).png({ compressionLevel: 9 }).toBuffer();
   return { data: new Uint8Array(out), type: 'png' };
 }
+const masterShrunk = new Map<string, Promise<Uint8Array>>();
+async function shrinkMedia(data: Uint8Array, name: string): Promise<Uint8Array> {
+  const sharp = (await import('sharp')).default;
+  const m = await sharp(Buffer.from(data)).metadata().catch(() => null);
+  if (!m?.width || !m.height || Math.max(m.width, m.height) <= MAX_PX) return data;
+  const img = sharp(Buffer.from(data)).resize(MAX_PX, MAX_PX, { fit: 'inside', kernel: 'lanczos3' });
+  return new Uint8Array(await (/\.png$/i.test(name) ? img.png({ compressionLevel: 9 }) : img.jpeg({ quality: 88, mozjpeg: true })).toBuffer());
+}
 const SLIDE = { w: 1920, h: 1080 };
+const EMU_PX = 8572.5;
 
 // ------------------------------------------------------------------ the deck
 export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; notes: string[]; slides: { layout: string; slot_notes: string[] }[] }> {
@@ -365,12 +378,16 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
         if (stand) faces.add(stand);
         if (!url && !stand) { slotNotes.push(`"${sh.name}" keeps its placeholder picture.`); continue; }
         if (stand) slotNotes.push(`"${sh.name}" shows a stand-in portrait of a made-up person (a placeholder picture): send the real photo before it is shown.`);
-        const img = await framed(url ?? stand!, slot, groundOf(lay.ground));
+        // The picture fills the frame as placed on the slide (its master crop leaves: the new picture is made for the frame).
+        const off = sh.xml.match(/<a:off x="(-?\d+)" y="(-?\d+)"\s*\/>/), ext = sh.xml.match(/<a:ext cx="(\d+)" cy="(\d+)"\s*\/>/);
+        const frame = off && ext ? { x: +off[1] / EMU_PX, y: +off[2] / EMU_PX, w: +ext[1] / EMU_PX, h: +ext[2] / EMU_PX } : slot;
+        const img = await framed(url ?? stand!, frame, groundOf(lay.ground));
         if ('problem' in img) { slotNotes.push(`The picture for "${sh.name}" was not used: ${img.problem} Its placeholder stays.`); continue; }
         const rid = sh.xml.match(/r:embed="([^"]+)"/)?.[1];
         if (!rid) continue;
         const file = `studio-${n}-${++media}.${img.type}`;
         files[`ppt/media/${file}`] = img.data;
+        xml = xml.slice(0, sh.start) + sh.xml.replace(/<a:srcRect\b[^>]*\/>/, '').replace(/<a:stretch\s*\/>/, '<a:stretch><a:fillRect/></a:stretch>') + xml.slice(sh.end);
         rels = rels.replace(new RegExp(`(<Relationship Id="${rid}"[^>]*Target=")[^"]+(")`), `$1../media/${file}$2`);
       }
     }
@@ -480,6 +497,12 @@ export async function buildDeck(input: DeckInput): Promise<{ buffer: Buffer; not
   for (const [f, data] of Object.entries(files)) if (f.endsWith('.rels')) for (const m of strFromU8(data).matchAll(/Target="(?:\.\.\/)?media\/([^"]+)"/g)) used.add(m[1]);
   for (const f of Object.keys(files)) if (f.startsWith('ppt/media/') && !used.has(f.slice(10))) delete files[f];
 
+  // The master's own large pictures (a full-slide capture, a texture) go in at 2000 px at most, shrunk
+  // smoothly here: Google shrinks anything larger with a crude filter.
+  for (const f of Object.keys(files)) if (f.startsWith('ppt/media/') && !f.startsWith('ppt/media/studio-') && /\.(png|jpe?g)$/i.test(f)) {
+    const done = masterShrunk.get(f) ?? masterShrunk.set(f, shrinkMedia(files[f], f)).get(f)!;
+    files[f] = await done;
+  }
   for (const r of report) notes.push(...r.slot_notes.filter((t) => /shorten|could not/.test(t)));
   return { buffer: Buffer.from(zipSync(files, { level: 6 })), notes, slides: report };
 }

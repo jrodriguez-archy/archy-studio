@@ -96,9 +96,18 @@ const art = async (file: string) => readFile(path.join(ART, file));
 async function inline(data: Buffer, type: 'png' | 'jpg', w: number, h: number) {
   return new ImageRun({ type, data, transformation: { width: img(w), height: img(h) }, altText: { title: 'Image', description: 'Image', name: 'image' } });
 }
+// Full-page art is drawn at 2550 × 3300; Google Docs shrinks anything past about 2048 px with a crude filter
+// (photos and the mascot's edges turn to stairs), so it goes in at 2000 px tall, shrunk smoothly here.
+const pageSized = new Map<string, Promise<Buffer>>();
+async function pageArt(file: string | Buffer): Promise<Buffer> {
+  const shrink = async (b: Buffer) => (await import('sharp')).default(b).resize(1545, 2000, { fit: 'fill', kernel: 'lanczos3' }).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
+  if (typeof file !== 'string') return shrink(file);
+  if (!pageSized.has(file)) pageSized.set(file, art(file).then(shrink));
+  return pageSized.get(file)!;
+}
 async function background(file: string | Buffer) {
   return new ImageRun({
-    type: 'jpg', data: typeof file === 'string' ? await art(file) : file, transformation: { width: img(1275), height: img(1650) },
+    type: 'jpg', data: await pageArt(file), transformation: { width: img(1275), height: img(1650) },
     altText: { title: 'Background', description: 'Page background', name: typeof file === 'string' ? file : 'cover' },
     floating: {
       horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 },

@@ -71,6 +71,11 @@ export function describePages(pages: Item[][]): { pages: PageInfo[]; issues: Pag
       issues.push({ page: p.page, kind: 'spill', text: `Page ${p.page} holds only the last few lines of page ${prev.page} ("${body[0]?.text ?? ''}"…). Shorten or remove a block on page ${prev.page} so it ends there.` });
       return;
     }
+    // A nearly empty page right before the closing (a short last section that fell onto a page of its own).
+    if (next?.kind === 'interior' && startsTitle(pages[i + 1]) && p.fill < 0.15) {
+      issues.push({ page: p.page, kind: 'short', text: `Page ${p.page} is only ${Math.round(p.fill * 100)}% full and the closing starts on page ${next.page}: the Doc carries a nearly empty page. Move that last section into the section before it, into the closing (its after blocks), or cut it.` });
+      return;
+    }
     // A page left short although more text follows on the next one (not when the next is a closing).
     if (next?.kind === 'interior' && !startsTitle(pages[i + 1]) && p.fill < 0.35) {
       issues.push({ page: p.page, kind: 'short', text: `Page ${p.page} is only ${Math.round(p.fill * 100)}% full and the text goes on at page ${next.page} ("${next.first}"). If the next section starts a new page on purpose, keep it; otherwise send it without new_page, or move a table or block up.` });

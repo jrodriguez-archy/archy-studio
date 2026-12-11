@@ -28,6 +28,16 @@ describe('page check of a Google Doc', () => {
     expect(issues).toEqual([]);
   });
 
+  it('flags a nearly empty page right before the closing', () => {
+    const footer = { y: 733, size: 9, text: 'archy.com' };
+    const { issues } = describePages([
+      [{ y: 120, size: 11, text: 'Body' }, { y: 690, size: 11, text: 'More' }, footer],
+      [{ y: 90, size: 15, text: '30 days' }, { y: 140, size: 11, text: 'One short paragraph.' }, footer],
+      [{ y: 90, size: 30, text: 'Next steps' }, { y: 300, size: 11, text: 'Step' }, footer],
+    ]);
+    expect(issues.map((i) => [i.page, i.kind])).toEqual([[2, 'short']]);
+  });
+
   it('flags a blank page and a heading left at the bottom', () => {
     const footer = { y: 733, size: 9, text: 'archy.com' };
     const { issues } = describePages([

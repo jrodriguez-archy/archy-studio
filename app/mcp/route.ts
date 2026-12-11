@@ -614,7 +614,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             `Google Doc in their Drive: ${file.url}`,
             check ? `${check.pages.length} pages: ${check.pages.map((pg) => `${pg.page} ${pg.kind === 'interior' ? `${pg.first} (${Math.round(pg.fill * 100)}%)` : pg.kind === 'cover' ? `${pg.first} (full page)` : 'blank'}`).join(' · ')}.` : '',
             check?.issues.length
-              ? `Page check: ${check.issues.map((i) => i.text).join(' ')} Fix what the requester would notice by calling make_google_doc again with the changed content and replace: "${file.url}" (the old Doc goes to their trash); say what you changed. A short last page before a closing is fine.`
+              ? `Page check: ${check.issues.map((i) => i.text).join(' ')} Fix what the requester would notice by calling make_google_doc again with the changed content and replace: "${file.url}" (the old Doc goes to their trash); say what you changed. A last page partly full before the closing is fine; a nearly empty one is not.`
               : check ? 'Page check: no blank pages, no heading alone at the bottom of a page, nothing spilled onto a page of its own.' : 'The page check could not read the Doc; open it and look before delivering.',
             built.notes.length ? `Adapted: ${built.notes.join(' ')}` : '',
             replace ? (replaced ? 'The earlier version is in their Drive trash.' : 'The earlier version could not be moved to the trash (only Docs this tool made can be); it is still in their Drive.') : '',

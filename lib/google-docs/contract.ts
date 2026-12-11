@@ -48,7 +48,8 @@ export const docInput = z.object({
     figure: z.string().max(6).optional().describe('royal-figure only: the big number ("3.4×").'),
     figure_caption: z.string().max(120).optional().describe('royal-figure only: what the number is.'),
     contents: z.array(z.object({ number: text(3), title: text(40), page: z.string().max(12).optional() })).length(3).optional().describe('editorial only: the three-part contents row.'),
-    photo: z.string().min(6).optional().describe('photo-band and split-photo only: the cover\'s photo instead of the master\'s (the Offsite team, the CDA booth): an archy_photo result or another Assets image (asset:<id>), or an https link. A photo of the occasion; it fills the photo area.'),
+    photo: z.string().min(6).optional().describe('photo-band and split-photo only: the cover\'s photo instead of the master\'s (the Offsite team, the CDA booth): an archy_photo result or another Assets image (asset:<id>), or an https link. A photo of the occasion; it fills the photo area. The split-photo area is tall and narrow (about 1:3) and photo-band wide (about 3:2): best a photo made for it (archy_photo with width and height, subject in the middle).'),
+    photo_focus: z.object({ x: z.number().min(0).max(1).optional(), y: z.number().min(0).max(1).optional() }).optional().describe('Where the photo\'s subject is (0–1 across and down) so the crop keeps it; the centre when not given. A photo made for the area needs none.'),
   }),
   sections: z.array(z.object({
     eyebrow: z.string().max(60).optional().describe('Small label over the heading ("01 · What we heard").'),

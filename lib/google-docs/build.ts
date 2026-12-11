@@ -131,12 +131,19 @@ async function fetchImage(url: string): Promise<{ data: Buffer; type: 'png' | 'j
   return { data: got.data, type: got.type, w: got.width, h: got.height, art: got.kind === 'art' };
 }
 // A cover whose photo area takes the requester's photo (cover, from the centre) instead of the master's.
-async function withPhoto(file: string, photo: string, box: [number, number, number, number], notes: string[]): Promise<string | Buffer> {
+async function withPhoto(file: string, photo: string, box: [number, number, number, number], notes: string[], focus?: { x?: number; y?: number }): Promise<string | Buffer> {
   const got = await studioImage(photo, 'white');
   if ('problem' in got) { notes.push(`The cover photo was not used (${got.problem}); the master's photo stays.`); return file; }
   const sharp = (await import('sharp')).default;
   const [x, y, w, h] = box;
-  const fill = await sharp(got.data).resize(w, h, { fit: 'cover', position: 'attention' }).jpeg({ quality: 88 }).toBuffer();
+  // The photo is cropped to the area around its focus (the subject: 0–1 across and down; the centre when not given).
+  const k = Math.max(w / got.width, h / got.height);
+  const cw = Math.round(w / k), ch = Math.round(h / k);
+  const fx = focus?.x ?? 0.5, fy = focus?.y ?? 0.5;
+  const left = Math.round(Math.min(Math.max(fx * got.width - cw / 2, 0), got.width - cw)), top = Math.round(Math.min(Math.max(fy * got.height - ch / 2, 0), got.height - ch));
+  const kept = (cw * ch) / (got.width * got.height);
+  if (kept < 0.55) notes.push(`The cover photo is a different shape from its area (${w > h ? 'wide' : 'tall and narrow'}): only ${Math.round(kept * 100)}% of it shows. Look at the cover; a photo made for the area (archy_photo with width ${w} and height ${h}, the subject in the middle) shows it whole, or set photo_focus on the subject.`);
+  const fill = await sharp(got.data).extract({ left, top, width: cw, height: ch }).resize(w, h, { kernel: 'lanczos3' }).jpeg({ quality: 88 }).toBuffer();
   return sharp(await art(file)).composite([{ input: fill, left: x, top: y }]).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
 }
 
@@ -227,10 +234,12 @@ const item = (it: string | { lead: string; text: string }, ref: 'dots' | 'number
 // ================================================================== blocks
 type Out = { children: (Paragraph | Table)[]; checklists: string[]; notes: string[] };
 
-async function addBlock(b: Block, out: Out) {
+async function addBlock(b: Block, out: Out, next?: Block) {
   const k = out.children;
+  // Text that introduces a picture stays on its page with it.
+  const withNext = next?.type === 'image';
   switch (b.type) {
-    case 'paragraph': k.push(p(rich(b.text))); break;
+    case 'paragraph': k.push(p(rich(b.text), withNext ? { keepNext: true } : {})); break;
     case 'subheading': k.push(p(run(b.text), { heading: HeadingLevel.HEADING_2 })); break;
     case 'bullets': b.items.forEach((it, i) => k.push(item(it, 'dots', i === b.items.length - 1, undefined, b.items.length <= 6))); break;
     case 'numbered': { const n = ++listInstance; b.items.forEach((it, i) => k.push(item(it, 'numbers', i === b.items.length - 1, n, b.items.length <= 6))); break; }
@@ -286,7 +295,7 @@ async function addBlock(b: Block, out: Out) {
       // Art (an illustration, Archy, a screen) sits at a modest size unless a height is given; a photo spans the text width.
       const h = Math.min(b.height ?? (im.art ? Math.min(460, Math.round((975 * im.h) / im.w)) : Math.round((975 * im.h) / im.w)), 1100);
       const w = Math.min(975, Math.round((h * im.w) / im.h));
-      k.push(p(await inline(im.data, im.type, w, h), { after: b.caption ? 14 : 36, ...(im.art ? { align: AlignmentType.CENTER } : {}) }));
+      k.push(p(await inline(im.data, im.type, w, h), { after: b.caption ? 14 : 36, keepNext: !!b.caption, ...(im.art ? { align: AlignmentType.CENTER } : {}) }));
       if (b.caption) k.push(block(rich(b.caption, 21, F.inter, C.grey), 21, 30, F.inter, C.grey, { after: 36 }));
       break;
     }
@@ -364,7 +373,7 @@ async function cover(c: Cover, notes: string[]): Promise<ISectionOptions | null>
       title(1026, 88, 94 / 88, 975, 188 + 60, C.navy, C.grey);
       sub(c.subtitle, cur.y + 20, 27, 38, 975, C.grey);
       foot(1482, C.grey);
-      return coverSection(c.photo ? await withPhoto('bg-cover-photo-band.jpg', c.photo, [0, 0, 2550, 1748], notes) : 'bg-cover-photo-band.jpg', kids);
+      return coverSection(c.photo ? await withPhoto('bg-cover-photo-band.jpg', c.photo, [0, 0, 2550, 1748], notes, c.photo_focus) : 'bg-cover-photo-band.jpg', kids);
     case 'royal-figure':
       kicker(c.kicker, 172, C.white, AlignmentType.RIGHT);
       if (c.figure) {
@@ -389,7 +398,7 @@ async function cover(c: Cover, notes: string[]): Promise<ISectionOptions | null>
       title(619, 84, 90 / 84, 480, 360, C.navy, C.grey, 495);
       sub(c.subtitle, cur.y + 32, 29, 42, 480, C.grey);
       foot(1466, C.grey, undefined, 495);
-      return coverSection(c.photo ? await withPhoto('bg-cover-split-photo.jpg', c.photo, [1440, 0, 1110, 3300], notes) : 'bg-cover-split-photo.jpg', kids);
+      return coverSection(c.photo ? await withPhoto('bg-cover-split-photo.jpg', c.photo, [1440, 0, 1110, 3300], notes, c.photo_focus) : 'bg-cover-split-photo.jpg', kids);
     case 'editorial': {
       kicker(c.kicker, 172, C.grey, AlignmentType.RIGHT);
       title(470, 140, 1, 975, 280, C.navy, C.royal);
@@ -429,7 +438,7 @@ async function closing(c: Closing, frame: Awaited<ReturnType<typeof interiorFram
       k.push(spacer(48));
     }
     const sub: Out = { children: k, checklists: out.checklists, notes: out.notes };
-    for (const b of c.after ?? []) await addBlock(b, sub);
+    for (const [j, b] of (c.after ?? []).entries()) await addBlock(b, sub, c.after?.[j + 1]);
     if (c.callout) {
       k.push(table([975], [[cell([
         p(run(c.callout.title, 31, F.onest, C.navy), { size: 31, lh: 38, fam: 'onest', after: 8 }),
@@ -440,6 +449,11 @@ async function closing(c: Closing, frame: Awaited<ReturnType<typeof interiorFram
   }
   const k: (Paragraph | Table)[] = [];
   const cur = cursor();
+  // A contact page with nobody to reach would leave its lower half empty: it becomes the thank-you page.
+  if (c.design === 'contact' && !c.person && !c.qr_url) {
+    out.notes.push('The contact closing had no one to reach (person: name, role, email or phone), so it was made as the thank-you page; send person for the contact page.');
+    c = { ...c, design: 'thank-you', title: c.title ?? ['Thank you.'] };
+  }
   if (c.design === 'contact') {
     const [l1, l2] = c.title ?? ['Let’s keep', 'talking.'];
     if (c.eyebrow ?? 'Next step') { k.push(eyebrow(c.eyebrow ?? 'Next step', C.tint300, { before: cur.at(300) }, 21)); cur.add(26); }
@@ -487,7 +501,7 @@ export async function buildDoc(input: DocInput): Promise<{ buffer: Buffer; check
     const start = out.children.length;
     if (s.eyebrow) out.children.push(eyebrow(s.eyebrow, C.royal, { after: 14 }));
     if (s.heading) out.children.push(p(run(s.heading), { heading: HeadingLevel.HEADING_1 }));
-    for (const b of s.blocks) await addBlock(b, out);
+    for (const [j, b] of s.blocks.entries()) await addBlock(b, out, s.blocks[j + 1]);
     // A section follows the one before with room above it; new_page puts it on a page of its own.
     if (i > 0 && out.children.length > start) out.children.splice(start, 0, s.new_page ? p(run(''), { pageBreak: true, size: 2, lh: 2 }) : spacer(40));
   }

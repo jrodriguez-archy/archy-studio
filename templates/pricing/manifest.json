@@ -983,7 +983,7 @@
         },
         "post--all-in--navy": {
           "maxCharsPerLine": 14,
-          "maxLines": 1,
+          "maxLines": 2,
           "fontSize": {
             "max": 40,
             "min": 34
@@ -992,7 +992,7 @@
         },
         "square--all-in--navy": {
           "maxCharsPerLine": 15,
-          "maxLines": 1,
+          "maxLines": 2,
           "fontSize": {
             "max": 35,
             "min": 30
@@ -1001,7 +1001,7 @@
         },
         "stories--all-in--navy": {
           "maxCharsPerLine": 12,
-          "maxLines": 1,
+          "maxLines": 2,
           "fontSize": {
             "max": 40,
             "min": 34
@@ -1010,7 +1010,7 @@
         },
         "post--all-in--royal": {
           "maxCharsPerLine": 14,
-          "maxLines": 1,
+          "maxLines": 2,
           "fontSize": {
             "max": 40,
             "min": 34
@@ -1019,7 +1019,7 @@
         },
         "square--all-in--royal": {
           "maxCharsPerLine": 15,
-          "maxLines": 1,
+          "maxLines": 2,
           "fontSize": {
             "max": 35,
             "min": 30
@@ -1028,7 +1028,7 @@
         },
         "stories--all-in--royal": {
           "maxCharsPerLine": 12,
-          "maxLines": 1,
+          "maxLines": 2,
           "fontSize": {
             "max": 40,
             "min": 34
@@ -1037,7 +1037,7 @@
         },
         "post--all-in--white": {
           "maxCharsPerLine": 14,
-          "maxLines": 1,
+          "maxLines": 2,
           "fontSize": {
             "max": 40,
             "min": 34
@@ -1046,7 +1046,7 @@
         },
         "square--all-in--white": {
           "maxCharsPerLine": 15,
-          "maxLines": 1,
+          "maxLines": 2,
           "fontSize": {
             "max": 35,
             "min": 30
@@ -1055,7 +1055,7 @@
         },
         "stories--all-in--white": {
           "maxCharsPerLine": 12,
-          "maxLines": 1,
+          "maxLines": 2,
           "fontSize": {
             "max": 40,
             "min": 34

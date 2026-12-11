@@ -49,5 +49,23 @@
   "fill": {
     "slot": "headline",
     "maxScale": 1.15
+  },
+  "designs": {
+    "three-stats": {
+      "slots": {
+        "label-1": {
+          "maxLines": 2,
+          "minScale": 0.85
+        },
+        "label-2": {
+          "maxLines": 2,
+          "minScale": 0.85
+        },
+        "label-3": {
+          "maxLines": 2,
+          "minScale": 0.85
+        }
+      }
+    }
   }
 }

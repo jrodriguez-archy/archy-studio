@@ -1366,6 +1366,11 @@ function withDefaults(root, rules) {
     return new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
   };
   rules = { ...rules, slots: { ...rules.slots } };
+  // Equal columns (flex-grow on a 0 basis, in a row) keep their share: a one-line text set to its
+  // full width would otherwise stretch its own column and crush the next one (Poll This or That).
+  const column = (n) => n.style.flexBasis && parseFloat(n.style.flexBasis) === 0 && parseFloat(n.style.flexGrow) > 0
+    && n.parentElement && getComputedStyle(n.parentElement).flexDirection === 'row';
+  for (const n of root.querySelectorAll('[style*="flex-basis"]')) if (column(n)) n.style.minWidth = '0px';
   for (const el of root.querySelectorAll('[data-slot][data-slot-type="text"]')) {
     const role = el.dataset.slot;
     // A rules.json entry that only adds an option (drop, maxScale…) keeps the defaults under it.
@@ -1373,7 +1378,7 @@ function withDefaults(root, rules) {
     // The box that really holds it: the nearest ancestor with a fixed width (a badge, a pill, a column),
     // else the Content frame, else the artboard.
     let box = el.parentElement;
-    while (box && box !== root && !/^\d+(\.\d+)?px$/.test(box.style.width)) box = box.parentElement;
+    while (box && box !== root && !/^\d+(\.\d+)?px$/.test(box.style.width) && !column(box)) box = box.parentElement;
     const content = el.parentElement.closest('[data-name="Content"]');
     // The headline is not held to the sample's line count: it stays as big as it can and takes the lines
     // its room allows (three big lines read better than two small ones). Its room still limits it.

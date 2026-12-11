@@ -1215,7 +1215,7 @@
         },
         "post--side-bleed--navy": {
           "maxCharsPerLine": 46,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 50,
             "min": 43
@@ -1224,7 +1224,7 @@
         },
         "square--side-bleed--navy": {
           "maxCharsPerLine": 58,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 40,
             "min": 34
@@ -1233,7 +1233,7 @@
         },
         "stories--side-bleed--navy": {
           "maxCharsPerLine": 50,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 46,
             "min": 39
@@ -1242,7 +1242,7 @@
         },
         "post--side-bleed--royal": {
           "maxCharsPerLine": 46,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 50,
             "min": 43
@@ -1251,7 +1251,7 @@
         },
         "square--side-bleed--royal": {
           "maxCharsPerLine": 58,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 40,
             "min": 34
@@ -1260,7 +1260,7 @@
         },
         "stories--side-bleed--royal": {
           "maxCharsPerLine": 50,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 46,
             "min": 39
@@ -1269,7 +1269,7 @@
         },
         "post--side-bleed--white": {
           "maxCharsPerLine": 46,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 50,
             "min": 43
@@ -1278,7 +1278,7 @@
         },
         "square--side-bleed--white": {
           "maxCharsPerLine": 58,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 40,
             "min": 34
@@ -1287,7 +1287,7 @@
         },
         "stories--side-bleed--white": {
           "maxCharsPerLine": 50,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 46,
             "min": 39

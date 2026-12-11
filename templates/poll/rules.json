@@ -42,5 +42,19 @@
       "minScale": 0.85
     }
   },
-  "fill": false
+  "fill": false,
+  "designs": {
+    "this-or-that": {
+      "slots": {
+        "choice-a": {
+          "maxLines": 3,
+          "minScale": 0.85
+        },
+        "choice-b": {
+          "maxLines": 3,
+          "minScale": 0.85
+        }
+      }
+    }
+  }
 }

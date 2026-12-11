@@ -1267,7 +1267,7 @@
       "limits": {
         "post--this-or-that--royal": {
           "maxCharsPerLine": 37,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1276,7 +1276,7 @@
         },
         "square--this-or-that--royal": {
           "maxCharsPerLine": 49,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 48,
             "min": 41
@@ -1285,7 +1285,7 @@
         },
         "stories--this-or-that--royal": {
           "maxCharsPerLine": 37,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1294,7 +1294,7 @@
         },
         "post--this-or-that--navy": {
           "maxCharsPerLine": 37,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1303,7 +1303,7 @@
         },
         "square--this-or-that--navy": {
           "maxCharsPerLine": 49,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 48,
             "min": 41
@@ -1312,7 +1312,7 @@
         },
         "stories--this-or-that--navy": {
           "maxCharsPerLine": 37,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1321,7 +1321,7 @@
         },
         "post--this-or-that--white": {
           "maxCharsPerLine": 37,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1330,7 +1330,7 @@
         },
         "square--this-or-that--white": {
           "maxCharsPerLine": 49,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 48,
             "min": 41
@@ -1339,7 +1339,7 @@
         },
         "stories--this-or-that--white": {
           "maxCharsPerLine": 37,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1419,7 +1419,7 @@
       "limits": {
         "post--this-or-that--royal": {
           "maxCharsPerLine": 34,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1428,7 +1428,7 @@
         },
         "square--this-or-that--royal": {
           "maxCharsPerLine": 46,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 48,
             "min": 41
@@ -1437,7 +1437,7 @@
         },
         "stories--this-or-that--royal": {
           "maxCharsPerLine": 34,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1446,7 +1446,7 @@
         },
         "post--this-or-that--navy": {
           "maxCharsPerLine": 34,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1455,7 +1455,7 @@
         },
         "square--this-or-that--navy": {
           "maxCharsPerLine": 46,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 48,
             "min": 41
@@ -1464,7 +1464,7 @@
         },
         "stories--this-or-that--navy": {
           "maxCharsPerLine": 34,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1473,7 +1473,7 @@
         },
         "post--this-or-that--white": {
           "maxCharsPerLine": 34,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54
@@ -1482,7 +1482,7 @@
         },
         "square--this-or-that--white": {
           "maxCharsPerLine": 46,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 48,
             "min": 41
@@ -1491,7 +1491,7 @@
         },
         "stories--this-or-that--white": {
           "maxCharsPerLine": 34,
-          "maxLines": 2,
+          "maxLines": 3,
           "fontSize": {
             "max": 64,
             "min": 54

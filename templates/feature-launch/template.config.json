@@ -2,7 +2,7 @@
   "id": "feature-launch",
   "title": "Feature Launch",
   "category": "ads",
-  "description": "Feature Launch: A new feature or an AI agent: one launch. 2 designs (Agent, Agent Product) in 3 themes.",
+  "description": "Feature Launch: A new feature or an AI agent: one launch. 3 designs (Agent, Agent Product, Agent Quote) in 3 themes.",
   "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
   "paperPage": "Feature Launch",
   "formats": {
@@ -27,6 +27,10 @@
     "agent-product": {
       "label": "Agent Product",
       "bestFor": "The launch with a product screen and the agent beside it."
+    },
+    "agent-quote": {
+      "label": "Agent Quote",
+      "bestFor": "The agent and the headline with one short quote from a user (15 to 25 words) and their name: a feature plus what someone said about it."
     }
   },
   "themes": {
@@ -137,13 +141,68 @@
           "label": "Stories 1080×1920"
         }
       }
+    },
+    "agent-quote--white": {
+      "design": "agent-quote",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "aQQV",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aQXA",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aQY0",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent-quote--royal": {
+      "design": "agent-quote",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "aRDU",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aREP",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aRFK",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent-quote--navy": {
+      "design": "agent-quote",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "aRGF",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aRHA",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aRI5",
+          "label": "Stories 1080×1920"
+        }
+      }
     }
   },
   "useWhen": "A new feature or an AI agent: one launch.",
   "guidance": [
-    "Designs: agent (The launch headline with Archy as the agent of that job.) agent-product (The launch with a product screen and the agent beside it.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Designs: agent (The launch headline with Archy as the agent of that job.) agent-product (The launch with a product screen and the agent beside it.) agent-quote (The agent and the headline with one short quote from a user (15 to 25 words) and their name: a feature plus what someone said about it.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
     "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
     "badge: \"New\" and the product name.",
+    "quote and quote-name (Agent Quote): a user’s own words about the feature, verbatim, and who said it; leave both out when there is no real quote.",
     "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
   ],
   "purpose": "feature-launch",
@@ -157,6 +216,8 @@
     "badge",
     "subline",
     "eyebrow",
+    "quote",
+    "quote-name",
     "art-mascot"
   ],
   "facts": {
@@ -166,7 +227,9 @@
     "subline": null,
     "cta": null,
     "image-product": "ad-photo",
-    "eyebrow": null
+    "eyebrow": null,
+    "quote": null,
+    "quote-name": null
   },
   "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
 }

@@ -2,7 +2,7 @@
   "id": "testimonial",
   "title": "Testimonial",
   "category": "ads",
-  "description": "Testimonial: A customer's words carry the message: a quote from a dentist, an office manager or a practice owner. 3 designs (Big Quote, Photo Quote, Wall) in 4 themes.",
+  "description": "Testimonial: A customer's words carry the message: a quote from a dentist, an office manager or a practice owner. 4 designs (Big Quote, Photo Quote, Wall, Cards) in 4 themes.",
   "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
   "paperPage": "Testimonial",
   "formats": {
@@ -31,6 +31,10 @@
     "wall": {
       "label": "Wall",
       "bestFor": "Two or three short quotes from different practices stacked like a wall of praise. 6 to 15 words each, name under each."
+    },
+    "cards": {
+      "label": "Cards",
+      "bestFor": "Three reviews of 15 to 35 words on cards, with stars and the reviewer’s initials: several customers, every quote at the same size."
     }
   },
   "themes": {
@@ -217,14 +221,69 @@
           "label": "Stories 1080×1920"
         }
       }
+    },
+    "cards--white": {
+      "design": "cards",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "aQOF",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aQTG",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aQVD",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "cards--royal": {
+      "design": "cards",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "aR2C",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aR49",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aR66",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "cards--navy": {
+      "design": "cards",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "aR83",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aRA0",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aRBX",
+          "label": "Stories 1080×1920"
+        }
+      }
     }
   },
   "useWhen": "A customer's words carry the message: a quote from a dentist, an office manager or a practice owner.",
   "notWhen": "The quote is a social media post (social-quote) or the photo of the person is the hero (photo-testimonial).",
   "guidance": [
-    "Designs: big-quote (The quote is the design: big type, the name and practice under it, an optional small headshot. Quotes of 8 to 25 words.) photo-quote (A quote next to a photo of the practice or the person at work. Quotes of 8 to 20 words; needs a photo.) wall (Two or three short quotes from different practices stacked like a wall of praise. 6 to 15 words each, name under each.) Themes: royal, navy, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Designs: big-quote (The quote is the design: big type, the name and practice under it, an optional small headshot. Quotes of 8 to 25 words.) photo-quote (A quote next to a photo of the practice or the person at work. Quotes of 8 to 20 words; needs a photo.) wall (Two or three short quotes from different practices stacked like a wall of praise. 6 to 15 words each, name under each.) cards (Three reviews of 15 to 35 words on cards, with stars and the reviewer’s initials: several customers, every quote at the same size.) Themes: royal, navy, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
     "quote: the customer's own words, never invented; open and close quotation marks are in the design.",
     "name and practice: who said it (Dr. Name; practice and city).",
+    "Cards: three quotes of 15 to 35 words, each verbatim with the reviewer’s name and practice; initials-1/2/3 are that person’s two initials (\"SO\" for Dr. Sam Okafor).",
     "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
   ],
   "purpose": "testimonial",
@@ -243,7 +302,10 @@
     "quote-2",
     "name-2",
     "quote-3",
-    "name-3"
+    "name-3",
+    "initials-1",
+    "initials-2",
+    "initials-3"
   ],
   "facts": {
     "quote": null,
@@ -258,7 +320,10 @@
     "quote-2": null,
     "name-2": null,
     "quote-3": null,
-    "name-3": null
+    "name-3": null,
+    "initials-1": null,
+    "initials-2": null,
+    "initials-3": null
   },
   "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit. Within one campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
 }

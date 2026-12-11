@@ -24,6 +24,14 @@
     "eyebrow": {
       "maxLines": 1,
       "minScale": 0.85
+    },
+    "quote": {
+      "maxLines": 4,
+      "minScale": 0.8
+    },
+    "quote-name": {
+      "maxLines": 1,
+      "minScale": 0.85
     }
   },
   "art": {

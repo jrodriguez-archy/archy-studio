@@ -2,7 +2,7 @@
   "id": "stat-hero",
   "title": "Stat Hero",
   "category": "ads",
-  "description": "Stat Hero: A number proves the point: a percentage, a time saved, a count. 3 designs (Big Number, Stat Product, Three Stats) in 3 themes.",
+  "description": "Stat Hero: A number proves the point: a percentage, a time saved, a count. 4 designs (Big Number, Stat Product, Three Stats, Three Stats Stacked) in 3 themes.",
   "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
   "paperPage": "Stat Hero",
   "formats": {
@@ -31,6 +31,10 @@
     "three-stats": {
       "label": "Three Stats",
       "bestFor": "Two or three numbers side by side with a label each, under a headline."
+    },
+    "three-stats-stacked": {
+      "label": "Three Stats Stacked",
+      "bestFor": "Three numbers, each on its own line above a one-line label: when a number is long (\"10–20%\", \"$4,800\") or a label needs the full width."
     }
   },
   "themes": {
@@ -195,15 +199,70 @@
           "label": "Stories 1080×1920"
         }
       }
+    },
+    "three-stats-stacked--white": {
+      "design": "three-stats-stacked",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "aQSF",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aR0Q",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aR1J",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "three-stats-stacked--royal": {
+      "design": "three-stats-stacked",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "aRO0",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aROT",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aRPM",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "three-stats-stacked--navy": {
+      "design": "three-stats-stacked",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "aRQF",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aRR8",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aRS1",
+          "label": "Stories 1080×1920"
+        }
+      }
     }
   },
   "useWhen": "A number proves the point: a percentage, a time saved, a count.",
   "notWhen": "The number is a company milestone (milestone) or belongs to one customer's story (case-study).",
   "guidance": [
-    "Designs: big-number (One huge number with what it means in the headline. The number up to 5 characters (\"98%\", \"3x\").) stat-product (The number next to a product screen: when the number comes from a feature people can see.) three-stats (Two or three numbers side by side with a label each, under a headline.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Designs: big-number (One huge number with what it means in the headline. The number up to 5 characters (\"98%\", \"3x\").) stat-product (The number next to a product screen: when the number comes from a feature people can see.) three-stats (Two or three numbers side by side with a label each, under a headline.) three-stats-stacked (Three numbers, each on its own line above a one-line label: when a number is long (\"10–20%\", \"$4,800\") or a label needs the full width.) Themes: navy, royal, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
     "The number that leads is the brief's hook: the one the message is about or that surprises (a time saved, a before and after), not the first figure in the copy. \"53 claims in 12 minutes, it used to take two hours\": the hook is 12 minutes against two hours. When the hook is longer than Big Number holds (\"12 min\"), or the point is a before and after, use Three Stats (\"12 min\" next to \"2 hrs\", each with its label).",
     "source: where the number comes from (a study, a practice, a period), small; leave it out if there is none. A second claim is not a source: it goes in the headline or in another stat.",
     "Never invent numbers.",
+    "Three Stats Stacked: the same slots as Three Stats; each label fits one full line.",
     "Copy is the requester's or written from the brief; facts (numbers, prices, dates, names) only as given."
   ],
   "purpose": "stat",

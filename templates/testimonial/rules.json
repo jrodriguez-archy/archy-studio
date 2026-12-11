@@ -44,6 +44,18 @@
     "name-3": {
       "maxLines": 1,
       "minScale": 0.85
+    },
+    "initials-1": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "initials-2": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "initials-3": {
+      "maxLines": 1,
+      "minScale": 0.85
     }
   },
   "fill": {

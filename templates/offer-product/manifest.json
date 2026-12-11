@@ -36,24 +36,6 @@
         },
         "stories": {
           "nodes": 1
-        },
-        "post--panel--navy": {
-          "nodes": 1
-        },
-        "square--panel--navy": {
-          "nodes": 1
-        },
-        "stories--panel--navy": {
-          "nodes": 1
-        },
-        "post--panel--white": {
-          "nodes": 1
-        },
-        "square--panel--white": {
-          "nodes": 1
-        },
-        "stories--panel--white": {
-          "nodes": 1
         }
       }
     },
@@ -2117,6 +2099,18 @@
         }
       }
     },
+    "art-product": {
+      "type": "art",
+      "default": null,
+      "perFormat": {
+        "post--panel--navy": {},
+        "square--panel--navy": {},
+        "stories--panel--navy": {},
+        "post--panel--white": {},
+        "square--panel--white": {},
+        "stories--panel--white": {}
+      }
+    },
     "offer": {
       "type": "text",
       "default": "3",
@@ -2869,7 +2863,7 @@
   "designs": {
     "panel": {
       "label": "Panel",
-      "bestFor": "The offer in a headline with a product image on a panel: when the product helps sell it. Headline 2 to 3 lines."
+      "bestFor": "The offer in a headline with an illustration or product art on the ground beside it (a sticker, a scene or Archy, no box): when an object helps sell the offer (a gift, the product). Headline 2 to 3 lines. For a product photo, use a design where the photo runs edge to edge."
     },
     "big-offer": {
       "label": "Big Offer",
@@ -3200,12 +3194,12 @@
     "post": 0.16,
     "square": 0.15,
     "stories": 0.12,
-    "post--panel--navy": 0.16,
-    "square--panel--navy": 0.15,
-    "stories--panel--navy": 0.12,
-    "post--panel--white": 0.16,
-    "square--panel--white": 0.15,
-    "stories--panel--white": 0.12,
+    "post--panel--navy": 0.15,
+    "square--panel--navy": 0.13,
+    "stories--panel--navy": 0.13,
+    "post--panel--white": 0.15,
+    "square--panel--white": 0.13,
+    "stories--panel--white": 0.13,
     "post--big-offer--ice": 0.29,
     "square--big-offer--ice": 0.36,
     "stories--big-offer--ice": 0.29,

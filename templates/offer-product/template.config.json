@@ -22,7 +22,7 @@
   "designs": {
     "panel": {
       "label": "Panel",
-      "bestFor": "The offer in a headline with a product image on a panel: when the product helps sell it. Headline 2 to 3 lines."
+      "bestFor": "The offer in a headline with an illustration or product art on the ground beside it (a sticker, a scene or Archy, no box): when an object helps sell the offer (a gift, the product). Headline 2 to 3 lines. For a product photo, use a design where the photo runs edge to edge."
     },
     "big-offer": {
       "label": "Big Offer",
@@ -65,15 +65,15 @@
       "theme": "navy",
       "formats": {
         "post": {
-          "nodeId": "E3V-0",
+          "nodeId": "aRSU",
           "label": "Post 1080×1350"
         },
         "square": {
-          "nodeId": "E4I-0",
+          "nodeId": "aRXY",
           "label": "Square 1080×1080"
         },
         "stories": {
-          "nodeId": "E55-0",
+          "nodeId": "aRYL",
           "label": "Stories 1080×1920"
         }
       }
@@ -83,15 +83,15 @@
       "theme": "white",
       "formats": {
         "post": {
-          "nodeId": "E1Y-0",
+          "nodeId": "aRW1",
           "label": "Post 1080×1350"
         },
         "square": {
-          "nodeId": "E2L-0",
+          "nodeId": "aRWO",
           "label": "Square 1080×1080"
         },
         "stories": {
-          "nodeId": "E38-0",
+          "nodeId": "aRXB",
           "label": "Stories 1080×1920"
         }
       }
@@ -280,7 +280,7 @@
   "useWhen": "A time-bound offer or promotion: a discount, months free, a deadline to switch.",
   "notWhen": "There is no offer, only a feature (feature-launch, feature-grid).",
   "guidance": [
-    "Designs: panel (The offer in a headline with a product image on a panel: when the product helps sell it. Headline 2 to 3 lines.) big-offer (The number is the hook (\"3 months free\", \"50% off\"): a huge offer with its unit and one headline.) window (A product screen bleeding off the corner under the offer: for software offers where seeing the app matters. Headline up to 2 lines.) big-offer-peek (A short number is the hook (\"3 months free\", \"2x\") and Archy peeks in from the edge: warmer than Big Offer. For a wide number (\"50% off\") use Big Offer.) Themes: royal, navy, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Designs: panel (The offer in a headline with an illustration or product art on the ground beside it (a sticker, a scene or Archy, no box): when an object helps sell the offer (a gift, the product). Headline 2 to 3 lines. For a product photo, use a design where the photo runs edge to edge.) big-offer (The number is the hook (\"3 months free\", \"50% off\"): a huge offer with its unit and one headline.) window (A product screen bleeding off the corner under the offer: for software offers where seeing the app matters. Headline up to 2 lines.) big-offer-peek (A short number is the hook (\"3 months free\", \"2x\") and Archy peeks in from the edge: warmer than Big Offer. For a wide number (\"50% off\") use Big Offer.) Themes: royal, navy, white, ice. Choose by the content (bestFor); for options, render two or three designs in the same set.",
     "badge: a short tag (\"Limited time\"), optional.",
     "offer and offer-unit (Big Offer): the number and what it is (\"3\" and \"months free\").",
     "Big Offer Peek: Archy’s head peeks in beside the number; best with a short offer (1 to 3 characters). A wide offer (\"50% off\") goes in Big Offer.",
@@ -298,6 +298,7 @@
   "optional": [
     "badge",
     "subline",
+    "art-product",
     "art-mascot"
   ],
   "facts": {

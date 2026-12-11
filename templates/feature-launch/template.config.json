@@ -2,7 +2,7 @@
   "id": "feature-launch",
   "title": "Feature Launch",
   "category": "ads",
-  "description": "Feature Launch: A new feature or an AI agent: one launch. 3 designs (Agent, Agent Product, Agent Quote) in 3 themes.",
+  "description": "Feature Launch: A new feature or an AI agent: one launch. 5 designs (Agent, Agent Product, Agent Quote, Agent Peek, Agent Quote Peek) in 3 themes.",
   "paperFileId": "01M4697421B4576AVJ6RKSRGE3",
   "paperPage": "Feature Launch",
   "formats": {
@@ -31,6 +31,14 @@
     "agent-quote": {
       "label": "Agent Quote",
       "bestFor": "The agent and the headline with one short quote from a user (15 to 25 words) and their name: a feature plus what someone said about it."
+    },
+    "agent-peek": {
+      "label": "Agent Peek",
+      "bestFor": "The launch headline with Archy's head peeking up from the bottom edge: more room for a long headline and subline than Agent; the face carries the mood."
+    },
+    "agent-quote-peek": {
+      "label": "Agent Quote Peek",
+      "bestFor": "The headline and one user quote (15 to 35 words) with their name, and Archy peeking up from the bottom: for a longer quote than Agent Quote holds, the quote stays at full size."
     }
   },
   "themes": {
@@ -195,11 +203,101 @@
           "label": "Stories 1080×1920"
         }
       }
+    },
+    "agent-peek--navy": {
+      "design": "agent-peek",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "aRTH",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aRZ8",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aRZY",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent-peek--white": {
+      "design": "agent-peek",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "aS0O",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aS1E",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aS24",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent-quote-peek--royal": {
+      "design": "agent-quote-peek",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "nodeId": "aRU7",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aS6O",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aS7J",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent-quote-peek--white": {
+      "design": "agent-quote-peek",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "nodeId": "aS43",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aS4Y",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aS5T",
+          "label": "Stories 1080×1920"
+        }
+      }
+    },
+    "agent-quote-peek--navy": {
+      "design": "agent-quote-peek",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "nodeId": "aS8E",
+          "label": "Post 1080×1350"
+        },
+        "square": {
+          "nodeId": "aS99",
+          "label": "Square 1080×1080"
+        },
+        "stories": {
+          "nodeId": "aSA4",
+          "label": "Stories 1080×1920"
+        }
+      }
     }
   },
   "useWhen": "A new feature or an AI agent: one launch.",
   "guidance": [
-    "Designs: agent (The launch headline with Archy as the agent of that job.) agent-product (The launch with a product screen and the agent beside it.) agent-quote (The agent and the headline with one short quote from a user (15 to 25 words) and their name: a feature plus what someone said about it.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
+    "Designs: agent (The launch headline with Archy as the agent of that job.) agent-product (The launch with a product screen and the agent beside it.) agent-quote (The agent and the headline with one short quote from a user (15 to 25 words) and their name: a feature plus what someone said about it.) agent-peek (The launch headline with Archy's head peeking up from the bottom edge: more room for a long headline and subline than Agent; the face carries the mood.) agent-quote-peek (The headline and one user quote (15 to 35 words) with their name, and Archy peeking up from the bottom: for a longer quote than Agent Quote holds, the quote stays at full size.) Themes: royal, navy, white. Choose by the content (bestFor); for options, render two or three designs in the same set.",
     "art-mascot: Archy, chosen for the message (see the slot): a 2D render, the flat mascot or an agent; Studio draws the version for the ground. Empty keeps the design's.",
     "badge: \"New\" and the product name.",
     "quote and quote-name (Agent Quote): a user’s own words about the feature, verbatim, and who said it; leave both out when there is no real quote.",

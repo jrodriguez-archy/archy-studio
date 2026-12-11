@@ -1,7 +1,7 @@
 {
   "id": "feature-launch",
   "title": "Feature Launch",
-  "description": "Feature Launch: A new feature or an AI agent: one launch. 3 designs (Agent, Agent Product, Agent Quote) in 3 themes.",
+  "description": "Feature Launch: A new feature or an AI agent: one launch. 5 designs (Agent, Agent Product, Agent Quote, Agent Peek, Agent Quote Peek) in 3 themes.",
   "formats": {
     "post": {
       "label": "Post 1080×1350",
@@ -54,7 +54,22 @@
         "stories--agent-quote--royal": {},
         "post--agent-quote--navy": {},
         "square--agent-quote--navy": {},
-        "stories--agent-quote--navy": {}
+        "stories--agent-quote--navy": {},
+        "post--agent-peek--navy": {},
+        "square--agent-peek--navy": {},
+        "stories--agent-peek--navy": {},
+        "post--agent-peek--white": {},
+        "square--agent-peek--white": {},
+        "stories--agent-peek--white": {},
+        "post--agent-quote-peek--royal": {},
+        "square--agent-quote-peek--royal": {},
+        "stories--agent-quote-peek--royal": {},
+        "post--agent-quote-peek--white": {},
+        "square--agent-quote-peek--white": {},
+        "stories--agent-quote-peek--white": {},
+        "post--agent-quote-peek--navy": {},
+        "square--agent-quote-peek--navy": {},
+        "stories--agent-quote-peek--navy": {}
       }
     },
     "badge-tag": {
@@ -181,6 +196,111 @@
           "letterSpacing": "0.08em"
         },
         "stories--agent-quote--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--agent-peek--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square--agent-peek--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--agent-peek--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--agent-peek--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square--agent-peek--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--agent-peek--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--agent-quote-peek--navy": {
           "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
           "fontSize": "22px",
           "fontWeight": 700,
@@ -343,6 +463,141 @@
           "roomPx": 1080
         },
         "stories--agent-quote--navy": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "post--agent-peek--navy": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "square--agent-peek--navy": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-peek--navy": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "post--agent-peek--white": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "square--agent-peek--white": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-peek--white": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--royal": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--royal": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--royal": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--white": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--white": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--white": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--navy": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--navy": {
+          "maxCharsPerLine": 55,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--navy": {
           "maxCharsPerLine": 55,
           "maxLines": 1,
           "fontSize": {
@@ -482,6 +737,111 @@
           "fontWeight": 600,
           "lineHeight": "28px",
           "letterSpacing": "0.06em"
+        },
+        "post--agent-peek--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "square--agent-peek--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--agent-peek--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "post--agent-peek--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "square--agent-peek--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--agent-peek--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "post--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "square--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "post--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "square--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "post--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "square--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "28px",
+          "letterSpacing": "0.06em"
         }
       },
       "limits": {
@@ -639,6 +999,141 @@
           "roomPx": 1080
         },
         "stories--agent-quote--navy": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "post--agent-peek--navy": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--agent-peek--navy": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-peek--navy": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "post--agent-peek--white": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--agent-peek--white": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-peek--white": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--royal": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--royal": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--royal": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--white": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--white": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--white": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--navy": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--navy": {
+          "maxCharsPerLine": 66,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--navy": {
           "maxCharsPerLine": 66,
           "maxLines": 1,
           "fontSize": {
@@ -850,6 +1345,111 @@
           "fontWeight": 600,
           "lineHeight": "156px",
           "letterSpacing": "-0.03em"
+        },
+        "post--agent-peek--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "128px",
+          "fontWeight": 600,
+          "lineHeight": "134px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--agent-peek--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "100px",
+          "fontWeight": 600,
+          "lineHeight": "106px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--agent-peek--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "156px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--agent-peek--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "128px",
+          "fontWeight": 600,
+          "lineHeight": "134px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--agent-peek--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "100px",
+          "fontWeight": 600,
+          "lineHeight": "106px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--agent-peek--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "156px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--agent-quote-peek--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--agent-quote-peek--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "72px",
+          "fontWeight": 600,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--agent-quote-peek--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "156px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--agent-quote-peek--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--agent-quote-peek--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "72px",
+          "fontWeight": 600,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--agent-quote-peek--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "156px",
+          "letterSpacing": "-0.03em"
+        },
+        "post--agent-quote-peek--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.03em"
+        },
+        "square--agent-quote-peek--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "72px",
+          "fontWeight": 600,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.03em"
+        },
+        "stories--agent-quote-peek--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "150px",
+          "fontWeight": 600,
+          "lineHeight": "156px",
+          "letterSpacing": "-0.03em"
         }
       },
       "limits": {
@@ -1095,6 +1695,141 @@
             "min": 113
           },
           "roomPx": 920
+        },
+        "post--agent-peek--navy": {
+          "maxCharsPerLine": 15,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 128,
+            "min": 96
+          },
+          "roomPx": 920
+        },
+        "square--agent-peek--navy": {
+          "maxCharsPerLine": 20,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 100,
+            "min": 75
+          },
+          "roomPx": 920
+        },
+        "stories--agent-peek--navy": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "post--agent-peek--white": {
+          "maxCharsPerLine": 15,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 128,
+            "min": 96
+          },
+          "roomPx": 920
+        },
+        "square--agent-peek--white": {
+          "maxCharsPerLine": 20,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 100,
+            "min": 75
+          },
+          "roomPx": 920
+        },
+        "stories--agent-peek--white": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "post--agent-quote-peek--royal": {
+          "maxCharsPerLine": 19,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 104,
+            "min": 78
+          },
+          "roomPx": 920
+        },
+        "square--agent-quote-peek--royal": {
+          "maxCharsPerLine": 27,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 72,
+            "min": 54
+          },
+          "roomPx": 920
+        },
+        "stories--agent-quote-peek--royal": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "post--agent-quote-peek--white": {
+          "maxCharsPerLine": 19,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 104,
+            "min": 78
+          },
+          "roomPx": 920
+        },
+        "square--agent-quote-peek--white": {
+          "maxCharsPerLine": 27,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 72,
+            "min": 54
+          },
+          "roomPx": 920
+        },
+        "stories--agent-quote-peek--white": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
+        },
+        "post--agent-quote-peek--navy": {
+          "maxCharsPerLine": 19,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 104,
+            "min": 78
+          },
+          "roomPx": 920
+        },
+        "square--agent-quote-peek--navy": {
+          "maxCharsPerLine": 27,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 72,
+            "min": 54
+          },
+          "roomPx": 920
+        },
+        "stories--agent-quote-peek--navy": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 150,
+            "min": 113
+          },
+          "roomPx": 920
         }
       }
     },
@@ -1222,6 +1957,111 @@
           "letterSpacing": "-0.01em"
         },
         "stories--agent-quote--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "54px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--agent-peek--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--agent-peek--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--agent-peek--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "54px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--agent-peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--agent-peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--agent-peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "54px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--agent-quote-peek--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--agent-quote-peek--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--agent-quote-peek--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "54px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--agent-quote-peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--agent-quote-peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--agent-quote-peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "54px",
+          "fontWeight": 500,
+          "lineHeight": "66px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--agent-quote-peek--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 500,
+          "lineHeight": "57px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--agent-quote-peek--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--agent-quote-peek--navy": {
           "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
           "fontSize": "54px",
           "fontWeight": 500,
@@ -1384,6 +2224,141 @@
           "roomPx": 520
         },
         "stories--agent-quote--navy": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 54,
+            "min": 46
+          },
+          "roomPx": 760
+        },
+        "post--agent-peek--navy": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 620
+        },
+        "square--agent-peek--navy": {
+          "maxCharsPerLine": 31,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 38,
+            "min": 32
+          },
+          "roomPx": 520
+        },
+        "stories--agent-peek--navy": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 54,
+            "min": 46
+          },
+          "roomPx": 760
+        },
+        "post--agent-peek--white": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 620
+        },
+        "square--agent-peek--white": {
+          "maxCharsPerLine": 31,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 38,
+            "min": 32
+          },
+          "roomPx": 520
+        },
+        "stories--agent-peek--white": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 54,
+            "min": 46
+          },
+          "roomPx": 760
+        },
+        "post--agent-quote-peek--royal": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 620
+        },
+        "square--agent-quote-peek--royal": {
+          "maxCharsPerLine": 31,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 38,
+            "min": 32
+          },
+          "roomPx": 520
+        },
+        "stories--agent-quote-peek--royal": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 54,
+            "min": 46
+          },
+          "roomPx": 760
+        },
+        "post--agent-quote-peek--white": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 620
+        },
+        "square--agent-quote-peek--white": {
+          "maxCharsPerLine": 31,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 38,
+            "min": 32
+          },
+          "roomPx": 520
+        },
+        "stories--agent-quote-peek--white": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 54,
+            "min": 46
+          },
+          "roomPx": 760
+        },
+        "post--agent-quote-peek--navy": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 620
+        },
+        "square--agent-quote-peek--navy": {
+          "maxCharsPerLine": 31,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 38,
+            "min": 32
+          },
+          "roomPx": 520
+        },
+        "stories--agent-quote-peek--navy": {
           "maxCharsPerLine": 32,
           "maxLines": 2,
           "fontSize": {
@@ -1568,6 +2543,96 @@
           "fontSize": "30px",
           "fontWeight": 500,
           "lineHeight": "36px"
+        },
+        "post--agent-peek--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--agent-peek--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--agent-peek--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--agent-peek--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--agent-peek--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--agent-peek--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
         }
       },
       "limits": {
@@ -1806,6 +2871,141 @@
           "roomPx": 1080
         },
         "stories--agent-quote--navy": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--agent-peek--navy": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--agent-peek--navy": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-peek--navy": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--agent-peek--white": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--agent-peek--white": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-peek--white": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--royal": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--royal": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--royal": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--white": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--white": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--white": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--navy": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--navy": {
+          "maxCharsPerLine": 69,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--navy": {
           "maxCharsPerLine": 69,
           "maxLines": 1,
           "fontSize": {
@@ -2067,6 +3267,69 @@
           "fontWeight": 500,
           "lineHeight": "48px",
           "letterSpacing": "-0.01em"
+        },
+        "post--agent-quote-peek--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 500,
+          "lineHeight": "44px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--agent-quote-peek--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--agent-quote-peek--royal": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--agent-quote-peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 500,
+          "lineHeight": "44px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--agent-quote-peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--agent-quote-peek--white": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--agent-quote-peek--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 500,
+          "lineHeight": "44px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--agent-quote-peek--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--agent-quote-peek--navy": {
+          "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "38px",
+          "fontWeight": 500,
+          "lineHeight": "48px",
+          "letterSpacing": "-0.01em"
         }
       },
       "limits": {
@@ -2143,6 +3406,87 @@
           "roomPx": 1080
         },
         "stories--agent-quote--navy": {
+          "maxCharsPerLine": 63,
+          "maxLines": 4,
+          "fontSize": {
+            "max": 38,
+            "min": 30
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--royal": {
+          "maxCharsPerLine": 70,
+          "maxLines": 4,
+          "fontSize": {
+            "max": 34,
+            "min": 27
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--royal": {
+          "maxCharsPerLine": 86,
+          "maxLines": 4,
+          "fontSize": {
+            "max": 28,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--royal": {
+          "maxCharsPerLine": 63,
+          "maxLines": 4,
+          "fontSize": {
+            "max": 38,
+            "min": 30
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--white": {
+          "maxCharsPerLine": 70,
+          "maxLines": 4,
+          "fontSize": {
+            "max": 34,
+            "min": 27
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--white": {
+          "maxCharsPerLine": 86,
+          "maxLines": 4,
+          "fontSize": {
+            "max": 28,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--white": {
+          "maxCharsPerLine": 63,
+          "maxLines": 4,
+          "fontSize": {
+            "max": 38,
+            "min": 30
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--navy": {
+          "maxCharsPerLine": 70,
+          "maxLines": 4,
+          "fontSize": {
+            "max": 34,
+            "min": 27
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--navy": {
+          "maxCharsPerLine": 86,
+          "maxLines": 4,
+          "fontSize": {
+            "max": 28,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--navy": {
           "maxCharsPerLine": 63,
           "maxLines": 4,
           "fontSize": {
@@ -2210,6 +3554,60 @@
           "fontSize": "28px",
           "fontWeight": 500,
           "lineHeight": "34px"
+        },
+        "post--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "square--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 500,
+          "lineHeight": "28px"
+        },
+        "stories--agent-quote-peek--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "34px"
+        },
+        "post--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "square--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 500,
+          "lineHeight": "28px"
+        },
+        "stories--agent-quote-peek--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "34px"
+        },
+        "post--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "square--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": 500,
+          "lineHeight": "28px"
+        },
+        "stories--agent-quote-peek--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "34px"
         }
       },
       "limits": {
@@ -2293,6 +3691,87 @@
             "min": 24
           },
           "roomPx": 1080
+        },
+        "post--agent-quote-peek--royal": {
+          "maxCharsPerLine": 81,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--royal": {
+          "maxCharsPerLine": 96,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--royal": {
+          "maxCharsPerLine": 75,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 28,
+            "min": 24
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--white": {
+          "maxCharsPerLine": 81,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--white": {
+          "maxCharsPerLine": 96,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--white": {
+          "maxCharsPerLine": 75,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 28,
+            "min": 24
+          },
+          "roomPx": 1080
+        },
+        "post--agent-quote-peek--navy": {
+          "maxCharsPerLine": 81,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "square--agent-quote-peek--navy": {
+          "maxCharsPerLine": 96,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 22,
+            "min": 19
+          },
+          "roomPx": 1080
+        },
+        "stories--agent-quote-peek--navy": {
+          "maxCharsPerLine": 75,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 28,
+            "min": 24
+          },
+          "roomPx": 1080
         }
       }
     }
@@ -2333,6 +3812,14 @@
     "agent-quote": {
       "label": "Agent Quote",
       "bestFor": "The agent and the headline with one short quote from a user (15 to 25 words) and their name: a feature plus what someone said about it."
+    },
+    "agent-peek": {
+      "label": "Agent Peek",
+      "bestFor": "The launch headline with Archy's head peeking up from the bottom edge: more room for a long headline and subline than Agent; the face carries the mood."
+    },
+    "agent-quote-peek": {
+      "label": "Agent Quote Peek",
+      "bestFor": "The headline and one user quote (15 to 35 words) with their name, and Archy peeking up from the bottom: for a longer quote than Agent Quote holds, the quote stays at full size."
     }
   },
   "themes": {
@@ -2545,6 +4032,126 @@
           "html": "stories--agent-quote--navy.html"
         }
       }
+    },
+    "agent-peek--navy": {
+      "design": "agent-peek",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--agent-peek--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--agent-peek--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--agent-peek--navy.html"
+        }
+      }
+    },
+    "agent-peek--white": {
+      "design": "agent-peek",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--agent-peek--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--agent-peek--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--agent-peek--white.html"
+        }
+      }
+    },
+    "agent-quote-peek--royal": {
+      "design": "agent-quote-peek",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--agent-quote-peek--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--agent-quote-peek--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--agent-quote-peek--royal.html"
+        }
+      }
+    },
+    "agent-quote-peek--white": {
+      "design": "agent-quote-peek",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--agent-quote-peek--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--agent-quote-peek--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--agent-quote-peek--white.html"
+        }
+      }
+    },
+    "agent-quote-peek--navy": {
+      "design": "agent-quote-peek",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--agent-quote-peek--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--agent-quote-peek--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--agent-quote-peek--navy.html"
+        }
+      }
     }
   },
   "holes": {
@@ -2574,6 +4181,21 @@
     "stories--agent-quote--royal": 0.05,
     "post--agent-quote--navy": 0.15,
     "square--agent-quote--navy": 0.11,
-    "stories--agent-quote--navy": 0.05
+    "stories--agent-quote--navy": 0.05,
+    "post--agent-peek--navy": 0.21,
+    "square--agent-peek--navy": 0.23,
+    "stories--agent-peek--navy": 0.2,
+    "post--agent-peek--white": 0.21,
+    "square--agent-peek--white": 0.23,
+    "stories--agent-peek--white": 0.2,
+    "post--agent-quote-peek--royal": 0.15,
+    "square--agent-quote-peek--royal": 0.18,
+    "stories--agent-quote-peek--royal": 0.16,
+    "post--agent-quote-peek--white": 0.15,
+    "square--agent-quote-peek--white": 0.18,
+    "stories--agent-quote-peek--white": 0.16,
+    "post--agent-quote-peek--navy": 0.15,
+    "square--agent-quote-peek--navy": 0.18,
+    "stories--agent-quote-peek--navy": 0.16
   }
 }

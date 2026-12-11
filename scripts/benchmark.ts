@@ -8,8 +8,9 @@ import path from 'node:path';
 import { render } from '../lib/renderer';
 import { supabaseAdmin } from '../lib/supabase/admin';
 
-// slotsFor: per design in `also`, the same copy moved to that design's own slots (a quote into its quote card).
-type Case = { name: string; v1: string; v2: string; template?: string; also?: string[]; slotsFor?: Record<string, Record<string, string | null>> };
+// slotsFor: per design (the base one or one in `also`), copy or art for that design's own slots (a quote into its quote card, an illustration into its art slot).
+type Case = { name: string; v1: string; v2: string; template?: string; also?: string[]; slotsFor?: Record<string, Record<string, string | null>>; theme?: string };
+// theme: the theme today's renders use, when the one 2.0 chose then cannot take the art (illustrations never sit on Royal).
 const out = path.resolve(process.argv[2] ?? 'bench/out');
 await mkdir(out, { recursive: true });
 const { cases } = JSON.parse(await readFile('bench/recreations.json', 'utf8')) as { cases: Case[] };
@@ -42,7 +43,7 @@ for (const [i, c] of cases.entries()) {
   if (base) {
     for (const design of [base.design, ...(c.also ?? [])]) {
       try {
-        const r = await render({ template: base.template, format: base.format, design, theme: base.theme, slots: { ...(base.slots ?? {}), ...(c.slotsFor?.[design] ?? {}) }, edits: design === base.design ? base.edits ?? {} : {}, smallerText: base.smaller_text, scale: 1 });
+        const r = await render({ template: base.template, format: base.format, design, theme: c.theme ?? base.theme, slots: { ...(base.slots ?? {}), ...(c.slotsFor?.[design] ?? {}) }, edits: design === base.design ? base.edits ?? {} : {}, smallerText: base.smaller_text, scale: 1 });
         const file = `${n}-now-${design ?? 'default'}.png`;
         await writeFile(path.join(out, file), r.png);
         (entry.now as unknown[]).push({ design: design ?? 'default', file, ...notes(r.report as never) });

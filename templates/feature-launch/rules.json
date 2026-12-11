@@ -56,6 +56,28 @@
           "about": "Archy in a small space: a half-body face (2D) or the flat head; choose the face for the message."
         }
       }
+    },
+    "agent-peek": {
+      "art": {
+        "art-mascot": {
+          "accepts": [
+            "mascot"
+          ],
+          "form": "head",
+          "about": "Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral)."
+        }
+      }
+    },
+    "agent-quote-peek": {
+      "art": {
+        "art-mascot": {
+          "accepts": [
+            "mascot"
+          ],
+          "form": "head",
+          "about": "Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral)."
+        }
+      }
     }
   },
   "fill": {

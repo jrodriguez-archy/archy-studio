@@ -6,7 +6,7 @@ export function Documents() {
     <>
       <p>
         Claude makes more than social designs: Google Docs, Google Slides decks and PDF documents in the Archy brand, from the same
-        conversation. Ask in your own words; Claude writes the content, Studio lays it out with the brand’s own masters and checks every
+        conversation. Ask in your own words; Claude writes the content, Studio lays it out in the brand and checks every
         page before you get it.
       </p>
 
@@ -24,7 +24,7 @@ export function Documents() {
       <p>For a demo recap, a proposal, a guide, a plan or a report. For example (click to copy):</p>
       <Briefs items={['Make a Google Doc recapping today’s demo with Lakeside Family Dental: they want online booking and text reminders, start date March 1, Dr. Patel is the contact.']} />
       <ul>
-        <li>The Doc is built from the <strong>Archy Doc master</strong>: a cover, sections, tables, callouts, stats, quotes and real checklists, in the brand’s type and colors.</li>
+        <li>The Doc comes in the Archy design: a cover, sections, tables, callouts, stats, quotes and real checklists, in the brand’s type and colors.</li>
         <li>Studio checks the pages Google lays out (a blank page, a heading alone at the bottom, a line spilled onto its own page) and fixes them before handing it over.</li>
         <li>Need changes? Ask for them: Claude makes the new version and the old one goes to your Drive’s trash, so you never end up with two.</li>
       </ul>
@@ -33,7 +33,7 @@ export function Documents() {
       <p>For a client deck, a proposal, an internal update. For example (click to copy):</p>
       <Briefs items={['Build a 6-slide deck for Lakeside Family Dental: the problem, how Archy helps, three results from similar practices, pricing and next steps.']} />
       <ul>
-        <li>Claude picks a layout for each slide from the <strong>Archy Deck Master</strong> (77 layouts) by what the slide says.</li>
+        <li>Claude picks a layout for each slide from 77 Archy layouts, by what the slide says.</li>
         <li>Studio fits your copy to each layout, removes what the slide does not use, adds an icon per topic and places your photos (send them as links).</li>
         <li>Every slide is checked for text that runs over. Changes work like Docs: the new version replaces the old one.</li>
       </ul>

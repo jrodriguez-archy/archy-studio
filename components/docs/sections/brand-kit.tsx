@@ -5,7 +5,7 @@ export function BrandKit({ doc }: { doc: boolean }) {
     <>
       <p>
         <Ui>Brand</Ui>, in the sidebar under Library, has the brand’s pieces ready to download for anything you make: a slide, an
-        email, a sign, a partner’s page. Every file is made from the brand’s own masters when you download it, so it is always the
+        email, a sign, a partner’s page. Every file is made when you download it, so it is always the
         current one.
       </p>
 

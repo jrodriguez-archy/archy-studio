@@ -67,7 +67,7 @@ export function Explorations({ doc }: { doc: boolean }) {
       <p>
         Archy’s real product goes in, never redrawn: whole screens (schedule, charting, perio, messaging) as a window bleeding off the
         edges, or single pieces cut from them, shown as they are: an appointment card, a full day of the schedule, a popover, a claim,
-        a patient’s messages drawn as real chat bubbles. New pieces are added as Design adds them to Master - Product.
+        a patient’s messages drawn as real chat bubbles. New pieces are added as the Design team makes them.
       </p>
       <Shot src="/docs/explore-product.webp" alt="Product as a window and as a card" width={1464} height={900} />
 

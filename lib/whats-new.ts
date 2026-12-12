@@ -39,8 +39,8 @@ export const RELEASES: Release[] = [
       {
         title: 'Docs, decks and documents in the brand',
         notes: [
-          'Google Docs: Claude writes a branded Doc from the Archy Doc master (cover, sections, tables, checklists) straight into your Google Drive, and checks every page before handing it over.',
-          'Google Slides: Claude builds your deck from the 77 layouts of the Archy Deck Master, with your copy fitted, photos in place and an icon per topic, and checks every slide for text that runs over.',
+          'Google Docs: Claude writes a branded Doc (cover, sections, tables, checklists) straight into your Google Drive, and checks every page before handing it over.',
+          'Google Slides: Claude builds your deck from 77 Archy layouts, with your copy fitted, photos in place and an icon per topic, and checks every slide for text that runs over.',
           'Multi-page documents and one-pagers, delivered as a PDF with real, selectable text.',
           'The brand for anything else: Claude gets the logo, colors, type and styles for Docs, Slides or an artifact.',
           'Fix it in the same file: when you ask for changes, Claude updates the Doc or deck you already have, with the same link and sharing, and checks with you first if someone edited it by hand.',

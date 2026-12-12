@@ -79,7 +79,7 @@ export const RELEASES: Release[] = [
         notes: [
           'The 2D mascot: Archy rendered in 261 versions, with 19 poses, 7 faces and 7 camera angles, ready for every background.',
           'Choose the graphic of each piece: the flat mascot with his poses and agents, the 2D mascot, or an illustration. In Canvas, click Change and see only what fits that spot.',
-          'An illustration library of 150 drawings in the Archy style (scenes, stickers and wide scenes), searchable by subject, with a white-hair version for dark backgrounds.',
+          'An illustration library of 150 drawings in Archy’s illustration style (scenes, stickers and wide scenes), searchable by subject, with a white-hair version for dark backgrounds.',
           'New illustrations on request: when the library doesn’t have it, Claude draws one in the same style and checks it before you see it.',
           'Scenes adapt to their spot: make a wide or tall version with one click, and it’s there for everyone.',
         ],

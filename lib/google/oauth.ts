@@ -127,8 +127,7 @@ export async function signInCode(origin: string, code: string): Promise<{ identi
 
 /** Whether Studio already keeps a Drive connection for this person. */
 export async function hasDrive(userId: string): Promise<boolean> {
-  const { data } = await supabaseAdmin().from('google_tokens').select('user_id').eq('user_id', userId).maybeSingle();
-  return !!data;
+  return (await googleAccess(userId).catch(() => null)) !== null;
 }
 
 const cache = new Map<string, { token: string; until: number }>();
@@ -139,9 +138,12 @@ export async function googleAccess(userId: string): Promise<string | null> {
   if (hit && hit.until > Date.now()) return hit.token;
   const { data } = await supabaseAdmin().from('google_tokens').select('refresh_token').eq('user_id', userId).maybeSingle();
   if (!data) return null;
+  // A token sealed with another key (made on another deployment) cannot be read: the person connects again.
+  let refresh: string;
+  try { refresh = open(data.refresh_token as string); } catch { await supabaseAdmin().from('google_tokens').delete().eq('user_id', userId); return null; }
   const r = await fetch(TOKEN, {
     method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ refresh_token: open(data.refresh_token as string), client_id: process.env.GOOGLE_CLIENT_ID!, client_secret: process.env.GOOGLE_CLIENT_SECRET!, grant_type: 'refresh_token' }),
+    body: new URLSearchParams({ refresh_token: refresh, client_id: process.env.GOOGLE_CLIENT_ID!, client_secret: process.env.GOOGLE_CLIENT_SECRET!, grant_type: 'refresh_token' }),
   });
   const t = (await r.json()) as { access_token?: string; expires_in?: number; error?: string };
   if (!r.ok || !t.access_token) {

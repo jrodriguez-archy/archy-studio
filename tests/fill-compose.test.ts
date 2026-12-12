@@ -124,6 +124,10 @@ describe('fixCase', () => {
   it('capitalises the first word after a quotation mark set in its own span', () => {
     expect(fixCase('<div data-name="Body"><span style="color: red">“</span>already in bed. two minutes?<span>”</span></div>')).toEqual({ html: '<div data-name="Body"><span style="color: red">“</span>Already in bed. Two minutes?<span>”</span></div>', count: 2 });
   });
+  it('leaves web addresses and emails as written', () => {
+    const h = '<div data-name="Footer">archy.com · 2 of 4</div><div data-name="Contact">maya@archy.com</div>';
+    expect(fixCase(h)).toEqual({ html: h, count: 0 });
+  });
   it('leaves the second colour of a headline, brand casing and styles alone', () => {
     const h = '<style>p. a{}</style><div data-name="Headline">Dentists who switch to Archy <span>say it was easy.</span></div><div data-name="Note">iPhone and the i-9 form</div>';
     expect(fixCase(h)).toEqual({ html: h, count: 0 });

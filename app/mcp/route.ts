@@ -1717,7 +1717,7 @@ async function composeRun({ title, formats, brand, project, set, reference }: Co
           const kept = await keepLinkedImage(link.replace(/&amp;/g, '&'), { ownerId: owner, brand, name: `${title} (from a link)` });
           if (kept !== link) html = html.split(`"${link}"`).join(`"${kept}"`);
         }
-        const checks = await checksFor(f.width, f.height, brand, document);
+        const checks = { ...(await checksFor(f.width, f.height, brand, document)), logoOptional: document && f.name !== 'page-1' };
         const comp = await compose({ html: withStableIds(html), width: f.width, height: f.height, brand, title });
         const drawn = await renderComposition({ page: comp.page, images: comp.images, width: f.width, height: f.height, checks, scale: hiRes ? 2 : 1 });
         // Nothing the check finds holds a design back: the strongest notes first, then the softer ones.
@@ -1746,7 +1746,8 @@ async function composeRun({ title, formats, brand, project, set, reference }: Co
       : [];
     const drawn = new Map(formats.map((f) => [f.name, f.html]));
     for (const o of others) if (o.html && !drawn.has(o.format)) drawn.set(o.format, o.html);
-    const names = [...drawn.keys()], differs: string[] = [];
+    // A document's pages each say their own figures: only formats of one piece should match.
+    const names = formats.every((f) => PAGE_FORMAT.test(f.name)) ? [] : [...drawn.keys()], differs: string[] = [];
     for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
       if (!formats.some((f) => f.name === names[i] || f.name === names[j])) continue;
       for (const d of differingFigures(drawn.get(names[i])!, drawn.get(names[j])!)) differs.push(`${names[i]} / ${names[j]}: ${d}`);

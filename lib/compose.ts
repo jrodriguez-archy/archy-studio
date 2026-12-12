@@ -247,7 +247,10 @@ export async function compose(input: { html: string; width: number; height: numb
     if (bleed === 'none') {
       place = `${style}; width: ${w}px; aspect-ratio: ${HEAD.w} / ${form === 'body' ? 644 : HEAD.h}`;
     } else {
-      const at = Number(attr('at')) || (sideways ? height / 2 : width / 2);
+      // Where along the edge: data-at, else the top (off a side) or left (off the top or bottom) the style
+      // gives (his extent along the edge is his width), else the middle.
+      const along = Number(style.match(new RegExp(`(?:^|;)\\s*${sideways ? 'top' : 'left'}\\s*:\\s*(-?[\\d.]+)px`, 'i'))?.[1]);
+      const at = Number(attr('at')) || (Number.isFinite(along) ? along + w / 2 : sideways ? height / 2 : width / 2);
       const b = bleedBox({ bleed, size: w, at, show: Number(attr('show')) || 0.66, artboard: { width, height }, form });
       place = `position: absolute; left: ${b.left.toFixed(1)}px; top: ${b.top.toFixed(1)}px; width: ${b.width.toFixed(1)}px; height: ${b.height.toFixed(1)}px; transform: rotate(${b.rotate}deg)`;
       // His eyes on the artboard: whole, never touched by the trim.
@@ -538,8 +541,10 @@ export async function checksFor(width: number, height: number, brand: Brand, doc
   // it is (a 1584×396 banner holds about the type of a 500 px post).
   const s = Math.min(Math.max(Math.min(width, height * 1.25) / 1080, 0.55), 1.5);
   if (document) {
-    const d = width / 1275; // a letter page at 150 dpi
-    return { maskW: MASK_W, maskH: MASK_H, safe: { x: Math.round(80 * d), y: Math.round(80 * d), w: width - Math.round(160 * d), h: height - Math.round(160 * d) }, palette, fonts: ['Onest', 'Inter'], minText: 16 * d, minLogo: 90 * d, minHeadline: 44 * d, roomHeadline: 64 * d, smallText: 18 * d, maxGap: 220 * d, holeWarn: 0.5, holeError: 0.8, bigPhoto: 0.4, document: true };
+    // A letter page at 150 dpi. The safe area is the page's edge band (folios and a bottom logo sit 64 px
+    // in); headings of 48–56 px are the page system's, not a headline with room to grow.
+    const d = width / 1275;
+    return { maskW: MASK_W, maskH: MASK_H, safe: { x: Math.round(56 * d), y: Math.round(56 * d), w: width - Math.round(112 * d), h: height - Math.round(112 * d) }, palette, fonts: ['Onest', 'Inter'], minText: 16 * d, minLogo: 90 * d, minHeadline: 44 * d, roomHeadline: 56 * d, smallText: 18 * d, maxGap: 220 * d, holeWarn: 0.5, holeError: 0.8, bigPhoto: 0.4, document: true };
   }
   return { maskW: MASK_W, maskH: MASK_H, safe, palette, fonts: ['Onest', 'Inter'], minText: Math.max(14, 18 * s), minLogo: Math.max(110, 200 * s), minHeadline: 110 * s, roomHeadline: 160 * s, smallText: 24 * s, maxGap: 160 * s, holeWarn: 0.22, holeError: 0.3, bigPhoto: 0.25, maxWords: height < 700 ? 30 : 50 };
 }
@@ -726,7 +731,8 @@ export function fixCase(html: string): { html: string; count: number } {
     let t = text!;
     if (raw || !t.trim()) return t;
     // Entities stay as they are: only letters change.
-    t = t.replace(/(^|[.!?]\s+)([“"'‘(]*)([a-z])(?=[a-z'’-]*(?![A-Za-z]))/g, (m, pre: string, q: string, c: string) => (pre || open ? `${pre}${q}${up(c)}` : m));
+    // A web address or an email ("archy.com", "maya@archy.com") stays as written.
+    t = t.replace(/(^|[.!?]\s+)([“"'‘(]*)([a-z])(?=[a-z'’-]*(?![A-Za-z])(?![.@/:][A-Za-z0-9]))/g, (m, pre: string, q: string, c: string) => (pre || open ? `${pre}${q}${up(c)}` : m));
     t = t.replace(/(^|[\s“"'(])i(?=[\s'’,.!?;:]|$)/g, (m, pre: string) => { count++; return `${pre}I`; });
     // Punctuation alone (a quotation mark in its own colour span) neither opens nor closes a sentence.
     if (/[A-Za-z0-9]/.test(t)) open = /[.!?][”"’')]*\s*$/.test(t);

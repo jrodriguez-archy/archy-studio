@@ -164,7 +164,8 @@
 
     // The logo: the real one, once, whole, not tiny.
     const logos = [...r.querySelectorAll('[data-piece="logo"]')];
-    if (!logos.length) err(null, 'logo', 'The Archy logo is missing: add <div data-piece="logo" style="width: 234px"></div>.');
+    // Document pages after the first may go without it (the page system puts it on the cover).
+    if (!logos.length && !opts.logoOptional) err(null, 'logo', 'The Archy logo is missing: add <div data-piece="logo" style="width: 234px"></div>.');
     if (logos.length > 1) warn(logos[1], 'logo', `The Archy logo appears ${logos.length} times; once is the rule.`);
     for (const l of logos) {
       const b = l.getBoundingClientRect();

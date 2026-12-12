@@ -13,7 +13,7 @@ export default async function AdminPage() {
   const team = (await listTeam()).map(({ doc_access, studio_v2, ...m }) => ({ ...m, ...(me.doc ? { doc_access } : {}), ...(me.v2 ? { studio_v2 } : {}) }));
   return (
     <div className="max-w-3xl">
-      <PageHeader title="Team" description="People on the list create their own password the first time they sign in." />
+      <PageHeader title="Team" description="Anyone with an Archy Google account joins by signing in." />
       <TeamManager team={team} me={me.email} canDoc={me.doc} canV2={me.v2} />
     </div>
   );

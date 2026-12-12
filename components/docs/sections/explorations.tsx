@@ -55,7 +55,7 @@ export function Explorations({ doc }: { doc: boolean }) {
       <H2 id="images">Images</H2>
       <Rows rows={[
         ['Real photo', 'First choice: from Assets, a link, or the requester. A specific person (an AE, a speaker) is always their real photo.'],
-        ['archyphoto', 'A candid photo in Archy’s own style, made for the piece: real-looking practices and generic people, faces placed where the design is clean. Never a real person.'],
+        ['Archy Style', 'A candid photo in Archy’s own style, made for the piece: real-looking practices and generic people, faces placed where the design is clean. Never a real person.'],
         ['Generated', 'Editorial, magazine-quality: a subject and something happening. Never a real person, a real venue as itself, or a logo. Claude says which images are AI.'],
         ['Pixel Tone', 'A city, office or practice turned into Archy’s pixel grain, as a quiet texture behind type. Never on people.'],
       ]} />

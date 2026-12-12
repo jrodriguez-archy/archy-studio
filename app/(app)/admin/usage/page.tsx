@@ -80,7 +80,7 @@ export default async function UsagePage() {
         <p className="text-foreground/50">No AI calls in the last 30 days.</p>
       )}
       <p className="text-[12px] text-foreground/45">
-        archyphoto and Archybot run on Modal (GPU time) and are not in the estimate. The library scripts are not counted here.
+        Archy Style photos and Archybot run on Modal (GPU time) and are not in the estimate. The library scripts are not counted here.
       </p>
     </div>
   );

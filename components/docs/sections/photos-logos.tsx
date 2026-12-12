@@ -10,7 +10,7 @@ export function PhotosLogos({ doc }: { doc: boolean }) {
         makes up a real person and never uses someone else’s photo. For templates where the person stands on the background (like AE
         Spotlight), a <strong>cutout</strong> (a PNG without background) works best; Studio can remove the background for you.
       </p>
-      <p>For a scene with people who are not anyone in particular (a front desk, a hygienist with a patient), Claude can make one: see archyphoto below.</p>
+      <p>For a scene with people who are not anyone in particular (a front desk, a hygienist with a patient), Claude can make one: see Archy Style below.</p>
 
       <H2 id="placeholders">Placeholder photos</H2>
       <p>A missing photo never holds a design back. Claude makes the design with a stand-in and tells you which photos to send:</p>
@@ -42,7 +42,7 @@ export function PhotosLogos({ doc }: { doc: boolean }) {
       <H2 id="links">Photos as links</H2>
       <p>You can also give Claude a public <strong>https link</strong> to a photo. For a person, a link to a cutout PNG.</p>
 
-      <H2 id="archyphoto">archyphoto: photos made for Archy</H2>
+      <H2 id="archy-style">Archy Style: photos made for Archy</H2>
       <p>
         Ask Claude for a photo and it makes one in <strong>Archy’s own photo style</strong>: candid, real neighborhood practices and the
         people in them, never stock-looking. “A relieved office manager in a tidy storeroom”, “a receptionist helping an older patient

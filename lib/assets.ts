@@ -200,7 +200,7 @@ export async function useAi(userId: string, kind: keyof typeof DAILY): Promise<b
 export type AiKind = keyof typeof DAILY;
 const LIMIT_LABEL: Record<AiKind, string> = {
   generate: 'generated images', cutout: 'background removals', outpaint: 'photo extensions',
-  explore: 'AI images for explorations and illustrations', plate: 'archyphoto photos', archybot: 'Archy placements in photos',
+  explore: 'AI images for explorations and illustrations', plate: 'Archy Style photos', archybot: 'Archy placements in photos',
 };
 
 /** "in about 3 hours" / "in 20 minutes": when the oldest use of the last 24 hours drops out. */

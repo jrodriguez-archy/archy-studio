@@ -965,8 +965,8 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
     if (v2) server.registerTool(
       'archy_photo',
       {
-        title: 'Make an archyphoto photo',
-        description: `A new photo in Archy's own photo style (archyphoto): candid, real neighbourhood practices and the people in them. Use it for any photo of people or of a practice the requester asks for. About a minute. It joins their Assets (private) as asset:<id>, for a template slot (render, edit_canvas) or an exploration (data-image).
+        title: 'Make an Archy Style photo',
+        description: `A new photo in Archy's own photo style (people know it as Archy Style; say that name, not archyphoto): candid, real neighbourhood practices and the people in them. Use it for any photo of people or of a practice the requester asks for. About a minute. It joins their Assets (private) as asset:<id>, for a template slot (render, edit_canvas) or an exploration (data-image).
 How to write the scene (in English): one candid photograph, in a photographer's words.
 - If they said what the photo shows, follow it. If not, take the scene from the piece's message: what moment tells the headline? Be specific and real (a relieved office manager in a tidy storeroom for "What your closet looks like after the cloud"; bored, annoyed patients and a stressed receptionist for a frozen-server headline).
 - Name what people wear when it is not a clinical role: an office manager or front desk in their own office clothes (a sweater, a blouse), never scrubs or a white coat; scrubs only for hygienists and assistants, a coat only when it is the dentist.

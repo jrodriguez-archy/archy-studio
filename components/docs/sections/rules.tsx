@@ -23,7 +23,7 @@ export function Rules({ doc }: { doc: boolean }) {
       <ul>
         <li><strong>US English</strong> on every design, whatever language you write in.</li>
         <li><strong>Facts come from you.</strong> Claude never invents a name, title, date, number or quote; it asks.</li>
-        <li><strong>Real photos of people:</strong> a specific person is always their own photo, never made up, never someone else’s. Scenes with people who are no one in particular can be made (archyphoto).</li>
+        <li><strong>Real photos of people:</strong> a specific person is always their own photo, never made up, never someone else’s. Scenes with people who are no one in particular can be made (Archy Style).</li>
         <li><strong>Inside the brand:</strong> brand colors, the template’s type and layout. The brand logo is never redrawn or recolored.</li>
         <li><strong>Nothing held back:</strong> essential content is always there. A fact nobody gave shows as a visible [placeholder] to fill; copy that runs long is set a little smaller, never cut.</li>
         <li><strong>The brand’s calls:</strong> Sky is never a ground; the logo always has its own air; headlines run big; text on a photo sits on a scrim.</li>

@@ -39,9 +39,9 @@ export const DOCS: DocSection[] = [
     keywords: 'google doc docs slides deck presentation pdf document one-pager recap proposal report drive connect brand pack artifact',
   },
   {
-    slug: 'photos-logos', title: 'Photos and logos', group: 'Use', summary: 'Real photos, archyphoto, Archy in a photo, photo tools and partner logos.',
-    headings: [{ id: 'people', title: 'Photos of people' }, { id: 'placeholders', title: 'Placeholder photos' }, { id: 'photo-links', title: 'Send photos with a photo link' }, { id: 'from-assets', title: 'Use a photo from Assets' }, { id: 'links', title: 'Photos as links' }, { id: 'archyphoto', title: 'archyphoto: photos made for Archy' }, { id: 'archy-in-photo', title: 'Archy in the photo' }, { id: 'photo-tools', title: 'Photo tools in the chat' }, { id: 'framing', title: 'How photos are framed' }, { id: 'logos', title: 'Partner and sponsor logos' }],
-    keywords: 'image picture headshot portrait cutout attach upload link silhouette logo partner sponsor archyphoto ai photo archybot mascot scene remove background pixel tone crop',
+    slug: 'photos-logos', title: 'Photos and logos', group: 'Use', summary: 'Real photos, Archy Style, Archy in a photo, photo tools and partner logos.',
+    headings: [{ id: 'people', title: 'Photos of people' }, { id: 'placeholders', title: 'Placeholder photos' }, { id: 'photo-links', title: 'Send photos with a photo link' }, { id: 'from-assets', title: 'Use a photo from Assets' }, { id: 'links', title: 'Photos as links' }, { id: 'archy-style', title: 'Archy Style: photos made for Archy' }, { id: 'archy-in-photo', title: 'Archy in the photo' }, { id: 'photo-tools', title: 'Photo tools in the chat' }, { id: 'framing', title: 'How photos are framed' }, { id: 'logos', title: 'Partner and sponsor logos' }],
+    keywords: 'image picture headshot portrait cutout attach upload link silhouette logo partner sponsor archy style archyphoto ai photo archybot mascot scene remove background pixel tone crop',
   },
   {
     slug: 'gallery', title: 'Your library and sharing', group: 'Use', summary: 'Your designs and docs, private until you share them; download and organise them.',

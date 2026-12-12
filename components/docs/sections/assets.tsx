@@ -4,7 +4,7 @@ import { Callout, H2, Rows, Ui } from '../ui';
 export function Assets() {
   return (
     <>
-      <p>Assets holds images: photos and logos people upload, and what Studio makes from them (cutouts, pixel effects, generated images, archyphoto photos, illustrations). What you add starts private, like your designs: share it when the team should use it too.</p>
+      <p>Assets holds images: photos and logos people upload, and what Studio makes from them (cutouts, pixel effects, generated images, Archy Style photos, illustrations). What you add starts private, like your designs: share it when the team should use it too.</p>
 
       <H2 id="upload">Upload</H2>
       <p><Ui>Upload</Ui>, or drag files onto the page (into the folder you are in). PNG, JPG, WebP or SVG. A photo larger than 4 MB (straight from a phone) is made smaller as it uploads, up to 2800 px on its long side. Images go to the brand you are working in.</p>
@@ -40,7 +40,7 @@ export function Assets() {
         ['30 a day', 'Remove background (and Pixel background), per person.'],
         ['15 a day', 'Photos extended with Generate content around, per person.'],
         ['30 a day', 'Images Claude generates for explorations and illustrations, per person (apart from the 15 above). A new illustration uses 2 or 3.'],
-        ['20 a day', 'archyphoto photos, per person.'],
+        ['20 a day', 'Archy Style photos, per person.'],
         ['10 a day', 'Archy placed in a photo, per person.'],
         ['No limit', 'Pixel tone and Pixel dissolve (they are made in your browser).'],
       ]} />

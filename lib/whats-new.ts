@@ -59,7 +59,7 @@ export const RELEASES: Release[] = [
       {
         title: 'Photos made for Archy',
         notes: [
-          'archyphoto: realistic photos of practices and their teams in Archy’s own look, made for the exact frame of your design.',
+          'Archy Style: realistic photos of practices and their teams in Archy’s own look, made for the exact frame of your design.',
           'Archy in the picture: Claude places the mascot into a real scene, right where he fits.',
           'People always stand out: when a design’s shade crosses a photo, the people come forward.',
           'Every format crops on the person, and placeholder photos follow your brief (a Before and After pair matches).',

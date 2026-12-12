@@ -12,7 +12,7 @@ const FAQ: [string, React.ReactNode][] = [
   ['Who sees my designs?', <>Only you, until you share them (<Ui key="s">Share with team</Ui> in their menu, or ask Claude). Filing a design in a team project shares it too. <Link key="l" href="/docs/gallery#sharing">More</Link></>],
   ['Can Claude make a Google Doc or a deck?', <>Yes, in the brand and in your own Drive; Studio reaches your Drive from the moment you sign in with Google. <Link key="l" href="/docs/documents">Docs, decks and documents</Link></>],
   ['Where do I get the logo?', <>In <Ui key="b">Brand</Ui>, in the sidebar: every version of the logo, the colors, the mascot and more, in SVG, PNG or JPG. <Link key="l" href="/docs/brand-kit">Brand files</Link></>],
-  ['Can I get an illustration the library does not have?', <>Ask Claude to draw one in the Archy style. <Link key="l" href="/docs/mascot-illustrations#new">More</Link></>],
+  ['Can I get an illustration the library does not have?', <>Ask Claude to draw one in Archy’s illustration style. <Link key="l" href="/docs/mascot-illustrations#new">More</Link></>],
   ['What if no template fits?', <>Claude offers the closest one adapted, or an <Link key="e" href="/docs/explorations">exploration</Link>: a new design in the brand. Or ask for one directly (“explore…”).</>],
 ];
 

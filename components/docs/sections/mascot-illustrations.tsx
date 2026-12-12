@@ -34,7 +34,7 @@ export function MascotIllustrations() {
       </p>
 
       <H2 id="illustrations">Illustrations</H2>
-      <p>A library of about 150 drawings in the Archy style (black ink, one Royal accent), in three kinds:</p>
+      <p>A library of about 150 drawings in Archy’s illustration style (black ink, one Royal accent), in three kinds:</p>
       <Rows rows={[
         ['Scenes', 'People at the practice, at events, with the team: the main picture of a piece.'],
         ['Stickers', 'One object, chunky and bold: an accent, a list item, a corner. Many for events and the seasons.'],

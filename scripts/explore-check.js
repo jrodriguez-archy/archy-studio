@@ -178,6 +178,8 @@
         if (e === l || l.contains(e) || e.contains(l) || e.closest('svg') || (!product && e.closest('[data-piece]'))) return false;
         const eb = e.getBoundingClientRect();
         if (!eb.width || !eb.height || (!product && (eb.width * eb.height) / (R.width * R.height) > 0.5) || e.getAttribute('data-kind') === 'cutout') return false;
+        // A block the logo sits on, its air included (a cover band behind it), is its ground, not a neighbour.
+        if (!product && eb.left <= clear.left && eb.top <= clear.top && eb.right >= clear.right && eb.bottom >= clear.bottom) return false;
         const cs = getComputedStyle(e);
         if (e.getAttribute('data-kind') === 'mascot') return mascotShapes(e).some((b) => area(b, clear) > 4);
         // A chat is its bubbles and chips (the space between them is the ground).

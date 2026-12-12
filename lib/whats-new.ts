@@ -72,7 +72,6 @@ export const RELEASES: Release[] = [
           '28 new ad templates with 75 designs: feature launches, stats, comparisons, pricing, testimonials, case studies, tips, checklists, polls, hiring, milestones, holidays, referrals and more.',
           'Most come in several designs and themes, and Claude picks the one that fits your message.',
           'Icons chosen for your content, item by item.',
-          'Night Out Scene replaces Night Out Scorecard: a scene of the evening’s activity, in the shape each format needs.',
         ],
       },
       {

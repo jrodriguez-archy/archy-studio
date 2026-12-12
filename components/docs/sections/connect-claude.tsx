@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CopyText } from '@/components/copy-text';
 import { RELEASES } from '@/lib/whats-new';
-import { Callout, H2, H3, Kbd, Rows, Step, Steps, Ui } from '../ui';
+import { Callout, H2, H3, Kbd, Rows, Shot, Step, Steps, Ui } from '../ui';
 
 export function ConnectClaude() {
   return (
@@ -18,9 +18,10 @@ export function ConnectClaude() {
         <Step>Install <Ui>Archy - Studio</Ui>.</Step>
         <Step>Start a new session in <strong>Local</strong> mode (the selector at the bottom left, not a cloud environment) and send any message, so the session starts.</Step>
         <Step>Connect your account. Type <CopyText text="/mcp" /> and send it. Find <strong>archy-studio</strong> (it says <em>needs auth</em>) and click <Ui>Sign in</Ui>.</Step>
-        <Step>Your browser opens Archy Studio. Click <Ui>Continue with Google</Ui>, choose your Archy account and click <Ui>Allow</Ui>. Then go back to Claude.</Step>
+        <Step>Your browser opens Archy Studio. Click <Ui>Continue with Google</Ui> and choose your Archy account. The first time, Google asks to let Studio use the Drive files it creates for you (your Docs and decks): allow it. Then click <Ui>Allow</Ui> to connect Claude, and go back to Claude.</Step>
         <Step>Ask for a design in your own words. That is it.</Step>
       </Steps>
+      <Shot src="/docs/sign-in.webp" alt="The Archy Studio sign-in page with the Continue with Google button" caption="Sign in with your Archy Google account: there is no password, and the first time you join on your own." />
       <Callout kind="note">On a team account, Cowork and the <strong>Connectors</strong> page need an organization owner to add Archy Studio first. The Code tab does not: the plugin brings its own connection. If <Ui>Connect</Ui> is greyed out, see <a href="#connect-greyed">If Connect is greyed out</a>.</Callout>
       <Callout kind="tip">Right after installing, <a href="#auto-update">turn on auto-update</a>. It is off for this marketplace until you turn it on.</Callout>
 

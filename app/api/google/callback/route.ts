@@ -1,5 +1,8 @@
+import { NextResponse } from 'next/server';
 import { supabaseServer } from '@/lib/supabase/server';
-import { connect, userOfState } from '@/lib/google/oauth';
+import { connect, hasDrive, isLoginState, loginUrl, ofLoginState, signInCode, userOfState } from '@/lib/google/oauth';
+import { accountFor, startSession } from '@/lib/google-signin';
+import { safeNext } from '@/lib/safe-next';
 
 // Back from Google's consent: keep the connection and tell the person to return to Claude.
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -11,8 +14,30 @@ main{max-width:420px;padding:32px}h1{font-size:22px;margin:0 0 8px}p{color:#666;
   { status, headers: { 'content-type': 'text/html; charset=utf-8' } },
 );
 
+// Back from a Google sign-in: the account (made the first time), the Drive connection, the session.
+async function signIn(url: URL) {
+  const back = (error: string) => NextResponse.redirect(`${url.origin}/login?error=${encodeURIComponent(error)}`);
+  if (url.searchParams.get('error')) return back('Google sign-in was cancelled.');
+  const st = ofLoginState(url.searchParams.get('state'));
+  if (!st) return back('That sign-in expired. Try again.');
+  const next = safeNext(st.next);
+  try {
+    const got = await signInCode(url.origin, url.searchParams.get('code') ?? '');
+    const { id } = await accountFor(got.identity);
+    // Drive access comes with the sign-in. Without a refresh token kept (Google gives it only on a full
+    // consent), ask once more for every permission; never twice in a row.
+    if ((!got.drive || !got.refresh) && !st.consent && !(await hasDrive(id))) return NextResponse.redirect(loginUrl(url.origin, next, { consent: true, hint: got.identity.email }));
+    await got.keepFor(id);
+    await startSession(got.identity.email);
+    return NextResponse.redirect(`${url.origin}${next}`);
+  } catch (e) {
+    return back((e as Error).message);
+  }
+}
+
 export async function GET(req: Request) {
   const url = new URL(req.url);
+  if (isLoginState(url.searchParams.get('state'))) return signIn(url);
   if (url.searchParams.get('error')) return page('Google was not connected', 'You can close this tab. Ask Claude again when you want to connect Google.', 400);
   const id = userOfState(url.searchParams.get('state'));
   const { data } = await (await supabaseServer()).auth.getUser();

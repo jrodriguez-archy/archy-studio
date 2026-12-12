@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 // Every page needs a signed-in @archy.com session, except the login flow and the MCP surface
 // (the MCP checks its own OAuth bearer token).
-const PUBLIC = [/^\/login/, /^\/auth\//, /^\/mcp/, /^\/\.well-known\//];
+// Google's return (sign-in or Drive connection) checks its own signed state.
+const PUBLIC = [/^\/login/, /^\/auth\//, /^\/mcp/, /^\/\.well-known\//, /^\/api\/google\/callback$/];
 
 export async function proxy(req: NextRequest) {
   let res = NextResponse.next({ request: req });

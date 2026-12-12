@@ -121,12 +121,13 @@ const BY_MEDIUM: Record<Medium, string[]> = {
   ],
   document: [
     'compose_document pages, US Letter at 1275 × 1650 px (A4 1240 × 1754): margins 96 px. Every page is one artboard; text stays text in the PDF.',
-    'Page 1: a Navy (or Blue gradient) cover band across the top, about 30–40% of the page, with the white logo (data-piece="logo", 180–220 px wide) top left, a small label pill (Blue Tint 100 ground, Royal Blue Inter Medium 18 px), the title in Onest 600 white 72–88 px, and a meta line (date · who) Inter 22 px Blue Tint 300. The body starts below on white.',
-    'Other pages: white; the Royal Blue logo 150 px wide at the bottom left, or none; a footer "archy.com · 2 of 5" Inter 18 px #666666 at the bottom right, 64 px from the edge, on every page.',
+    'The page system comes as pieces; Studio writes them out, so every page matches. Page 1: <div data-piece="cover" data-label="Trial recap · Brightwater Family Dental" data-title="Your trial," data-accent="in results." data-meta="February 4, 2027 · Prepared by Maya Torres"></div>: a Navy band 600 px tall (data-height to change it) with the white logo, the label pill, the title (data-accent: its second colour) and the meta line; the body starts at about 676 on white. Other pages: <div data-piece="page-head" data-label="Next steps" data-title="From yes to live in four weeks"></div>: eyebrow and H1 at the top; the body starts at 280 under a one-line title, 342 under two.',
+    'Every page ends with <div data-piece="folio"></div>: "archy.com · 2 of 5" at the bottom right, with the page number and the total filled in (data-on="dark" when it sits on a Navy band; data-logo="true" adds the logo, 150 px, at the bottom left). Never type the page numbers.',
     'Type on the page: H1 Onest 600 48–56 px Navy; H2 Onest 600 34–40 px; body Inter 22–24 px, line-height 1.45, Navy; labels and table headers Inter 500 18–20 px. Gaps: 12 inside a block, 24–32 between paragraphs and lists, 56–72 between sections.',
     'Tables: header row Navy with white Inter 500 19 px, 18–22 px padding; rows Inter 20 px with alternate #F3F9FF; lines 1 px #CCEAFF; first column in Inter 500 when it names the row.',
     'Callouts: #E6F4FF ground, a 6 px Royal Blue bar on the left, radius 12, 28–32 px padding, Inter 22 px.',
-    'A page need not be full: end a section where it ends and start the next on the next page, rather than stretching type or spacing. Keep pages balanced: no single line or a lone heading at the bottom of a page.',
+    'Pages are full and balanced: the content reaches the folio band, with no empty bottom (only the last page may end short). Fill with what belongs (a bigger picture, more air between sections, a callout or table from the content) or bring the next section up; never stretch type. No lone heading at the bottom of a page.',
+    'Product pieces read on paper at 140% of the screen or more: the full text column for a screen, a bleeding window off the page edge, or a single element (a card, a row) beside the text. Web addresses and emails become links in the PDF by themselves.',
     'Slides (1920 × 1080, size "slide"): margins 120 px; titles Onest 600 72–96 px; body Inter 32–36 px; Navy cover and closing slides with the white logo.',
   ],
 };

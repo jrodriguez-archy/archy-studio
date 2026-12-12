@@ -407,6 +407,32 @@ const PAPER = [{ name: 'letter', w: 816, h: 1056 }, { name: 'a4', w: 794, h: 112
 // A document as one PDF: its pages (each an exploration page from lib/compose.ts, same size) one after
 // another, text kept as text (selectable, sharp at any zoom). Pages in letter or A4 proportions print at
 // that paper size; any other size (a 16:9 slide) keeps its own.
+/** In the page: text that is a web address (archy.com, www.…, https://…) or an email becomes a link
+ *  that looks like the text around it. Runs inside Chromium. */
+function linkify() {
+  const re = /\b((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|io|co|us|dental|health|app)(?:\/[^\s<>"')]*)?|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/gi;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const texts: Text[] = [];
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) if (!t.parentElement?.closest('a, svg, style, script') && new RegExp(re.source, 'i').test(t.textContent ?? '')) texts.push(t as Text);
+  for (const t of texts) {
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    const s = t.textContent ?? '';
+    for (const m of s.matchAll(re)) {
+      const word = m[0].replace(/[.,;:]+$/, '');
+      frag.append(s.slice(last, m.index));
+      const a = document.createElement('a');
+      a.href = word.includes('@') && !/^https?:/i.test(word) ? `mailto:${word}` : /^https?:/i.test(word) ? word : `https://${word}`;
+      a.textContent = word;
+      a.style.cssText = 'color: inherit; text-decoration: none';
+      frag.append(a);
+      last = (m.index ?? 0) + word.length;
+    }
+    frag.append(s.slice(last));
+    t.replaceWith(frag);
+  }
+}
+
 export async function renderDocumentPdf(pages: { page: string; images: string[] }[], width: number, height: number): Promise<Buffer> {
   if (!pages.length) throw new Error('The document has no pages.');
   const paper = PAPER.find((p) => Math.abs(p.w / p.h - width / height) < 0.01);
@@ -433,6 +459,8 @@ export async function renderDocumentPdf(pages: { page: string; images: string[] 
     });
     await page.goto(`${ORIGIN}/__document.html`, { waitUntil: 'load' });
     await page.evaluate(imagesReady, '[data-image], [data-texture]');
+    // Web addresses and emails written in the copy open from the PDF (they keep their look).
+    await page.evaluate(linkify);
     await page.emulateMedia({ media: 'screen' });
     return Buffer.from(await page.pdf({ printBackground: true, preferCSSPageSize: true }));
   } finally {

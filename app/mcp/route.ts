@@ -27,7 +27,8 @@ import { hasDocAccess } from '@/lib/team';
 import plugin from '@/plugins/archy-studio/.claude-plugin/plugin.json';
 import { shareSet } from '@/lib/sets';
 import { canSee, hasV2, viewerOf, type Viewer } from '@/lib/visibility';
-import { DOC_SIZES, PAGE_FORMAT, directPdfLink } from '@/lib/documents';
+import { DOC_SIZES, PAGE_FORMAT, directPdfLink, documentPages } from '@/lib/documents';
+import { expandPagePieces } from '@/lib/document-pieces';
 import { MEDIA, brandPack } from '@/lib/brand-pack';
 import { canonicalLink, findOwnLink, saveLink, shareLink } from '@/lib/library-links';
 import { cutout, pixelTone as pixelToneAsset, pixelsBehind, type PhotoSource } from '@/lib/photo-effects';
@@ -543,7 +544,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
       'compose_document',
       {
         title: 'Compose a document',
-        description: 'A document in the brand kit, page by page: a one-pager, a follow-up or demo recap, a guide, a proposal, a short report, or a deck of 16:9 slides. You write each page as HTML in the kit (read get_brand_kit first, and get_brand_pack with medium "document" for the page system); Studio draws every page, checks it, keeps it in the gallery as one design, and gives one PDF of the whole document with real, selectable text. The requester\'s facts and words go in as they gave them. Pictures show what each page is about: the product as proof (data-piece product), an illustration for people and what they live, a real photo for real places (data-image: Assets, archy_photo made for its frame), Archy sparingly; get_brand_pack document lists the rules. To fix one page, send only that page with its number and the same set; to redo the whole document, send every page (pages past the new last one are removed).',
+        description: 'A document in the brand kit, page by page: a one-pager, a follow-up or demo recap, a guide, a proposal, a short report, or a deck of 16:9 slides. You write each page as HTML in the kit (read get_brand_kit first, and get_brand_pack with medium "document" for the page system: the cover, page head and folio are pieces Studio writes out, page numbers included); Studio draws every page, checks it, keeps it in the gallery as one design, and gives one PDF of the whole document with real, selectable text. The requester\'s facts and words go in as they gave them. Pictures show what each page is about: the product as proof (data-piece product), an illustration for people and what they live, a real photo for real places (data-image: Assets, archy_photo made for its frame), Archy sparingly; get_brand_pack document lists the rules. To fix one page, send only that page with its number and the same set; to redo the whole document, send every page (pages past the new last one are removed).',
         inputSchema: z.object({
           title: z.string().min(3).max(80).describe('The document\'s name in the gallery and of the PDF ("Senoia Dental + Archy: Demo Recap").'),
           size: z.enum(['letter', 'a4', 'slide']).default('letter').describe('letter (US, 1275×1650 px per page), a4 (1240×1754) or slide (1920×1080, a deck).'),
@@ -559,8 +560,17 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
       async ({ title, size, pages, brand, project, set }, ctx) => {
         const { width, height } = DOC_SIZES[size];
         const whole = pages.every((p) => !p.page);
-        const formats = pages.map((p, i) => ({ name: `page-${p.page ?? i + 1}`, width, height, html: p.html }));
-        const out = await composeRun({ title, formats, brand, project, set }, ctx, { preview: 1000, wave: 3, document: size !== 'slide' });
+        // The page system's pieces (cover, page head, folio) written out, with each page's number and the total.
+        const numbers = pages.map((p, i) => p.page ?? i + 1);
+        const total = whole ? pages.length : Math.max(...numbers, set ? (await documentPages(set).catch(() => [])).length : 0);
+        const pieceNotes: string[] = [];
+        const formats = pages.map((p, i) => {
+          const x = expandPagePieces(p.html, { page: numbers[i], total, width, height });
+          pieceNotes.push(...x.problems.map((m) => `page-${numbers[i]}: ${m}`));
+          return { name: `page-${numbers[i]}`, width, height, html: x.html };
+        });
+        const out = await composeRun({ title, formats, brand, project, set }, ctx, { preview: 1000, wave: 3, document: size !== 'slide', pages: total });
+        if (pieceNotes.length) out.content.unshift({ type: 'text', text: pieceNotes.join('\n') });
         if (!out.setId || !out.saved) return out;
         // The whole document sent again: pages past its new last one leave the document.
         if (whole && set) {
@@ -1676,7 +1686,7 @@ const handlers = { doc: handlerFor(true, false), archy: handlerFor(false, false)
 // An exploration drawn and saved, format by format (compose, and compose_document's pages). `preview`: how
 // large Claude sees each one; `wave`: how many are drawn at once.
 type ComposeArgs = { title: string; formats: { name: string; width: number; height: number; html: string }[]; brand: Brand; project?: string; set?: string; reference?: string };
-async function composeRun({ title, formats, brand, project, set, reference }: ComposeArgs, ctx: unknown, { preview = DESIGN, wave = 4, document = false }: { preview?: number; wave?: number; document?: boolean } = {}): Promise<{ isError: boolean; content: Content[]; setId?: string; saved?: number }> {
+async function composeRun({ title, formats, brand, project, set, reference }: ComposeArgs, ctx: unknown, { preview = DESIGN, wave = 4, document = false, pages = 0 }: { preview?: number; wave?: number; document?: boolean; pages?: number } = {}): Promise<{ isError: boolean; content: Content[]; setId?: string; saved?: number }> {
     if (!EXPLORATION_BRANDS.includes(brand)) return { isError: true, content: [{ type: 'text', text: `Explorations are for Archy only for now. For ${brand.toUpperCase()}, call report_missing_template.` }] };
     const owner = userIdOf(ctx);
     let projectId: string | null = null;
@@ -1717,7 +1727,7 @@ async function composeRun({ title, formats, brand, project, set, reference }: Co
           const kept = await keepLinkedImage(link.replace(/&amp;/g, '&'), { ownerId: owner, brand, name: `${title} (from a link)` });
           if (kept !== link) html = html.split(`"${link}"`).join(`"${kept}"`);
         }
-        const checks = { ...(await checksFor(f.width, f.height, brand, document)), logoOptional: document && f.name !== 'page-1' };
+        const checks = { ...(await checksFor(f.width, f.height, brand, document)), logoOptional: document && f.name !== 'page-1', lastPage: document && f.name === `page-${pages}` };
         const comp = await compose({ html: withStableIds(html), width: f.width, height: f.height, brand, title });
         const drawn = await renderComposition({ page: comp.page, images: comp.images, width: f.width, height: f.height, checks, scale: hiRes ? 2 : 1 });
         // Nothing the check finds holds a design back: the strongest notes first, then the softer ones.

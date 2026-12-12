@@ -242,6 +242,18 @@
       else if (gap > Math.max(opts.maxGap, room * opts.holeWarn)) warn(null, 'empty', hole);
     }
 
+    // A document page ends where its content ends: the band above the folio left empty reads unfinished
+    // (the last page may end short). Grounds and bands count only for what they carry.
+    if (opts.document && !opts.lastPage) {
+      const folio = r.querySelector('[data-name="Folio"]');
+      const floor = folio ? folio.getBoundingClientRect().top : safe.bottom;
+      const things = [...runs.filter((t) => !(folio && folio.contains(t.el))).map((t) => t.box), ...[...r.querySelectorAll('[data-icon], [data-image], img, [data-kind="product"], [data-kind="mascot"], [data-kind="illustration"]')].map((e) => e.getBoundingClientRect()),
+        ...[...r.querySelectorAll('*')].filter((e) => !e.closest('[data-piece], [data-kind]') && (rgb(getComputedStyle(e).backgroundColor)?.[3] ?? 0) > 0.5).map((e) => e.getBoundingClientRect()).filter((b) => b.width * b.height < R.width * R.height * 0.85)];
+      const end = Math.max(R.top, ...things.filter((b) => b.width && b.height && b.top < floor - 4).map((b) => Math.min(b.bottom, R.bottom)));
+      const empty = floor - end;
+      if (empty > R.height * 0.15) warn(null, 'page-bottom', `The bottom of this page is empty: about ${Math.round(empty)} px from y ${Math.round(end - R.top)} to the folio. Let the sections take the page (bigger pictures, more air between sections, a callout or table that belongs here) or bring the next section up. Only the last page may end short.`);
+    }
+
     // The headline (the biggest text) runs big: bigger than feels safe, and bigger still when it has room.
     if (wordy.length) {
       const head = wordy.reduce((a, t) => (parseFloat(t.cs.fontSize) > parseFloat(a.cs.fontSize) ? t : a));
@@ -398,12 +410,39 @@
       if (isSky(bg) || skyGradient || e.getAttribute('data-texture') === 'sky') { err(e, 'sky-ground', `${nameOf(e)} uses Sky as a ground: Sky is never a ground. Use royal, primary, navy, ice or a light ground; Sky stays an accent (an icon, a label on dark).`); break; }
     }
 
+    // The mascot is drawn for one ground (his edge and antenna follow it): the ground he sits on.
+    const GROUNDS = { royal: [1, 61, 245], primary: [0, 0, 201], navy: [0, 0, 78], white: [255, 255, 255], ice: [243, 249, 255], 'tint-300': [102, 191, 255] };
+    for (const mm of r.querySelectorAll('[data-kind="mascot"][data-ground]')) {
+      const said = mm.getAttribute('data-ground');
+      const mb = mm.getBoundingClientRect();
+      const box = { left: Math.max(mb.left, R.left), top: Math.max(mb.top, R.top), right: Math.min(mb.right, R.right), bottom: Math.min(mb.bottom, R.bottom) };
+      if (box.right <= box.left || box.bottom <= box.top) continue;
+      // Just outside his visible part, on the inward side, is what he sits on.
+      const cx = (box.left + box.right) / 2, cy = (box.top + box.bottom) / 2;
+      const probes = [[box.left - 6, cy], [cx, box.top - 6], [cx, box.bottom + 6], [box.right + 6, cy]].filter(([x, y]) => x > R.left && x < R.right && y > R.top && y < R.bottom);
+      let under = null;
+      for (const [x, y] of probes) {
+        for (const e of document.elementsFromPoint(x, y)) {
+          if (!r.contains(e) || mm.contains(e)) continue;
+          const c = rgb(getComputedStyle(e).backgroundColor);
+          if (c && c[3] > 0.5) { under = c; break; }
+        }
+        if (under) break;
+      }
+      if (!under) under = [255, 255, 255, 1];
+      const near = Object.entries(GROUNDS).sort((a, b) => a[1].reduce((s, v, i) => s + (v - under[i]) ** 2, 0) - b[1].reduce((s, v, i) => s + (v - under[i]) ** 2, 0))[0][0];
+      const light = (g) => g === 'white' || g === 'ice';
+      if (near !== said && !(light(near) && light(said))) warn(mm, 'mascot-ground', `The mascot is drawn for a ${said} ground but sits on ${near}: set data-ground="${near}", or move him onto the ${said} block.`);
+    }
+
     // The product (a screen or a card of it) is shown, never written over: no copy on it.
     for (const p of r.querySelectorAll('[data-kind="product"]')) {
       const pb = p.getBoundingClientRect();
       // Its UI (about 14 px in the screen) has to read on the piece: drawn at least ~1.3× on a 1080 post.
       const k = +p.getAttribute('data-scale'), want = 1.3 * (opts.minText / 18);
-      if (k && k < want) warn(p, 'product-small', `${nameOf(p)} is drawn at ${Math.round(k * 100)}% of the screen: its UI reads too small. Show less of it, bigger: a wider window bleeding further off the edges, or a crop as a card (about ${Math.round(want * 100)}% or more).`);
+      // On a page read at arm's length its type (about 14 px in the screen) needs about 9 pt: 1.4× on a letter page.
+      if (opts.document && k && k < 1.4 * (opts.minText / 16)) { warn(p, 'product-small', `${nameOf(p)} is drawn at ${Math.round(k * 100)}% of the screen: its type reads under 9 pt on the page. Give it more width (the full text column, or bleeding off the page edge as a window), or show a smaller piece of it (a crop or a single element) at about ${Math.round(140 * (opts.minText / 16))}% or more.`); }
+      else if (!opts.document && k && k < want) warn(p, 'product-small', `${nameOf(p)} is drawn at ${Math.round(k * 100)}% of the screen: its UI reads too small. Show less of it, bigger: a wider window bleeding further off the edges, or a crop as a card (about ${Math.round(want * 100)}% or more).`);
       const box = { left: Math.max(pb.left, R.left), top: Math.max(pb.top, R.top), right: Math.min(pb.right, R.right), bottom: Math.min(pb.bottom, R.bottom) };
       for (const t of runs) if (!p.contains(t.el) && t.lines.some((ln) => area(body(ln, t.cs), box) > 8)) err(t.el, 'product-text', `"${t.text.slice(0, 30)}" sits on ${nameOf(p)}: copy never goes over the product. Keep the headline above it (or beside it) and let the product show.`);
     }

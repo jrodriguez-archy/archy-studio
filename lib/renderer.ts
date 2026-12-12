@@ -532,14 +532,16 @@ const MEASURE = `(only) => {
 // Google's own PDF export drawn with pdf.js inside the shared Chromium (no canvas package on the server),
 // every page side by side on one grey sheet: what the requester will see, so the agent can check it.
 const PDFJS = path.join(ROOT, 'node_modules/pdfjs-dist/build');
-export async function pdfContactSheet(pdf: Uint8Array, opts: { cols?: number; width?: number; maxPages?: number } = {}): Promise<Buffer | null> {
+/** The sheet, and per page how far down its drawing reaches inside `band` (fractions of the page height,
+ *  [top, bottom]): 0 at the band's top, 1 at its bottom. Text and pictures count alike. */
+export async function pdfContactSheet(pdf: Uint8Array, opts: { cols?: number; width?: number; maxPages?: number; band?: [number, number] } = {}): Promise<{ image: Buffer; ink: number[] } | null> {
   const [lib, worker] = await Promise.all([fs.readFile(path.join(PDFJS, 'pdf.min.mjs'), 'utf8'), fs.readFile(path.join(PDFJS, 'pdf.worker.min.mjs'), 'utf8')]).catch(() => [null, null]);
   if (!lib || !worker) return null;
   const context = await newContext({ viewport: { width: 800, height: 600 } });
   try {
     const page = await context.newPage();
     await page.setContent('<!doctype html><html><body style="margin:0"></body></html>');
-    const dataUrl = await page.evaluate(async ({ lib, worker, data, cols, width, maxPages }) => {
+    const got = await page.evaluate(async ({ lib, worker, data, cols, width, maxPages, band }) => {
       const url = (code: string) => URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
       const pdfjs = await import(/* webpackIgnore: true */ url(lib));
       pdfjs.GlobalWorkerOptions.workerSrc = url(worker);
@@ -547,13 +549,26 @@ export async function pdfContactSheet(pdf: Uint8Array, opts: { cols?: number; wi
       const n = Math.min(doc.numPages, maxPages);
       const gap = 12, tile = Math.floor((width - gap * (cols + 1)) / cols);
       const canvases: HTMLCanvasElement[] = [];
+      const ink: number[] = [];
       for (let i = 1; i <= n; i++) {
         const p = await doc.getPage(i);
         const vp = p.getViewport({ scale: tile / p.getViewport({ scale: 1 }).width });
         const c = document.createElement('canvas');
         c.width = Math.round(vp.width); c.height = Math.round(vp.height);
-        await p.render({ canvasContext: c.getContext('2d')!, viewport: vp }).promise;
+        const g = c.getContext('2d', { willReadFrequently: true })!;
+        await p.render({ canvasContext: g, viewport: vp }).promise;
         canvases.push(c);
+        // The lowest row inside the band that is not the page's own ground (its top-left colour).
+        const top = Math.round(band[0] * c.height), bottom = Math.round(band[1] * c.height);
+        const px = g.getImageData(0, 0, c.width, c.height).data;
+        const bg = [px[0], px[1], px[2]];
+        let low = top;
+        for (let y = bottom; y > top; y--) {
+          let hit = 0;
+          for (let x = 0; x < c.width; x += 2) { const o = (y * c.width + x) * 4; if (Math.abs(px[o] - bg[0]) + Math.abs(px[o + 1] - bg[1]) + Math.abs(px[o + 2] - bg[2]) > 60) hit++; }
+          if (hit > 2) { low = y; break; }
+        }
+        ink.push((low - top) / Math.max(1, bottom - top));
       }
       const rowH = Math.max(...canvases.map((c) => c.height));
       const rows = Math.ceil(n / cols);
@@ -562,9 +577,9 @@ export async function pdfContactSheet(pdf: Uint8Array, opts: { cols?: number; wi
       const g = sheet.getContext('2d')!;
       g.fillStyle = '#8a8f99'; g.fillRect(0, 0, sheet.width, sheet.height);
       canvases.forEach((c, i) => g.drawImage(c, gap + (i % cols) * (tile + gap), gap + Math.floor(i / cols) * (rowH + gap)));
-      return sheet.toDataURL('image/jpeg', 0.72);
-    }, { lib, worker, data: Buffer.from(pdf).toString('base64'), cols: opts.cols ?? 4, width: opts.width ?? 1600, maxPages: opts.maxPages ?? 16 });
-    return Buffer.from(dataUrl.split(',')[1], 'base64');
+      return { url: sheet.toDataURL('image/jpeg', 0.72), ink };
+    }, { lib, worker, data: Buffer.from(pdf).toString('base64'), cols: opts.cols ?? 4, width: opts.width ?? 1600, maxPages: opts.maxPages ?? 16, band: opts.band ?? [0, 1] });
+    return { image: Buffer.from(got.url.split(',')[1], 'base64'), ink: got.ink };
   } catch (e) {
     console.error('pdfContactSheet:', (e as Error).message);
     return null;

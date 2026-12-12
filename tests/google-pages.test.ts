@@ -13,7 +13,7 @@ describe('page check of a Google Doc', () => {
     expect(pages).toHaveLength(7);
     expect(pages[0].kind).toBe('cover');
     expect(pages[1].first).toBe('What we heard');
-    expect(issues.map((i) => [i.page, i.kind])).toEqual([[2, 'short'], [7, 'spill']]);
+    expect(issues.map((i) => [i.page, i.kind])).toEqual([[2, 'short'], [4, 'gap'], [7, 'spill']]);
   });
 
   it('passes the second recap', async () => {
@@ -25,7 +25,8 @@ describe('page check of a Google Doc', () => {
   it('reads a cover whose footer line has an archy.com address as a cover', async () => {
     const { pages, issues } = await checkPages(pdf('welcome-guide.pdf'));
     expect(pages.map((p) => p.kind)).toEqual(['cover', 'interior', 'interior', 'interior', 'cover']);
-    expect(issues).toEqual([]);
+    // Read from its text alone (no picture measure here), pages 3 and 4 end early: empty bottoms.
+    expect(issues.map((i) => [i.page, i.kind])).toEqual([[3, 'gap'], [4, 'gap']]);
   });
 
   it('flags a nearly empty page right before the closing', () => {
@@ -36,6 +37,19 @@ describe('page check of a Google Doc', () => {
       [{ y: 90, size: 30, text: 'Next steps' }, { y: 300, size: 11, text: 'Step' }, footer],
     ]);
     expect(issues.map((i) => [i.page, i.kind])).toEqual([[2, 'short']]);
+  });
+
+  it('flags an empty bottom, counting pictures through the measured ink', () => {
+    const footer = { y: 733, size: 9, text: 'archy.com' };
+    const pages = [
+      [{ y: 120, size: 22, text: 'Nothing restarts' }, { y: 380, size: 11, text: 'Body' }, footer],
+      [{ y: 120, size: 22, text: 'Your day' }, { y: 640, size: 11, text: 'Body' }, footer],
+      [{ y: 90, size: 30, text: 'Next steps' }, footer],
+    ];
+    // Text alone ends page 1 at 45%: an empty bottom before page 2.
+    expect(describePages(pages).issues.map((i) => [i.page, i.kind])).toEqual([[1, 'gap']]);
+    // A picture under the text reaches 90% of the page: no gap.
+    expect(describePages(pages, [0.9, 0.87]).issues).toEqual([]);
   });
 
   it('flags a blank page and a heading left at the bottom', () => {

@@ -35,7 +35,7 @@ import { docInput } from '@/lib/google-docs/contract';
 import { buildDoc } from '@/lib/google-docs/build';
 import { googleAccess, googleConfigured } from '@/lib/google/oauth';
 import { docIdOf, editedSinceStudio, exportPdf, makeChecklists, stampWritten, slidesIdOf, trashDoc, updateDoc, updateSlides, uploadAsDoc, uploadAsSlides } from '@/lib/google/drive';
-import { checkPages } from '@/lib/google/pages';
+import { BODY_BAND, checkPages } from '@/lib/google/pages';
 import { deckInput } from '@/lib/google-slides/contract';
 import { buildDeck } from '@/lib/google-slides/build';
 import { checkSlides } from '@/lib/google/slide-check';
@@ -601,22 +601,60 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
           if (edited?.edited) return { content: [{ type: 'text', text: `Not changed: the Doc was edited in Google Docs after Studio made it (last change ${edited.at}). Rewriting it would lose those edits. Ask the requester: rewrite it anyway (call again with overwrite_edits: true), make the fix as a new Doc (call again without replace), or make the change by hand in the Doc.` }] };
           const p = project ? await findProject(me, project) : null;
           if (project && !p) return { isError: true, content: [{ type: 'text', text: `No project "${project}" for this account. Call list_projects, or create_project first.` }] };
-          const built = await buildDoc(doc);
+          let built = await buildDoc(doc);
           // A fixed version rewrites the same Doc (same link, sharing kept); a new one only when it cannot.
           const oldId = replace ? docIdOf(replace) : null;
           const updated = oldId ? await updateDoc(token, oldId, doc.title, built.buffer).catch(() => null) : null;
           const file = updated ?? (await uploadAsDoc(token, doc.title, built.buffer));
           let listError = '';
-          const lists = await makeChecklists(token, file.id, built.checklists).catch((e: Error) => { listError = e.message; return 0; });
+          // Checklists, then Google's own layout (its PDF): every page as an image for the agent, how far each
+          // page's drawing reaches (pictures count, not only text) and the page check.
+          const lay = async (b: typeof built) => {
+            listError = '';
+            const lists = await makeChecklists(token, file.id, b.checklists).catch((e: Error) => { listError = e.message; return 0; });
+            const pdf = await exportPdf(token, file.id);
+            // pdf.js hands the bytes it reads to its worker (they are gone after): the sheet gets its own copy.
+            const pages = pdf ? pdf.slice() : null;
+            const sheet = pages ? await pdfContactSheet(pages, { cols: 4, band: BODY_BAND }).catch(() => null) : null;
+            const check = pdf ? await checkPages(pdf, sheet?.ink ?? []).catch(() => null) : null;
+            return { lists, sheet, check };
+          };
+          let laid = await lay(built);
+          // Balance, page by page: the sections on a page left with an empty bottom get their pictures bigger, the
+          // sections on a page that runs over (a blank page or a spill after it) a little smaller. Only pictures
+          // without a set height change; the version with the fewest page problems stays.
+          const bad = (c: typeof laid.check) => !c ? 99 : c.issues.reduce((n, x) => n + (x.kind === 'blank' || x.kind === 'spill' ? 3 : x.kind === 'gap' || x.kind === 'short' ? 1 : 0), 0);
+          const plan = (c: NonNullable<typeof laid.check>, more: number, less: number) => {
+            const pageOf = (h?: string) => (h ? c.pages.find((pg) => pg.headings?.some((x) => h.startsWith(x) || x.startsWith(h)))?.page : undefined);
+            const at = doc.sections.map((sec) => pageOf(sec.heading));
+            // A section without a heading sits on the page of the one before it.
+            for (let k = 1; k < at.length; k++) if (at[k] == null) at[k] = at[k - 1];
+            const factor = at.map(() => 1);
+            for (const x of c.issues) {
+              const pg = x.kind === 'blank' || x.kind === 'spill' ? x.page - 1 : x.page;
+              const f = x.kind === 'blank' || x.kind === 'spill' ? less : x.kind === 'gap' || x.kind === 'short' ? more : 1;
+              at.forEach((p, k) => { if (p === pg) factor[k] = f; });
+            }
+            return factor;
+          };
+          if (bad(laid.check) && built.pictures && laid.check) {
+            let best = { built, laid, score: bad(laid.check), changed: false };
+            for (const [more, less] of [[1.4, 0.8], [1.25, 0.65]]) {
+              const growBy = plan(best.laid.check ?? laid.check, more, less);
+              if (growBy.every((f) => f === 1)) break;
+              const b = await buildDoc(doc, { growBy });
+              await updateDoc(token, file.id, doc.title, b.buffer);
+              const l = await lay(b);
+              const score = bad(l.check);
+              if (score < best.score) best = { built: b, laid: l, score, changed: true };
+              if (!score) break;
+            }
+            if (!best.changed) { await updateDoc(token, file.id, doc.title, built.buffer); laid = await lay(built); }
+            else { built = best.built; laid = best.laid; built.notes.push('Pictures were resized page by page so the pages fill evenly.'); }
+          }
+          const { lists, sheet, check } = laid;
           if (listError) console.error('make_google_doc checklist:', listError);
           if (built.checklists.length && !lists) built.notes.push(`The checklist stayed as plain lines: ${/SERVICE_DISABLED|has not been used|is disabled/i.test(listError) ? 'the Google Docs API is not enabled in Studio\'s Google Cloud project (tell Marketing & Design)' : listError ? `Google answered: ${listError.slice(0, 160)}` : 'its lines were not found in the Doc'}.`);
-          // The page check reads Google's own layout (its PDF).
-          const pdf = await exportPdf(token, file.id);
-          // pdf.js hands the bytes it reads to its worker (they are gone after): the sheet gets its own copy.
-          const pages = pdf ? pdf.slice() : null;
-          const check = pdf ? await checkPages(pdf).catch(() => null) : null;
-          // Every page as Google lays it out, for the agent to look at before delivering.
-          const sheet = pages ? await pdfContactSheet(pages, { cols: Math.min(4, Math.max(2, check?.pages.length ?? 4)) }).catch(() => null) : null;
           await stampWritten(token, file.id);
           const replaced = !updated && oldId && oldId !== file.id ? await trashDoc(token, oldId) : false;
           // The replaced Doc leaves their library too.
@@ -626,14 +664,14 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             `Google Doc in their Drive: ${file.url}`,
             check ? `${check.pages.length} pages: ${check.pages.map((pg) => `${pg.page} ${pg.kind === 'interior' ? `${pg.first} (${Math.round(pg.fill * 100)}%)` : pg.kind === 'cover' ? `${pg.first} (full page)` : 'blank'}`).join(' · ')}.` : '',
             check?.issues.length
-              ? `Page check: ${check.issues.map((i) => i.text).join(' ')} Fix what the requester would notice by calling make_google_doc again with the changed content and replace: "${file.url}" (the same Doc is rewritten: its link stays); say what you changed. A last page partly full before the closing is fine; a nearly empty one is not.`
+              ? `Page check: ${check.issues.map((i) => i.text).join(' ')} Fix what the requester would notice by calling make_google_doc again with the changed content and replace: "${file.url}" (the same Doc is rewritten: its link stays); say what you changed.`
               : check ? 'Page check: no blank pages, no heading alone at the bottom of a page, nothing spilled onto a page of its own.' : 'The page check could not read the Doc; open it and look before delivering.',
             built.notes.length ? `Adapted: ${built.notes.join(' ')}` : '',
             replace ? (updated ? 'Rewritten in place: the same link, its sharing kept.' : replaced ? 'A new Doc (the earlier one could not be rewritten); the earlier version is in their Drive trash: give the new link.' : 'A new Doc: the earlier version could not be rewritten or moved to the trash (only Docs this tool made can be); it is still in their Drive. Give the new link.') : '',
             `Saved in their Studio library${link.shared ? ', shared with the team' : ', private until they share it'}.`,
             sheet ? 'Its pages, as Google lays them out, are in the image: look at every one before delivering (a cover that promises what the Doc does not keep, a cramped or broken table, a nearly empty page, words that read wrong) and fix what the requester would notice with replace.' : '',
           ];
-          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }, ...(sheet ? [{ type: 'image' as const, data: sheet.toString('base64'), mimeType: 'image/jpeg' }] : [])] };
+          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }, ...(sheet ? [{ type: 'image' as const, data: sheet.image.toString('base64'), mimeType: 'image/jpeg' }] : [])] };
         } catch (e) {
           return { isError: true, content: [{ type: 'text', text: `The Doc could not be made: ${(e as Error).message}` }] };
         }
@@ -701,7 +739,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             built.slides.some((sl) => sl.slot_notes.some((t) => /placeholder picture/.test(t))) ? 'Placeholder pictures that stay are named above: tell the requester which slides to swap in Google Slides (right-click, Replace image), or call again with photo links.' : '',
             sheet ? 'Its slides, as Google lays them out, are in the image (in order, three per row): look at every one before delivering (text that crowds or overlaps, an empty slot, a placeholder left, a title that promises what the deck does not keep) and fix what the audience would notice with replace.' : '',
           ];
-          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }, ...(sheet ? [{ type: 'image' as const, data: sheet.toString('base64'), mimeType: 'image/jpeg' }] : [])] };
+          return { content: [{ type: 'text', text: lines.filter(Boolean).join('\n') }, ...(sheet ? [{ type: 'image' as const, data: sheet.image.toString('base64'), mimeType: 'image/jpeg' }] : [])] };
         } catch (e) {
           return { isError: true, content: [{ type: 'text', text: `The deck could not be made: ${(e as Error).message}` }] };
         }

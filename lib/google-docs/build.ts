@@ -89,7 +89,9 @@ const block = (text: string | ParagraphChild[], size: number, lh: number, font: 
   p(typeof text === 'string' ? run(text, size, font, color) : text, { size, lh, fam: famOf(font), ...o });
 const eyebrow = (text: string, color: string, o: P = {}, size = 19) =>
   p(run(text, size, F.interMed, color, { caps: true }), { size, lh: size === 19 ? 24 : 26, keepNext: true, ...o });
-const spacer = (px: number) => p(run('', 2, F.inter, C.white), { size: 2, lh: 2, after: Math.max(0, px - 2) });
+// Spacers are remembered: the one that ends the content is cut to nothing, or its room could push an empty page.
+const spacers = new WeakSet<object>();
+const spacer = (px: number) => { const x = p(run('', 2, F.inter, C.white), { size: 2, lh: 2, after: Math.max(0, px - 2) }); spacers.add(x); return x; };
 
 // ------------------------------------------------------------------ images
 const art = async (file: string) => readFile(path.join(ART, file));
@@ -225,6 +227,8 @@ const numbering = {
 };
 // A list made of separate lists restarts its numbers: each numbered block gets its own instance.
 let listInstance = 0;
+// Pictures without a set height grow by this much when a page would otherwise be left with an empty bottom (the balance pass, app/mcp/route.ts).
+let grow = 1;
 const item = (it: string | { lead: string; text: string }, ref: 'dots' | 'numbers', last: boolean, instance?: number, together = false) => new Paragraph({
   keepNext: together && !last,
   numbering: { reference: ref, level: 0, ...(instance ? { instance } : {}) },
@@ -294,10 +298,13 @@ async function addBlock(b: Block, out: Out, next?: Block) {
       const im = await fetchImage(b.url);
       if (!im) { out.notes.push(`The image ${b.url} could not be read (a JPG or PNG link is needed); it was left out.`); break; }
       // Art (an illustration, Archy, a screen) sits at a modest size unless a height is given; a photo spans the text width.
-      const h = Math.min(b.height ?? (im.art ? Math.min(460, Math.round((975 * im.h) / im.w)) : Math.round((975 * im.h) / im.w)), 1100);
+      const natural = Math.round((975 * im.h) / im.w);
+      const h = Math.min(b.height ?? (im.art ? Math.min(Math.round(460 * grow), natural) : natural), 1100);
       const w = Math.min(975, Math.round((h * im.w) / im.h));
-      k.push(p(await inline(im.data, im.type, w, h), { after: b.caption ? 14 : 36, keepNext: !!b.caption, ...(im.art ? { align: AlignmentType.CENTER } : {}) }));
-      if (b.caption) k.push(block(rich(b.caption, 21, F.inter, C.grey), 21, 30, F.inter, C.grey, { after: 36 }));
+      // Air above and below a picture, so it never sits tight against the text around it; its caption sits close under it.
+      const air = Math.round(32 * grow);
+      k.push(p(await inline(im.data, im.type, w, h), { before: air, after: b.caption ? 16 : air + 8, keepNext: !!b.caption, ...(im.art ? { align: AlignmentType.CENTER } : {}) }));
+      if (b.caption) k.push(block(rich(b.caption, 21, F.inter, C.grey), 21, 30, F.inter, C.grey, { after: air + 8, ...(im.art ? { align: AlignmentType.CENTER } : {}) }));
       break;
     }
     case 'table': {
@@ -492,8 +499,10 @@ async function closing(c: Closing, frame: Awaited<ReturnType<typeof interiorFram
 }
 
 // ================================================================== the document
-export async function buildDoc(input: DocInput): Promise<{ buffer: Buffer; checklists: string[]; notes: string[] }> {
+/** opts.grow: every picture without a set height grows (or shrinks) by it; growBy: the same per section, by index. */
+export async function buildDoc(input: DocInput, opts: { grow?: number; growBy?: number[] } = {}): Promise<{ buffer: Buffer; checklists: string[]; notes: string[]; pictures: number }> {
   listInstance = 0;
+  grow = opts.grow ?? 1;
   const out: Out = { children: [], checklists: [], notes: [] };
   const frame = await interiorFrame();
   const sections: ISectionOptions[] = [];
@@ -503,10 +512,14 @@ export async function buildDoc(input: DocInput): Promise<{ buffer: Buffer; check
     const start = out.children.length;
     if (s.eyebrow) out.children.push(eyebrow(s.eyebrow, C.royal, { after: 14 }));
     if (s.heading) out.children.push(p(run(s.heading), { heading: HeadingLevel.HEADING_1 }));
+    grow = opts.growBy?.[i] ?? opts.grow ?? 1;
     for (const [j, b] of s.blocks.entries()) await addBlock(b, out, s.blocks[j + 1]);
+    grow = opts.grow ?? 1;
     // A section follows the one before with room above it; new_page puts it on a page of its own.
     if (i > 0 && out.children.length > start) out.children.splice(start, 0, s.new_page ? p(run(''), { pageBreak: true, size: 2, lh: 2 }) : spacer(40));
   }
+  // The last block's room after it would only push an empty page before the closing.
+  while (out.children.length && spacers.has(out.children[out.children.length - 1])) out.children.pop();
   if (out.children.length) sections.push(frame(out.children));
   if (input.closing) {
     const cl = await closing(input.closing, frame, out);
@@ -514,5 +527,7 @@ export async function buildDoc(input: DocInput): Promise<{ buffer: Buffer; check
   }
   if (!sections.length) sections.push(frame([p(run(''))]));
   const doc = new Document({ creator: 'Archy Studio', title: input.title, styles, numbering, sections });
-  return { buffer: Buffer.from(await Packer.toBuffer(doc)), checklists: out.checklists, notes: out.notes };
+  // Pictures the balance pass can grow: those without a height of their own.
+  const pictures = [...input.sections.flatMap((x) => x.blocks), ...(input.closing?.after ?? [])].filter((b) => b.type === 'image' && !b.height).length;
+  return { buffer: Buffer.from(await Packer.toBuffer(doc)), checklists: out.checklists, notes: out.notes, pictures };
 }

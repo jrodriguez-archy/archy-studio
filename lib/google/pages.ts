@@ -6,16 +6,22 @@ import 'server-only';
 // interior pages' text runs from 97 pt (under the header logo) to 720 pt (above the footer).
 
 const BODY_TOP = 97, BODY_BOTTOM = 720;
+/** The interior text area as fractions of the page height, for measuring what a page's drawing fills. */
+export const BODY_BAND: [number, number] = [BODY_TOP / 792, BODY_BOTTOM / 792];
 const HEADING = 14;      // pt: Heading 2 is 15, Heading 1 22, Title 46; body text is 11
 const TITLE = 40;
+// How full a page must be: a page that ends earlier because the next block moved on, and the last page before a
+// full-page closing.
+const GAP = 0.82, LAST_GAP = 0.86;
 
 export type PageInfo = {
   page: number;
   kind: 'cover' | 'interior' | 'blank';
   fill: number;          // share of the text area used, 0 to 1 (interior pages)
   first: string;         // the page's first heading, or its first line
+  headings?: string[];   // every heading on it (interior pages), to know which section sits where
 };
-export type PageIssue = { page: number; kind: 'blank' | 'heading-alone' | 'short' | 'spill'; text: string };
+export type PageIssue = { page: number; kind: 'blank' | 'heading-alone' | 'short' | 'spill' | 'gap'; text: string };
 
 type Item = { y: number; size: number; text: string };
 
@@ -36,7 +42,8 @@ async function readItems(pdf: Uint8Array): Promise<Item[][]> {
   return pages;
 }
 
-export function describePages(pages: Item[][]): { pages: PageInfo[]; issues: PageIssue[] } {
+/** `ink`: per page, how far its drawing reaches in the text area (pictures count, not only text), 0–1. */
+export function describePages(pages: Item[][], ink: number[] = []): { pages: PageInfo[]; issues: PageIssue[] } {
   const info: PageInfo[] = pages.map((items, i) => {
     // The interior footer is "archy.com" alone in small type; a cover's footer line can also hold an
     // archy.com address ("Updated November 2026 · people@archy.com"), so it must not count.
@@ -47,7 +54,8 @@ export function describePages(pages: Item[][]): { pages: PageInfo[]; issues: Pag
     if (!items.length || (footer && !body.length)) return { page: i + 1, kind: 'blank', fill: 0, first: '' };
     if (!footer) return { page: i + 1, kind: 'cover', fill: 1, first };
     const last = body[body.length - 1];
-    return { page: i + 1, kind: 'interior', fill: Math.min(1, Math.max(0, (last.y - BODY_TOP) / (BODY_BOTTOM - BODY_TOP))), first };
+    const text = Math.min(1, Math.max(0, (last.y - BODY_TOP) / (BODY_BOTTOM - BODY_TOP)));
+    return { page: i + 1, kind: 'interior', fill: Math.max(text, Math.min(1, ink[i] ?? 0)), first, headings: body.filter((t) => t.size >= HEADING).map((t) => t.text) };
   });
 
   const issues: PageIssue[] = [];
@@ -79,6 +87,17 @@ export function describePages(pages: Item[][]): { pages: PageInfo[]; issues: Pag
     // A page left short although more text follows on the next one (not when the next is a closing).
     if (next?.kind === 'interior' && !startsTitle(pages[i + 1]) && p.fill < 0.35) {
       issues.push({ page: p.page, kind: 'short', text: `Page ${p.page} is only ${Math.round(p.fill * 100)}% full and the text goes on at page ${next.page} ("${next.first}"). If the next section starts a new page on purpose, keep it; otherwise send it without new_page, or move a table or block up.` });
+      return;
+    }
+    // A page that ends early because the next block did not fit under it: an empty bottom a reader notices.
+    // (Juan, 2026-12: a quarter of a page left empty already reads as a hole.)
+    if (next?.kind === 'interior' && !startsTitle(pages[i + 1]) && p.fill < GAP) {
+      issues.push({ page: p.page, kind: 'gap', text: `Page ${p.page} ends at ${Math.round(p.fill * 100)}% because what follows ("${next.first}") did not fit under it: an empty bottom. Fill it: a bigger picture on that page (image height), a short block moved up, or two short sections joined.` });
+      return;
+    }
+    // The last page before a full-page closing, left mostly empty.
+    if (next?.kind === 'cover' && p.fill < LAST_GAP) {
+      issues.push({ page: p.page, kind: 'gap', text: `Page ${p.page}, the last before the closing, ends at ${Math.round(p.fill * 100)}%: an empty bottom. Fill it with what the brief already gives: a bigger picture, a short quote, a stat band or a callout from facts in the Doc; never new facts.` });
     }
   });
   return { pages: info, issues };
@@ -88,6 +107,6 @@ const startsTitle = (items: Item[] | undefined) => {
   return body.slice(0, 3).some((t) => t.size >= TITLE);
 };
 
-export async function checkPages(pdf: Uint8Array) {
-  return describePages(await readItems(pdf));
+export async function checkPages(pdf: Uint8Array, ink: number[] = []) {
+  return describePages(await readItems(pdf), ink);
 }

@@ -35,7 +35,7 @@ export const DOCS: DocSection[] = [
   },
   {
     slug: 'documents', title: 'Docs, decks and documents', group: 'Use', summary: 'Google Docs, Google Slides and PDF documents in the brand, made by Claude.',
-    headings: [{ id: 'google', title: 'Connect Google once' }, { id: 'google-docs', title: 'Google Docs' }, { id: 'google-slides', title: 'Google Slides' }, { id: 'pdf', title: 'PDF documents' }, { id: 'anything', title: 'The brand for anything else' }, { id: 'words', title: 'Your words and facts' }, { id: 'library', title: 'In your library' }],
+    headings: [{ id: 'google', title: 'Your Google Drive' }, { id: 'google-docs', title: 'Google Docs' }, { id: 'google-slides', title: 'Google Slides' }, { id: 'pdf', title: 'PDF documents' }, { id: 'anything', title: 'The brand for anything else' }, { id: 'words', title: 'Your words and facts' }, { id: 'library', title: 'In your library' }],
     keywords: 'google doc docs slides deck presentation pdf document one-pager recap proposal report drive connect brand pack artifact',
   },
   {
@@ -86,7 +86,7 @@ export const DOCS: DocSection[] = [
   {
     slug: 'rules', title: 'Rules and FAQ', group: 'Reference', summary: 'What Studio always does, and answers to common questions.',
     headings: [{ id: 'rules', title: 'The rules' }, { id: 'faq', title: 'Questions' }, { id: 'trouble', title: 'Troubleshooting' }, { id: 'account', title: 'Your account' }],
-    keywords: 'faq help problem error not working password english facts',
+    keywords: 'faq help problem error not working sign in google account english facts',
   },
   {
     slug: 'whats-new', title: 'What’s new', group: 'Reference', summary: 'What changed in each version of Studio.',

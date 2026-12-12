@@ -18,7 +18,7 @@ export function ConnectClaude() {
         <Step>Install <Ui>Archy - Studio</Ui>.</Step>
         <Step>Start a new session in <strong>Local</strong> mode (the selector at the bottom left, not a cloud environment) and send any message, so the session starts.</Step>
         <Step>Connect your account. Type <CopyText text="/mcp" /> and send it. Find <strong>archy-studio</strong> (it says <em>needs auth</em>) and click <Ui>Sign in</Ui>.</Step>
-        <Step>Your browser opens Archy Studio. Sign in with your Archy email and click <Ui>Allow</Ui>. Then go back to Claude.</Step>
+        <Step>Your browser opens Archy Studio. Click <Ui>Continue with Google</Ui>, choose your Archy account and click <Ui>Allow</Ui>. Then go back to Claude.</Step>
         <Step>Ask for a design in your own words. That is it.</Step>
       </Steps>
       <Callout kind="note">On a team account, Cowork and the <strong>Connectors</strong> page need an organization owner to add Archy Studio first. The Code tab does not: the plugin brings its own connection. If <Ui>Connect</Ui> is greyed out, see <a href="#connect-greyed">If Connect is greyed out</a>.</Callout>
@@ -99,7 +99,7 @@ export function ConnectClaude() {
       <ul>
         <li>Start a <strong>new conversation</strong>: tools added during a conversation may not appear in it.</li>
         <li>Check the plugin is installed and enabled under <Ui>Plugins</Ui>. If it is not, <a href="#reinstall">install it again</a>.</li>
-        <li>Your email must be on the Studio team list. If sign-in says it is not, ask an admin to add you.</li>
+        <li>Sign in with your <strong>@archy.com</strong> Google account: other accounts cannot join. If sign-in says your access is paused, ask an admin.</li>
       </ul>
 
       <H2 id="connect-greyed">If Connect is greyed out</H2>
@@ -116,7 +116,7 @@ export function ConnectClaude() {
         <Step>Open the <strong>Code</strong> tab and start a session in <strong>Local</strong> mode, in any folder on your computer.</Step>
         <Step>Send any message so the session starts.</Step>
         <Step>Type <CopyText text="/mcp" />, find <strong>archy-studio</strong> (<em>needs auth</em>) and click <Ui>Sign in</Ui>.</Step>
-        <Step>Sign in with your Archy email, click <Ui>Allow</Ui>, and ask for your design in that same session.</Step>
+        <Step>Continue with your Archy Google account, click <Ui>Allow</Ui>, and ask for your design in that same session.</Step>
       </Steps>
       <Callout kind="note">For Cowork, an organization owner adds Archy Studio once for everyone, as a custom connector with the address <CopyText text="https://archystudio.vercel.app/mcp" />. After that, each person only clicks <Ui>Connect</Ui>.</Callout>
       <H3>“Open a Code session that loads this connector, then try again”</H3>

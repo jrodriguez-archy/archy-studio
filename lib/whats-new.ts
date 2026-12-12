@@ -24,6 +24,13 @@ export const RELEASES: Release[] = [
         ],
       },
       {
+        title: 'Sign in with Google',
+        notes: [
+          'Sign in with your Archy Google account: no password to remember, and anyone at Archy can join on their own.',
+          'Your Google Drive is ready from the first sign-in: Docs and decks go straight into it, and Studio only touches the files it creates.',
+        ],
+      },
+      {
         title: 'Brand files',
         notes: [
           'Everything Archy, ready to download: the logo, colors, type, the mascot in 2D and flat, illustrations, product pieces and backgrounds, as SVG, PNG or JPG in the size you need.',
@@ -36,7 +43,9 @@ export const RELEASES: Release[] = [
           'Google Slides: Claude builds your deck from the 77 layouts of the Archy Deck Master, with your copy fitted, photos in place and an icon per topic, and checks every slide for text that runs over.',
           'Multi-page documents and one-pagers, delivered as a PDF with real, selectable text.',
           'The brand for anything else: Claude gets the logo, colors, type and styles for Docs, Slides or an artifact.',
-          'Connect your Google account once: Studio only touches the files it creates for you.',
+          'Fix it in the same file: when you ask for changes, Claude updates the Doc or deck you already have, with the same link and sharing, and checks with you first if someone edited it by hand.',
+          'Pictures that tell the story: the product as proof, illustrations for people, real photos and the mascot, chosen for each slide or section, sharp and framed. Docs get a new cover with a wide photo.',
+          'Pages that feel finished: Docs and documents are balanced page by page, with no empty bottoms, page numbers filled in and links you can click in the PDF.',
         ],
       },
       {
@@ -88,7 +97,7 @@ export const RELEASES: Release[] = [
       {
         title: 'Small touches',
         notes: [
-          'Clear daily AI limits, with a heads-up when you reach one; long designs keep working and arrive on their own; admins turn on Studio 2.0 person by person.',
+          'Clear daily AI limits, with a heads-up when you reach one; long designs keep working and arrive on their own.',
         ],
       },
     ],

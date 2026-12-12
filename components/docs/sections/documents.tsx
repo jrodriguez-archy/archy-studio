@@ -10,10 +10,10 @@ export function Documents() {
         page before you get it.
       </p>
 
-      <H2 id="google">Connect Google once</H2>
+      <H2 id="google">Your Google Drive</H2>
       <p>
-        The first time you ask for a Google Doc or deck, Claude gives you a link to connect your Google account. Sign in, allow it, and
-        ask again: the file goes straight into <strong>your own Google Drive</strong>.
+        Signing in to Studio with your Archy Google account also lets it put Docs and decks straight into <strong>your own Google
+        Drive</strong>. If you ever remove that access, Claude gives you a link to connect again.
       </p>
       <Callout kind="note">
         Studio can only see and change the files it creates for you, nothing else in your Drive. To remove its access, go to your

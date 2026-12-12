@@ -10,7 +10,7 @@ const FAQ: [string, React.ReactNode][] = [
   ['How do I continue a design another day?', <>Ask Claude for it by what it says (“the booth post for Hinman”), or use <Ui key="u">New version with Claude</Ui> in the set’s menu.</>],
   ['Where are my files?', <>In your library: <Ui key="d">Designs</Ui> › Mine, with your Docs and decks under Docs &amp; links. Download a set as a ZIP or each format as a PNG.</>],
   ['Who sees my designs?', <>Only you, until you share them (<Ui key="s">Share with team</Ui> in their menu, or ask Claude). Filing a design in a team project shares it too. <Link key="l" href="/docs/gallery#sharing">More</Link></>],
-  ['Can Claude make a Google Doc or a deck?', <>Yes, in the brand and in your own Drive; the first time, you connect Google with the link Claude gives you. <Link key="l" href="/docs/documents">Docs, decks and documents</Link></>],
+  ['Can Claude make a Google Doc or a deck?', <>Yes, in the brand and in your own Drive; Studio reaches your Drive from the moment you sign in with Google. <Link key="l" href="/docs/documents">Docs, decks and documents</Link></>],
   ['Where do I get the logo?', <>In <Ui key="b">Brand</Ui>, in the sidebar: every version of the logo, the colors, the mascot and more, in SVG, PNG or JPG. <Link key="l" href="/docs/brand-kit">Brand files</Link></>],
   ['Can I get an illustration the library does not have?', <>Ask Claude to draw one in the Archy style. <Link key="l" href="/docs/mascot-illustrations#new">More</Link></>],
   ['What if no template fits?', <>Claude offers the closest one adapted, or an <Link key="e" href="/docs/explorations">exploration</Link>: a new design in the brand. Or ask for one directly (“explore…”).</>],
@@ -47,7 +47,7 @@ export function Rules({ doc }: { doc: boolean }) {
         ['Claude does not see the tools', 'Start a new conversation; check the plugin is installed and enabled.'],
         ['The first design is slow', 'The first render after a quiet while takes a little longer. The next ones are quick.'],
         ['I cannot find a design', doc ? 'Ask Claude for it by what it says, or check the brand (Archy or DOC) at the bottom of the sidebar, Mine vs Shared, and Archive.' : 'Ask Claude for it by what it says, or check Mine vs Shared, and Archive.'],
-        ['Claude asks me to connect Google', 'Open the link it gives, sign in with your Archy Google account and allow it, then ask again. Studio only touches the files it creates.'],
+        ['Claude asks me to connect Google', 'Studio’s access to your Drive was removed. Open the link Claude gives, choose your Archy Google account and allow it, then ask again. Studio only touches the files it creates.'],
         ['Claude says I reached a daily limit', <span key="l">Each AI limit counts the last 24 hours; Claude says when the next one frees up. <Link href="/docs/assets#limits">The limits</Link></span>],
         ['A teammate cannot open my design', 'It is private until you share it: Share with team in its menu.'],
         ['I cannot move or archive a design', 'Only the person who made it, the project owner or an admin can.'],
@@ -56,8 +56,9 @@ export function Rules({ doc }: { doc: boolean }) {
 
       <H2 id="account">Your account</H2>
       <p>
-        Sign in with your Archy email; the first time, you create your password (at least 10 characters). In <Ui>Account</Ui> (the menu
-        with your name, at the bottom of the sidebar) you can change your name and password. Forgot it? Ask an admin to reset it.
+        Sign in with <Ui>Continue with Google</Ui> and your Archy Google account: there is no password to remember. The first time, you
+        join on your own and allow Studio to put the Docs and decks you make in your Google Drive. In <Ui>Account</Ui> (the menu with your
+        name, at the bottom of the sidebar) you can change your name.
       </p>
     </>
   );

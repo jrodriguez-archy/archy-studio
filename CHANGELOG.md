@@ -34,7 +34,18 @@ Daily AI limits, lower (everyone)
 - Reaching one is said plainly, never as a generic error: which limit, how many a day, and when one frees up. The app shows a "Daily limit reached" notice (Assets, Canvas, the scene-shape button before anything is drawn, the photo-drop page); Claude tells the person the same through the MCP, including AI placeholders and dark-ground files skipped by the limit (`LimitReached`, `limitResponse` in `lib/assets.ts`).
 - Admin › AI usage: the last 30 days of paid AI calls by person and kind, per day, with an estimated cost (`lib/ai-usage.ts`). A scene shape is said to take at most 3 images (2 tries and the white-hair version; the checks are not images).
 
-Studio 2.0 (per-person access, Juan only for now)
+Sign in with Google (Studio 2.0)
+- Login is Google only (`/auth/google` → `/api/google/callback`, scopes `openid email profile drive.file`, `hd=archy.com`): a verified @archy.com account joins by itself (team list, Studio 2.0 on, DOC off); an existing account is found by email, so its work stays. The Drive connection comes in the same consent (asked once more when Google gives no refresh token). The session is made on the server from a one-time link (nothing is emailed) (`lib/google-signin.ts`).
+- Passwords are gone from the login and Account. Admin › Team lists who joined, with Admin, DOC, 2.0, **Block** / **Unblock** (a Supabase ban: the account and its work stay) and Remove; "Add person" and password resets are gone (`lib/team.ts`).
+- After the launch: `scripts/retire-passwords.ts --apply` replaces every old password with a random one, so none works through Supabase's API.
+
+Google Docs, Slides and documents (Studio 2.0)
+- `replace` rewrites a Doc or deck in place (same link and sharing); one edited by hand since Studio wrote it stops unless `overwrite_edits` (`studioWrittenAt` in Drive appProperties).
+- Pictures by the guide in `get_brand_pack` (product as proof, illustration for people, real photos, Archy sparingly; `productCatalog`): Studio values in Slides and Docs (`lib/studio-image.ts`), product framed with rounded corners and a hairline, under 2000 px so Google keeps them sharp; stand-in portraits on slides; a new Doc cover, Photo Top (the Archy - Doc Master in Drive).
+- Docs: the page check counts pictures and flags empty bottoms, and a balance pass resizes pictures page by page; Slides: agenda columns balanced, divider counts and dark runs checked, the footer year is the current one.
+- `compose_document`: page pieces (`cover`, `page-head`, `folio` with the page number and total, `lib/document-pieces.ts`); checks for an empty page bottom, product type under 9 pt on paper and the mascot's ground; web addresses keep their case and open as links in the PDF.
+
+Studio 2.0 (for everyone who signs in after the launch)
 - The web is the library; private by default, shared on request (`share`); admins see everything.
 - Edit any design from chat; photo tools (`edit_photo`); the requester's copy is never rewritten.
 - Brand for any format: `get_brand_pack`, `compose_document` (multi-page PDF), `make_google_doc` and `make_google_slides` from the Doc and Deck masters, `save_to_library`.

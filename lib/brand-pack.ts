@@ -5,6 +5,7 @@ import { PUBLIC, publicUrl } from './images';
 import { supabaseAdmin, supabaseConfigured } from './supabase/admin';
 import { ROOT } from './templates';
 import { layoutGuide } from './google-slides/build';
+import { STUDIO_IMAGE_VALUES } from './studio-image';
 
 // The brand for anything Claude makes outside Studio's designs: a Google Doc or Slides deck, an artifact,
 // an email, or a document drawn in Studio (compose_document). Studio holds what must not drift (the logo
@@ -130,6 +131,49 @@ const BY_MEDIUM: Record<Medium, string[]> = {
   ],
 };
 
+// ------------------------------------------------------------------ pictures
+// What goes in a picture place and how to ask for it (Juan's rules, 2026-12): the picture shows what the
+// headline is about. Shared by Google Slides, Google Docs and compose_document.
+const CHOOSE = [
+  'The picture shows what the headline (or the section) is about. People, or what they live (an office manager\'s Monday, hygienists leaving on time): an illustration of that person or scene. What the product does (payments post on their own, the note writes itself): the product as proof, a readable piece or crop; a whole screen only in a big frame. A real place, event or real people: a photo (the team\'s own from Assets, or archy_photo made for the frame); never a generic photo where an illustration fits. Archy as helper or company (support, a welcome, a warm close): the mascot, once or twice in a whole deck at most.',
+  'Variety: never the same kind of picture on two slides in a row; alternate product, illustration and photo across a deck. In a Doc, at most one picture per section.',
+  'Look at the page or slide image in the answer before delivering: the picture reads (not small in a big frame), tells the headline\'s story, and nothing in it is cut (a head, the subject). Otherwise swap it, crop it (a product crop or element instead of a whole screen) or reframe it.',
+  'People are always their real photo (Assets, or a link they give); never generate a real person. A portrait left empty shows a stand-in face to replace: say so.',
+];
+const WHERE: Partial<Record<Medium, string[]>> = {
+  google_slides: [
+    'Layouts with a picture place (photos in make_google_slides): Split Copy / Image (Capture Slot: a product piece or a whole screen as a window, an illustration of the scene, or Archy), Capture Centred, Capture Bleed Bottom, Capture + Scrim and Capture Full-bleed (a screen or a photo), Screen Trio (Screen 1–3: three product pieces), Bento Grid (Tile 1–10), Photo Collage and Photo Collage + Stats (photos), Hero Testimonial and Quotes (the person\'s portrait), Team grid and Team 3-up (portraits), Presenter Intro (the presenter\'s photo), Case Study (the client\'s logo).',
+    'Illustrations never on a Royal slide (their Royal accent disappears): light or Navy layouts only.',
+  ],
+  google_docs: [
+    'The image block takes any picture value; art (an illustration, Archy, a product piece) sits centred at a modest size unless a height is given; a whole screen spans the text width with a hairline frame. A caption goes in its caption field.',
+    'Covers with a photo: photo-top (a wide photo in a Royal frame, 967 × 612 page units) and photo-band (full width, 1275 × 874): make it with archy_photo with that width and height (subject in the middle), or set photo_focus on the subject of a photo from Assets.',
+    'The tip block already carries Archy; the thank-you closing too.',
+  ],
+  document: [
+    'Pictures in a page: data-image for photos (Assets ids, archy_photo results), data-piece="illustration" (find_illustrations ids, make_illustration assets), data-piece="mascot" or "mascot-2d" for Archy, data-piece="product" for screens and pieces (get_brand_kit lists them). The same choice rules apply: the picture shows what the page is about.',
+  ],
+};
+type ProductKit = { screens: Record<string, { about: string; hidden?: boolean; crops?: Record<string, { about: string }> }>; elements: Record<string, { about: string }> };
+async function productCatalog(): Promise<string[]> {
+  const kit = JSON.parse(await fs.readFile(path.join(ROOT, 'brand-kit/archy/product.json'), 'utf8')) as ProductKit;
+  const screens = Object.entries(kit.screens).filter(([, sc]) => !sc.hidden).map(([id, sc]) =>
+    `product:${id}: ${sc.about}${sc.crops ? ` Crops: ${Object.entries(sc.crops).map(([c, x]) => `product:${id}/${c} (${x.about})`).join('; ')}.` : ''}`);
+  const elements = Object.entries(kit.elements).map(([id, el]) => `element:${id}: ${el.about}`);
+  return [...screens, ...elements];
+}
+async function pictures(medium: Medium) {
+  if (!WHERE[medium]) return null;
+  return {
+    choose: CHOOSE,
+    where: WHERE[medium],
+    values: medium === 'document' ? undefined : STUDIO_IMAGE_VALUES,
+    illustrations: 'find_illustrations by topic (ink: people and scenes; sticker: one object; fine: a wide calm scene); make_illustration only when nothing in the library says it.',
+    photos: 'archy_photo for a new photo of a practice or its people, sized for its frame (width and height); list_assets for the team\'s own photos.',
+    product: await productCatalog().catch(() => [] as string[]),
+  };
+}
+
 export async function brandPack(medium: Medium) {
   const logos = await logoLinks().catch(() => null);
   return {
@@ -141,6 +185,7 @@ export async function brandPack(medium: Medium) {
     rules: SHARED,
     [medium]: BY_MEDIUM[medium],
     ...(medium === 'google_slides' ? { layouts: await layoutGuide().catch(() => 'The layout guide is not available right now.') } : {}),
+    ...(WHERE[medium] ? { pictures: await pictures(medium) } : {}),
     masters: MASTERS.filter((m) => m.medium === medium).length
       ? MASTERS.filter((m) => m.medium === medium)
       : 'No master file for this medium yet: build it from this pack.',

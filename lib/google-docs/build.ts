@@ -371,7 +371,9 @@ async function cover(c: Cover, notes: string[]): Promise<ISectionOptions | null>
       sub(c.subtitle, cur.y + 24, 31, 44, 820, C.tint100);
       const cols = (['prepared_for', 'prepared_by', 'date'] as const).map((key) => [{ prepared_for: 'Prepared for', prepared_by: 'Prepared by', date: 'Date' }[key], c.meta?.[key]] as const).filter(([, v]) => v);
       if (cols.length) {
-        kids.push(spacer(Math.max(0, 1373 - cur.y)));
+        // The row sits under the cover's line (y 1330 in the art) with room to spare: Google sets the title and
+        // subtitle a little shorter than the estimate, which would lift the labels onto the line.
+        kids.push(spacer(Math.max(48, 1405 - cur.y)));
         kids.push(table(cols.map(() => 325), [cols.map(([label, value]) => cell([eyebrow(label, C.tint300, { after: 10 }), block(value!, 27, 36, F.inter, C.white)], 325))]));
       }
       return coverSection('bg-cover-navy-pixel.jpg', kids);

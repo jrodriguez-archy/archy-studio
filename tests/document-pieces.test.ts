@@ -23,6 +23,12 @@ describe('expandPagePieces', () => {
     expect(html).toContain('Trial recap');
     expect(html).toContain('February 4, 2027');
   });
+  it('steps a long cover title down so it stays under the logo', () => {
+    const long = expandPagePieces('<div data-piece="cover" data-title="Archy x Fortune Management" data-accent="Partnership Proposal"></div>', { ...at, page: 1 }).html;
+    expect(long).toContain('font: 600 76px');
+    const short = expandPagePieces('<div data-piece="cover" data-title="Your trial," data-accent="in results."></div>', { ...at, page: 1 }).html;
+    expect(short).toContain('font: 600 96px');
+  });
   it('writes the page head, and asks for a title when there is none', () => {
     expect(expandPagePieces('<div data-piece="page-head" data-label="Next steps" data-title="From yes to live"></div>', at).html).toContain('From yes to live');
     expect(expandPagePieces('<div data-piece="page-head"></div>', at).problems).toEqual(['The page-head piece needs data-title.']);

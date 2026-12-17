@@ -3,6 +3,8 @@
 //   <div data-piece="cover" data-label="Trial recap · Brightwater" data-title="Your trial," data-accent="in results." data-meta="February 4, 2027 · Maya Torres"></div>
 //   <div data-piece="page-head" data-label="Next steps" data-title="From yes to live in four weeks"></div>
 //   <div data-piece="folio"></div>   (data-on="dark" on a Navy band, data-logo="true" for the logo at the bottom left)
+//   <div data-piece="page-body" data-label="Next steps" data-title="From yes to live" data-gap="40">…blocks…</div>
+//     an interior page as one column: the head, then its blocks in order with an even gap (no positions to guess)
 // Studio writes them out before the page is drawn; the folio gets the page number and the total.
 
 const attrOf = (attrs: string, k: string) => attrs.match(new RegExp(`\\bdata-${k}="([^"]*)"`, 'i'))?.[1];
@@ -16,7 +18,25 @@ export function expandPagePieces(html: string, at: { page: number; total: number
   const d = slide ? 1 : at.width / 1275;
   const px = (n: number) => `${Math.round(n * d)}px`;
   const m = slide ? 120 : 96;
-  const out = html.replace(/<(div|span)\b([^>]*\bdata-piece="(cover|page-head|folio)"[^>]*)>\s*<\/\1>/gi, (_whole, _tag: string, attrs: string, kind: string) => {
+  // page-body holds blocks: find its closing tag by counting nested divs.
+  let src = html;
+  for (let guard = 0; guard < 20; guard++) {
+    const open = /<div\b([^>]*\bdata-piece="page-body"[^>]*)>/i.exec(src);
+    if (!open) break;
+    let depth = 1, i = open.index + open[0].length;
+    const tag = /<\/?div\b[^>]*>/gi;
+    tag.lastIndex = i;
+    let m2: RegExpExecArray | null, end = -1;
+    while ((m2 = tag.exec(src))) { depth += m2[0][1] === '/' ? -1 : 1; if (!depth) { end = m2.index; i = tag.lastIndex; break; } }
+    if (end < 0) { problems.push('The page-body piece is not closed.'); break; }
+    const attrs = open[1], inner = src.slice(open.index + open[0].length, end);
+    const label = attrOf(attrs, 'label'), title = attrOf(attrs, 'title');
+    const gap = Number(attrOf(attrs, 'gap')) || 40;
+    const head = title ? `<div data-name="Head" style="display: flex; flex-direction: column; gap: ${px(12)}">${label ? `<div data-name="Label" style="font: 500 ${px(18)}/${px(22)} var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-royal-blue-500)">${label}</div>` : ''}<div data-name="H1" style="font: 600 ${px(56)}/${px(62)} var(--font-heading); letter-spacing: -0.02em; color: var(--color-blue-tint-800)">${title}</div></div>` : '';
+    const box = `<div data-name="Page body" style="position: absolute; left: ${px(m)}; right: ${px(m)}; top: ${px(96)}; bottom: ${px(slide ? 110 : 140)}; display: flex; flex-direction: column; gap: ${px(48)}">${head}<div data-name="Blocks" style="display: flex; flex-direction: column; gap: ${px(gap)}">${inner}</div></div>`;
+    src = src.slice(0, open.index) + box + src.slice(i);
+  }
+  const out = src.replace(/<(div|span)\b([^>]*\bdata-piece="(cover|page-head|folio)"[^>]*)>\s*<\/\1>/gi, (_whole, _tag: string, attrs: string, kind: string) => {
     const label = attrOf(attrs, 'label');
     const title = attrOf(attrs, 'title');
     if (kind === 'folio') {

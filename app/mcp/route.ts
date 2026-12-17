@@ -545,7 +545,7 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
       'compose_document',
       {
         title: 'Compose a document',
-        description: 'A document in the brand kit, page by page: a one-pager, a follow-up or demo recap, a guide, a proposal, a short report, or a deck of 16:9 slides. You write each page as HTML in the kit (read get_brand_kit first, and get_brand_pack with medium "document" for the page system: the cover, page head and folio are pieces Studio writes out, page numbers included); Studio draws every page, checks it, keeps it in the gallery as one design, and gives one PDF of the whole document with real, selectable text. The requester\'s facts and words go in as they gave them. Pictures show what each page is about: the product as proof (data-piece product), an illustration for people and what they live, a real photo for real places (data-image: Assets, archy_photo made for its frame), Archy sparingly; get_brand_pack document lists the rules. To fix one page, send only that page with its number and the same set; to redo the whole document, send every page (pages past the new last one are removed).',
+        description: 'A document in the brand kit, page by page: a one-pager, a follow-up or demo recap, a guide, a proposal, a short report, or a deck of 16:9 slides. You write each page as HTML in the kit (read get_brand_kit first, and get_brand_pack with medium "document" for the page system: the cover, the page body (an interior page as one even column under its heading) and the folio are pieces Studio writes out, page numbers included; page titles are the source\'s own section names); Studio draws every page, checks it, keeps it in the gallery as one design, and gives one PDF of the whole document with real, selectable text. The requester\'s facts and words go in as they gave them. Pictures show what each page is about: the product as proof (data-piece product), an illustration for people and what they live, a real photo for real places (data-image: Assets, archy_photo made for its frame), Archy sparingly; get_brand_pack document lists the rules. To fix one page, send only that page with its number and the same set; to redo the whole document, send every page (pages past the new last one are removed).',
         inputSchema: z.object({
           title: z.string().min(3).max(80).describe('The document\'s name in the gallery and of the PDF ("Senoia Dental + Archy: Demo Recap").'),
           size: z.enum(['letter', 'a4', 'slide']).default('letter').describe('letter (US, 1275×1650 px per page), a4 (1240×1754) or slide (1920×1080, a deck).'),
@@ -605,7 +605,8 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
         const token = await googleAccess(me.id).catch(() => null);
         if (!token) return { content: [{ type: 'text', text: `Google is not connected for this person yet (once). Give them these steps, numbered: 1) open ${origin}/google/connect in the browser where they use Studio; 2) choose their Archy Google account and click Allow (Studio only sees the files it creates); 3) come back and say they are done. Then call make_google_doc again with the same content.` }] };
         try {
-          const { project, shared, replace, overwrite_edits, ...doc } = args;
+          const { project, shared, replace, overwrite_edits, ...input } = args;
+          let doc = input;
           // A Doc someone has changed by hand since Studio wrote it is not rewritten over their changes unasked.
           const editedId = replace && !overwrite_edits ? docIdOf(replace) : null;
           const edited = editedId ? await editedSinceStudio(token, editedId) : null;
@@ -648,6 +649,25 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             }
             return factor;
           };
+          // Flow: a page left short because the next section was told to start a new page gets a try without
+          // that break (the section then runs on under it); kept only when the pages come out better.
+          if (bad(laid.check) && laid.check) {
+            const c0 = laid.check;
+            const pageOf = (h?: string) => (h ? c0.pages.find((pg) => pg.headings?.some((x) => h.startsWith(x) || x.startsWith(h)))?.page : undefined);
+            const short = new Set(c0.issues.filter((x) => x.kind === 'gap' || x.kind === 'short').map((x) => x.page));
+            const breaks = doc.sections.map((sec, k) => ({ k, page: pageOf(sec.heading) })).filter(({ k, page }) => doc.sections[k].new_page && page != null && short.has(page - 1)).slice(0, 2);
+            let best = { doc, built, laid, score: bad(laid.check) };
+            for (const { k } of breaks) {
+              const d2 = { ...best.doc, sections: best.doc.sections.map((sec, j) => (j === k ? { ...sec, new_page: false } : sec)) };
+              const b = await buildDoc(d2);
+              await updateDoc(token, file.id, d2.title, b.buffer);
+              const l = await lay(b);
+              const score = bad(l.check);
+              if (score < best.score) best = { doc: d2, built: b, laid: l, score };
+            }
+            if (best.doc !== doc) { doc = best.doc; built = best.built; laid = best.laid; built.notes.push('A section set to start a new page runs on instead, so the page before it is not left half empty.'); }
+            else if (breaks.length) { await updateDoc(token, file.id, doc.title, built.buffer); laid = await lay(built); }
+          }
           if (bad(laid.check) && built.pictures && laid.check) {
             let best = { built, laid, score: bad(laid.check), changed: false };
             for (const [more, less] of [[1.4, 0.8], [1.25, 0.65]]) {

@@ -29,6 +29,15 @@ describe('expandPagePieces', () => {
     const short = expandPagePieces('<div data-piece="cover" data-title="Your trial," data-accent="in results."></div>', { ...at, page: 1 }).html;
     expect(short).toContain('font: 600 96px');
   });
+  it('lays a page body out as one column with its head and nested blocks', () => {
+    const { html, problems } = expandPagePieces('<div data-piece="page-body" data-label="Terms" data-title="Clear terms" data-gap="32"><div data-name="A"><div>x</div></div><div data-name="B">y</div></div><div data-piece="folio"></div>', at);
+    expect(problems).toEqual([]);
+    expect(html).toContain('data-name="Page body"');
+    expect(html).toContain('Clear terms');
+    expect(html).toContain('gap: 32px');
+    expect(html).toContain('<div data-name="A"><div>x</div></div><div data-name="B">y</div></div></div>');
+    expect(html).toContain('archy.com · 2 of 4');
+  });
   it('writes the page head, and asks for a title when there is none', () => {
     expect(expandPagePieces('<div data-piece="page-head" data-label="Next steps" data-title="From yes to live"></div>', at).html).toContain('From yes to live');
     expect(expandPagePieces('<div data-piece="page-head"></div>', at).problems).toEqual(['The page-head piece needs data-title.']);

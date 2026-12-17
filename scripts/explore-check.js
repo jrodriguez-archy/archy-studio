@@ -242,6 +242,38 @@
       else if (gap > Math.max(opts.maxGap, room * opts.holeWarn)) warn(null, 'empty', hole);
     }
 
+    // Document pages read calm when blocks keep even air: a picture never touches a block above or below it,
+    // never covers text, and the content starts close under a heading (not a band of white).
+    if (opts.document) {
+      const pics = [...r.querySelectorAll('[data-kind="illustration"], [data-kind="product"], [data-image], img')].filter((e) => !e.closest('[data-piece="logo"]') && !(e.closest('[data-kind]') && e.closest('[data-kind]') !== e && e.tagName === 'IMG'));
+      const visible = (e) => { const b = e.getBoundingClientRect(); return b.width > 4 && b.height > 4 && b.width * b.height < R.width * R.height * 0.6 ? b : null; };
+      const blocks = [...runs.map((t) => ({ el: t.el, b: t.box, name: `"${t.text.slice(0, 30)}"` })),
+        ...[...r.querySelectorAll('*')].filter((e) => !e.closest('[data-kind]') && (rgb(getComputedStyle(e).backgroundColor)?.[3] ?? 0) > 0.5).map((e) => ({ el: e, b: visible(e), name: nameOf(e) })).filter((x) => x.b)];
+      let said = 0;
+      for (const pe of pics) {
+        const pb = visible(pe); if (!pb || said > 2) continue;
+        // A drawing's box carries some white of its own; measure from what it draws, roughly 4% in.
+        const inset = pe.getAttribute('data-kind') === 'illustration' ? pb.height * 0.04 : 0;
+        const p = { left: pb.left, right: pb.right, top: pb.top + inset, bottom: pb.bottom - inset };
+        for (const x of blocks) {
+          if (pe.contains(x.el) || x.el.contains(pe)) continue;
+          const across = Math.min(p.right, x.b.right) - Math.max(p.left, x.b.left);
+          if (across < 20) continue;
+          const below = x.b.top - p.bottom, above = p.top - x.b.bottom;
+          const overlap = below < -6 && above < -6;
+          const gap = below >= -6 ? below : above >= -6 ? above : -1;
+          if (overlap) { warn(pe, 'picture-overlap', `${nameOf(pe)} covers ${x.name}: move one of them so each has its own room.`); said++; break; }
+          if (gap >= -6 && gap < 24 * (opts.minText / 16)) { warn(pe, 'picture-air', `${nameOf(pe)} sits ${Math.max(0, Math.round(gap))} px from ${x.name}: give it about ${Math.round(40 * (opts.minText / 16))} px of air above and below.`); said++; break; }
+        }
+      }
+      const h1 = runs.filter((t) => parseFloat(t.cs.fontSize) >= 44 * (opts.minText / 16)).sort((a, b) => a.box.top - b.box.top)[0];
+      if (h1) {
+        const next = [...runs.filter((t) => t !== h1 && t.box.top > h1.box.bottom && parseFloat(t.cs.fontSize) < parseFloat(h1.cs.fontSize)).map((t) => t.box), ...pics.map(visible).filter(Boolean).filter((b) => b.top > h1.box.bottom)].sort((a, b) => a.top - b.top)[0];
+        const gap = next ? next.top - h1.box.bottom : 0;
+        if (gap > 110 * (opts.minText / 16) && h1.box.top < R.top + R.height * 0.4) warn(h1.el, 'heading-gap', `About ${Math.round(gap)} px of white under "${h1.text.slice(0, 30)}": start the content closer (about ${Math.round(48 * (opts.minText / 16))} px), or use the page-body piece.`);
+      }
+    }
+
     // A document page ends where its content ends: the band above the folio left empty reads unfinished
     // (the last page may end short). Grounds and bands count only for what they carry.
     if (opts.document && !opts.lastPage) {

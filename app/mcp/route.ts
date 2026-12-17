@@ -659,11 +659,16 @@ const handlerFor = (withDoc: boolean, v2: boolean) => createMcpHandler(
             let best = { doc, built, laid, score: bad(laid.check) };
             for (const { k } of breaks) {
               const d2 = { ...best.doc, sections: best.doc.sections.map((sec, j) => (j === k ? { ...sec, new_page: false } : sec)) };
-              const b = await buildDoc(d2);
-              await updateDoc(token, file.id, d2.title, b.buffer);
-              const l = await lay(b);
-              const score = bad(l.check);
-              if (score < best.score) best = { doc: d2, built: b, laid: l, score };
+              // As it is, then with its pictures a little smaller so the section can start on the short page.
+              for (const shrink of [1, 0.7]) {
+                const g = shrink === 1 ? undefined : d2.sections.map((_, j) => (j === k ? shrink : 1));
+                const b = await buildDoc(d2, g ? { growBy: g } : undefined);
+                await updateDoc(token, file.id, d2.title, b.buffer);
+                const l = await lay(b);
+                const score = bad(l.check);
+                if (score < best.score) { best = { doc: d2, built: b, laid: l, score }; break; }
+                if (!b.pictures) break;
+              }
             }
             if (best.doc !== doc) { doc = best.doc; built = best.built; laid = best.laid; built.notes.push('A section set to start a new page runs on instead, so the page before it is not left half empty.'); }
             else if (breaks.length) { await updateDoc(token, file.id, doc.title, built.buffer); laid = await lay(built); }

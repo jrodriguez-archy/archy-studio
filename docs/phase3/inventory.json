@@ -1,0 +1,1133 @@
+{
+ "Testimonial": {
+  "Big Quote": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "quote",
+    "image-person",
+    "name",
+    "practice",
+    "headline",
+    "cta"
+   ]
+  },
+  "Photo Quote": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-photo",
+    "quote",
+    "name",
+    "practice",
+    "cta"
+   ]
+  },
+  "Wall": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "quote-1",
+    "name-1",
+    "quote-2",
+    "name-2",
+    "quote-3",
+    "name-3",
+    "cta"
+   ]
+  }
+ },
+ "Offer Product": {
+  "Panel": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "image-product",
+    "badge",
+    "headline",
+    "subline",
+    "cta"
+   ]
+  },
+  "Big Offer": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "badge",
+    "offer",
+    "offer-unit",
+    "headline",
+    "cta"
+   ]
+  },
+  "Window": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "image-screen",
+    "headline",
+    "subline",
+    "cta"
+   ]
+  }
+ },
+ "Feature Grid": {
+  "Grid": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "headline",
+    "subline",
+    "icon-1",
+    "feature-1",
+    "icon-2",
+    "feature-2",
+    "icon-3",
+    "feature-3",
+    "icon-4",
+    "feature-4",
+    "icon-5",
+    "feature-5",
+    "icon-6",
+    "feature-6",
+    "cta"
+   ]
+  },
+  "List": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "icon-1",
+    "feature-1",
+    "detail-1",
+    "icon-2",
+    "feature-2",
+    "detail-2",
+    "icon-3",
+    "feature-3",
+    "detail-3",
+    "cta"
+   ]
+  },
+  "Chips": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "subline",
+    "feature-1",
+    "feature-2",
+    "feature-3",
+    "feature-4",
+    "feature-5",
+    "feature-6",
+    "feature-7",
+    "feature-8",
+    "cta"
+   ]
+  }
+ },
+ "Stat Hero": {
+  "Big Number": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "eyebrow",
+    "stat",
+    "headline",
+    "source",
+    "cta"
+   ]
+  },
+  "Stat Product": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "image-product",
+    "eyebrow",
+    "stat",
+    "headline",
+    "source",
+    "cta"
+   ]
+  },
+  "Three Stats": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "headline",
+    "stat-1",
+    "label-1",
+    "stat-2",
+    "label-2",
+    "stat-3",
+    "label-3",
+    "cta"
+   ]
+  }
+ },
+ "Comparison": {
+  "Feature Check": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "headline",
+    "new-label",
+    "old-label",
+    "feature-1",
+    "feature-2",
+    "feature-3",
+    "feature-4",
+    "feature-5",
+    "cta"
+   ]
+  },
+  "Before After": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "old-label",
+    "new-label",
+    "old-1",
+    "new-1",
+    "old-2",
+    "new-2",
+    "old-3",
+    "new-3",
+    "old-4",
+    "new-4",
+    "old-5",
+    "new-5",
+    "cta"
+   ]
+  },
+  "Versus": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "new-label",
+    "old-label",
+    "feature-1",
+    "feature-2",
+    "feature-3",
+    "feature-4",
+    "feature-5",
+    "cta"
+   ]
+  },
+  "Strike Stack": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "then-label",
+    "then-1",
+    "then-2",
+    "then-3",
+    "headline",
+    "cta"
+   ]
+  },
+  "Many To One": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "tool-1",
+    "tool-2",
+    "tool-3",
+    "tool-4",
+    "tool-5",
+    "tool-6",
+    "one",
+    "cta"
+   ]
+  }
+ },
+ "Pricing": {
+  "Plan Card": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "plan",
+    "price",
+    "unit",
+    "include-1",
+    "include-2",
+    "include-3",
+    "include-4",
+    "cta"
+   ]
+  },
+  "All In": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "eyebrow",
+    "price",
+    "unit",
+    "headline",
+    "include-1",
+    "include-2",
+    "include-3",
+    "include-4",
+    "include-5",
+    "include-6",
+    "cta"
+   ]
+  }
+ },
+ "Event Thanks": {
+  "Peek": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "event",
+    "headline",
+    "subline",
+    "cta"
+   ]
+  },
+  "Peek Mascot 2D": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "event",
+    "headline",
+    "subline",
+    "cta"
+   ]
+  },
+  "Numbers": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "event",
+    "headline",
+    "stat-label-1",
+    "stat-1",
+    "stat-label-2",
+    "stat-2",
+    "stat-label-3",
+    "stat-3",
+    "cta"
+   ]
+  }
+ },
+ "Tip": {
+  "Bulb": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "eyebrow",
+    "headline",
+    "detail",
+    "cta"
+   ]
+  },
+  "Shown": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "number",
+    "eyebrow",
+    "headline",
+    "chat",
+    "message-1",
+    "time-1",
+    "cta"
+   ]
+  },
+  "Shown Note": {
+   "themes": [
+    "Deep Blue",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "number",
+    "eyebrow",
+    "headline",
+    "image-product",
+    "cta"
+   ]
+  }
+ },
+ "Poll": {
+  "Options": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "eyebrow",
+    "question",
+    "option-1",
+    "option-2",
+    "option-3",
+    "option-4",
+    "prompt"
+   ]
+  },
+  "This or That": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "question",
+    "choice-a",
+    "choice-b",
+    "cta"
+   ]
+  }
+ },
+ "Hiring": {
+  "Roles": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "subline",
+    "role-1",
+    "role-place-1",
+    "role-2",
+    "role-place-2",
+    "role-3",
+    "role-place-3",
+    "cta"
+   ]
+  },
+  "One Role": {
+   "themes": [
+    "Royal Blue",
+    "White",
+    "Navy"
+   ],
+   "slots": [
+    "art-mascot",
+    "badge",
+    "headline",
+    "place",
+    "detail",
+    "cta"
+   ]
+  }
+ },
+ "Myth vs Fact": {
+  "Stacked": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "myth-label",
+    "myth",
+    "fact-label",
+    "fact",
+    "cta"
+   ]
+  },
+  "Stamp": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "myth",
+    "stamp",
+    "fact-label",
+    "fact",
+    "cta"
+   ]
+  }
+ },
+ "What's New": {
+  "List": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "eyebrow",
+    "headline",
+    "update-1",
+    "update-detail-1",
+    "update-2",
+    "update-detail-2",
+    "update-3",
+    "update-detail-3",
+    "cta"
+   ]
+  },
+  "Spotlight": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-product",
+    "badge-tag",
+    "badge",
+    "headline",
+    "cta"
+   ]
+  }
+ },
+ "Case Study": {
+  "Results": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-photo",
+    "eyebrow",
+    "headline",
+    "metric-1",
+    "metric-label-1",
+    "metric-2",
+    "metric-label-2",
+    "metric-3",
+    "metric-label-3",
+    "cta"
+   ]
+  },
+  "Quote Numbers": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "logo-practice",
+    "eyebrow",
+    "quote",
+    "name",
+    "metric-1",
+    "metric-label-1",
+    "metric-2",
+    "metric-label-2",
+    "cta"
+   ]
+  }
+ },
+ "Patient Survey": {
+  "Stars": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "practice",
+    "headline",
+    "subline",
+    "cta",
+    "image-qr"
+   ]
+  },
+  "Score": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "practice",
+    "headline",
+    "image-qr",
+    "cta"
+   ]
+  }
+ },
+ "Milestone": {
+  "Big Number": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "eyebrow",
+    "number",
+    "headline"
+   ]
+  },
+  "Thank You": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "headline",
+    "subline"
+   ]
+  }
+ },
+ "Checklist": {
+  "Numbered": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "headline",
+    "step-1",
+    "step-2",
+    "step-3",
+    "step-4",
+    "step-5",
+    "step-6",
+    "cta"
+   ]
+  },
+  "Checked": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "item-1",
+    "item-2",
+    "item-3",
+    "item-4",
+    "item-5",
+    "item-6",
+    "answer",
+    "cta"
+   ]
+  }
+ },
+ "Workshop": {
+  "Agenda": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "kicker",
+    "headline",
+    "date",
+    "time",
+    "venue",
+    "city",
+    "cta"
+   ]
+  },
+  "Agent": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "month",
+    "day",
+    "time",
+    "place",
+    "headline",
+    "subline",
+    "cta"
+   ]
+  }
+ },
+ "Demo Reminder": {
+  "Calendar": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "month",
+    "day",
+    "weekday",
+    "event",
+    "time",
+    "host",
+    "cta"
+   ]
+  },
+  "Host": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-host",
+    "headline",
+    "when",
+    "host",
+    "cta"
+   ]
+  }
+ },
+ "Referral": {
+  "Celebrate": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "badge",
+    "reward",
+    "headline",
+    "fine-print",
+    "cta"
+   ]
+  },
+  "Give Get": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "subline",
+    "give-label",
+    "give",
+    "give-detail",
+    "get-label",
+    "get",
+    "get-detail",
+    "cta",
+    "art-mascot"
+   ]
+  }
+ },
+ "Integration": {
+  "Lockup": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "logo-partner",
+    "headline",
+    "subline",
+    "cta",
+    "art-mascot"
+   ]
+  },
+  "Connected": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "logo-partner",
+    "point-1",
+    "point-2",
+    "point-3",
+    "cta"
+   ]
+  }
+ },
+ "Feature Launch": {
+  "Agent": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "badge-tag",
+    "badge",
+    "headline",
+    "subline",
+    "cta"
+   ]
+  },
+  "Agent Product": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-product",
+    "art-mascot",
+    "eyebrow",
+    "headline",
+    "cta"
+   ]
+  }
+ },
+ "Holiday": {
+  "Peek": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "headline",
+    "subline"
+   ]
+  },
+  "Corner": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "headline",
+    "subline"
+   ]
+  },
+  "Peek Mascot 2D": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "headline",
+    "subline"
+   ]
+  },
+  "Corner Mascot 2D": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "art-mascot",
+    "headline",
+    "subline"
+   ]
+  }
+ },
+ "Conversation": {
+  "Thread": {
+   "themes": [
+    "Deep Blue",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "headline",
+    "subline",
+    "chat",
+    "message-1",
+    "time-1",
+    "message-2",
+    "time-2",
+    "cta"
+   ]
+  },
+  "Inbox": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-product",
+    "headline",
+    "subline",
+    "cta"
+   ]
+  }
+ },
+ "Social Quote": {
+  "Post Card": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "eyebrow",
+    "initials",
+    "name",
+    "handle",
+    "quote",
+    "headline",
+    "cta"
+   ]
+  },
+  "Plain": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "eyebrow",
+    "quote",
+    "headline",
+    "cta"
+   ]
+  }
+ },
+ "Team & Events": {
+  "Recap Grid": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "eyebrow",
+    "headline",
+    "image-1",
+    "image-2",
+    "image-3",
+    "cta"
+   ]
+  },
+  "Team Photo": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-photo",
+    "headline",
+    "cta"
+   ]
+  }
+ },
+ "Photo Editorial": {
+  "Framed": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "headline",
+    "image-photo",
+    "cta"
+   ]
+  },
+  "Scrim Box": {
+   "themes": [
+    "White",
+    "Navy",
+    "Royal Blue"
+   ],
+   "slots": [
+    "image-photo",
+    "headline",
+    "subline",
+    "cta"
+   ]
+  },
+  "Side Bleed": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-photo",
+    "headline",
+    "subline",
+    "cta"
+   ]
+  }
+ },
+ "Photo Product": {
+  "Chat Over": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-photo",
+    "headline",
+    "cta",
+    "chat",
+    "message-1",
+    "time-1",
+    "message-2",
+    "time-2"
+   ]
+  },
+  "Card Seam": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "image-photo",
+    "image-product",
+    "headline",
+    "cta"
+   ]
+  }
+ },
+ "Photo Testimonial": {
+  "Portrait Card": {
+   "themes": [
+    "Ice",
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-photo",
+    "quote",
+    "name",
+    "role",
+    "cta"
+   ]
+  },
+  "Circle": {
+   "themes": [
+    "Royal Blue",
+    "Navy",
+    "White"
+   ],
+   "slots": [
+    "quote",
+    "image-person",
+    "name",
+    "role",
+    "cta"
+   ]
+  },
+  "Half": {
+   "themes": [
+    "Navy",
+    "Royal Blue",
+    "White"
+   ],
+   "slots": [
+    "image-photo",
+    "quote",
+    "name",
+    "role",
+    "headline",
+    "cta"
+   ]
+  }
+ }
+}

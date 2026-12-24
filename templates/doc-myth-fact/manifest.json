@@ -929,5 +929,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.21,
+    "square": 0.18,
+    "stories": 0.25,
+    "post--myth-fact--startup": 0.21,
+    "square--myth-fact--startup": 0.18,
+    "stories--myth-fact--startup": 0.25,
+    "post--myth-fact--acquisition": 0.21,
+    "square--myth-fact--acquisition": 0.18,
+    "stories--myth-fact--acquisition": 0.25,
+    "post--myth-fact--dark": 0.21,
+    "square--myth-fact--dark": 0.18,
+    "stories--myth-fact--dark": 0.25,
+    "post--myth-fact--light": 0.21,
+    "square--myth-fact--light": 0.18,
+    "stories--myth-fact--light": 0.25
   }
 }

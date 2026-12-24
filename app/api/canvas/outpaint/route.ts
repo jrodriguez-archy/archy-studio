@@ -1,4 +1,4 @@
-import { DAILY, useAi } from '@/lib/assets';
+import { limitReached, limitResponse, useAi } from '@/lib/assets';
 import { extendPhoto, type Expand } from '@/lib/outpaint';
 import { currentUser } from '@/lib/team';
 
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   const expand: Expand = { top: side(body?.expand?.top), right: side(body?.expand?.right), bottom: side(body?.expand?.bottom), left: side(body?.expand?.left) };
   if (!body?.template || !body.image) return Response.json({ error: 'Pick the photo to extend.' }, { status: 400 });
   if (!expand.top && !expand.right && !expand.bottom && !expand.left) return Response.json({ error: 'The photo already fills its frame.' }, { status: 400 });
-  if (!(await useAi(me.id, 'outpaint'))) return Response.json({ error: `You extended ${DAILY.outpaint} photos today. Try again tomorrow.` }, { status: 429 });
+  if (!(await useAi(me.id, 'outpaint'))) return limitResponse(await limitReached(me.id, 'outpaint'));
   try {
     return Response.json(await extendPhoto({ template: body.template, image: body.image, expand, ownerId: me.id }));
   } catch (e) {

@@ -8,7 +8,7 @@ export function MakeDesigns({ doc }: { doc: boolean }) {
       <p>
         Once <Link href="/docs/connect-claude">Claude is connected</Link>, you ask for designs the way you would ask a designer. Claude
         reads the brief, chooses the template that fits, asks once for anything missing, writes the copy and delivers finished PNGs,
-        saved to your gallery.
+        saved to your library.
       </p>
 
       <H2 id="brief">Write a brief</H2>
@@ -38,7 +38,7 @@ export function MakeDesigns({ doc }: { doc: boolean }) {
         <Step><strong>Writes the copy</strong> to fit each format’s space, and renders every format.</Step>
         <Step><strong>Delivers</strong> the images with a download link and an <Ui>Edit in Canvas</Ui> link, says which template it chose and why, what was left out, and which photos are placeholders.</Step>
       </Steps>
-      <Shot src="/docs/set-panel.webp" alt="A set open in the gallery" caption="What you get: a set in the gallery, with every format, the copy and the template used." />
+      <Shot src="/docs/set-panel.webp" alt="A set open in the library" caption="What you get: a set in the library, with every format, the copy and the template used." />
 
       <H2 id="formats">Formats and covers</H2>
       <p>“All formats” means the social ones the template has:</p>
@@ -58,38 +58,52 @@ export function MakeDesigns({ doc }: { doc: boolean }) {
       <H2 id="options">Options, designs and themes</H2>
       <p>
         Ask for options (“give me two options”) and each one is a <strong>different template, design or theme</strong>, not the same
-        design with other words. Some templates come in several <strong>designs</strong> (layouts) and <strong>themes</strong> (colour
-        grounds, like Navy or Royal Blue{doc ? ' for Archy, or the three tracks, Dark and Light for DOC' : ''}). Ask for one by name: “the Navy theme”,
-        “the Grid Card design”.
+        design with other words. Some templates come in several <strong>designs</strong> (layouts) and <strong>themes</strong> (color
+        grounds, like Navy or Royal Blue{doc ? ' for Archy, or the three tracks, Dark and Light for DOC' : ''}). Claude picks the one that suits your
+        message; ask for one by name to choose it yourself: “the Navy theme”, “the Grid Card design”.
       </p>
 
       <H2 id="fit">When copy does not fit</H2>
-      <p>Studio never delivers a design with copy that does not fit. When it is too long for a format, that format is held back and Claude offers two choices:</p>
-      <Rows rows={[
-        ['Shorter copy', 'Claude says the exact maximum and offers a shorter version with the same facts.'],
-        ['Smaller text', 'The copy stays as written and the type gets a little smaller (down to 70%). You see a preview first; it is only made if you choose it.'],
-      ]} />
+      <p>Nothing holds a design back. When your copy is too long for a format, Studio sets it a little smaller (down to 70%) and delivers it, and Claude offers a shorter version with the same facts that keeps the normal size.</p>
       <p>Short copy is fine: the design fills its space by itself (headlines grow), so there is no need to add words.</p>
 
       <H2 id="left-out">Details left out</H2>
       <p>
         Each template has <strong>essential</strong> content (always there) and minor <strong>optional</strong> details. An optional
-        detail you do not have is left out with its label and the layout closes up: no time, and the date stands alone. If something
-        essential is missing, Claude asks for it, or suggests a template that works with what you have.
+        detail you do not have is left out with its label and the layout closes up: no time, and the date stands alone. An essential
+        detail Claude asked for and nobody has yet shows as a visible <strong>[placeholder]</strong> (“[Date]”), to fill when it comes.
       </p>
 
       <H2 id="sets">Sets and new versions</H2>
       <p>
-        Everything made from one brief is a <strong>set</strong>: its formats, retries and options stack as one card in the gallery. Ask for
+        Everything made from one brief is a <strong>set</strong>: its formats, retries and options stack as one card in the library. Ask for
         changes in the same conversation (“make the headline shorter”, “now the Navy theme”) and they join the same set.
       </p>
       <p>
-        To continue later, in another conversation, open the set in the gallery, choose <Ui>New version with Claude</Ui> in its menu, and
+        To continue later, in another conversation, open the set in the library, choose <Ui>New version with Claude</Ui> in its menu, and
         paste the prompt in Claude: it carries the template, the brief and the set.
       </p>
 
+      <H2 id="change">Change a design by asking</H2>
+      <p>
+        You do not need to open Canvas to change something: ask Claude in the chat, the way you would ask a designer. “Make the headline
+        shorter”, “use the photo of Dr. Patel”, “move the logo to the top”, “try the Navy theme”. Claude changes the design you are talking
+        about (the latest one, or the one you have open in Canvas, where you see each change as it happens) and saves it as a new version.
+      </p>
+      <Callout>
+        <strong>Your words stay yours.</strong> Claude never rewrites copy you gave it. If it thinks something would read better, it
+        suggests it on the side and you decide.
+      </Callout>
+
+      <H2 id="find">Find a design</H2>
+      <p>
+        Ask Claude for a design you made before by what it says or shows: “the hygienist one from last week”, “yesterday’s booth post
+        for Hinman”. It finds it among your designs and picks up from there (to change it, share it or add a format). When two match, it
+        asks which one.
+      </p>
+
       <H2 id="projects">Projects</H2>
-      <p>Name a project and Claude files the designs there: “save it in Chicago Midwinter 2027”. If it does not exist yet, Claude creates it (shared with the team, unless you say it is just for you). When you do not mention a project, designs stay in the gallery.</p>
+      <p>Name a project and Claude files the designs there: “save it in Chicago Midwinter 2027”. If it does not exist yet, Claude creates it, just for you unless you ask for a team project. When you do not mention a project, designs stay in your library.</p>
 
       <H2 id="from-studio">Start from Studio</H2>
       <ul>

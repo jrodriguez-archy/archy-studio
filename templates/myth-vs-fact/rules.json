@@ -1,0 +1,30 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "myth-label": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "myth": {
+      "maxLines": 3,
+      "minScale": 0.6
+    },
+    "fact-label": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "fact": {
+      "maxLines": 3,
+      "minScale": 0.6
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "stamp": {
+      "maxLines": 1,
+      "minScale": 0.85
+    }
+  },
+  "fill": false
+}

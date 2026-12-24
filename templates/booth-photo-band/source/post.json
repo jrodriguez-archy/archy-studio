@@ -201,7 +201,7 @@
     },
     "68F-0": {
       "id": "68F-0",
-      "name": "Mascot",
+      "name": "slot-art-mascot",
       "component": "SVG",
       "visible": true,
       "text": null,

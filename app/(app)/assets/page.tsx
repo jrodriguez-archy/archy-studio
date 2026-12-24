@@ -9,5 +9,5 @@ export const dynamic = 'force-dynamic';
 export default async function AssetsPage() {
   const me = (await currentUser())!;
   const library = await canvasLibrary(me);
-  return <AssetManager assets={library.assets} folders={library.folders} designs={{ mine: library.mine, team: library.team }} />;
+  return <AssetManager assets={library.assets} folders={library.folders} designs={{ mine: library.mine, team: library.team }} canPrivate={me.v2} />;
 }

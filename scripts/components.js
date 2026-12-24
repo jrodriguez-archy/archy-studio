@@ -7,12 +7,13 @@
 // window.__components() → { comps, safe }
 //   comps: [{ id, kind, name, parent, slot?, textId?, textSlot?, iconId? }] in visual order
 //          kind: background | group | text | button | icon | photo | partner | archy | tag | line | decoration
+//          (an art slot is a decoration with its slot: the graphic can be swapped)
 //   safe:  the safe area (the content frame of the design), in artboard px
 // window.__alignBox(id) → the box a component aligns in: its container without padding, or the safe area.
 (() => {
   const ARCHY = /^(Logo Archy|Archy Wordmark|Logo DOC|DOC Lockup)/;
   const BUTTON = /^(CTA|Button)$/i;
-  const DECORATION = /^(Mascot|Stars|Swoosh|Drinks Pattern|Pixel Dissolve|Rulers|BK Fade|Scrim|RIBBON|Border|Photo Panel|Cocktail|Illustration)/i;
+  const DECORATION = /^(slot-art-|Mascot|Stars|Swoosh|Drinks Pattern|Pixel Dissolve|Rulers|BK Fade|Scrim|RIBBON|Border|Photo Panel|Cocktail|Illustration)/i;
   const LINE = /^(Ruler|Divider|Dot)\b/;
   const GENERIC = /^(Label|Text|Title|Copy|Group|Vector|SVG|Frame|Info|Body|Row|Items|Hero|Mask|Wrapper)$/i;
 
@@ -22,7 +23,7 @@
   const isSvg = (el) => el.namespaceURI === 'http://www.w3.org/2000/svg';
   // "slot-text-ae-first-name" → "AE first name", "Photo Panel · Gradient Royal Blue" → "Photo panel", "RIBBON" → "Ribbon".
   const human = (s) => {
-    let t = s.replace(/^(slot-(text|image|logo)-|optional-)/, '').replace(/\s*·.*$/, '').replace(/-/g, ' ').trim();
+    let t = s.replace(/^(slot-(text|image|logo|art)-|optional-)/, '').replace(/\s*·.*$/, '').replace(/-/g, ' ').trim();
     if (t === t.toUpperCase()) t = t.toLowerCase();
     t = t.replace(/\b(ae|cta|og)\b/gi, (w) => w.toUpperCase());
     return t.charAt(0).toUpperCase() + t.slice(1).replace(/\b([A-Z])([a-z]+)\b/g, (w, a, b) => (/^(AE|CTA|OG)$/.test(w) ? w : a.toLowerCase() + b));
@@ -58,6 +59,8 @@
         return [add({ id, kind: 'photo', name: /^photo$/i.test(what) ? 'Photo' : `${what} photo`, slot })];
       }
       if (type === 'text') return [add({ id, kind: 'text', name: human(slot), slot })];
+      // The graphic chosen for the piece (lib/art.ts): a decoration that can be swapped for another one.
+      if (type === 'art') return [add({ id, kind: 'decoration', name: human(name || slot), slot })];
       if (BUTTON.test(name)) {
         const t = firstText(el), icon = el.querySelector('svg[data-node]');
         return [add({ id, kind: 'button', name: t ? fromText(t.textContent) : 'Button', textId: t ? idOf(t) : undefined, textSlot: t?.dataset.slot, iconId: icon ? idOf(icon) : undefined })];

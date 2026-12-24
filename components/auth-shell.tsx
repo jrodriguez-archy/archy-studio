@@ -1,7 +1,7 @@
 import { BrandLockup } from '@/components/brand-lockup';
 import { PixelField } from '@/components/pixel-field';
 
-// Frame for the access screens (sign in, create password, authorize Claude): live Archy Pixel Gradient
+// Frame for the access screens (sign in, authorize Claude): live Archy Pixel Gradient
 // behind a white card with the Studio lockup. Inside the app, plain white.
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (

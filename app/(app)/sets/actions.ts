@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { propose } from '@/lib/proposals';
-import { archiveSet, deleteSet, moveSet, renameSet, restoreSet } from '@/lib/sets';
+import { archiveSet, deleteSet, moveSet, renameSet, restoreSet, shareSet } from '@/lib/sets';
 import { currentUser } from '@/lib/team';
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -24,6 +24,7 @@ export async function renameSetAction(setId: string, title: string) { return run
 export async function archiveSetAction(setId: string) { return run((me) => archiveSet(me, setId)); }
 export async function restoreSetAction(setId: string) { return run((me) => restoreSet(me, setId)); }
 export async function deleteSetAction(setId: string) { return run((me) => deleteSet(me, setId)); }
+export async function shareSetAction(setId: string, shared: boolean) { return run((me) => shareSet(me, setId, shared)); }
 // An exploration proposed as a future template (anyone on the team; admins follow it up).
 export async function proposeSetAction(setId: string, note: string) { return run((me) => propose(me.id, setId, note)); }
 

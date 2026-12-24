@@ -1,0 +1,58 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "eyebrow": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "number": {
+      "maxLines": 1,
+      "minScale": 0.6
+    },
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "subline": {
+      "maxLines": 2,
+      "minScale": 0.85
+    }
+  },
+  "art": {
+    "art-mascot": {
+      "about": "Archy for this message, or an illustration of the scene (ink: people at the practice, the team, the event) when the message is about people rather than Archy. Not on the Royal theme.",
+      "accepts": [
+        "mascot",
+        "mascot-2d",
+        "illustration",
+        "image"
+      ],
+      "illustration": [
+        "ink"
+      ]
+    }
+  },
+  "designs": {
+    "thank-you": {
+      "art": {
+        "art-mascot": {
+          "group": "expr",
+          "about": "A small space: Archy's half-body face, or one sticker illustration (a single object that says the message: a trophy, a gift, the tool of the role). Not on the Royal theme.",
+          "accepts": [
+            "mascot",
+            "mascot-2d",
+            "illustration",
+            "image"
+          ],
+          "illustration": [
+            "sticker"
+          ]
+        }
+      }
+    }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
+  }
+}

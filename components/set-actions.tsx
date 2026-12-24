@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import {
   BulbIcon,
   Archive02Icon, ArrowTurnBackwardIcon, Copy01Icon, Delete02Icon, Download04Icon, Folder01Icon, FolderExportIcon,
-  Link01Icon, PackageIcon, PaintBoardIcon, PencilEdit02Icon, SparklesIcon, ViewIcon,
+  Link01Icon, PackageIcon, PaintBoardIcon, PencilEdit02Icon, SparklesIcon, Pdf01Icon, SquareLock02Icon, UserGroupIcon, ViewIcon,
 } from '@hugeicons/core-free-icons';
 import { copy, type Action } from '@/components/action-menu';
 import { ProjectDialog } from '@/components/project-dialog';
@@ -20,7 +20,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { createProjectAction } from '@/app/(app)/projects/actions';
-import { archiveSetAction, deleteSetAction, moveSetAction, proposeSetAction, renameSetAction, restoreSetAction } from '@/app/(app)/sets/actions';
+import { archiveSetAction, deleteSetAction, moveSetAction, proposeSetAction, renameSetAction, restoreSetAction, shareSetAction } from '@/app/(app)/sets/actions';
 import { formatLabel, humanize, isExploration, type PieceSet } from '@/lib/gallery-shared';
 import { downloadSet } from '@/lib/download-set';
 
@@ -43,7 +43,8 @@ function versionPrompt(set: PieceSet) {
 }
 
 // Actions for one set (gallery, project pages) or one archived set (Archive page), plus the dialogs they open.
-export function useSetActions({ set, projects, canManage, onOpen }: { set: PieceSet; projects: ProjectLink[]; canManage: boolean; onOpen?: () => void }) {
+// `canShare`: Share with team / Make private (Studio 2.0, or a private design someone can manage).
+export function useSetActions({ set, projects, canManage, canShare = false, onOpen }: { set: PieceSet; projects: ProjectLink[]; canManage: boolean; canShare?: boolean; onOpen?: () => void }) {
   const [renaming, setRenaming] = useState(false);
   const [proposing, setProposing] = useState(false);
   const [creating, setCreating] = useState(false);
@@ -64,7 +65,10 @@ export function useSetActions({ set, projects, canManage, onOpen }: { set: Piece
   const open: Action[] = onOpen ? [{ label: 'Open', icon: ViewIcon, onSelect: onOpen }] : [];
   // Canvas opens the lead design with the set's other formats beside it, as artboards.
   const edit: Action[] = [{ label: 'Edit in Canvas', icon: PaintBoardIcon, onSelect: () => router.push(`/canvas/${set.lead.id}`) }];
+  // A document (an exploration in pages) downloads as one PDF too.
+  const pages = set.pieces.length > 0 && set.pieces.every((p) => /^page-\d+$/.test(p.format));
   const downloads: Action[] = [
+    ...(pages ? [{ label: 'Download PDF', icon: Pdf01Icon, onSelect: () => download(`/api/sets/${set.id}/pdf?download=1`) }] : []),
     { label: many ? `Download all (${set.pieces.length})` : 'Download', icon: many ? PackageIcon : Download04Icon, onSelect: () => (many ? downloadSet(set.id) : download(set.lead.file)) },
     ...(many ? [{ label: 'Download format', icon: Download04Icon, items: set.pieces.map((p) => ({ label: formatLabel(p.format), hint: set.templates.length > 1 ? p.title : `${p.width}×${p.height}`, onSelect: () => download(p.file) })) }] : []),
   ];
@@ -92,6 +96,9 @@ export function useSetActions({ set, projects, canManage, onOpen }: { set: Piece
           ],
         },
         { label: 'Rename…', icon: PencilEdit02Icon, disabled: !canManage, onSelect: () => setRenaming(true) },
+        ...(canShare ? [set.shared
+          ? { label: 'Make private', icon: SquareLock02Icon, onSelect: () => run(() => shareSetAction(set.id, false), 'Private', () => run(() => shareSetAction(set.id, true))) }
+          : { label: 'Share with team', icon: UserGroupIcon, onSelect: () => run(() => shareSetAction(set.id, true), 'Shared with the team', () => run(() => shareSetAction(set.id, false))) }] : []),
         ...(isExploration(set.lead.template)
           ? [set.lead.proposed
             ? { label: 'Proposed as template', icon: BulbIcon, disabled: true, onSelect: () => {} }

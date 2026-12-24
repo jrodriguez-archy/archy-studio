@@ -4,6 +4,8 @@ import { PageHeader, Pills, Segmented } from '@/components/app-shell';
 import { GalleryEmpty } from '@/components/gallery-empty';
 import { GalleryFeed } from '@/components/gallery-feed';
 import { GetStarted } from '@/components/get-started';
+import { LibraryLinks } from '@/components/library-links';
+import { listLinks } from '@/lib/library-links';
 import { EXAMPLE_BRIEFS } from '@/lib/example-briefs';
 import { onboardingState } from '@/lib/onboarding';
 import { TYPES, loadPieces } from '@/lib/gallery';
@@ -14,26 +16,33 @@ import { currentUser } from '@/lib/team';
 
 // Same segment as the (app) layout, so its title template does not reach this page.
 export async function generateMetadata() {
-  return { title: { absolute: `Gallery · ${BRANDS[await currentBrand()].studio}` } };
+  const me = await currentUser();
+  return { title: { absolute: `${me?.v2 ? 'Designs' : 'Gallery'} · ${BRANDS[await currentBrand()].studio}` } };
 }
 export const dynamic = 'force-dynamic';
 
-export default async function GalleryPage({ searchParams }: { searchParams: Promise<{ all?: string; type?: string; made?: string; set?: string; preview?: string }> }) {
-  const { all, type, made: rawMade, set, preview } = await searchParams;
+export default async function GalleryPage({ searchParams }: { searchParams: Promise<{ all?: string; shared?: string; type?: string; made?: string; set?: string; preview?: string }> }) {
+  const { all: rawAll, shared: rawShared, type, made: rawMade, set, preview } = await searchParams;
   // Made from a template, or an exploration (designed in the brand kit when no template fits).
   const made = rawMade === 'template' || rawMade === 'exploration' ? rawMade : undefined;
   // ?preview=welcome: the Gallery as someone new sees it (nothing done, no designs), changing nothing.
   const welcome = preview === 'welcome';
   // A shared set link (?set=) of the other brand switches to it first.
-  if (set) await followRecord('renders', set, `/?${new URLSearchParams({ ...(all ? { all } : {}), ...(type ? { type } : {}), ...(made ? { made } : {}), set })}`, true);
+  if (set) await followRecord('renders', set, `/?${new URLSearchParams({ ...(rawAll ? { all: rawAll } : {}), ...(rawShared ? { shared: rawShared } : {}), ...(type ? { type } : {}), ...(made ? { made } : {}), set })}`, true);
   const me = (await currentUser())!;
+  // Studio 2.0: Mine, Shared (what the team sees) and, for the admin, Everyone (private included).
+  // Without 2.0, Team is everything shared, as before.
+  const sharedOnly = me.v2 && (!!rawShared || (!!rawAll && !me.is_admin));
+  const all = rawAll ?? (sharedOnly ? '1' : undefined);
+  const everyone = me.v2 && !!rawAll && me.is_admin;
   const mine = !all; // default: the signed-in person's own pieces
   const kind = TYPES.find((t) => t.key === type);
   const brand = await currentBrand();
-  const [loaded, projects, real] = await Promise.all([
-    welcome ? [] : loadPieces({ userId: mine ? me.id : undefined, made, viewerId: me.id }),
+  const [loaded, projects, real, links] = await Promise.all([
+    welcome ? [] : loadPieces({ userId: mine ? me.id : undefined, made, sharedOnly, viewerId: me.id }),
     listProjects(me).catch(() => []),
     welcome ? null : onboardingState(me),
+    me.v2 && !welcome && !made ? listLinks(me, sharedOnly ? 'shared' : all ? 'all' : 'mine', brand) : [],
   ]);
   // A set link (Copy link, a proposal, Canvas's way back) opens that set even when it is older than the
   // first page, or someone else's in Mine; an archived one opens in Archive.
@@ -45,9 +54,12 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
   }
   const onboarding = real ?? { show: true, complete: false, steps: { claude: false, design: false, canvas: false }, latestPieceId: null };
 
-  const href = (p: { all?: boolean; type?: string; made?: string }) => {
+  const view = sharedOnly ? 'shared' : all ? 'all' : 'mine';
+  const href = (p: { all?: boolean; type?: string; made?: string; view?: string }) => {
     const s = new URLSearchParams();
-    if (p.all) s.set('all', '1');
+    const v = p.view ?? (p.all ? (me.v2 ? view : 'all') : 'mine');
+    if (v === 'shared') s.set('shared', '1');
+    else if (v === 'all') s.set('all', '1');
     if (p.type) s.set('type', p.type);
     if (p.made) s.set('made', p.made);
     return s.size ? `/?${s}` : '/';
@@ -55,10 +67,14 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader title="Gallery" description={mine ? 'The designs you made with Studio.' : 'Every design the team made with Studio.'}>
+      <PageHeader title={me.v2 ? 'Designs' : 'Gallery'} description={me.v2 ? (mine ? 'Yours. Private until you share them.' : everyone ? 'Everyone’s, private included.' : 'Shared with the team.') : mine ? 'The designs you made with Studio.' : 'Every design the team made with Studio.'}>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <Segmented
-            items={[
+            items={me.v2 ? [
+              { href: href({ view: 'mine', type, made }), label: 'Mine', active: mine },
+              { href: href({ view: 'shared', type, made }), label: 'Shared', active: sharedOnly },
+              ...(me.is_admin ? [{ href: href({ view: 'all', type, made }), label: 'Everyone', active: everyone }] : []),
+            ] : [
               { href: href({ type, made }), label: 'Mine', active: mine },
               { href: href({ all: true, type, made }), label: 'Team', active: !mine },
             ]}
@@ -82,8 +98,10 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
 
       {onboarding.show && <GetStarted state={onboarding} brief={EXAMPLE_BRIEFS[brand][0]} preview={welcome} />}
 
+      <LibraryLinks links={links} me={me} />
+
       <GalleryFeed
-        initial={pieces} filter={{ userId: mine ? me.id : undefined, made }} leadFormats={kind?.formats} projects={projects} me={me}
+        initial={pieces} filter={{ userId: mine ? me.id : undefined, made, sharedOnly }} leadFormats={kind?.formats} projects={projects} me={me}
         empty={made === 'exploration' ? (
           <div className="rounded-xl bg-foreground/[0.03] px-6 py-24 text-center">
             <p className="font-medium">No explorations yet</p>

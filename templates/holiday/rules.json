@@ -1,0 +1,72 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "subline": {
+      "maxLines": 2,
+      "minScale": 0.85
+    }
+  },
+  "art": {
+    "art-mascot": {
+      "about": "A small space: Archy's half-body face, or one sticker illustration (a single object that says the message: a trophy, a gift, the tool of the role). Not on the Royal theme.",
+      "accepts": [
+        "mascot",
+        "mascot-2d",
+        "illustration",
+        "image"
+      ],
+      "illustration": [
+        "sticker"
+      ]
+    }
+  },
+  "designs": {
+    "peek": {
+      "art": {
+        "art-mascot": {
+          "accepts": [
+            "mascot"
+          ],
+          "form": "head",
+          "about": "Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral)."
+        }
+      }
+    },
+    "corner": {
+      "art": {
+        "art-mascot": {
+          "accepts": [
+            "mascot"
+          ],
+          "form": "head",
+          "about": "Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral)."
+        }
+      }
+    },
+    "peek-mascot-2d": {
+      "art": {
+        "art-mascot": {
+          "group": "expr",
+          "about": "A small space: Archy's half-body face, or one sticker illustration (a single object that says the message: a trophy, a gift, the tool of the role). Not on the Royal theme.",
+          "accepts": [
+            "mascot",
+            "mascot-2d",
+            "illustration",
+            "image"
+          ],
+          "illustration": [
+            "sticker"
+          ]
+        }
+      }
+    }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
+  }
+}

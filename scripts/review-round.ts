@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { catalog } from '../lib/catalog';
-import { missingColumn } from '../lib/explore-round';
+import { missingColumn } from '../lib/review-columns';
 import { render } from '../lib/renderer';
 import { storeFiles } from '../lib/renders';
 import { supabaseAdmin } from '../lib/supabase/admin';
@@ -32,6 +32,9 @@ const SMALL: Record<string, { formats: string[]; cases: string[] }> = {
   'ae-spotlight': { formats: ['post'], cases: ['realistic'] },
 };
 const small = process.argv.includes('--small');
+// --picks <file.json>: exactly these pieces ([{ template, format, case }], format keyed like the round:
+// `post` or `post--versus--navy`). A chosen short round across many templates.
+const picksFile = arg('picks');
 // --template <id>: one new template, short round (realistic and short in every format; three themes on
 // the main format). For reviewing a template newly prepared in Paper.
 const single = arg('template');
@@ -42,7 +45,7 @@ async function main() {
   const db = supabaseAdmin();
   const ROOT = process.cwd();
   const engine = (await Promise.all(['fit.js', 'edits.js', 'components.js'].map((f) => readFile(path.join(ROOT, 'scripts', f), 'utf8')))).join('\n');
-  // Template rounds only (exploration rounds count on their own); before the exploration_review migration, every round.
+  // Template rounds only (old exploration rounds count on their own); before the exploration_review migration, every round.
   const lastOf = (kind: boolean) => { const q = db.from('review_rounds').select('id, number'); return (kind ? q.eq('kind', 'template') : q).order('number', { ascending: false }).limit(1).maybeSingle(); };
   let { data: last, error: lastError } = await lastOf(true);
   if (missingColumn(lastError)) ({ data: last } = await lastOf(false));
@@ -52,12 +55,13 @@ async function main() {
     for (const p of (data ?? []) as Prev[]) prev.set(`${p.template}|${p.format}|${p.case}`, p);
   }
   const number = (last?.number ?? 0) + 1;
-  if (single && !(await catalog()).some((i) => i.manifest.id === single)) throw new Error(`Unknown template: ${single}`);
+  if (single && !(await catalog(undefined, true)).some((i) => i.manifest.id === single)) throw new Error(`Unknown template: ${single}`);
   const { data: round, error } = await db.from('review_rounds').insert({ number, note: note ?? (single ? `New template: ${single}` : null) }).select('id').single();
   if (error) throw new Error(error.message);
   console.log(`Round ${number}${note ? `: ${note}` : ''}`);
 
-  const items = await catalog();
+  const items = await catalog(undefined, true);
+  const picks = picksFile ? new Set((JSON.parse(await readFile(picksFile, 'utf8')) as { template: string; format: string; case: string }[]).map((p) => `${p.template}|${p.format}|${p.case}`)) : null;
   const jobs: (() => Promise<void>)[] = [];
   let rendered = 0, carried = 0, failed = 0;
   for (const [index, { manifest, config }] of items.entries()) {
@@ -70,22 +74,23 @@ async function main() {
       for (const plain of formats) {
         // The stored format names the design and theme (`post--the-arch--navy`) except for the default.
         const format = comboFormat(plain, combo.key);
-        for (const c of await casesFor(manifest, config, plain, { themes: !combo.key && plain === formats[0], index })) {
+        for (const c of await casesFor(manifest, config, plain, { themes: !combo.key && plain === formats[0], index, design: combo.design })) {
           if (small && !(SMALL[id]?.formats.includes(plain) && SMALL[id].cases.includes(c.case))) continue;
+          if (picks && !picks.has(`${id}|${format}|${c.case}`)) continue;
           if (single && (id !== single || !(['realistic', 'short'].includes(c.case) || (plain === formats[0] && ['theme:dark', 'theme:blue', 'theme:light'].includes(c.case))))) continue;
           const key = `${id}|${format}|${c.case}`;
           const before = prev.get(key);
           const fingerprint = createHash('sha1').update([engine, ...files, JSON.stringify(c.slots), JSON.stringify(c.edits)].join('\u0000')).digest('hex');
           const base = { round_id: round.id, template: id, format, case: c.case, slots: c.slots, edits: c.edits, prev_item_id: before?.id ?? null, fingerprint };
           // Unchanged (or not asked for): same image, same status.
-          if (!small && !single && before && (!touch || before.fingerprint === fingerprint)) {
+          if (!small && !single && !picks && before && (!touch || before.fingerprint === fingerprint)) {
             jobs.push(async () => {
               await db.from('review_items').insert({ ...base, slots: before.slots, edits: before.edits, fingerprint: before.fingerprint, storage_path: before.storage_path, width: before.width, height: before.height, report: before.report, status: before.status });
               carried++;
             });
             continue;
           }
-          if (!touch && !small && !single) continue;
+          if (!touch && !small && !single && !picks) continue;
           jobs.push(async () => {
             try {
               let slots = { ...c.slots };

@@ -1,0 +1,95 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review. CTA: kept clear of the product image (Panel), where a long CTA would run onto it. Big Offer Peek: the offer keeps clear of Archy’s head.",
+  "slots": {
+    "badge": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "subline": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85,
+      "block": "CTA Button",
+      "avoid": [
+        {
+          "node": "slot-image-product",
+          "gap": 24
+        }
+      ]
+    },
+    "offer": {
+      "maxLines": 1,
+      "minScale": 0.6
+    },
+    "offer-unit": {
+      "maxLines": 1,
+      "minScale": 0.85
+    }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
+  },
+  "art": {
+    "art-mascot": {
+      "about": "Archy for this message: the face and pose carry the mood. Any 2D render, the flat mascot or an agent; an illustration later."
+    },
+    "art-product": {
+      "about": "The object of the offer drawn whole on the ground, no box, inside the margins: a sticker of the gift or product (find_illustrations, or make_illustration with register sticker), a scene (ink or fine) when people carry the message, or Archy. A product photo belongs in a design where it runs edge to edge.",
+      "accepts": [
+        "illustration",
+        "mascot",
+        "mascot-2d",
+        "image"
+      ],
+      "anchor": "corner"
+    }
+  },
+  "designs": {
+    "big-offer-peek": {
+      "art": {
+        "art-mascot": {
+          "accepts": [
+            "mascot"
+          ],
+          "form": "head",
+          "about": "Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral)."
+        }
+      },
+      "slots": {
+        "offer": {
+          "maxLines": 1,
+          "minScale": 0.6,
+          "avoid": [
+            {
+              "node": "slot-art-mascot",
+              "gap": 24
+            }
+          ]
+        }
+      }
+    },
+    "panel": {
+      "slots": {
+        "cta": {
+          "maxLines": 1,
+          "minScale": 0.85,
+          "block": "CTA Button",
+          "avoid": [
+            {
+              "node": "slot-art-product",
+              "gap": 24
+            }
+          ]
+        }
+      }
+    }
+  }
+}

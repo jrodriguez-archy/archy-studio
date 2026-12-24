@@ -13,13 +13,13 @@ import { casesFor, combosOf, comboFormat } from './review-cases';
 async function main() {
   const [outDir = path.join(process.cwd(), '.qa'), ...only] = process.argv.slice(2);
   await mkdir(outDir, { recursive: true });
-  const items = (await catalog()).filter((i) => !only.length || only.includes(i.manifest.id));
+  const items = (await catalog(undefined, true)).filter((i) => !only.length || only.includes(i.manifest.id));
   const rows: string[] = [];
   for (const [index, { manifest, config }] of items.entries()) {
     for (const combo of combosOf(manifest)) for (const format of Object.keys(combo.formats)) {
       const shown = comboFormat(format, combo.key);
       // The same realistic cases as Template review (scripts/review-cases.ts).
-      for (const { case: name, slots } of await casesFor(manifest, config, format, { index })) {
+      for (const { case: name, slots } of await casesFor(manifest, config, format, { index, design: combo.design })) {
         try {
           const out = await render({ template: manifest.id, format, design: combo.design, theme: combo.theme, slots, fillDefaults: true, inspect: true });
           const f = out.report.fill;

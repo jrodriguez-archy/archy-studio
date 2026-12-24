@@ -71,7 +71,7 @@ const ResizeContext = createContext<ReturnType<typeof useSideWidth> | null>(null
 
 // Left rail on a faint grey layer (the login's card-on-ground idea): Studio lockup, icon nav with the
 // active page lifted onto white, account at the bottom. Collapsed, only icons remain, with tooltips.
-export function Sidebar({ sections, admin, projects, me, email, name, brand, brands }: { sections: NavSection[]; admin: NavItem[] | null; projects: ProjectLink[]; me?: { id: string; is_admin: boolean }; email: string; name: string; brand: Brand; brands: Brand[] | null }) {
+export function Sidebar({ sections, admin, projects, me, email, name, brand, brands }: { sections: NavSection[]; admin: NavItem[] | null; projects: ProjectLink[]; me?: { id: string; is_admin: boolean; v2?: boolean }; email: string; name: string; brand: Brand; brands: Brand[] | null }) {
   const { collapsed } = useSidebar();
   const toggle = useContext(ToggleContext);
   const size = useContext(ResizeContext);

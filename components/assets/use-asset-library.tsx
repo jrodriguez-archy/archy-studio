@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  SquareLock02Icon, UserGroupIcon,
   DashboardSquare01Icon, Delete02Icon, Folder01Icon, FolderAddIcon, FolderExportIcon, GridIcon, ImageUploadIcon,
   MagicWand01Icon, PaintBoardIcon, PencilEdit02Icon, Scissor01Icon, UserIcon, ZoomInAreaIcon,
 } from '@hugeicons/core-free-icons';
@@ -12,6 +13,7 @@ import type { Asset, Folder } from '@/lib/assets';
 import { PALETTES, pixelBackground, pixelDissolve, pixelTone, type Tone } from '@/lib/pixel-effects';
 import { AiDialog, AssetViewer, ConfirmDialog, NameDialog, PixelBackgroundDialog, RenameDialog } from './dialogs';
 import { bump, foldersWithSession, session, withSession, type Lists } from './session';
+import { LimitError, isLimit, showFailure } from '@/components/limit-notice';
 
 /** Where the list is: one folder, the images in no folder (null), or every image ('all', the page only). */
 export type Place = string | null | 'all';
@@ -19,8 +21,10 @@ export type Place = string | null | 'all';
 // The team's images and everything that can be done with them, shared by the Assets page and the
 // Canvas panel: one library, so what happens in one shows in the other. `target`/`onPick`: the photo
 // or logo selected on a design (Canvas), where a click places an image.
-export function useAssetLibrary({ assets, folders: baseFolders, target = null, onPick = () => {}, start = null, onUseInDesign }: {
+export function useAssetLibrary({ assets, folders: baseFolders, target = null, onPick = () => {}, start = null, onUseInDesign, canPrivate = false }: {
   assets: Lists; folders: Folder[]; target?: string | null; onPick?: (value: string) => void; start?: Place;
+  /** Studio 2.0: own images can be made private (and private ones shared). */
+  canPrivate?: boolean;
   /** The page offers "Use in a design…" (Canvas does not need it). */
   onUseInDesign?: (a: Asset) => void;
 }) {
@@ -192,7 +196,7 @@ export function useAssetLibrary({ assets, folders: baseFolders, target = null, o
       if (viewerJobRef.current === key) { followJob(null); setViewing(a.id); }
     } catch (e) {
       if (viewerJobRef.current === key) followJob(null);
-      toast.error((e as Error).message);
+      showFailure(e);
     } finally { setWorking((w) => w.filter((x) => x.key !== key)); }
   };
   const send = async (body: FormData) => {
@@ -202,9 +206,18 @@ export function useAssetLibrary({ assets, folders: baseFolders, target = null, o
     if (!res.ok) throw new Error(data.error ?? 'Could not save the image.');
     return data.asset as Asset;
   };
+  // The person's mask is made (and counted) on the server first: a daily limit reached is said as such.
+  const maskReady = async (id: string) => {
+    const res = await fetch(`/api/assets/${id}/mask`);
+    if (res.ok) return;
+    const data = await res.json().catch(() => ({}));
+    if (isLimit(res, data)) throw new LimitError(data.error);
+    throw new Error(data.error ?? 'Could not separate the person.');
+  };
   const post = async (url: string, body?: unknown) => {
     const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body ?? {}) });
     const data = await res.json().catch(() => ({}));
+    if (isLimit(res, data)) throw new LimitError(data.error);
     if (!res.ok) throw new Error(data.error ?? 'Something went wrong. Try again.');
     return data.asset as Asset;
   };
@@ -257,6 +270,12 @@ export function useAssetLibrary({ assets, folders: baseFolders, target = null, o
     ...(mineIds.has(a.id) ? [
       { separator: true } as const,
       { label: 'Rename…', icon: PencilEdit02Icon, onSelect: () => setRenaming(a) },
+      ...(canPrivate || !a.shared ? [{ label: a.shared ? 'Make private' : 'Share with team', icon: a.shared ? SquareLock02Icon : UserGroupIcon, onSelect: async () => {
+        const res = await fetch(`/api/assets/${a.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shared: !a.shared }) });
+        if (!res.ok) { toast.error((await res.json().catch(() => ({}))).error ?? 'Could not change it.'); return; }
+        toast.success(a.shared ? 'Private' : 'Shared with the team');
+        location.reload();
+      } }] : []),
       { label: 'Remove from Assets', icon: Delete02Icon, destructive: true, onSelect: async () => {
         const res = await fetch(`/api/assets/${a.id}`, { method: 'DELETE' });
         const msg = res.ok ? null : (await res.json().catch(() => ({}))).error ?? 'Could not remove it.';
@@ -292,7 +311,7 @@ export function useAssetLibrary({ assets, folders: baseFolders, target = null, o
         const a = pixelBg!;
         const name = PALETTES.find((p) => p.key === palette)!.label.toLowerCase();
         setPixelBg(null);
-        effect(a, `pixel background ${name}`, (src) => pixelBackground(src, `/api/assets/${a.id}/mask`, palette, size));
+        effect(a, `pixel background ${name}`, async (src) => { await maskReady(a.id); return pixelBackground(src, `/api/assets/${a.id}/mask`, palette, size); });
       }} />
       <NameDialog key={naming ? `name:${naming.title}:${naming.initial}` : 'name:none'} state={naming} onClose={() => setNaming(null)} />
       <ConfirmDialog state={confirming} onClose={() => setConfirming(null)} />

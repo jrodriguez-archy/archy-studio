@@ -1,0 +1,2770 @@
+{
+  "id": "referral",
+  "title": "Referral",
+  "description": "Referral: A referral program: refer a practice, both get something. 2 designs (Celebrate, Give Get) in 4 themes.",
+  "formats": {
+    "post": {
+      "label": "Post 1080×1350",
+      "width": 1080,
+      "height": 1350,
+      "html": "post.html"
+    },
+    "square": {
+      "label": "Square 1080×1080",
+      "width": 1080,
+      "height": 1080,
+      "html": "square.html"
+    },
+    "stories": {
+      "label": "Stories 1080×1920",
+      "width": 1080,
+      "height": 1920,
+      "html": "stories.html"
+    }
+  },
+  "variants": {},
+  "slots": {
+    "art-mascot": {
+      "type": "art",
+      "default": null,
+      "perFormat": {
+        "post": {},
+        "square": {},
+        "stories": {},
+        "post--celebrate--navy": {},
+        "square--celebrate--navy": {},
+        "stories--celebrate--navy": {},
+        "post--celebrate--white": {},
+        "square--celebrate--white": {},
+        "stories--celebrate--white": {},
+        "post--give-get--ice": {},
+        "square--give-get--ice": {},
+        "stories--give-get--ice": {},
+        "post--give-get--navy": {},
+        "square--give-get--navy": {},
+        "stories--give-get--navy": {},
+        "post--give-get--royal": {},
+        "square--give-get--royal": {},
+        "stories--give-get--royal": {},
+        "post--give-get--white": {},
+        "square--give-get--white": {},
+        "stories--give-get--white": {}
+      }
+    },
+    "badge": {
+      "type": "text",
+      "default": "Refer a dentist",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--celebrate--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square--celebrate--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--celebrate--navy": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "post--celebrate--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "square--celebrate--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        },
+        "stories--celebrate--white": {
+          "fontFamily": "\"Inter-Bold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "28px",
+          "letterSpacing": "0.08em"
+        }
+      },
+      "limits": {
+        "post": {
+          "maxCharsPerLine": 68,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square": {
+          "maxCharsPerLine": 68,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "stories": {
+          "maxCharsPerLine": 68,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "post--celebrate--navy": {
+          "maxCharsPerLine": 68,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--celebrate--navy": {
+          "maxCharsPerLine": 68,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "stories--celebrate--navy": {
+          "maxCharsPerLine": 68,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "post--celebrate--white": {
+          "maxCharsPerLine": 68,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--celebrate--white": {
+          "maxCharsPerLine": 68,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "stories--celebrate--white": {
+          "maxCharsPerLine": 68,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        }
+      }
+    },
+    "reward": {
+      "type": "text",
+      "default": "$500",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "280px",
+          "fontWeight": 600,
+          "lineHeight": "310px",
+          "letterSpacing": "-0.05em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "210px",
+          "fontWeight": 600,
+          "lineHeight": "232px",
+          "letterSpacing": "-0.05em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "340px",
+          "fontWeight": 600,
+          "lineHeight": "370px",
+          "letterSpacing": "-0.05em"
+        },
+        "post--celebrate--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "280px",
+          "fontWeight": 600,
+          "lineHeight": "310px",
+          "letterSpacing": "-0.05em"
+        },
+        "square--celebrate--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "210px",
+          "fontWeight": 600,
+          "lineHeight": "232px",
+          "letterSpacing": "-0.05em"
+        },
+        "stories--celebrate--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "340px",
+          "fontWeight": 600,
+          "lineHeight": "370px",
+          "letterSpacing": "-0.05em"
+        },
+        "post--celebrate--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "280px",
+          "fontWeight": 600,
+          "lineHeight": "310px",
+          "letterSpacing": "-0.05em"
+        },
+        "square--celebrate--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "210px",
+          "fontWeight": 600,
+          "lineHeight": "232px",
+          "letterSpacing": "-0.05em"
+        },
+        "stories--celebrate--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "340px",
+          "fontWeight": 600,
+          "lineHeight": "370px",
+          "letterSpacing": "-0.05em"
+        }
+      },
+      "limits": {
+        "post": {
+          "maxCharsPerLine": 6,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 280,
+            "min": 168
+          },
+          "roomPx": 1080
+        },
+        "square": {
+          "maxCharsPerLine": 8,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 210,
+            "min": 126
+          },
+          "roomPx": 1080
+        },
+        "stories": {
+          "maxCharsPerLine": 5,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 340,
+            "min": 204
+          },
+          "roomPx": 1080
+        },
+        "post--celebrate--navy": {
+          "maxCharsPerLine": 6,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 280,
+            "min": 168
+          },
+          "roomPx": 1080
+        },
+        "square--celebrate--navy": {
+          "maxCharsPerLine": 8,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 210,
+            "min": 126
+          },
+          "roomPx": 1080
+        },
+        "stories--celebrate--navy": {
+          "maxCharsPerLine": 5,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 340,
+            "min": 204
+          },
+          "roomPx": 1080
+        },
+        "post--celebrate--white": {
+          "maxCharsPerLine": 6,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 280,
+            "min": 168
+          },
+          "roomPx": 1080
+        },
+        "square--celebrate--white": {
+          "maxCharsPerLine": 8,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 210,
+            "min": 126
+          },
+          "roomPx": 1080
+        },
+        "stories--celebrate--white": {
+          "maxCharsPerLine": 5,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 340,
+            "min": 204
+          },
+          "roomPx": 1080
+        }
+      }
+    },
+    "headline": {
+      "type": "text",
+      "default": "for every practice you bring to Archy.",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "72px",
+          "fontWeight": 600,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.02em"
+        },
+        "square": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 600,
+          "lineHeight": "60px",
+          "letterSpacing": "-0.02em"
+        },
+        "stories": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "88px",
+          "fontWeight": 600,
+          "lineHeight": "94px",
+          "letterSpacing": "-0.02em"
+        },
+        "post--celebrate--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "72px",
+          "fontWeight": 600,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.02em"
+        },
+        "square--celebrate--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 600,
+          "lineHeight": "60px",
+          "letterSpacing": "-0.02em"
+        },
+        "stories--celebrate--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "88px",
+          "fontWeight": 600,
+          "lineHeight": "94px",
+          "letterSpacing": "-0.02em"
+        },
+        "post--celebrate--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "72px",
+          "fontWeight": 600,
+          "lineHeight": "76px",
+          "letterSpacing": "-0.02em"
+        },
+        "square--celebrate--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "56px",
+          "fontWeight": 600,
+          "lineHeight": "60px",
+          "letterSpacing": "-0.02em"
+        },
+        "stories--celebrate--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "88px",
+          "fontWeight": 600,
+          "lineHeight": "94px",
+          "letterSpacing": "-0.02em"
+        },
+        "post--give-get--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "114px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "square--give-get--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "92px",
+          "fontWeight": 600,
+          "lineHeight": "92px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "stories--give-get--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "140px",
+          "fontWeight": 600,
+          "lineHeight": "138px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "post--give-get--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "114px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "square--give-get--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "92px",
+          "fontWeight": 600,
+          "lineHeight": "92px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "stories--give-get--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "140px",
+          "fontWeight": 600,
+          "lineHeight": "138px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "post--give-get--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "114px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "square--give-get--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "92px",
+          "fontWeight": 600,
+          "lineHeight": "92px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "stories--give-get--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "140px",
+          "fontWeight": 600,
+          "lineHeight": "138px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "post--give-get--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "116px",
+          "fontWeight": 600,
+          "lineHeight": "114px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "square--give-get--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "92px",
+          "fontWeight": 600,
+          "lineHeight": "92px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        },
+        "stories--give-get--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "140px",
+          "fontWeight": 600,
+          "lineHeight": "138px",
+          "letterSpacing": "-0.03em",
+          "sample": "Know a dentist who needs Archy?"
+        }
+      },
+      "limits": {
+        "post": {
+          "maxCharsPerLine": 28,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 72,
+            "min": 54
+          },
+          "roomPx": 920
+        },
+        "square": {
+          "maxCharsPerLine": 36,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 56,
+            "min": 42
+          },
+          "roomPx": 920
+        },
+        "stories": {
+          "maxCharsPerLine": 23,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 88,
+            "min": 66
+          },
+          "roomPx": 920
+        },
+        "post--celebrate--navy": {
+          "maxCharsPerLine": 28,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 72,
+            "min": 54
+          },
+          "roomPx": 920
+        },
+        "square--celebrate--navy": {
+          "maxCharsPerLine": 36,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 56,
+            "min": 42
+          },
+          "roomPx": 920
+        },
+        "stories--celebrate--navy": {
+          "maxCharsPerLine": 23,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 88,
+            "min": 66
+          },
+          "roomPx": 920
+        },
+        "post--celebrate--white": {
+          "maxCharsPerLine": 28,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 72,
+            "min": 54
+          },
+          "roomPx": 920
+        },
+        "square--celebrate--white": {
+          "maxCharsPerLine": 36,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 56,
+            "min": 42
+          },
+          "roomPx": 920
+        },
+        "stories--celebrate--white": {
+          "maxCharsPerLine": 23,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 88,
+            "min": 66
+          },
+          "roomPx": 920
+        },
+        "post--give-get--ice": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "square--give-get--ice": {
+          "maxCharsPerLine": 20,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 92,
+            "min": 69
+          },
+          "roomPx": 920
+        },
+        "stories--give-get--ice": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 140,
+            "min": 105
+          },
+          "roomPx": 920
+        },
+        "post--give-get--navy": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "square--give-get--navy": {
+          "maxCharsPerLine": 20,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 92,
+            "min": 69
+          },
+          "roomPx": 920
+        },
+        "stories--give-get--navy": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 140,
+            "min": 105
+          },
+          "roomPx": 920
+        },
+        "post--give-get--royal": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "square--give-get--royal": {
+          "maxCharsPerLine": 20,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 92,
+            "min": 69
+          },
+          "roomPx": 920
+        },
+        "stories--give-get--royal": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 140,
+            "min": 105
+          },
+          "roomPx": 920
+        },
+        "post--give-get--white": {
+          "maxCharsPerLine": 16,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 116,
+            "min": 87
+          },
+          "roomPx": 920
+        },
+        "square--give-get--white": {
+          "maxCharsPerLine": 20,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 92,
+            "min": 69
+          },
+          "roomPx": 920
+        },
+        "stories--give-get--white": {
+          "maxCharsPerLine": 13,
+          "maxLines": 3,
+          "fontSize": {
+            "max": 140,
+            "min": 105
+          },
+          "roomPx": 920
+        }
+      }
+    },
+    "fine-print": {
+      "type": "text",
+      "default": "Paid when the practice goes live. Terms apply.",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        },
+        "square": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px"
+        },
+        "post--celebrate--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        },
+        "square--celebrate--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--celebrate--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px"
+        },
+        "post--celebrate--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        },
+        "square--celebrate--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--celebrate--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "40px",
+          "fontWeight": 500,
+          "lineHeight": "52px"
+        }
+      },
+      "limits": {
+        "post": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 34,
+            "min": 29
+          },
+          "roomPx": 540
+        },
+        "square": {
+          "maxCharsPerLine": 34,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 28,
+            "min": 24
+          },
+          "roomPx": 460
+        },
+        "stories": {
+          "maxCharsPerLine": 33,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 40,
+            "min": 34
+          },
+          "roomPx": 640
+        },
+        "post--celebrate--navy": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 34,
+            "min": 29
+          },
+          "roomPx": 540
+        },
+        "square--celebrate--navy": {
+          "maxCharsPerLine": 34,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 28,
+            "min": 24
+          },
+          "roomPx": 460
+        },
+        "stories--celebrate--navy": {
+          "maxCharsPerLine": 33,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 40,
+            "min": 34
+          },
+          "roomPx": 640
+        },
+        "post--celebrate--white": {
+          "maxCharsPerLine": 32,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 34,
+            "min": 29
+          },
+          "roomPx": 540
+        },
+        "square--celebrate--white": {
+          "maxCharsPerLine": 34,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 28,
+            "min": 24
+          },
+          "roomPx": 460
+        },
+        "stories--celebrate--white": {
+          "maxCharsPerLine": 33,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 40,
+            "min": 34
+          },
+          "roomPx": 640
+        }
+      }
+    },
+    "cta": {
+      "type": "text",
+      "default": "Refer a practice",
+      "perFormat": {
+        "post": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--celebrate--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--celebrate--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--celebrate--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--celebrate--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--celebrate--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--celebrate--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--give-get--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--give-get--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--give-get--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--give-get--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--give-get--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--give-get--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "post--give-get--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "stories--give-get--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        }
+      },
+      "limits": {
+        "post": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--celebrate--navy": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--celebrate--navy": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--celebrate--navy": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--celebrate--white": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--celebrate--white": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--celebrate--white": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--ice": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--ice": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--ice": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--navy": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--navy": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--navy": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--royal": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--royal": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--royal": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--white": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--white": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--white": {
+          "maxCharsPerLine": 76,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        }
+      }
+    },
+    "subline": {
+      "type": "text",
+      "default": "Send one our way. You both get rewarded.",
+      "perFormat": {
+        "post--give-get--ice": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 400,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--give-get--ice": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 400,
+          "lineHeight": "44px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--give-get--ice": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 400,
+          "lineHeight": "56px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--give-get--navy": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 400,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--give-get--navy": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 400,
+          "lineHeight": "44px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--give-get--navy": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 400,
+          "lineHeight": "56px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--give-get--royal": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 400,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--give-get--royal": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 400,
+          "lineHeight": "44px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--give-get--royal": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 400,
+          "lineHeight": "56px",
+          "letterSpacing": "-0.01em"
+        },
+        "post--give-get--white": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "42px",
+          "fontWeight": 400,
+          "lineHeight": "54px",
+          "letterSpacing": "-0.01em"
+        },
+        "square--give-get--white": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "34px",
+          "fontWeight": 400,
+          "lineHeight": "44px",
+          "letterSpacing": "-0.01em"
+        },
+        "stories--give-get--white": {
+          "fontFamily": "\"Inter-Regular\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "44px",
+          "fontWeight": 400,
+          "lineHeight": "56px",
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "limits": {
+        "post--give-get--ice": {
+          "maxCharsPerLine": 44,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 42,
+            "min": 36
+          },
+          "roomPx": 920
+        },
+        "square--give-get--ice": {
+          "maxCharsPerLine": 54,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 34,
+            "min": 29
+          },
+          "roomPx": 920
+        },
+        "stories--give-get--ice": {
+          "maxCharsPerLine": 42,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 920
+        },
+        "post--give-get--navy": {
+          "maxCharsPerLine": 44,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 42,
+            "min": 36
+          },
+          "roomPx": 920
+        },
+        "square--give-get--navy": {
+          "maxCharsPerLine": 54,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 34,
+            "min": 29
+          },
+          "roomPx": 920
+        },
+        "stories--give-get--navy": {
+          "maxCharsPerLine": 42,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 920
+        },
+        "post--give-get--royal": {
+          "maxCharsPerLine": 44,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 42,
+            "min": 36
+          },
+          "roomPx": 920
+        },
+        "square--give-get--royal": {
+          "maxCharsPerLine": 54,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 34,
+            "min": 29
+          },
+          "roomPx": 920
+        },
+        "stories--give-get--royal": {
+          "maxCharsPerLine": 42,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 920
+        },
+        "post--give-get--white": {
+          "maxCharsPerLine": 44,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 42,
+            "min": 36
+          },
+          "roomPx": 920
+        },
+        "square--give-get--white": {
+          "maxCharsPerLine": 54,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 34,
+            "min": 29
+          },
+          "roomPx": 920
+        },
+        "stories--give-get--white": {
+          "maxCharsPerLine": 42,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 44,
+            "min": 37
+          },
+          "roomPx": 920
+        }
+      }
+    },
+    "give-label": {
+      "type": "text",
+      "default": "You get",
+      "perFormat": {
+        "post--give-get--ice": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "30px",
+          "letterSpacing": "0.06em"
+        },
+        "square--give-get--ice": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": 600,
+          "lineHeight": "26px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--give-get--ice": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 600,
+          "lineHeight": "36px",
+          "letterSpacing": "0.06em"
+        },
+        "post--give-get--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "30px",
+          "letterSpacing": "0.06em"
+        },
+        "square--give-get--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": 600,
+          "lineHeight": "26px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--give-get--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 600,
+          "lineHeight": "36px",
+          "letterSpacing": "0.06em"
+        },
+        "post--give-get--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "30px",
+          "letterSpacing": "0.06em"
+        },
+        "square--give-get--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": 600,
+          "lineHeight": "26px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--give-get--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 600,
+          "lineHeight": "36px",
+          "letterSpacing": "0.06em"
+        },
+        "post--give-get--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "30px",
+          "letterSpacing": "0.06em"
+        },
+        "square--give-get--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": 600,
+          "lineHeight": "26px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--give-get--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 600,
+          "lineHeight": "36px",
+          "letterSpacing": "0.06em"
+        }
+      },
+      "limits": {
+        "post--give-get--ice": {
+          "maxCharsPerLine": 64,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--ice": {
+          "maxCharsPerLine": 77,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 20,
+            "min": 17
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--ice": {
+          "maxCharsPerLine": 51,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--navy": {
+          "maxCharsPerLine": 64,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--navy": {
+          "maxCharsPerLine": 77,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 20,
+            "min": 17
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--navy": {
+          "maxCharsPerLine": 51,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--royal": {
+          "maxCharsPerLine": 64,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--royal": {
+          "maxCharsPerLine": 77,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 20,
+            "min": 17
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--royal": {
+          "maxCharsPerLine": 51,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--white": {
+          "maxCharsPerLine": 64,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--white": {
+          "maxCharsPerLine": 77,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 20,
+            "min": 17
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--white": {
+          "maxCharsPerLine": 51,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        }
+      }
+    },
+    "give": {
+      "type": "text",
+      "default": "$500",
+      "perFormat": {
+        "post--give-get--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--give-get--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--give-get--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--give-get--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--give-get--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--give-get--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--give-get--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--give-get--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--give-get--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--give-get--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--give-get--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--give-get--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.04em"
+        }
+      },
+      "limits": {
+        "post--give-get--ice": {
+          "maxCharsPerLine": 17,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 104,
+            "min": 88
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--ice": {
+          "maxCharsPerLine": 22,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 80,
+            "min": 68
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--ice": {
+          "maxCharsPerLine": 15,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 112,
+            "min": 95
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--navy": {
+          "maxCharsPerLine": 17,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 104,
+            "min": 88
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--navy": {
+          "maxCharsPerLine": 22,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 80,
+            "min": 68
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--navy": {
+          "maxCharsPerLine": 15,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 112,
+            "min": 95
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--royal": {
+          "maxCharsPerLine": 17,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 104,
+            "min": 88
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--royal": {
+          "maxCharsPerLine": 22,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 80,
+            "min": 68
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--royal": {
+          "maxCharsPerLine": 15,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 112,
+            "min": 95
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--white": {
+          "maxCharsPerLine": 17,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 104,
+            "min": 88
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--white": {
+          "maxCharsPerLine": 22,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 80,
+            "min": 68
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--white": {
+          "maxCharsPerLine": 15,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 112,
+            "min": 95
+          },
+          "roomPx": 1080
+        }
+      }
+    },
+    "give-detail": {
+      "type": "text",
+      "default": "when they go live",
+      "perFormat": {
+        "post--give-get--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--give-get--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "36px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        },
+        "post--give-get--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--give-get--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "36px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        },
+        "post--give-get--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--give-get--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "36px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        },
+        "post--give-get--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--give-get--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "36px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        }
+      },
+      "limits": {
+        "post--give-get--ice": {
+          "maxCharsPerLine": 73,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--ice": {
+          "maxCharsPerLine": 84,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--ice": {
+          "maxCharsPerLine": 60,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 36,
+            "min": 31
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--navy": {
+          "maxCharsPerLine": 73,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--navy": {
+          "maxCharsPerLine": 84,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--navy": {
+          "maxCharsPerLine": 60,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 36,
+            "min": 31
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--royal": {
+          "maxCharsPerLine": 73,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--royal": {
+          "maxCharsPerLine": 84,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--royal": {
+          "maxCharsPerLine": 60,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 36,
+            "min": 31
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--white": {
+          "maxCharsPerLine": 73,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--white": {
+          "maxCharsPerLine": 84,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--white": {
+          "maxCharsPerLine": 60,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 36,
+            "min": 31
+          },
+          "roomPx": 1080
+        }
+      }
+    },
+    "get-label": {
+      "type": "text",
+      "default": "They get",
+      "perFormat": {
+        "post--give-get--ice": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "30px",
+          "letterSpacing": "0.06em"
+        },
+        "square--give-get--ice": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": 600,
+          "lineHeight": "26px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--give-get--ice": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 600,
+          "lineHeight": "36px",
+          "letterSpacing": "0.06em"
+        },
+        "post--give-get--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "30px",
+          "letterSpacing": "0.06em"
+        },
+        "square--give-get--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": 600,
+          "lineHeight": "26px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--give-get--navy": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 600,
+          "lineHeight": "36px",
+          "letterSpacing": "0.06em"
+        },
+        "post--give-get--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "30px",
+          "letterSpacing": "0.06em"
+        },
+        "square--give-get--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": 600,
+          "lineHeight": "26px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--give-get--royal": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 600,
+          "lineHeight": "36px",
+          "letterSpacing": "0.06em"
+        },
+        "post--give-get--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "24px",
+          "fontWeight": 600,
+          "lineHeight": "30px",
+          "letterSpacing": "0.06em"
+        },
+        "square--give-get--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": 600,
+          "lineHeight": "26px",
+          "letterSpacing": "0.06em"
+        },
+        "stories--give-get--white": {
+          "fontFamily": "\"Inter-Regular_SemiBold\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 600,
+          "lineHeight": "36px",
+          "letterSpacing": "0.06em"
+        }
+      },
+      "limits": {
+        "post--give-get--ice": {
+          "maxCharsPerLine": 65,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--ice": {
+          "maxCharsPerLine": 78,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 20,
+            "min": 17
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--ice": {
+          "maxCharsPerLine": 52,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--navy": {
+          "maxCharsPerLine": 65,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--navy": {
+          "maxCharsPerLine": 78,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 20,
+            "min": 17
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--navy": {
+          "maxCharsPerLine": 52,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--royal": {
+          "maxCharsPerLine": 65,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--royal": {
+          "maxCharsPerLine": 78,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 20,
+            "min": 17
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--royal": {
+          "maxCharsPerLine": 52,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--white": {
+          "maxCharsPerLine": 65,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 24,
+            "min": 20
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--white": {
+          "maxCharsPerLine": 78,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 20,
+            "min": 17
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--white": {
+          "maxCharsPerLine": 52,
+          "maxLines": 1,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        }
+      }
+    },
+    "get": {
+      "type": "text",
+      "default": "1 month",
+      "perFormat": {
+        "post--give-get--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--give-get--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--give-get--ice": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--give-get--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--give-get--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--give-get--navy": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--give-get--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--give-get--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--give-get--royal": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.04em"
+        },
+        "post--give-get--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "104px",
+          "fontWeight": 600,
+          "lineHeight": "108px",
+          "letterSpacing": "-0.04em"
+        },
+        "square--give-get--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "80px",
+          "fontWeight": 600,
+          "lineHeight": "84px",
+          "letterSpacing": "-0.04em"
+        },
+        "stories--give-get--white": {
+          "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+          "fontSize": "112px",
+          "fontWeight": 600,
+          "lineHeight": "118px",
+          "letterSpacing": "-0.04em"
+        }
+      },
+      "limits": {
+        "post--give-get--ice": {
+          "maxCharsPerLine": 21,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 104,
+            "min": 88
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--ice": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 80,
+            "min": 68
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--ice": {
+          "maxCharsPerLine": 19,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 112,
+            "min": 95
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--navy": {
+          "maxCharsPerLine": 21,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 104,
+            "min": 88
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--navy": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 80,
+            "min": 68
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--navy": {
+          "maxCharsPerLine": 19,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 112,
+            "min": 95
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--royal": {
+          "maxCharsPerLine": 21,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 104,
+            "min": 88
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--royal": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 80,
+            "min": 68
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--royal": {
+          "maxCharsPerLine": 19,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 112,
+            "min": 95
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--white": {
+          "maxCharsPerLine": 21,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 104,
+            "min": 88
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--white": {
+          "maxCharsPerLine": 27,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 80,
+            "min": 68
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--white": {
+          "maxCharsPerLine": 19,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 112,
+            "min": 95
+          },
+          "roomPx": 1080
+        }
+      }
+    },
+    "get-detail": {
+      "type": "text",
+      "default": "free on any plan",
+      "perFormat": {
+        "post--give-get--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--give-get--ice": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "36px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        },
+        "post--give-get--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--give-get--navy": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "36px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        },
+        "post--give-get--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--give-get--royal": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "36px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        },
+        "post--give-get--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "30px",
+          "fontWeight": 500,
+          "lineHeight": "36px"
+        },
+        "square--give-get--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "26px",
+          "fontWeight": 500,
+          "lineHeight": "32px"
+        },
+        "stories--give-get--white": {
+          "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+          "fontSize": "36px",
+          "fontWeight": 500,
+          "lineHeight": "44px"
+        }
+      },
+      "limits": {
+        "post--give-get--ice": {
+          "maxCharsPerLine": 74,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--ice": {
+          "maxCharsPerLine": 86,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--ice": {
+          "maxCharsPerLine": 62,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 36,
+            "min": 31
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--navy": {
+          "maxCharsPerLine": 74,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--navy": {
+          "maxCharsPerLine": 86,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--navy": {
+          "maxCharsPerLine": 62,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 36,
+            "min": 31
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--royal": {
+          "maxCharsPerLine": 74,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--royal": {
+          "maxCharsPerLine": 86,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--royal": {
+          "maxCharsPerLine": 62,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 36,
+            "min": 31
+          },
+          "roomPx": 1080
+        },
+        "post--give-get--white": {
+          "maxCharsPerLine": 74,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 30,
+            "min": 26
+          },
+          "roomPx": 1080
+        },
+        "square--give-get--white": {
+          "maxCharsPerLine": 86,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 26,
+            "min": 22
+          },
+          "roomPx": 1080
+        },
+        "stories--give-get--white": {
+          "maxCharsPerLine": 62,
+          "maxLines": 2,
+          "fontSize": {
+            "max": 36,
+            "min": 31
+          },
+          "roomPx": 1080
+        }
+      }
+    }
+  },
+  "optionals": {
+    "badge": {
+      "contains": [
+        "badge"
+      ]
+    },
+    "fine-print": {
+      "contains": [
+        "fine-print"
+      ]
+    }
+  },
+  "designs": {
+    "celebrate": {
+      "label": "Celebrate",
+      "bestFor": "The reward big with Archy celebrating."
+    },
+    "give-get": {
+      "label": "Give Get",
+      "bestFor": "What you give and what you get, side by side, with Archy peeking in from the bottom."
+    }
+  },
+  "themes": {
+    "royal": {
+      "label": "Royal Blue",
+      "bestFor": "Energetic, daytime: the default tone for product and benefit messages."
+    },
+    "navy": {
+      "label": "Navy",
+      "bestFor": "Serious, premium or night tone; also when a photo or screen reads better on dark."
+    },
+    "white": {
+      "label": "White",
+      "bestFor": "Light and calm, like the website: the most brand-faithful choice; good for product screens and long copy."
+    },
+    "ice": {
+      "label": "Ice",
+      "bestFor": "Soft and light, between White and Royal: warm, friendly messages."
+    }
+  },
+  "default": {
+    "design": "celebrate",
+    "theme": "royal"
+  },
+  "combos": {
+    "celebrate--navy": {
+      "design": "celebrate",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--celebrate--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--celebrate--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--celebrate--navy.html"
+        }
+      }
+    },
+    "celebrate--white": {
+      "design": "celebrate",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--celebrate--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--celebrate--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--celebrate--white.html"
+        }
+      }
+    },
+    "give-get--ice": {
+      "design": "give-get",
+      "theme": "ice",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--give-get--ice.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--give-get--ice.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--give-get--ice.html"
+        }
+      }
+    },
+    "give-get--navy": {
+      "design": "give-get",
+      "theme": "navy",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--give-get--navy.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--give-get--navy.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--give-get--navy.html"
+        }
+      }
+    },
+    "give-get--royal": {
+      "design": "give-get",
+      "theme": "royal",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--give-get--royal.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--give-get--royal.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--give-get--royal.html"
+        }
+      }
+    },
+    "give-get--white": {
+      "design": "give-get",
+      "theme": "white",
+      "formats": {
+        "post": {
+          "label": "Post 1080×1350",
+          "width": 1080,
+          "height": 1350,
+          "html": "post--give-get--white.html"
+        },
+        "square": {
+          "label": "Square 1080×1080",
+          "width": 1080,
+          "height": 1080,
+          "html": "square--give-get--white.html"
+        },
+        "stories": {
+          "label": "Stories 1080×1920",
+          "width": 1080,
+          "height": 1920,
+          "html": "stories--give-get--white.html"
+        }
+      }
+    }
+  },
+  "holes": {
+    "post": 0.09,
+    "square": 0.15,
+    "stories": 0.13,
+    "post--celebrate--navy": 0.09,
+    "square--celebrate--navy": 0.15,
+    "stories--celebrate--navy": 0.13,
+    "post--celebrate--white": 0.09,
+    "square--celebrate--white": 0.15,
+    "stories--celebrate--white": 0.13,
+    "post--give-get--ice": 0.13,
+    "square--give-get--ice": 0.18,
+    "stories--give-get--ice": 0.13,
+    "post--give-get--navy": 0.13,
+    "square--give-get--navy": 0.18,
+    "stories--give-get--navy": 0.13,
+    "post--give-get--royal": 0.13,
+    "square--give-get--royal": 0.18,
+    "stories--give-get--royal": 0.13,
+    "post--give-get--white": 0.13,
+    "square--give-get--white": 0.18,
+    "stories--give-get--white": 0.13
+  }
+}

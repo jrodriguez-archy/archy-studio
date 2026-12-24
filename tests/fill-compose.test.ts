@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compose, sanitize, withStableIds } from '@/lib/compose';
+import { compose, fixCase, sanitize, withStableIds } from '@/lib/compose';
 import { MissingRequired, prepareFill } from '@/lib/fill';
 
 // Template files and the brand kit are read from disk; nothing here reaches Supabase.
@@ -84,5 +84,52 @@ describe('sanitize', () => {
   it('keeps the design', () => {
     const ok = '<div data-name="Headline" style="color: red">Book a demo — online now</div><img data-image="asset:abc12345" src="https://example.com/a.png">';
     expect(sanitize(ok)).toBe(ok);
+  });
+});
+
+describe('product elements', () => {
+  it('draws an element as it is, sized from its width, with no card around it', async () => {
+    const out = await compose({ html: withStableIds('<div data-piece="product" data-element="appointment-card-green" style="position: absolute; left: 100px; top: 600px; width: 758px"></div>'), width: 1080, height: 1350, brand: 'archy' });
+    expect(out.problems).toEqual([]);
+    expect(out.page).toMatch(/product\/elements\/appointment-card-green\.webp/);
+    const tag = out.page.match(/<div[^>]*data-kind="product"[^>]*>/)![0];
+    expect(tag).toMatch(/height: 190\.0px/);
+    expect(tag).not.toMatch(/border-radius|padding/);
+  });
+  it('names an unknown element', async () => {
+    const out = await compose({ html: withStableIds('<div data-piece="product" data-element="nope" style="width: 400px"></div>'), width: 1080, height: 1350, brand: 'archy' });
+    expect(out.problems.join(' ')).toMatch(/Unknown product element "nope"/);
+  });
+});
+
+describe('product windows', () => {
+  it('starts a window at a named region and runs it on to the screen edges', async () => {
+    const out = await compose({ html: withStableIds('<div data-piece="product" data-screen="schedule-full-day" data-start="day" style="position: absolute; left: 105px; top: 640px; width: 1700px"></div>'), width: 1080, height: 1350, brand: 'archy' });
+    expect(out.problems).toEqual([]);
+    const tag = out.page.match(/<div[^>]*data-kind="product"[^>]*>/)![0];
+    expect(tag).toMatch(/background-position: -356\.0px -230\.0px/);
+    expect(tag).toMatch(/height: 930\.0px/);
+    expect(tag).not.toMatch(/padding/);
+  });
+  it('steers a crop card toward an element or a window', async () => {
+    const out = await compose({ html: withStableIds('<div data-piece="product" data-screen="charting" data-crop="10,10,300,200" style="width: 600px"></div>'), width: 1080, height: 1350, brand: 'archy' });
+    expect(out.problems.join(' ')).toMatch(/data-element|data-start/);
+  });
+});
+
+describe('fixCase', () => {
+  it('capitalises sentence starts and a lone i, keeping every word', () => {
+    expect(fixCase('<div data-name="Quote">“already in bed. just remembered i wanted to check.”</div>')).toEqual({ html: '<div data-name="Quote">“Already in bed. Just remembered I wanted to check.”</div>', count: 3 });
+  });
+  it('capitalises the first word after a quotation mark set in its own span', () => {
+    expect(fixCase('<div data-name="Body"><span style="color: red">“</span>already in bed. two minutes?<span>”</span></div>')).toEqual({ html: '<div data-name="Body"><span style="color: red">“</span>Already in bed. Two minutes?<span>”</span></div>', count: 2 });
+  });
+  it('leaves web addresses and emails as written', () => {
+    const h = '<div data-name="Footer">archy.com · 2 of 4</div><div data-name="Contact">maya@archy.com</div>';
+    expect(fixCase(h)).toEqual({ html: h, count: 0 });
+  });
+  it('leaves the second colour of a headline, brand casing and styles alone', () => {
+    const h = '<style>p. a{}</style><div data-name="Headline">Dentists who switch to Archy <span>say it was easy.</span></div><div data-name="Note">iPhone and the i-9 form</div>';
+    expect(fixCase(h)).toEqual({ html: h, count: 0 });
   });
 });

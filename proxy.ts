@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 // Every page needs a signed-in @archy.com session, except the login flow and the MCP surface
 // (the MCP checks its own OAuth bearer token).
-const PUBLIC = [/^\/login/, /^\/auth\//, /^\/mcp/, /^\/\.well-known\//];
+// Google's return (sign-in or Drive connection) checks its own signed state.
+const PUBLIC = [/^\/login/, /^\/auth\//, /^\/mcp/, /^\/\.well-known\//, /^\/api\/google\/callback$/];
 
 export async function proxy(req: NextRequest) {
   let res = NextResponse.next({ request: req });
@@ -24,6 +25,8 @@ export async function proxy(req: NextRequest) {
   if (!signedIn && !PUBLIC.some((r) => r.test(path))) {
     // A direct file link from Claude (signed, checked by the route) needs no session.
     if (path.startsWith('/api/file/') && req.nextUrl.searchParams.has('sig')) return res;
+    // The same for a document's direct PDF link (/api/sets/<id>/pdf?exp=&sig=, checked by the route).
+    if (/^\/api\/sets\/[0-9a-f-]{36}\/pdf$/i.test(path) && req.nextUrl.searchParams.has('sig')) return res;
     // A download link (/api/file/<id>, shared from Claude or the gallery) goes through the login first.
     if (path.startsWith('/api/') && !path.startsWith('/api/file/')) return NextResponse.json({ error: 'Sign in required' }, { status: 401 });
     const url = req.nextUrl.clone();
@@ -36,5 +39,5 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   // Template files for Canvas and catalog previews are static brand assets: no session check.
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|fonts/|textures/|api/template-files/|api/preview/|api/preview-render/).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|fonts/|textures/|launch/|api/template-files/|api/preview/|api/preview-render/).*)'],
 };

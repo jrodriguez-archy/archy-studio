@@ -931,5 +931,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.54,
+    "square": 0.45,
+    "stories": 0.21,
+    "post--apology--startup": 0.55,
+    "square--apology--startup": 0.45,
+    "stories--apology--startup": 0.21,
+    "post--apology--acquisition": 0.54,
+    "square--apology--acquisition": 0.45,
+    "stories--apology--acquisition": 0.19,
+    "post--apology--dark": 0.51,
+    "square--apology--dark": 0.45,
+    "stories--apology--dark": 0.18,
+    "post--apology--light": 0.54,
+    "square--apology--light": 0.45,
+    "stories--apology--light": 0.21
   }
 }

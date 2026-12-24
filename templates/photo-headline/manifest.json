@@ -1361,5 +1361,25 @@
         }
       }
     }
+  },
+  "holes": {
+    "square": 0,
+    "post": 0,
+    "stories": 0.05,
+    "square--full-photo--navy": 0,
+    "post--full-photo--navy": 0,
+    "stories--full-photo--navy": 0.05,
+    "square--photo-bottom--royal": 0,
+    "post--photo-bottom--royal": 0,
+    "stories--photo-bottom--royal": 0,
+    "square--photo-bottom--navy": 0,
+    "post--photo-bottom--navy": 0,
+    "stories--photo-bottom--navy": 0,
+    "square--split--royal": 0,
+    "post--split--royal": 0,
+    "stories--split--royal": 0,
+    "square--split--navy": 0,
+    "post--split--navy": 0,
+    "stories--split--navy": 0
   }
 }

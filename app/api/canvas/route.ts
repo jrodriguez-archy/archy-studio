@@ -1,6 +1,6 @@
 import { revalidatePath } from 'next/cache';
 import { isNew, loadSource } from '@/lib/canvas';
-import { exportEdited, saveEdited, saveSet } from '@/lib/canvas-render';
+import { exportEdited, logoColors, saveEdited, saveSet } from '@/lib/canvas-render';
 import { clearDraft } from '@/lib/drafts';
 import { currentUser } from '@/lib/team';
 
@@ -9,7 +9,7 @@ export const maxDuration = 60;
 
 // Canvas export and save: render the edited piece at 2x with Chromium. Its own function, so the
 // Canvas page does not carry the browser.
-// POST { action: 'export' | 'save', id, slots, edits, mode? }
+// POST { action: 'export' | 'save' | 'logos', id, slots, edits, mode? }
 //      { action: 'save-set', items: [{ id, slots, edits }], mode, from? }: every artboard that changed
 export async function POST(req: Request) {
   const me = await currentUser();
@@ -36,6 +36,8 @@ export async function POST(req: Request) {
     }
     const piece = body?.id ? await loadSource(String(body.id)) : null;
     if (!piece) throw new Error('Design not found.');
+    // The colour of each logo on a photo with the photos as they are now (Canvas paints it on screen).
+    if (body.action === 'logos') return Response.json({ ok: true, logos: await logoColors(piece, body.slots ?? {}, body.edits ?? {}) });
     if (body.action === 'export') return Response.json({ ok: true, url: await exportEdited(piece, body.slots ?? {}, body.edits ?? {}) });
     if (body.action === 'save') {
       const saved = await saveEdited(me, piece, body.slots ?? {}, body.edits ?? {}, body.mode === 'replace' ? 'replace' : 'version');

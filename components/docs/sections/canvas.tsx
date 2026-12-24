@@ -5,12 +5,12 @@ export function Canvas({ doc }: { doc: boolean }) {
     <>
       <p>
         Canvas is where you adjust a design by hand: change copy, swap a photo, recolor, move or resize a part, add a format. It keeps
-        you inside the brand: brand colours only, the template’s type, sizes within what the layout allows.
+        you inside the brand: brand colors only, the template’s type, sizes within what the layout allows.
       </p>
 
       <H2 id="open">Open a design</H2>
       <ul>
-        <li>From the gallery: <Ui>Edit in Canvas</Ui> in a set’s panel or menu, or the link Claude gives with every design.</li>
+        <li>From the library: <Ui>Edit in Canvas</Ui> in a set’s panel or menu, or the link Claude gives with every design.</li>
         <li>From Templates: <Ui>Start in Canvas</Ui> opens a new design with the template’s sample copy.</li>
         <li>In Canvas itself: the <Ui>Library</Ui> tab lists your designs and the team’s.</li>
       </ul>
@@ -32,7 +32,7 @@ export function Canvas({ doc }: { doc: boolean }) {
       <Rows rows={[
         ['Size', 'From 85% to 125% of the design’s size, or back to As designed.'],
         ['Weight', 'Regular or Bold (all weights in Advanced).'],
-        ['Colour', 'Any brand colour.'],
+        ['Color', 'Any brand color.'],
       ]} />
       <p>Essential copy cannot be emptied: edit it instead.</p>
 
@@ -43,9 +43,31 @@ export function Canvas({ doc }: { doc: boolean }) {
         <li><strong>Scale:</strong> pull a corner or edge of the photo to scale it inside its frame (the frame stays); hold <Kbd>⌥</Kbd> to resize the frame instead.</li>
         <li><strong>Generate content around:</strong> when the photo is smaller than its frame, AI paints the rest of the scene to fill it. The new photo is also saved in Assets; Undo brings the original back.</li>
         <li><strong>Remove:</strong> optional photos and logos can be removed, and the layout closes up.</li>
-        <li><strong>Partner logos:</strong> <Ui>Mono</Ui> sets them in the design’s colour, <Ui>Color</Ui> keeps their own.</li>
-        <li><strong>The brand logo</strong> can only be moved and scaled: its drawing and colours belong to the brand.</li>
+        <li><strong>Partner logos:</strong> <Ui>Mono</Ui> sets them in the design’s color, <Ui>Color</Ui> keeps their own.</li>
+        <li><strong>The brand logo</strong> can only be moved and scaled: its drawing and colors belong to the brand.</li>
       </ul>
+
+      <H2 id="graphic">The mascot or illustration</H2>
+      <p>
+        Many designs have a graphic chosen for each piece: the mascot, a 2D mascot or an illustration. It is listed under Images in
+        Content. Select it and choose <Ui>Change</Ui> in the right panel: you see only what fits that spot, on its own background.
+      </p>
+      <Rows rows={[
+        [<Ui key="i">Illustrations</Ui>, 'Search the library by subject, or filter by style. Illustrations made with Claude show first.'],
+        [<Ui key="2">2D mascot</Ui>, 'The mascot in his poses and faces.'],
+        [<Ui key="m">Mascot</Ui>, 'The flat mascot: poses and the agents with their objects, or just his face where only his head peeks in.'],
+        [<Ui key="b">Back to the design’s own</Ui>, 'The graphic the design came with.'],
+      ]} />
+      <p>
+        Illustrations never sit on Royal: use the design’s White or Navy theme. On dark backgrounds Studio uses the version with white hair.
+        Explorations work the same way: each mascot or illustration Claude placed can be changed.
+      </p>
+      <Shot src="/docs/canvas-art-picker.webp" alt="The graphic picker in Canvas" caption="Change: only what fits that spot, on its own background." />
+      <Callout kind="note">
+        Some spots ask for a wide or tall scene. A scene without that version is placed whole, with an <Ui>ⓘ</Ui>. Where it can be
+        drawn, <Ui>Make a wide version</Ui> (or tall) shows how many AI images it uses before anything is made. It takes about a minute,
+        and once made it is there for the whole team.
+      </Callout>
 
       <H2 id="parts">Move, align and resize</H2>
       <p>
@@ -59,14 +81,14 @@ export function Canvas({ doc }: { doc: boolean }) {
       <p>
         Archy designs can be recolored in one click from <Ui>Look</Ui> in Content (or the background’s <Ui>Recolor</Ui>):{' '}
         <Ui>Dark</Ui>, <Ui>Blue</Ui>, <Ui>Ice</Ui> or <Ui>Light</Ui>. Text, buttons, lines, icons and the logo follow.
-        {doc && ' DOC designs do not recolor this way: ask Claude for the design in another of its themes.'} Explorations open in Canvas like any design; a recolour
+        {doc && ' DOC designs do not recolor this way: ask Claude for the design in another of its themes.'} Explorations open in Canvas like any design; a recolor
         does not repaint a pixel texture.
       </p>
 
       <H2 id="formats">Formats side by side</H2>
       <p>
         Each format is an artboard. Click its name tag to work on it; double-click to frame it. Formats are <strong>synced</strong>:
-        changes to copy, images and colour go to the others too. Click the link icon on a tag to unsync that format and change it alone.
+        changes to copy, images and color go to the others too. Click the link icon on a tag to unsync that format and change it alone.
         Formats the design does not have yet appear dashed: click one, or <Ui>Add all formats</Ui>, to add them.
       </p>
 
@@ -78,10 +100,10 @@ export function Canvas({ doc }: { doc: boolean }) {
       <Shot src="/docs/canvas-inspector.webp" alt="The Inspector in Canvas" caption="The Inspector tab. Here nothing needs fixing; otherwise each suggestion comes with its fix." />
 
       <H2 id="save">Save and download</H2>
-      <p>Your work is kept as you go, as a draft (the header says <em>Saved</em>). The gallery’s images change only when you save:</p>
+      <p>Your work is kept as you go, as a draft (the header says <em>Saved</em>). The library’s images change only when you save:</p>
       <Rows rows={[
         [<Ui key="s">Save to gallery</Ui>, 'For a new design (from a template).'],
-        [<Ui key="u">Update images</Ui>, 'For a design that is in the gallery. Choose Save as a new version (the original stays in the history) or Replace the original (same design and link).'],
+        [<Ui key="u">Update images</Ui>, 'For a design that is in the library. Choose Save as a new version (the original stays in the history) or Replace the original (same design and link).'],
         [<Ui key="d">Download</Ui>, 'The format you are on, as a 2x PNG, without saving.'],
       ]} />
       <p>Formats you added join the set either way. Replacing the original is for the person who made it, the project owner or an admin.</p>

@@ -1,0 +1,3140 @@
+{
+ "version": "v1",
+ "bucket": "thumbs",
+ "illustrations": [
+  {
+   "id": "calendar-check",
+   "register": "sticker",
+   "about": "a desk calendar page with a big check mark on one day",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/calendar-check.webp",
+     "width": 1600,
+     "height": 1381
+    }
+   }
+  },
+  {
+   "id": "appointment-card",
+   "register": "sticker",
+   "about": "a small appointment reminder card with a tooth icon and a clock icon",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/appointment-card.webp",
+     "width": 1415,
+     "height": 1243
+    }
+   }
+  },
+  {
+   "id": "dental-tools",
+   "register": "sticker",
+   "about": "a dental mouth mirror and an explorer probe crossed",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/dental-tools.webp",
+     "width": 1482,
+     "height": 1530
+    }
+   }
+  },
+  {
+   "id": "implant",
+   "register": "sticker",
+   "about": "a single dental implant: a crown on top of a screw post",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/implant.webp",
+     "width": 1095,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "aligner",
+   "register": "sticker",
+   "about": "a clear dental aligner tray, seen from above",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/aligner.webp",
+     "width": 1600,
+     "height": 1444
+    }
+   }
+  },
+  {
+   "id": "intraoral-camera",
+   "register": "sticker",
+   "about": "a handheld intraoral camera wand with a small screen",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/intraoral-camera.webp",
+     "width": 1600,
+     "height": 1358
+    }
+   }
+  },
+  {
+   "id": "tablet-chart",
+   "register": "sticker",
+   "about": "a tablet showing a simple tooth chart grid of teeth",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/tablet-chart.webp",
+     "width": 1600,
+     "height": 1479
+    }
+   }
+  },
+  {
+   "id": "piggy-bank",
+   "register": "sticker",
+   "about": "a piggy bank with a coin dropping into it",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/piggy-bank.webp",
+     "width": 1459,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "receipt",
+   "register": "sticker",
+   "about": "a long paper receipt curling at the bottom with a check mark at the end (no readable text)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/receipt.webp",
+     "width": 1226,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "shield-tooth",
+   "register": "sticker",
+   "about": "a protective shield with a tooth on its face",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/shield-tooth.webp",
+     "width": 1324,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "folder",
+   "register": "sticker",
+   "about": "a document folder with papers sticking out",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/folder.webp",
+     "width": 1417,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "bar-chart",
+   "register": "sticker",
+   "about": "a rising bar chart with an upward arrow",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/bar-chart.webp",
+     "width": 1378,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "megaphone",
+   "register": "sticker",
+   "about": "a megaphone with small sound marks",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/megaphone.webp",
+     "width": 1600,
+     "height": 1471
+    }
+   }
+  },
+  {
+   "id": "gift-box",
+   "register": "sticker",
+   "about": "a gift box with a ribbon bow, lid slightly lifted",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/gift-box.webp",
+     "width": 1489,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "trophy",
+   "register": "sticker",
+   "about": "a trophy cup with a star on it",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/trophy.webp",
+     "width": 1561,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "headset",
+   "register": "sticker",
+   "about": "a call center headset with a microphone",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/headset.webp",
+     "width": 1427,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "clock",
+   "register": "sticker",
+   "about": "a round wall clock",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/clock.webp",
+     "width": 1530,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "envelope",
+   "register": "sticker",
+   "about": "an envelope with a letter coming out and a small notification dot",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/envelope.webp",
+     "width": 1416,
+     "height": 1492
+    }
+   }
+  },
+  {
+   "id": "star-rating",
+   "register": "sticker",
+   "about": "a review card with five stars in a row",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/star-rating.webp",
+     "width": 1600,
+     "height": 1371
+    }
+   }
+  },
+  {
+   "id": "cloud-sync",
+   "register": "sticker",
+   "about": "a cloud with two circular sync arrows",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/cloud-sync.webp",
+     "width": 1600,
+     "height": 1294
+    }
+   }
+  },
+  {
+   "id": "front-desk-greeting",
+   "register": "ink",
+   "about": "a receptionist with a headset behind the front desk smiling and greeting a patient who arrives",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/front-desk-greeting.webp",
+     "width": 1600,
+     "height": 1234
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/front-desk-greeting-dark.webp",
+     "width": 1600,
+     "height": 1234
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/front-desk-greeting-tall-8552446a.webp",
+      "width": 1420,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/front-desk-greeting-tall-dark-47e49c90.webp",
+      "width": 1423,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "phone-check-in",
+   "register": "ink",
+   "about": "a patient standing and checking in on a smartphone",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/phone-check-in.webp",
+     "width": 507,
+     "height": 1600
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/phone-check-in-dark.webp",
+     "width": 507,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "hygienist-cleaning",
+   "register": "ink",
+   "about": "a hygienist with gloves and mask cleaning the teeth of a reclined patient in a dental chair",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/hygienist-cleaning.webp",
+     "width": 1600,
+     "height": 1425
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/hygienist-cleaning-dark.webp",
+     "width": 1600,
+     "height": 1424
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/hygienist-cleaning-tall-a298ba81.webp",
+      "width": 1354,
+      "height": 1597
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/hygienist-cleaning-tall-dark-8e1029fd.webp",
+      "width": 1355,
+      "height": 1597
+     }
+    },
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/hygienist-cleaning-wide-e27dbdb9.webp",
+      "width": 1600,
+      "height": 650
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/hygienist-cleaning-wide-dark-26fd3e11.webp",
+      "width": 1600,
+      "height": 649
+     }
+    }
+   }
+  },
+  {
+   "id": "xray-review",
+   "register": "ink",
+   "about": "a dentist pointing at an x-ray on a monitor while the seated patient looks",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/xray-review.webp",
+     "width": 1600,
+     "height": 1213
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/xray-review-dark.webp",
+     "width": 1600,
+     "height": 1213
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/xray-review-tall-39525e1b.webp",
+      "width": 1444,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/xray-review-tall-dark-72254770.webp",
+      "width": 1444,
+      "height": 1600
+     }
+    },
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/xray-review-wide-d8410131.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/xray-review-wide-dark-48f1db9d.webp",
+      "width": 1600,
+      "height": 679
+     }
+    }
+   }
+  },
+  {
+   "id": "office-manager",
+   "register": "ink",
+   "about": "an office manager at a desk working on a laptop with a coffee mug",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/office-manager.webp",
+     "width": 1600,
+     "height": 1431
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/office-manager-dark.webp",
+     "width": 1600,
+     "height": 1430
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/office-manager-tall-280fbf27.webp",
+      "width": 1330,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/office-manager-tall-dark-8a40de9e.webp",
+      "width": 1330,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "team-huddle",
+   "register": "ink",
+   "about": "three practice team members in a morning huddle, one holding a tablet",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/team-huddle.webp",
+     "width": 1538,
+     "height": 1600
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/team-huddle-dark.webp",
+     "width": 1539,
+     "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/team-huddle-tall-0350586d.webp",
+      "width": 1295,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/team-huddle-tall-dark-018cbb9e.webp",
+      "width": 1295,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "paying-at-desk",
+   "register": "ink",
+   "about": "a patient at the front desk tapping a card on a payment terminal",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/paying-at-desk.webp",
+     "width": 1600,
+     "height": 1288
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/paying-at-desk-dark.webp",
+     "width": 1600,
+     "height": 1289
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/paying-at-desk-tall-88ecb335.webp",
+      "width": 1299,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/paying-at-desk-tall-dark-0a8df545.webp",
+      "width": 1298,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "front-desk-call",
+   "register": "ink",
+   "about": "a receptionist on a phone call with a headset, typing on a keyboard",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/front-desk-call.webp",
+     "width": 1600,
+     "height": 1539
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/front-desk-call-dark.webp",
+     "width": 1600,
+     "height": 1539
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/front-desk-call-tall-47a684ff.webp",
+      "width": 1583,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/front-desk-call-tall-dark-e7fbc5c9.webp",
+      "width": 1583,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "kid-in-chair",
+   "register": "ink",
+   "about": "a happy kid in a dental chair holding a balloon, a dentist giving a thumbs up",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/kid-in-chair.webp",
+     "width": 1394,
+     "height": 1600
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/kid-in-chair-dark.webp",
+     "width": 1393,
+     "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/kid-in-chair-tall-dcfc94cb.webp",
+      "width": 1316,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/kid-in-chair-tall-dark-a398ca0a.webp",
+      "width": 1316,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "archy-helps-desk",
+   "register": "ink",
+   "about": "the receptionist at a computer with Archy, the mascot, floating next to the screen helping",
+   "people": true,
+   "archy": true,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/archy-helps-desk.webp",
+     "width": 1552,
+     "height": 1600
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/archy-helps-desk-dark.webp",
+     "width": 1552,
+     "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/archy-helps-desk-tall-19e06c27.webp",
+      "width": 1322,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/archy-helps-desk-tall-dark-e489ab69.webp",
+      "width": 1322,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "reminder-at-home",
+   "register": "ink",
+   "about": "a patient relaxing on a couch at home reading an appointment reminder on a phone",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/reminder-at-home.webp",
+     "width": 1600,
+     "height": 1160
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/reminder-at-home-dark.webp",
+     "width": 1600,
+     "height": 1160
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/reminder-at-home-tall-d0c606ec.webp",
+      "width": 1369,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/reminder-at-home-tall-dark-a2004727.webp",
+      "width": 1369,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "claim-review",
+   "register": "ink",
+   "about": "a billing coordinator reviewing an insurance claim document at a desk with a check mark",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/claim-review.webp",
+     "width": 1600,
+     "height": 1432
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/claim-review-dark.webp",
+     "width": 1600,
+     "height": 1433
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/claim-review-tall-465ebd38.webp",
+      "width": 1285,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/claim-review-tall-dark-388ddc7b.webp",
+      "width": 1286,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "owner-growth",
+   "register": "ink",
+   "about": "a practice owner smiling at a laptop showing a rising chart",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/owner-growth.webp",
+     "width": 1600,
+     "height": 1287
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/owner-growth-dark.webp",
+     "width": 1600,
+     "height": 1287
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/owner-growth-tall-0df04dd0.webp",
+      "width": 1524,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/owner-growth-tall-dark-09a1d095.webp",
+      "width": 1524,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "handshake",
+   "register": "ink",
+   "about": "a dentist and a visitor shaking hands",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/handshake.webp",
+     "width": 1481,
+     "height": 1600
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/handshake-dark.webp",
+     "width": 1481,
+     "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/handshake-tall-7f0b7389.webp",
+      "width": 1272,
+      "height": 1597
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/handshake-tall-dark-09418278.webp",
+      "width": 1273,
+      "height": 1597
+     }
+    }
+   }
+  },
+  {
+   "id": "trade-show-booth",
+   "register": "ink",
+   "about": "two people chatting at a small trade show booth with a counter and a banner",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/trade-show-booth.webp",
+     "width": 1600,
+     "height": 1562
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/trade-show-booth-dark.webp",
+     "width": 1600,
+     "height": 1562
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/trade-show-booth-tall-72093e4f.webp",
+      "width": 1297,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/trade-show-booth-tall-dark-ccf799c3.webp",
+      "width": 1297,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "dinner-toast",
+   "register": "ink",
+   "about": "four people at a dinner table raising glasses in a toast",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/dinner-toast.webp",
+     "width": 1600,
+     "height": 1237
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/dinner-toast-dark.webp",
+     "width": 1600,
+     "height": 1236
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/dinner-toast-wide-49a5c80c.webp",
+      "width": 1600,
+      "height": 676
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/dinner-toast-wide-dark-9fff2b8f.webp",
+      "width": 1600,
+      "height": 676
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/dinner-toast-tall-e4c49ded.webp",
+      "width": 1394,
+      "height": 1597
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/dinner-toast-tall-dark-8e1d4afb.webp",
+      "width": 1394,
+      "height": 1597
+     }
+    }
+   }
+  },
+  {
+   "id": "waiting-room",
+   "register": "ink",
+   "about": "a calm waiting room with two chairs, a plant and a small table, nobody waiting",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/waiting-room.webp",
+     "width": 1600,
+     "height": 1167
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/waiting-room-tall-80cceb01.webp",
+      "width": 1330,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "patient-waves-bye",
+   "register": "ink",
+   "about": "a happy patient leaving and waving goodbye at the practice door",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/patient-waves-bye.webp",
+     "width": 1600,
+     "height": 1450
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/patient-waves-bye-dark.webp",
+     "width": 1600,
+     "height": 1450
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/patient-waves-bye-tall-511a569b.webp",
+      "width": 1299,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/patient-waves-bye-tall-dark-fa2e314a.webp",
+      "width": 1298,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "dentist-portrait",
+   "register": "ink",
+   "about": "a friendly dentist in a white coat with arms crossed",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/dentist-portrait.webp",
+     "width": 638,
+     "height": 1600
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/dentist-portrait-dark.webp",
+     "width": 638,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "archy-high-five",
+   "register": "ink",
+   "about": "a dentist giving a high five to Archy, the mascot",
+   "people": true,
+   "archy": true,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/archy-high-five.webp",
+     "width": 1361,
+     "height": 1600
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/archy-high-five-dark.webp",
+     "width": 1338,
+     "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/archy-high-five-tall-f5170ea6.webp",
+      "width": 1292,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/archy-high-five-tall-dark-5806d052.webp",
+      "width": 1292,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "storefront-street",
+   "register": "fine",
+   "about": "a small dental practice storefront on a calm street with a tree",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/storefront-street.webp",
+     "width": 1600,
+     "height": 938
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/storefront-street-dark.webp",
+     "width": 1600,
+     "height": 937
+    }
+   }
+  },
+  {
+   "id": "reception-wide",
+   "register": "fine",
+   "about": "a wide view of a bright reception area with a desk, plants and chairs",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/reception-wide.webp",
+     "width": 1600,
+     "height": 931
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/reception-wide-dark.webp",
+     "width": 1600,
+     "height": 931
+    }
+   }
+  },
+  {
+   "id": "operatory-wide",
+   "register": "fine",
+   "about": "a wide view of a dental operatory room with the chair, lamp and a window",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/operatory-wide.webp",
+     "width": 1600,
+     "height": 1083
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/operatory-wide-dark.webp",
+     "width": 1600,
+     "height": 1090
+    }
+   }
+  },
+  {
+   "id": "multi-location",
+   "register": "fine",
+   "about": "three small practice buildings connected by thin lines to a laptop in the middle",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/multi-location.webp",
+     "width": 1600,
+     "height": 1083
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/multi-location-dark.webp",
+     "width": 1600,
+     "height": 1082
+    }
+   }
+  },
+  {
+   "id": "workflow-steps",
+   "register": "fine",
+   "about": "a simple left-to-right flow: a phone, an arrow, a calendar, an arrow, a dental chair",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/workflow-steps.webp",
+     "width": 1600,
+     "height": 810
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/workflow-steps-dark.webp",
+     "width": 1600,
+     "height": 810
+    }
+   }
+  },
+  {
+   "id": "patient-journey",
+   "register": "fine",
+   "about": "a winding path with small stops: a phone, a door, a chair and a smiling tooth",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/patient-journey.webp",
+     "width": 1600,
+     "height": 651
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/patient-journey-dark.webp",
+     "width": 1600,
+     "height": 652
+    }
+   }
+  },
+  {
+   "id": "devices",
+   "register": "fine",
+   "about": "a laptop, a tablet and a phone side by side under a small cloud",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/devices.webp",
+     "width": 1600,
+     "height": 880
+    }
+   }
+  },
+  {
+   "id": "dashboard-monitor",
+   "register": "fine",
+   "about": "a monitor on a desk showing a simple dashboard with charts",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/dashboard-monitor.webp",
+     "width": 1600,
+     "height": 1298
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/dashboard-monitor-dark.webp",
+     "width": 1600,
+     "height": 1298
+    }
+   }
+  },
+  {
+   "id": "team-table",
+   "register": "fine",
+   "about": "a practice team of four around a meeting table",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/team-table.webp",
+     "width": 1600,
+     "height": 1000
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/team-table-dark.webp",
+     "width": 1600,
+     "height": 1001
+    }
+   }
+  },
+  {
+   "id": "remote-billing",
+   "register": "fine",
+   "about": "a person working from a home desk by a window on billing, a plant beside",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/remote-billing.webp",
+     "width": 1600,
+     "height": 1335
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/remote-billing-dark.webp",
+     "width": 1600,
+     "height": 1337
+    }
+   }
+  },
+  {
+   "id": "skyline-practice",
+   "register": "fine",
+   "about": "a city skyline with a small dental practice in front",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/skyline-practice.webp",
+     "width": 1600,
+     "height": 1023
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/skyline-practice-dark.webp",
+     "width": 1600,
+     "height": 1022
+    }
+   }
+  },
+  {
+   "id": "conference-hall",
+   "register": "fine",
+   "about": "a wide conference hall with rows of booths and a few visitors",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/conference-hall.webp",
+     "width": 1600,
+     "height": 941
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/conference-hall-dark.webp",
+     "width": 1600,
+     "height": 941
+    }
+   }
+  },
+  {
+   "id": "wall-calendar",
+   "register": "fine",
+   "about": "a wall calendar and a wall clock above a tidy desk",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/wall-calendar.webp",
+     "width": 1382,
+     "height": 1334
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/wall-calendar-dark.webp",
+     "width": 1382,
+     "height": 1334
+    }
+   }
+  },
+  {
+   "id": "mailbox",
+   "register": "fine",
+   "about": "a mailbox with envelopes flying into it",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/mailbox.webp",
+     "width": 1600,
+     "height": 1256
+    }
+   }
+  },
+  {
+   "id": "payments-flow",
+   "register": "fine",
+   "about": "a card, an arrow and a small bank building, calm and simple",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/payments-flow.webp",
+     "width": 1600,
+     "height": 875
+    }
+   }
+  },
+  {
+   "id": "insurance-approved",
+   "register": "fine",
+   "about": "an insurance building and a document with a big check mark",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/insurance-approved.webp",
+     "width": 1600,
+     "height": 922
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/insurance-approved-dark.webp",
+     "width": 1600,
+     "height": 922
+    }
+   }
+  },
+  {
+   "id": "onboarding-box",
+   "register": "fine",
+   "about": "an opened delivery box with a laptop coming out of it",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/onboarding-box.webp",
+     "width": 1600,
+     "height": 1249
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/onboarding-box-dark.webp",
+     "width": 1600,
+     "height": 1251
+    }
+   }
+  },
+  {
+   "id": "growth-plant",
+   "register": "fine",
+   "about": "a plant growing out of a pot full of coins",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/growth-plant.webp",
+     "width": 1197,
+     "height": 1559
+    }
+   }
+  },
+  {
+   "id": "archy-over-city",
+   "register": "fine",
+   "about": "Archy, the mascot, floating calmly above a small town of buildings",
+   "people": false,
+   "archy": true,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/archy-over-city.webp",
+     "width": 1600,
+     "height": 1391
+    }
+   }
+  },
+  {
+   "id": "night-out",
+   "register": "fine",
+   "about": "a calm evening restaurant terrace with string lights and a table set for guests",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/night-out.webp",
+     "width": 1600,
+     "height": 1146
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/night-out-dark.webp",
+     "width": 1600,
+     "height": 1147
+    }
+   }
+  },
+  {
+   "id": "microphone",
+   "register": "sticker",
+   "about": "a desk microphone on a small stand with sound marks",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/microphone.webp",
+     "width": 1457,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "notepad-pen",
+   "register": "sticker",
+   "about": "a notepad with a pen resting on it, lines of scribble (no readable text)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/notepad-pen.webp",
+     "width": 1600,
+     "height": 1545
+    }
+   }
+  },
+  {
+   "id": "magnifier-tooth",
+   "register": "sticker",
+   "about": "a magnifying glass over a tooth with a small sparkle",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/magnifier-tooth.webp",
+     "width": 1600,
+     "height": 1489
+    }
+   }
+  },
+  {
+   "id": "lightning",
+   "register": "sticker",
+   "about": "a lightning bolt",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/lightning.webp",
+     "width": 1036,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "padlock",
+   "register": "sticker",
+   "about": "a closed padlock with a small shield on its face",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/padlock.webp",
+     "width": 1116,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "rocket",
+   "register": "sticker",
+   "about": "a small rocket lifting off with a puff of smoke",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/rocket.webp",
+     "width": 1313,
+     "height": 1590
+    }
+   }
+  },
+  {
+   "id": "map-pin",
+   "register": "sticker",
+   "about": "a map location pin standing on a small folded map",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/map-pin.webp",
+     "width": 1535,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "coffee-cup",
+   "register": "sticker",
+   "about": "a takeaway coffee cup with a lid and a small steam curl",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/coffee-cup.webp",
+     "width": 972,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "calculator",
+   "register": "sticker",
+   "about": "a calculator with big buttons",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/calculator.webp",
+     "width": 1600,
+     "height": 1562
+    }
+   }
+  },
+  {
+   "id": "wallet",
+   "register": "sticker",
+   "about": "a wallet with a card peeking out",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/wallet.webp",
+     "width": 1570,
+     "height": 1524
+    }
+   }
+  },
+  {
+   "id": "bell",
+   "register": "sticker",
+   "about": "a notification bell with a small dot",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/bell.webp",
+     "width": 1349,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "chat-bubbles",
+   "register": "sticker",
+   "about": "two overlapping chat bubbles",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/chat-bubbles.webp",
+     "width": 1600,
+     "height": 1290
+    }
+   }
+  },
+  {
+   "id": "floss",
+   "register": "sticker",
+   "about": "a dental floss container with a strand coming out",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/floss.webp",
+     "width": 1600,
+     "height": 1556
+    }
+   }
+  },
+  {
+   "id": "xray-film",
+   "register": "sticker",
+   "about": "a dental x-ray film sheet showing a few teeth",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/xray-film.webp",
+     "width": 1561,
+     "height": 1407
+    }
+   }
+  },
+  {
+   "id": "event-ticket",
+   "register": "sticker",
+   "about": "an event ticket with a perforated stub",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/event-ticket.webp",
+     "width": 1600,
+     "height": 1534
+    }
+   }
+  },
+  {
+   "id": "medal",
+   "register": "sticker",
+   "about": "a medal on a ribbon with a star",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/medal.webp",
+     "width": 1081,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "hourglass",
+   "register": "sticker",
+   "about": "an hourglass with sand running",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/hourglass.webp",
+     "width": 1010,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "puzzle",
+   "register": "sticker",
+   "about": "two puzzle pieces clicking together",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/puzzle.webp",
+     "width": 1600,
+     "height": 1341
+    }
+   }
+  },
+  {
+   "id": "plug",
+   "register": "sticker",
+   "about": "a power plug and socket about to connect",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/plug.webp",
+     "width": 1600,
+     "height": 1096
+    }
+   }
+  },
+  {
+   "id": "magnet",
+   "register": "sticker",
+   "about": "a horseshoe magnet with small attraction marks",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/magnet.webp",
+     "width": 1600,
+     "height": 1552
+    }
+   }
+  },
+  {
+   "id": "dentist-dictates",
+   "register": "ink",
+   "about": "a dentist talking while examining a patient, Archy, the mascot, floating beside them writing notes",
+   "people": true,
+   "archy": true,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/dentist-dictates.webp",
+     "width": 1600,
+     "height": 1436
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/dentist-dictates-dark.webp",
+     "width": 1600,
+     "height": 1436
+    }
+   },
+   "retired": "Archy's body is stretched into a tall egg joined to his head: never offered (Juan, 2026-12-09)."
+  },
+  {
+   "id": "perio-voice",
+   "register": "ink",
+   "about": "a hygienist with gloves calling out numbers while a tablet on a stand records them, patient reclined in the chair",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/perio-voice.webp",
+     "width": 1600,
+     "height": 1320
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/perio-voice-dark.webp",
+     "width": 1600,
+     "height": 1337
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/perio-voice-wide-3374d765.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/perio-voice-wide-dark-12520fd3.webp",
+      "width": 1600,
+      "height": 677
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/perio-voice-tall-0c37ad07.webp",
+      "width": 1325,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/perio-voice-tall-dark-ff54b51c.webp",
+      "width": 1313,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "ai-xray",
+   "register": "ink",
+   "about": "a dentist looking at an x-ray on a monitor where a few teeth are circled",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/ai-xray.webp",
+     "width": 1600,
+     "height": 1428
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/ai-xray-dark.webp",
+     "width": 1600,
+     "height": 1427
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/ai-xray-tall-a1717152.webp",
+      "width": 1309,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/ai-xray-tall-dark-84bedfca.webp",
+      "width": 1309,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "booking-at-night",
+   "register": "ink",
+   "about": "a patient in pajamas booking an appointment on a laptop at night, a lamp on",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/booking-at-night.webp",
+     "width": 1600,
+     "height": 1427
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/booking-at-night-dark.webp",
+     "width": 1600,
+     "height": 1427
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/booking-at-night-tall-0fca9342.webp",
+      "width": 1455,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/booking-at-night-tall-dark-23e585cb.webp",
+      "width": 1454,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "sending-reminders",
+   "register": "ink",
+   "about": "a front desk team member at a computer sending messages, small chat bubbles floating out",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/sending-reminders.webp",
+     "width": 1600,
+     "height": 1410
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/sending-reminders-dark.webp",
+     "width": 1600,
+     "height": 1410
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/sending-reminders-tall-8f65e34a.webp",
+      "width": 1457,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/sending-reminders-tall-dark-89bf3b3f.webp",
+      "width": 1457,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "claims-paid",
+   "register": "ink",
+   "about": "a billing coordinator smiling at a laptop, a stack of documents with check marks beside",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/claims-paid.webp",
+     "width": 1498,
+     "height": 1600
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/claims-paid-dark.webp",
+     "width": 1498,
+     "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/claims-paid-tall-d33f03ad.webp",
+      "width": 1360,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/claims-paid-tall-dark-6dab4372.webp",
+      "width": 1360,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "schedule-screen",
+   "register": "ink",
+   "about": "an office manager pointing at a big wall screen showing a full schedule grid",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/schedule-screen.webp",
+     "width": 1600,
+     "height": 1373
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/schedule-screen-dark.webp",
+     "width": 1600,
+     "height": 1374
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/schedule-screen-tall-22c056cb.webp",
+      "width": 1290,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/schedule-screen-tall-dark-77cd498a.webp",
+      "width": 1290,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "new-hire-training",
+   "register": "ink",
+   "about": "a trainer showing a new team member something on a laptop, both smiling",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/new-hire-training.webp",
+     "width": 1600,
+     "height": 1356
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/new-hire-training-dark.webp",
+     "width": 1600,
+     "height": 1357
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/new-hire-training-tall-c2de247a.webp",
+      "width": 1318,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/new-hire-training-tall-dark-128b61e2.webp",
+      "width": 1318,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "owner-at-home",
+   "register": "ink",
+   "about": "a practice owner relaxing at home on a sofa with their kid, a laptop closed on the table",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/owner-at-home.webp",
+     "width": 1600,
+     "height": 1245
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/owner-at-home-dark.webp",
+     "width": 1600,
+     "height": 1245
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/owner-at-home-wide-3a7c21eb.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/owner-at-home-wide-dark-8e161db0.webp",
+      "width": 1600,
+      "height": 679
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/owner-at-home-tall-d6e5f1c1.webp",
+      "width": 1290,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/owner-at-home-tall-dark-9e11e8fa.webp",
+      "width": 1290,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "team-celebrates",
+   "register": "ink",
+   "about": "a practice team celebrating with confetti and raised arms",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/team-celebrates.webp",
+     "width": 1600,
+     "height": 1225
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/team-celebrates-dark.webp",
+     "width": 1600,
+     "height": 1224
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/team-celebrates-tall-0788b4c1.webp",
+      "width": 1328,
+      "height": 1597
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/team-celebrates-tall-dark-f68bb9da.webp",
+      "width": 1328,
+      "height": 1597
+     }
+    },
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/team-celebrates-wide-5164bfd0.webp",
+      "width": 1600,
+      "height": 682
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/team-celebrates-wide-dark-5d89af60.webp",
+      "width": 1600,
+      "height": 682
+     }
+    }
+   }
+  },
+  {
+   "id": "qr-scan",
+   "register": "ink",
+   "about": "a patient scanning a QR code on a small stand at the front desk with a phone",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/qr-scan.webp",
+     "width": 1600,
+     "height": 1366
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/qr-scan-dark.webp",
+     "width": 1600,
+     "height": 1366
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/qr-scan-wide-69b95275.webp",
+      "width": 1600,
+      "height": 689
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/qr-scan-wide-dark-e4b60933.webp",
+      "width": 1600,
+      "height": 693
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/qr-scan-tall-9588e4bf.webp",
+      "width": 1296,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/qr-scan-tall-dark-be6aa517.webp",
+      "width": 1296,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "treatment-plan",
+   "register": "ink",
+   "about": "a dentist sitting with a patient explaining a treatment plan on a tablet",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/treatment-plan.webp",
+     "width": 1600,
+     "height": 1508
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/treatment-plan-dark.webp",
+     "width": 1600,
+     "height": 1506
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/treatment-plan-wide-8d6377ec.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/treatment-plan-wide-dark-179cfdeb.webp",
+      "width": 1600,
+      "height": 679
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/treatment-plan-tall-56958f89.webp",
+      "width": 1304,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/treatment-plan-tall-dark-d0c6f8dc.webp",
+      "width": 1304,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "waiting-patients",
+   "register": "ink",
+   "about": "two patients sitting in waiting room chairs, each looking at a phone",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/waiting-patients.webp",
+     "width": 1600,
+     "height": 1339
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/waiting-patients-dark.webp",
+     "width": 1600,
+     "height": 1340
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/waiting-patients-tall-4584909b.webp",
+      "width": 1291,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/waiting-patients-tall-dark-e1649c8b.webp",
+      "width": 1291,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "setup-box",
+   "register": "ink",
+   "about": "a person plugging a small network box into a wall, cables neat",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/setup-box.webp",
+     "width": 1332,
+     "height": 1589
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/setup-box-dark.webp",
+     "width": 1332,
+     "height": 1589
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/setup-box-tall-5fd20ddf.webp",
+      "width": 1291,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/setup-box-tall-dark-4d21d4d1.webp",
+      "width": 1291,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "speaker-stage",
+   "register": "ink",
+   "about": "a speaker on a small stage with a microphone, a screen behind",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/speaker-stage.webp",
+     "width": 1600,
+     "height": 1274
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/speaker-stage-dark.webp",
+     "width": 1600,
+     "height": 1273
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/speaker-stage-tall-23e787c8.webp",
+      "width": 1377,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/speaker-stage-tall-dark-e3b82153.webp",
+      "width": 1377,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "webinar",
+   "register": "ink",
+   "about": "a presenter at a desk talking to a laptop camera with a ring light",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/webinar.webp",
+     "width": 1588,
+     "height": 1600
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/webinar-dark.webp",
+     "width": 1589,
+     "height": 1600
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/webinar-tall-48623ef7.webp",
+      "width": 1369,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/webinar-tall-dark-5381ca99.webp",
+      "width": 1369,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "golf-event",
+   "register": "ink",
+   "about": "two people on a golf green, one putting, both smiling",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/golf-event.webp",
+     "width": 1600,
+     "height": 1385
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/golf-event-dark.webp",
+     "width": 1600,
+     "height": 1385
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/golf-event-wide-26a0b3c3.webp",
+      "width": 1600,
+      "height": 680
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/golf-event-wide-dark-3ee4bb3c.webp",
+      "width": 1600,
+      "height": 680
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/golf-event-tall-8bec3db2.webp",
+      "width": 1294,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/golf-event-tall-dark-38b88b53.webp",
+      "width": 1294,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "coffee-at-booth",
+   "register": "ink",
+   "about": "two people holding coffee cups chatting at a trade show counter",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/coffee-at-booth.webp",
+     "width": 1600,
+     "height": 1384
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/coffee-at-booth-dark.webp",
+     "width": 1600,
+     "height": 1384
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/coffee-at-booth-wide-b397dde8.webp",
+      "width": 1600,
+      "height": 679
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/coffee-at-booth-wide-dark-b4aa6452.webp",
+      "width": 1600,
+      "height": 679
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/coffee-at-booth-tall-9ec18674.webp",
+      "width": 1316,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/coffee-at-booth-tall-dark-afd1d7d8.webp",
+      "width": 1316,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "archy-greets-patient",
+   "register": "ink",
+   "about": "Archy, the mascot, floating by the front door greeting an arriving patient",
+   "people": true,
+   "archy": true,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/archy-greets-patient.webp",
+     "width": 1600,
+     "height": 1508
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/archy-greets-patient-dark.webp",
+     "width": 1600,
+     "height": 1509
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/archy-greets-patient-tall-1818f7f5.webp",
+      "width": 1295,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/archy-greets-patient-tall-dark-93cb986f.webp",
+      "width": 1296,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "support-call",
+   "register": "ink",
+   "about": "a support agent with a headset on a video call on a laptop, smiling",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/support-call.webp",
+     "width": 1600,
+     "height": 1490
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/support-call-dark.webp",
+     "width": 1600,
+     "height": 1490
+    }
+   },
+   "shapes": {
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/support-call-tall-83088057.webp",
+      "width": 1301,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/support-call-tall-dark-2ee7e8a1.webp",
+      "width": 1301,
+      "height": 1600
+     }
+    }
+   }
+  },
+  {
+   "id": "roadmap",
+   "register": "fine",
+   "about": "a winding road with small milestone flags leading to a practice building",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/roadmap.webp",
+     "width": 1600,
+     "height": 1136
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/roadmap-dark.webp",
+     "width": 1600,
+     "height": 1136
+    }
+   }
+  },
+  {
+   "id": "map-pins",
+   "register": "fine",
+   "about": "a simple city map with several location pins",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/map-pins.webp",
+     "width": 1600,
+     "height": 1054
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/map-pins-dark.webp",
+     "width": 1600,
+     "height": 1053
+    }
+   }
+  },
+  {
+   "id": "sunrise-practice",
+   "register": "fine",
+   "about": "a sunrise behind a small dental practice building, calm morning",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/sunrise-practice.webp",
+     "width": 1600,
+     "height": 993
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/sunrise-practice-dark.webp",
+     "width": 1600,
+     "height": 993
+    }
+   }
+  },
+  {
+   "id": "full-calendar",
+   "register": "fine",
+   "about": "a large calendar with most day blocks filled, one chair icon",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/full-calendar.webp",
+     "width": 1600,
+     "height": 1253
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/full-calendar-dark.webp",
+     "width": 1600,
+     "height": 1255
+    }
+   }
+  },
+  {
+   "id": "data-flow",
+   "register": "fine",
+   "about": "small servers on the left connected by flowing lines to a laptop on the right",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/data-flow.webp",
+     "width": 1600,
+     "height": 824
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/data-flow-dark.webp",
+     "width": 1600,
+     "height": 824
+    }
+   }
+  },
+  {
+   "id": "shield-over-town",
+   "register": "fine",
+   "about": "a large thin shield outline over a small group of buildings",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/shield-over-town.webp",
+     "width": 1600,
+     "height": 1115
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/shield-over-town-dark.webp",
+     "width": 1600,
+     "height": 1116
+    }
+   }
+  },
+  {
+   "id": "airplane-cities",
+   "register": "fine",
+   "about": "a small airplane flying over two little cities with a dotted path",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/airplane-cities.webp",
+     "width": 1600,
+     "height": 1214
+    }
+   }
+  },
+  {
+   "id": "bridge",
+   "register": "fine",
+   "about": "a bridge connecting two buildings over a calm river",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/bridge.webp",
+     "width": 1600,
+     "height": 917
+    }
+   }
+  },
+  {
+   "id": "stairs-climb",
+   "register": "fine",
+   "about": "a person climbing simple stairs toward a flag at the top",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/stairs-climb.webp",
+     "width": 1541,
+     "height": 1368
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/stairs-climb-dark.webp",
+     "width": 1541,
+     "height": 1368
+    }
+   }
+  },
+  {
+   "id": "mountain-flag",
+   "register": "fine",
+   "about": "a mountain with a flag on the peak and a small path",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/mountain-flag.webp",
+     "width": 1600,
+     "height": 1127
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/mountain-flag-dark.webp",
+     "width": 1600,
+     "height": 1127
+    }
+   }
+  },
+  {
+   "id": "morning-desk",
+   "register": "fine",
+   "about": "a desk by a window with a coffee, a clock and a laptop in morning light",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/morning-desk.webp",
+     "width": 1414,
+     "height": 1330
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/morning-desk-dark.webp",
+     "width": 1414,
+     "height": 1329
+    }
+   }
+  },
+  {
+   "id": "knowledge-shelf",
+   "register": "fine",
+   "about": "a tall bookshelf with a ladder and a person reading",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/knowledge-shelf.webp",
+     "width": 1422,
+     "height": 1428
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/knowledge-shelf-dark.webp",
+     "width": 1422,
+     "height": 1429
+    }
+   }
+  },
+  {
+   "id": "message-to-practice",
+   "register": "fine",
+   "about": "a phone on the left sending a message bubble along a dotted line to a practice building",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/message-to-practice.webp",
+     "width": 1600,
+     "height": 878
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/message-to-practice-dark.webp",
+     "width": 1600,
+     "height": 878
+    }
+   }
+  },
+  {
+   "id": "family-arrives",
+   "register": "fine",
+   "about": "a family of three walking toward a practice entrance",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/family-arrives.webp",
+     "width": 1600,
+     "height": 983
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/family-arrives-dark.webp",
+     "width": 1600,
+     "height": 982
+    }
+   }
+  },
+  {
+   "id": "laptop-beach",
+   "register": "fine",
+   "about": "an open laptop on a lounge chair by the sea",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/laptop-beach.webp",
+     "width": 1600,
+     "height": 1192
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/laptop-beach-dark.webp",
+     "width": 1600,
+     "height": 1193
+    }
+   }
+  },
+  {
+   "id": "stage-wide",
+   "register": "fine",
+   "about": "a wide view of a conference stage with an audience in rows",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/stage-wide.webp",
+     "width": 1600,
+     "height": 1025
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/stage-wide-dark.webp",
+     "width": 1600,
+     "height": 1025
+    }
+   }
+  },
+  {
+   "id": "long-dinner",
+   "register": "fine",
+   "about": "a wide view of a long dinner table with guests under string lights",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/long-dinner.webp",
+     "width": 1600,
+     "height": 1018
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/long-dinner-dark.webp",
+     "width": 1600,
+     "height": 1018
+    }
+   }
+  },
+  {
+   "id": "archy-on-laptop",
+   "register": "fine",
+   "about": "Archy, the mascot, waving from inside a laptop screen",
+   "people": false,
+   "archy": true,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/archy-on-laptop.webp",
+     "width": 1600,
+     "height": 1301
+    }
+   }
+  },
+  {
+   "id": "two-locations",
+   "register": "fine",
+   "about": "two practice buildings side by side with a small car on the road between",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/two-locations.webp",
+     "width": 1600,
+     "height": 684
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/two-locations-dark.webp",
+     "width": 1600,
+     "height": 684
+    }
+   }
+  },
+  {
+   "id": "patient-garden",
+   "register": "fine",
+   "about": "a calm park with a bench and a person reading near a practice",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/patient-garden.webp",
+     "width": 1600,
+     "height": 895
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/patient-garden-dark.webp",
+     "width": 1600,
+     "height": 895
+    }
+   }
+  },
+  {
+   "id": "cocktail",
+   "register": "sticker",
+   "about": "a margarita cocktail glass with a lime wedge on the rim (drinks, happy hour, night out)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/cocktail-6b8db484.webp",
+     "width": 1239,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "golf-ball",
+   "register": "sticker",
+   "about": "a golf ball on a tee with a golf club leaning beside it",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/golf-ball-7e0fc4f5.webp",
+     "width": 1544,
+     "height": 1417
+    }
+   }
+  },
+  {
+   "id": "bowling",
+   "register": "sticker",
+   "about": "two bowling pins and a bowling ball",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/bowling-28367f8f.webp",
+     "width": 1600,
+     "height": 1562
+    }
+   }
+  },
+  {
+   "id": "wine-glasses",
+   "register": "sticker",
+   "about": "two glasses of red wine clinking together (wine tasting, dinner, toast)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/wine-glasses-a4f56219.webp",
+     "width": 1600,
+     "height": 1399
+    }
+   }
+  },
+  {
+   "id": "beer",
+   "register": "sticker",
+   "about": "a pint glass of beer with a foamy head (drinks, happy hour, brewery)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/beer-b61a3833.webp",
+     "width": 945,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "champagne",
+   "register": "sticker",
+   "about": "a champagne bottle popping its cork with two flutes beside it (celebration, toast, New Year, anniversary)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/champagne-a3e2cafb.webp",
+     "width": 1279,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "dinner-plate",
+   "register": "sticker",
+   "about": "a dinner plate with a fork and a knife on each side (dinner, meal, food)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/dinner-plate-78b5e54a.webp",
+     "width": 1600,
+     "height": 1269
+    }
+   }
+  },
+  {
+   "id": "pizza-slice",
+   "register": "sticker",
+   "about": "a slice of pizza with melted cheese",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/pizza-slice-e4b2639d.webp",
+     "width": 1600,
+     "height": 1325
+    }
+   }
+  },
+  {
+   "id": "karaoke-mic",
+   "register": "sticker",
+   "about": "a handheld karaoke microphone with a coiled cable",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/karaoke-mic-047f1c3e.webp",
+     "width": 1395,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "dartboard",
+   "register": "sticker",
+   "about": "a dartboard with two darts in the bullseye",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/dartboard-5fe0ed2d.webp",
+     "width": 1600,
+     "height": 1559
+    }
+   }
+  },
+  {
+   "id": "billiards",
+   "register": "sticker",
+   "about": "a billiard ball and a cue stick crossing",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/billiards-56e8ab71.webp",
+     "width": 1515,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "baseball",
+   "register": "sticker",
+   "about": "a baseball resting in a leather baseball glove",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/baseball-1ea0d902.webp",
+     "width": 1569,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "basketball",
+   "register": "sticker",
+   "about": "a basketball",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/basketball-eda5c0bf.webp",
+     "width": 1558,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "football",
+   "register": "sticker",
+   "about": "an american football",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/football-0b349137.webp",
+     "width": 1600,
+     "height": 1389
+    }
+   }
+  },
+  {
+   "id": "pickleball",
+   "register": "sticker",
+   "about": "a pickleball paddle and a pickleball",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/pickleball-7594e597.webp",
+     "width": 1492,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "poker-chips",
+   "register": "sticker",
+   "about": "a short stack of poker chips and two playing cards showing only suit symbols",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/poker-chips-6bd21f50.webp",
+     "width": 1600,
+     "height": 1534
+    }
+   }
+  },
+  {
+   "id": "axe-target",
+   "register": "sticker",
+   "about": "a throwing axe stuck in a round wooden target, no hand, no person",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/axe-target-943c3150.webp",
+     "width": 1600,
+     "height": 1496
+    }
+   }
+  },
+  {
+   "id": "chef-hat",
+   "register": "sticker",
+   "about": "a chef hat and a wooden spoon (cooking class, dinner)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/chef-hat-5007a742.webp",
+     "width": 1492,
+     "height": 1487
+    }
+   }
+  },
+  {
+   "id": "party-popper",
+   "register": "sticker",
+   "about": "a party popper bursting with confetti (celebration, party, anniversary, milestone)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/party-popper-f04f007c.webp",
+     "width": 1457,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "balloons",
+   "register": "sticker",
+   "about": "a bunch of three party balloons (party, birthday, celebration)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/balloons-7efa92d6.webp",
+     "width": 1289,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "christmas-tree",
+   "register": "sticker",
+   "about": "a small decorated christmas tree with a star on top (Christmas, holidays, holiday party)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/christmas-tree-ca39d89d.webp",
+     "width": 1266,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "turkey",
+   "register": "sticker",
+   "about": "a roast turkey on a platter (Thanksgiving, fall dinner)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/turkey-846e2e81.webp",
+     "width": 1600,
+     "height": 1263
+    }
+   }
+  },
+  {
+   "id": "pumpkin",
+   "register": "sticker",
+   "about": "a round pumpkin with a short stem and one leaf; only the stem and leaf are royal blue (Halloween, fall, autumn)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/pumpkin-d307b61a.webp",
+     "width": 1510,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "snowflake",
+   "register": "sticker",
+   "about": "a large snowflake (winter, holidays)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/snowflake-315559e9.webp",
+     "width": 1451,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "fireworks",
+   "register": "sticker",
+   "about": "fireworks bursting in a starburst (New Year, Fourth of July, celebration)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/fireworks-d6f12be8.webp",
+     "width": 1556,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "heart",
+   "register": "sticker",
+   "about": "a simple valentine love heart shape (the classic symbol, not an anatomical heart), plump and glossy",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/heart-e1be4bb3.webp",
+     "width": 1543,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "shamrock",
+   "register": "sticker",
+   "about": "a four-leaf clover (St. Patrick's Day, luck)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/shamrock-1f1f0fd7.webp",
+     "width": 1375,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "easter-egg",
+   "register": "sticker",
+   "about": "a decorated easter egg (Easter, spring)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/easter-egg-d22ae7da.webp",
+     "width": 1297,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "sun-sunglasses",
+   "register": "sticker",
+   "about": "a smiling sun wearing sunglasses (summer, vacation)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/sun-sunglasses-47635730.webp",
+     "width": 1561,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "hot-cocoa",
+   "register": "sticker",
+   "about": "a mug of hot cocoa with marshmallows (winter, holidays)",
+   "people": false,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/hot-cocoa-a43d61ab.webp",
+     "width": 1427,
+     "height": 1600
+    }
+   }
+  },
+  {
+   "id": "bowling-night",
+   "register": "ink",
+   "about": "four friends at a bowling alley celebrating a strike, pins flying at the end of the lane (bowling night, team outing)",
+   "people": true,
+   "archy": false,
+   "files": {
+    "light": {
+     "path": "kit/illustrations/v1/bowling-night-f333251c.webp",
+     "width": 1600,
+     "height": 886
+    },
+    "dark": {
+     "path": "kit/illustrations/v1/bowling-night-dark-64026734.webp",
+     "width": 1600,
+     "height": 886
+    }
+   },
+   "shapes": {
+    "wide": {
+     "light": {
+      "path": "kit/illustrations/v1/bowling-night-wide-c5b748be.webp",
+      "width": 1600,
+      "height": 682
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/bowling-night-wide-dark-29db5c61.webp",
+      "width": 1600,
+      "height": 686
+     }
+    },
+    "tall": {
+     "light": {
+      "path": "kit/illustrations/v1/bowling-night-tall-eaab7420.webp",
+      "width": 1373,
+      "height": 1600
+     },
+     "dark": {
+      "path": "kit/illustrations/v1/bowling-night-tall-dark-264310df.webp",
+      "width": 1374,
+      "height": 1600
+     }
+    }
+   }
+  }
+ ]
+}

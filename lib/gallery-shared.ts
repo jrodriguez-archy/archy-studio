@@ -9,12 +9,14 @@ export type Piece = {
   design?: string | null; theme?: string | null;
   /** Explorations: already proposed as a template. */
   proposed?: boolean;
+  /** Seen by the team (false: private; lib/visibility.ts). */
+  shared?: boolean;
 };
 
 // Everything made from one brief: its formats, retries and options, shown as one stacked card.
 // Without a brand, the server uses the one the person is working in.
 // `made`: only designs from templates, or only explorations (template "exploration").
-export type PieceFilter = { userId?: string; projectId?: string; formats?: string[]; archived?: boolean; brand?: 'archy' | 'doc'; made?: 'template' | 'exploration' };
+export type PieceFilter = { sharedOnly?: boolean; userId?: string; projectId?: string; formats?: string[]; archived?: boolean; brand?: 'archy' | 'doc'; made?: 'template' | 'exploration' };
 // A gallery view shows the newest PAGE designs first; older ones load as the person scrolls.
 export const PAGE = 120;
 
@@ -22,6 +24,8 @@ export type PieceSet = {
   id: string; title: string; pieces: Piece[]; lead: Piece; templates: string[];
   created_at: string; author: string; user_id: string | null; project_id: string | null;
   archived_at: string | null;
+  /** Every format seen by the team (false: private). */
+  shared: boolean;
 };
 
 // Gallery types: Square counts as a feed post.
@@ -75,6 +79,7 @@ export function groupSets(pieces: Piece[], leadFormats?: string[]): PieceSet[] {
       created_at: list.reduce((m, p) => (p.created_at > m ? p.created_at : m), list[0].created_at),
       author: lead.author, user_id: list.every((p) => p.user_id === lead.user_id) ? lead.user_id : null, project_id: list.find((p) => p.project_id)?.project_id ?? null,
       archived_at: list.find((p) => p.archived_at)?.archived_at ?? null,
+      shared: list.every((p) => p.shared !== false),
     });
   }
   return sets.sort((a, b) => b.created_at.localeCompare(a.created_at));

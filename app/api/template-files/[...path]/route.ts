@@ -13,7 +13,7 @@ const DIRS = ['templates', 'fonts', 'library', 'brand-kit'];
 const SCRIPTS = ['scripts/fit.js', 'scripts/edits.js', 'scripts/components.js'];
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.json': 'application/json',
+  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml', '.json': 'application/json',
 };
 const skip = (rel: string) => /\/(source|reference)\//.test(`/${rel}`);
 

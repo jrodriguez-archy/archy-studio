@@ -1,0 +1,280 @@
+{
+  "_comment": "Phase 3 templates (Master - Ads): what each family and design is for, and how much it holds. Read by scripts/phase3-configs.mjs to write templates/<id>/template.config.json. Limits are in the guidance; spare rows are optional slots.",
+  "Testimonial": {
+    "id": "testimonial", "purpose": "testimonial",
+    "useWhen": "A customer's words carry the message: a quote from a dentist, an office manager or a practice owner.",
+    "notWhen": "The quote is a social media post (social-quote) or the photo of the person is the hero (photo-testimonial).",
+    "designs": {
+      "Big Quote": "The quote is the design: big type, the name and practice under it, an optional small headshot. Quotes of 8 to 25 words.",
+      "Photo Quote": "A quote next to a photo of the practice or the person at work. Quotes of 8 to 20 words; needs a photo.",
+      "Wall": "Two or three short quotes from different practices stacked like a wall of praise. 6 to 15 words each, name under each."
+    },
+    "guidance": ["quote: the customer's own words, never invented; open and close quotation marks are in the design.", "name and practice: who said it (Dr. Name; practice and city)."]
+  },
+  "Offer Product": {
+    "id": "offer-product", "purpose": "offer",
+    "useWhen": "A time-bound offer or promotion: a discount, months free, a deadline to switch.",
+    "notWhen": "There is no offer, only a feature (feature-launch, feature-grid).",
+    "designs": {
+      "Panel": "The offer in a headline with a product image on a panel: when the product helps sell it. Headline 2 to 3 lines.",
+      "Big Offer": "The number is the hook (\"3 months free\", \"50% off\"): a huge offer with its unit and one headline.",
+      "Window": "A product screen bleeding off the corner under the offer: for software offers where seeing the app matters. Headline up to 2 lines."
+    },
+    "guidance": ["badge: a short tag (\"Limited time\"), optional.", "offer and offer-unit (Big Offer): the number and what it is (\"3\" and \"months free\")."]
+  },
+  "Feature Grid": {
+    "id": "feature-grid", "purpose": "features",
+    "useWhen": "Several features or benefits at once: what a plan includes, what a module does.",
+    "notWhen": "One feature is the news (feature-launch) or the features are compared with another product (comparison).",
+    "designs": {
+      "Grid": "Two to six features as icon tiles in a grid. 2 to 4 words each; pick an icon per feature.",
+      "List": "One to three features with a short detail line each, as a list with icons. Feature 2 to 4 words, detail up to 10.",
+      "Chips": "Three to eight short features as chips: when there are many and each is one or two words."
+    },
+    "guidance": ["icon-1 … icon-6: a Hugeicons name that says what each feature is; empty keeps the design's icon.", "Fewer features than the design shows: leave the rest out; the layout closes up."]
+  },
+  "Stat Hero": {
+    "id": "stat-hero", "purpose": "stat",
+    "useWhen": "A number proves the point: a percentage, a time saved, a count.",
+    "notWhen": "The number is a company milestone (milestone) or belongs to one customer's story (case-study).",
+    "designs": {
+      "Big Number": "One huge number with what it means in the headline. The number up to 5 characters (\"98%\", \"3x\").",
+      "Stat Product": "The number next to a product screen: when the number comes from a feature people can see.",
+      "Three Stats": "Two or three numbers side by side with a label each, under a headline."
+    },
+    "guidance": ["source: where the number comes from, small; leave it out if there is none.", "Never invent numbers."]
+  },
+  "Comparison": {
+    "id": "comparison", "purpose": "comparison",
+    "useWhen": "Archy against the old way, another system or many tools.",
+    "notWhen": "There is nothing to compare (feature-grid).",
+    "designs": {
+      "Feature Check": "What Archy includes against \"Others\": 2 to 5 short features with checks.",
+      "Before After": "What changes day to day: 2 to 5 pairs of old and new.",
+      "Versus": "Archy against a named system or competitor: 2 to 5 differences.",
+      "Strike Stack": "\"Instead of all this, one thing\": 2 or 3 short phrases struck through and a short answer.",
+      "Many To One": "Many tools into one: 3 to 6 tool names in tiles around Archy."
+    },
+    "guidance": ["Tables need at least 2 rows (with one, choose another design); the fifth row is optional and shows only when filled; rows share the table's height."]
+  },
+  "Pricing": {
+    "id": "pricing", "purpose": "pricing",
+    "useWhen": "A price or a plan: what it costs and what it includes.",
+    "notWhen": "There is a promotion on top (offer-product).",
+    "designs": {
+      "Plan Card": "One plan as a card: name, price, unit and 2 to 4 inclusions.",
+      "All In": "One price that includes everything: the price big and 3 to 6 inclusions as a list."
+    },
+    "guidance": ["Never invent prices."]
+  },
+  "Event Thanks": {
+    "id": "event-thanks", "purpose": "event-thanks",
+    "useWhen": "After an event or trade show: thank the people who came, offer the demo to those who missed it.",
+    "notWhen": "Before the event (booth and countdown templates).",
+    "designs": {
+      "Peek": "Archy peeks in from the top over a warm thank-you. Headline up to 3 lines.",
+      "Peek Mascot 2D": "The same thank-you with Archy in 2D standing in the corner.",
+      "Numbers": "The event in numbers: one to three figures (visitors, demos) under the thank-you."
+    },
+    "art": "mascot",
+    "guidance": ["event: the event's name and year, small."]
+  },
+  "Tip": {
+    "id": "tip", "purpose": "tip",
+    "useWhen": "A practical tip for running a practice, part of a series.",
+    "notWhen": "The tip is a product announcement (whats-new).",
+    "designs": {
+      "Bulb": "A tip in words: number or label, headline and an optional detail line.",
+      "Shown": "A tip shown with a patient text message: when the tip is about messaging.",
+      "Shown Note": "A tip shown with a product screen or note: when the tip is about something in the app."
+    },
+    "guidance": ["number: the tip's number in the series (\"Tip #4\"), optional by design."]
+  },
+  "Poll": {
+    "id": "poll", "purpose": "poll",
+    "useWhen": "A question to the audience to start a conversation.",
+    "designs": {
+      "Options": "A question with two to four options.",
+      "This or That": "A question with two choices side by side."
+    },
+    "guidance": ["prompt (Options): how to answer (\"Vote in the comments\")."]
+  },
+  "Hiring": {
+    "id": "hiring", "purpose": "hiring",
+    "useWhen": "Archy is hiring.",
+    "designs": {
+      "Roles": "One to three open roles with place or mode each.",
+      "One Role": "One role, big, with place and one line on the job; Archy stands beside it."
+    },
+    "art": "mascot",
+    "guidance": ["Roles and places as the requester gives them; never invent a role."]
+  },
+  "Myth vs Fact": {
+    "id": "myth-vs-fact", "purpose": "myth-fact",
+    "useWhen": "Correct a common belief about dental software or practice management.",
+    "designs": {
+      "Stacked": "The myth on top, the fact under it. Each up to 15 words.",
+      "Stamp": "The myth struck by a stamp (\"Myth\"), the fact below. Myth up to 10 words."
+    }
+  },
+  "What's New": {
+    "id": "whats-new", "purpose": "product-update",
+    "useWhen": "Product updates or release notes.",
+    "notWhen": "One big launch (feature-launch).",
+    "designs": {
+      "List": "One to three updates with a short detail each.",
+      "Spotlight": "One update with a product screen."
+    }
+  },
+  "Case Study": {
+    "id": "case-study", "purpose": "case-study",
+    "useWhen": "One customer's results: a practice that grew, saved time, collected more.",
+    "designs": {
+      "Results": "A photo of the practice with one to three results (number and label).",
+      "Quote Numbers": "The practice's logo, a quote and one or two results."
+    },
+    "guidance": ["Results and quotes only as the requester gives them."]
+  },
+  "Patient Survey": {
+    "id": "patient-survey", "purpose": "patient-survey",
+    "useWhen": "A practice asks its patients for a review or a survey, with a QR code.",
+    "designs": {
+      "Stars": "Five stars and a request for a review, with the QR.",
+      "Score": "A 0 to 10 scale question, with the QR."
+    },
+    "guidance": ["image-qr: the practice's QR code (from the requester)."]
+  },
+  "Milestone": {
+    "id": "milestone", "purpose": "milestone",
+    "useWhen": "A company milestone: customers, years, a number reached.",
+    "designs": {
+      "Big Number": "The number reached, huge, and what it means; Archy celebrates beside it.",
+      "Thank You": "A thank-you for the milestone with Archy below it."
+    },
+    "art": "mascot",
+    "guidance": []
+  },
+  "Checklist": {
+    "id": "checklist", "purpose": "checklist",
+    "useWhen": "Steps or a checklist: how to do something, what to check.",
+    "designs": {
+      "Numbered": "Three to six numbered steps; numbers fill in order.",
+      "Checked": "Three to six items with checks; the last line says which Archy checks."
+    },
+    "guidance": ["The sixth item is optional and shows only when filled; rows share the list's height."]
+  },
+  "Workshop": {
+    "id": "workshop", "purpose": "workshop",
+    "useWhen": "An event Archy hosts: a workshop, a dinner talk, a webinar.",
+    "notWhen": "A trade show booth (booth templates) or a speaker (speaker-invite).",
+    "designs": {
+      "Agenda": "Date, time and place as an agenda block under the title.",
+      "Agent": "A calendar date with the title and Archy (an agent with its objects) beside it."
+    },
+    "art": "mascot",
+    "guidance": ["Date, time and venue only as the requester gives them."]
+  },
+  "Demo Reminder": {
+    "id": "demo-reminder", "purpose": "demo-reminder",
+    "useWhen": "Remind someone of their booked demo.",
+    "designs": {
+      "Calendar": "A calendar card with the day, time and host.",
+      "Host": "The host's photo and when."
+    }
+  },
+  "Referral": {
+    "id": "referral", "purpose": "referral",
+    "useWhen": "A referral program: refer a practice, both get something.",
+    "designs": {
+      "Celebrate": "The reward big with Archy celebrating.",
+      "Give Get": "What you give and what you get, side by side, with Archy peeking in from the bottom."
+    },
+    "art": "mascot",
+    "guidance": ["Rewards only as the requester gives them."]
+  },
+  "Integration": {
+    "id": "integration", "purpose": "integration",
+    "useWhen": "Archy now works with another product.",
+    "designs": {
+      "Lockup": "Archy's logo and the partner's side by side, with a headline.",
+      "Connected": "Archy and the partner connected, with one to three points."
+    },
+    "art": "mascot",
+    "guidance": ["logo-partner: the partner's logo file."]
+  },
+  "Feature Launch": {
+    "id": "feature-launch", "purpose": "feature-launch",
+    "useWhen": "A new feature or an AI agent: one launch.",
+    "designs": {
+      "Agent": "The launch headline with Archy as the agent of that job.",
+      "Agent Product": "The launch with a product screen and the agent beside it."
+    },
+    "art": "mascot",
+    "guidance": ["badge: \"New\" and the product name."]
+  },
+  "Holiday": {
+    "id": "holiday", "purpose": "holiday",
+    "useWhen": "A holiday greeting.",
+    "designs": {
+      "Peek": "Archy peeks in from the top over the greeting, centred.",
+      "Corner": "Archy in the top corner over the greeting set left.",
+      "Peek Mascot 2D": "The greeting with Archy in 2D at the top.",
+      "Corner Mascot 2D": "The greeting with Archy in 2D in the corner."
+    },
+    "art": "mascot",
+    "guidance": []
+  },
+  "Conversation": {
+    "id": "conversation", "purpose": "messaging",
+    "useWhen": "Patient texting: reminders, replies, the shared inbox.",
+    "designs": {
+      "Thread": "A short text exchange (two messages) under the headline.",
+      "Inbox": "The inbox screen beside the headline."
+    },
+    "guidance": ["message-1 and message-2: short and real (a reminder, a \"Y\")."]
+  },
+  "Social Quote": {
+    "id": "social-quote", "purpose": "social-quote",
+    "useWhen": "Something dentists say, framed as a post or a quote (\"Dentists be like:\").",
+    "designs": {
+      "Post Card": "The quote as a social post card with name and handle.",
+      "Plain": "The quote big in quotation marks with the Archy line under it."
+    }
+  },
+  "Team & Events": {
+    "id": "team-events", "purpose": "team",
+    "useWhen": "The team: event recaps, team photos, culture.",
+    "designs": {
+      "Recap Grid": "Three photos of an event as a grid under the headline.",
+      "Team Photo": "One team photo on top, the headline below."
+    }
+  },
+  "Photo Editorial": {
+    "id": "photo-editorial", "purpose": "photo-claim",
+    "useWhen": "A message told by a photo, editorial style.",
+    "notWhen": "Photo Headline fits (one claim on a full photo).",
+    "designs": {
+      "Framed": "The photo framed under the headline.",
+      "Scrim Box": "The full photo with the copy in a box over it.",
+      "Side Bleed": "The photo bleeding off the right, copy at the left."
+    }
+  },
+  "Photo Product": {
+    "id": "photo-product", "purpose": "photo-claim",
+    "useWhen": "A photo of someone using Archy with a piece of the product over it.",
+    "designs": {
+      "Chat Over": "A text exchange over the photo (patient messaging).",
+      "Card Seam": "A product card on the seam between the photo and the colour block."
+    }
+  },
+  "Photo Testimonial": {
+    "id": "photo-testimonial", "purpose": "testimonial",
+    "useWhen": "A customer's quote where the person's photo is the hero.",
+    "designs": {
+      "Portrait Card": "A big portrait above the quote.",
+      "Circle": "The quote big with a round portrait beside the name.",
+      "Half": "The photo on half of the piece, the quote on the other."
+    },
+    "guidance": ["Always the real person's photo; never generated."]
+  }
+}

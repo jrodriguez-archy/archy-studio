@@ -8,6 +8,8 @@ const renderFiles = [
   './templates/**/*', './fonts/**/*', './library/**/*', './scripts/fit.js', './scripts/edits.js', './scripts/components.js',
   './brand-kit/**/*', './scripts/explore-check.js',
   './node_modules/@sparticuz/chromium/bin/**', './node_modules/playwright-core/**',
+  // pdf.js drawn inside Chromium (lib/renderer.ts pdfContactSheet): the page sheets of a Google Doc or deck.
+  './node_modules/pdfjs-dist/build/pdf.min.mjs', './node_modules/pdfjs-dist/build/pdf.worker.min.mjs',
 ];
 // Routes that render with Chromium (Canvas export and save go through /api/canvas).
 const rendering = ['/api/render', '/mcp', '/api/preview-render/[template]/[format]', '/api/canvas'];
@@ -26,12 +28,16 @@ export default {
   agentRules: false,
   devIndicators: { position: 'bottom-right' },
   // Chromium and Playwright stay as runtime node_modules, not bundled.
-  serverExternalPackages: ['@sparticuz/chromium', 'playwright-core', 'sharp'],
+  serverExternalPackages: ['@sparticuz/chromium', 'playwright-core', 'sharp', 'pdfjs-dist'],
   outputFileTracingIncludes: {
     ...Object.fromEntries(rendering.map((r) => [r, renderFiles])),
     '/api/preview/[template]/[format]': ['./templates/*/manifest.json', './scripts/fit.js', './scripts/edits.js'],
     // The Canvas editor reads the asset library list and every template's files (fill plan, editor context).
     ...Object.fromEntries(canvasPages.map((r) => [r, canvasFiles])),
+    // Brand › Logo draws every file from the master logo.
+    '/api/brand/logo': ['./brand-kit/archy/logo.svg', './brand-kit/doc/lockup.svg'], '/api/brand/logos': ['./brand-kit/archy/logo.svg', './brand-kit/doc/lockup.svg'],
+    // Brand › Mascot draws him with his agents' objects; Backgrounds are the kit's pixel textures.
+    '/api/brand/mascot': ['./brand-kit/archy/mascot/*.svg'], '/brand': ['./brand-kit/archy/mascot2d.json', './brand-kit/archy/illustrations.json', './brand-kit/archy/product.json'], '/api/brand/file': ['./brand-kit/archy/textures/*.png', './brand-kit/archy/illustrations.json', './brand-kit/archy/product/**/*.webp'],
   },
   // Paper references and sources are for designers, never read by the app: no function carries them.
   outputFileTracingExcludes: { '**': notNeeded, ...Object.fromEntries(listing.map((r) => [r, noImages])) },

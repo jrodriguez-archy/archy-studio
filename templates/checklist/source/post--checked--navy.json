@@ -1,0 +1,608 @@
+{
+  "rootId": "KND-0",
+  "nodes": {
+    "KND-0": {
+      "id": "KND-0",
+      "name": "TPL · Checklist · Checked · Navy · Post 1080×1350",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KOJ-0",
+        "KNE-0"
+      ]
+    },
+    "KOJ-0": {
+      "id": "KOJ-0",
+      "name": "Ground Texture",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "KNE-0": {
+      "id": "KNE-0",
+      "name": "Content",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KOI-0",
+        "KNV-0",
+        "KNF-0"
+      ]
+    },
+    "KOI-0": {
+      "id": "KOI-0",
+      "name": "slot-text-headline",
+      "component": "Text",
+      "visible": true,
+      "text": "The startup shopping list.",
+      "children": []
+    },
+    "KNV-0": {
+      "id": "KNV-0",
+      "name": "Items",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KOD-0",
+        "KO8-0",
+        "KO5-0",
+        "KO2-0",
+        "KNZ-0",
+        "KNW-0"
+      ]
+    },
+    "KOD-0": {
+      "id": "KOD-0",
+      "name": "optional-item-1",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KOF-0",
+        "KOE-0"
+      ]
+    },
+    "KOF-0": {
+      "id": "KOF-0",
+      "name": "Box Checked",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KOG-0"
+      ]
+    },
+    "KOG-0": {
+      "id": "KOG-0",
+      "name": "SVG",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "KOE-0": {
+      "id": "KOE-0",
+      "name": "slot-text-item-1",
+      "component": "Text",
+      "visible": true,
+      "text": "Chairs and X-ray",
+      "children": []
+    },
+    "KO8-0": {
+      "id": "KO8-0",
+      "name": "optional-item-2",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KOA-0",
+        "KO9-0"
+      ]
+    },
+    "KOA-0": {
+      "id": "KOA-0",
+      "name": "Box Checked",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KOB-0"
+      ]
+    },
+    "KOB-0": {
+      "id": "KOB-0",
+      "name": "SVG",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "KO9-0": {
+      "id": "KO9-0",
+      "name": "slot-text-item-2",
+      "component": "Text",
+      "visible": true,
+      "text": "Lease signed",
+      "children": []
+    },
+    "KO5-0": {
+      "id": "KO5-0",
+      "name": "optional-item-3",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KO7-0",
+        "KO6-0"
+      ]
+    },
+    "KO7-0": {
+      "id": "KO7-0",
+      "name": "Box",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "KO6-0": {
+      "id": "KO6-0",
+      "name": "slot-text-item-3",
+      "component": "Text",
+      "visible": true,
+      "text": "Practice software",
+      "children": []
+    },
+    "KO2-0": {
+      "id": "KO2-0",
+      "name": "optional-item-4",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KO4-0",
+        "KO3-0"
+      ]
+    },
+    "KO4-0": {
+      "id": "KO4-0",
+      "name": "Box",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "KO3-0": {
+      "id": "KO3-0",
+      "name": "slot-text-item-4",
+      "component": "Text",
+      "visible": true,
+      "text": "Patient texting and reminders",
+      "children": []
+    },
+    "KNZ-0": {
+      "id": "KNZ-0",
+      "name": "optional-item-5",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KO1-0",
+        "KO0-0"
+      ]
+    },
+    "KO1-0": {
+      "id": "KO1-0",
+      "name": "Box",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "KO0-0": {
+      "id": "KO0-0",
+      "name": "slot-text-item-5",
+      "component": "Text",
+      "visible": true,
+      "text": "Billing and payments",
+      "children": []
+    },
+    "KNW-0": {
+      "id": "KNW-0",
+      "name": "optional-item-6",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KNY-0",
+        "KNX-0"
+      ]
+    },
+    "KNY-0": {
+      "id": "KNY-0",
+      "name": "Box",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "KNX-0": {
+      "id": "KNX-0",
+      "name": "slot-text-item-6",
+      "component": "Text",
+      "visible": true,
+      "text": "Insurance credentialing",
+      "children": []
+    },
+    "KNF-0": {
+      "id": "KNF-0",
+      "name": "Bottom",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KNT-0",
+        "KNG-0"
+      ]
+    },
+    "KNT-0": {
+      "id": "KNT-0",
+      "name": "optional-answer",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KNU-0"
+      ]
+    },
+    "KNU-0": {
+      "id": "KNU-0",
+      "name": "slot-text-answer",
+      "component": "Text",
+      "visible": true,
+      "text": "Archy checks the last three at once.",
+      "children": []
+    },
+    "KNG-0": {
+      "id": "KNG-0",
+      "name": "Footer",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KNM-0",
+        "KNH-0"
+      ]
+    },
+    "KNM-0": {
+      "id": "KNM-0",
+      "name": "Archy Wordmark",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "KNH-0": {
+      "id": "KNH-0",
+      "name": "CTA Button",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "KNL-0",
+        "KNI-0"
+      ]
+    },
+    "KNL-0": {
+      "id": "KNL-0",
+      "name": "slot-text-cta",
+      "component": "Text",
+      "visible": true,
+      "text": "Book a demo",
+      "children": []
+    },
+    "KNI-0": {
+      "id": "KNI-0",
+      "name": "Arrow",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    }
+  },
+  "styles": {
+    "KND-0": {
+      "display": "flex",
+      "overflow": "clip",
+      "width": "1080px",
+      "height": "1350px",
+      "position": "absolute",
+      "flexDirection": "column",
+      "left": "8120px",
+      "top": "2080px",
+      "backgroundColor": "var(--color-blue-tint-800)"
+    },
+    "KOJ-0": {
+      "position": "absolute",
+      "left": "0px",
+      "top": "0px",
+      "width": "1080px",
+      "height": "1350px",
+      "backgroundImage": "url(https://app.paper.design/file-assets/01M4697421B4576AVJ6RKSRGE3/1FPKCTDTV0YN18FB7HKTHKH3BT.png)",
+      "backgroundSize": "2000px 2000px",
+      "backgroundPosition": "50%",
+      "backgroundRepeat": "no-repeat"
+    },
+    "KNE-0": {
+      "position": "absolute",
+      "left": "80px",
+      "top": "80px",
+      "width": "920px",
+      "height": "1190px",
+      "display": "flex",
+      "flexDirection": "column",
+      "justifyContent": "space-between"
+    },
+    "KOI-0": {
+      "fontSize": "112px",
+      "lineHeight": "119px",
+      "letterSpacing": "-0.03em",
+      "width": "100%",
+      "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 600,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "KNV-0": {
+      "display": "flex",
+      "flexDirection": "column",
+      "width": "100%",
+      "flexGrow": "1",
+      "justifyContent": "center",
+      "marginBottom": "64px",
+      "marginTop": "64px"
+    },
+    "KOD-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "gap": "28px",
+      "flexShrink": "1",
+      "flexBasis": "0px",
+      "flexGrow": "1",
+      "maxHeight": "124px",
+      "minHeight": "84px"
+    },
+    "KOF-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "width": "60px",
+      "height": "60px",
+      "flexShrink": "0",
+      "borderRadius": "14px",
+      "backgroundColor": "var(--color-white)"
+    },
+    "KOG-0": {
+      "display": "inline-block",
+      "flexShrink": 0
+    },
+    "KOE-0": {
+      "fontSize": "44px",
+      "lineHeight": "50px",
+      "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 500,
+      "textUnderlinePosition": "from-font",
+      "textDecoration": "line-through 1px color-mix(var(--color-white), transparent)",
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-blue-tint-200)"
+    },
+    "KO8-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "gap": "28px",
+      "flexShrink": "1",
+      "flexBasis": "0px",
+      "flexGrow": "1",
+      "maxHeight": "124px",
+      "minHeight": "84px"
+    },
+    "KOA-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "width": "60px",
+      "height": "60px",
+      "flexShrink": "0",
+      "borderRadius": "14px",
+      "backgroundColor": "var(--color-white)"
+    },
+    "KOB-0": {
+      "display": "inline-block",
+      "flexShrink": 0
+    },
+    "KO9-0": {
+      "fontSize": "44px",
+      "lineHeight": "50px",
+      "fontFamily": "\"Onest-Medium\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 500,
+      "textUnderlinePosition": "from-font",
+      "textDecoration": "line-through 1px color-mix(var(--color-white), transparent)",
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-blue-tint-200)"
+    },
+    "KO5-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "gap": "28px",
+      "flexShrink": "1",
+      "flexBasis": "0px",
+      "flexGrow": "1",
+      "maxHeight": "124px",
+      "minHeight": "84px"
+    },
+    "KO7-0": {
+      "width": "60px",
+      "height": "60px",
+      "flexShrink": "0",
+      "borderRadius": "14px",
+      "borderWidth": "3px",
+      "borderStyle": "solid",
+      "borderColor": "var(--color-white)"
+    },
+    "KO6-0": {
+      "fontSize": "44px",
+      "lineHeight": "50px",
+      "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 600,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "KO2-0": {
+      "display": "flex",
+      "flexShrink": "1",
+      "flexBasis": "0px",
+      "flexGrow": "1",
+      "maxHeight": "124px",
+      "minHeight": "84px",
+      "alignItems": "center",
+      "gap": "28px"
+    },
+    "KO4-0": {
+      "width": "60px",
+      "height": "60px",
+      "flexShrink": "0",
+      "borderRadius": "14px",
+      "borderWidth": "3px",
+      "borderStyle": "solid",
+      "borderColor": "var(--color-white)"
+    },
+    "KO3-0": {
+      "fontSize": "44px",
+      "lineHeight": "50px",
+      "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 600,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "KNZ-0": {
+      "display": "flex",
+      "flexShrink": "1",
+      "flexBasis": "0px",
+      "flexGrow": "1",
+      "maxHeight": "124px",
+      "minHeight": "84px",
+      "alignItems": "center",
+      "gap": "28px"
+    },
+    "KO1-0": {
+      "width": "60px",
+      "height": "60px",
+      "flexShrink": "0",
+      "borderRadius": "14px",
+      "borderWidth": "3px",
+      "borderStyle": "solid",
+      "borderColor": "var(--color-white)"
+    },
+    "KO0-0": {
+      "fontSize": "44px",
+      "lineHeight": "50px",
+      "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 600,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "KNW-0": {
+      "display": "none",
+      "flexShrink": "1",
+      "flexBasis": "0px",
+      "flexGrow": "1",
+      "maxHeight": "124px",
+      "minHeight": "84px"
+    },
+    "KNY-0": {
+      "width": "60px",
+      "height": "60px",
+      "flexShrink": "0",
+      "borderRadius": "14px",
+      "borderWidth": "3px",
+      "borderStyle": "solid",
+      "borderColor": "var(--color-white)"
+    },
+    "KNX-0": {
+      "fontSize": "44px",
+      "lineHeight": "50px",
+      "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 600,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "KNF-0": {
+      "display": "flex",
+      "flexDirection": "column",
+      "width": "100%",
+      "gap": "56px"
+    },
+    "KNT-0": {
+      "display": "flex",
+      "width": "100%"
+    },
+    "KNU-0": {
+      "fontSize": "52px",
+      "lineHeight": "58px",
+      "letterSpacing": "-0.01em",
+      "fontFamily": "\"Onest-SemiBold\", \"Onest\", system-ui, sans-serif",
+      "fontWeight": 600,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-blue-tint-200)"
+    },
+    "KNG-0": {
+      "display": "flex",
+      "justifyContent": "space-between",
+      "alignItems": "center",
+      "width": "100%",
+      "flexShrink": "0",
+      "height": "fit-content"
+    },
+    "KNM-0": {
+      "width": "233px",
+      "height": "92px",
+      "flexShrink": 0
+    },
+    "KNH-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "paddingBlock": "22px",
+      "paddingInline": "32px",
+      "borderRadius": "16px",
+      "gap": "16px",
+      "flexShrink": "0",
+      "backgroundColor": "var(--color-royal-blue-500)"
+    },
+    "KNL-0": {
+      "width": "max-content",
+      "fontSize": "30px",
+      "lineHeight": "36px",
+      "minWidth": "max-content",
+      "fontFamily": "\"Inter-Medium\", \"Inter\", system-ui, sans-serif",
+      "fontWeight": 500,
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "KNI-0": {
+      "width": "28px",
+      "height": "28px",
+      "flexShrink": "0",
+      "display": "inline-block"
+    }
+  },
+  "svgs": {
+    "KOG-0": "(\n    <svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" id=\"KOG-0\" style={{ display: 'inline-block', flexShrink: 0 }}>\n      <path d=\"M5 14L8.5 17.5L19 6.5\" fill=\"none\" stroke=\"var(--color-royal-blue-500)\" strokeWidth=\"2.4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n    </svg>\n  )",
+    "KOB-0": "(\n    <svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" id=\"KOB-0\" style={{ display: 'inline-block', flexShrink: 0 }}>\n      <path d=\"M5 14L8.5 17.5L19 6.5\" fill=\"none\" stroke=\"var(--color-royal-blue-500)\" strokeWidth=\"2.4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n    </svg>\n  )",
+    "KNM-0": "(\n    <svg width=\"180\" height=\"70\" viewBox=\"0 5 252 98\" xmlns=\"http://www.w3.org/2000/svg\" id=\"KNM-0\" style={{ width: '233px', height: '92px', flexShrink: 0 }}>\n      <g transform=\"translate(0 21.752)\">\n        <path d=\"M81.301 51.629C81.301 51.629 69.056 51.629 69.056 51.629 69.056 51.629 69.056 23.733 69.056 23.733 69.056 11.492 78.938 1.531 91.085 1.531 91.085 1.531 94.726 1.531 94.726 1.531 94.726 1.531 94.726 13.873 94.726 13.873 94.726 13.873 91.085 13.873 91.085 13.873 85.688 13.873 81.301 18.296 81.301 23.733 81.301 23.733 81.301 51.629 81.301 51.629Z\" fill=\"#FFFFFF\" />\n        <path d=\"M173.905 4.314C169.558 4.314 165.48 5.526 161.948 7.639 161.948 7.639 161.948-16.752 161.948-16.752 161.948-16.752 149.682-16.752 149.682-16.752 149.682-16.752 149.682 51.629 149.682 51.629 149.682 51.629 161.948 51.629 161.948 51.629 161.948 51.629 161.948 29.727 161.948 29.727 161.948 22.533 167.315 16.678 173.905 16.678 180.496 16.678 185.862 22.533 185.862 29.727 185.862 29.727 185.862 51.629 185.862 51.629 185.862 51.629 198.13 51.629 198.13 51.629 198.13 51.629 198.13 29.727 198.13 29.727 198.13 15.717 187.264 4.317 173.905 4.317 173.905 4.317 173.905 4.314 173.905 4.314Z\" fill=\"#FFFFFF\" />\n        <path d=\"M239.734 7.748C239.734 7.748 239.734 27.015 239.734 27.015 239.734 34.482 234.367 40.554 227.776 40.554 221.185 40.554 215.819 34.482 215.819 27.015 215.819 27.015 215.819 7.748 215.819 7.748 215.819 7.748 203.552 7.748 203.552 7.748 203.552 7.748 203.552 27.015 203.552 27.015 203.552 41.293 214.418 52.91 227.776 52.91 232.124 52.91 236.202 51.672 239.734 49.52 239.734 49.52 239.734 55.856 239.734 55.856 239.734 63.045 234.367 68.896 227.776 68.896 221.185 68.896 215.819 63.05 215.819 55.856 215.819 55.856 203.552 55.856 203.552 55.856 203.552 69.858 214.418 81.248 227.776 81.248 241.134 81.248 252 69.858 252 55.856 252 55.856 252 7.748 252 7.748 252 7.748 239.734 7.748 239.734 7.748Z\" fill=\"#FFFFFF\" />\n        <path d=\"M120.418 40.305C113.428 40.305 107.737 34.308 107.737 26.942 107.737 19.574 113.428 13.577 120.418 13.577 125.88 13.577 130.549 17.239 132.328 22.358 132.328 22.358 144.982 22.358 144.982 22.358 142.88 10.324 132.667 1.166 120.418 1.166 106.649 1.166 95.449 12.729 95.449 26.945 95.449 41.163 106.649 52.726 120.418 52.726 132.667 52.726 142.88 43.567 144.982 31.534 144.982 31.534 132.328 31.534 132.328 31.534 130.549 36.653 125.88 40.315 120.418 40.315 120.418 40.315 120.418 40.305 120.418 40.305Z\" fill=\"#FFFFFF\" />\n        <path d=\"M12.283 47.429C12.283 36.978 20.72 28.478 31.093 28.478 41.466 28.478 49.903 36.978 49.903 47.429 49.903 47.429 49.903 51.629 49.903 51.629 49.903 51.629 62.186 51.629 62.186 51.629 62.186 51.629 62.186 14.569 62.186 14.569 62.186 9.389 60.905 4.249 58.474-0.285 53.027-10.441 42.538-16.752 31.088-16.752 30.508-16.752 29.923-16.735 29.342-16.704 18.848-16.115 9.439-10.281 4.165-1.096 3.808-0.476 3.468 0.166 3.154 0.811 1.063 5.12 0 9.749 0 14.569 0 14.569 0 51.629 0 51.629 0 51.629 12.283 51.629 12.283 51.629 12.283 51.629 12.283 47.429 12.283 47.429ZM12.283 14.569C12.283 11.647 12.924 8.851 14.185 6.251 14.375 5.861 14.581 5.471 14.796 5.098 17.988-0.463 23.684-3.996 30.026-4.351 30.379-4.373 30.74-4.382 31.093-4.382 38.02-4.382 44.366-0.563 47.662 5.588 49.129 8.327 49.903 11.43 49.903 14.569 49.903 14.569 49.903 22.509 49.903 22.509 44.676 18.496 38.158 16.108 31.093 16.108 24.029 16.108 17.51 18.496 12.283 22.509 12.283 22.509 12.283 14.569 12.283 14.569Z\" fill=\"#FFFFFF\" />\n      </g>\n    </svg>\n  )",
+    "KNI-0": "(\n    <svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" id=\"KNI-0\" style={{ width: '28px', height: '28px', flexShrink: '0', display: 'inline-block' }}>\n      <path d=\"M18.5 12L5 12\" fill=\"none\" stroke=\"var(--color-white)\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n      <path d=\"M13 18C13 18 19 13.581 19 12C19 10.419 13 6 13 6\" fill=\"none\" stroke=\"var(--color-white)\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n    </svg>\n  )"
+  },
+  "tokensCss": ":root {\n  --color-royal-blue-500: #013DF5;\n  --color-primary-blue-600: #0000C9;\n  --color-sky-blue-400: #0095FF;\n  --color-blue-tint-800: #00004E;\n  --color-blue-tint-700: #000484;\n  --color-blue-tint-300: #66BFFF;\n  --color-blue-tint-200: #CCEAFF;\n  --color-blue-tint-100: #E6F4FF;\n  --color-blue-tint-50: #F3F9FF;\n  --color-blue-tint-25: #F9FDFF;\n  --color-black: #000000;\n  --color-white: #FFFFFF;\n  --color-neutral-darker: #222222;\n  --color-neutral-dark: #444444;\n  --color-neutral: #666666;\n  --color-neutral-light: #AAAAAA;\n  --color-neutral-lighter: #CCCCCC;\n  --color-neutral-lightest: #EEEEEE;\n  --color-neutral-super-light: #F7F7F7;\n  --color-light-background: #FFFFFF;\n  --color-light-foreground: #F7F7F7;\n  --color-light-text: #00004E;\n  --color-light-accent: #013DF5;\n  --color-light-border: #EEEEEE;\n  --color-dark-background: #00004E;\n  --color-dark-foreground: #000484;\n  --color-dark-text: #FFFFFF;\n  --color-dark-accent: #0095FF;\n  --color-dark-border: #0000C9;\n  --font-heading: \"Onest\";\n  --font-body: \"Inter\";\n  --font-weight-regular: 400;\n  --font-weight-medium: 500;\n  --font-weight-semibold: 600;\n  --font-weight-bold: 700;\n  --tracking-tight: -0.02em;\n  --tracking-snug: -0.01em;\n  --tracking-normal: 0em;\n  --tracking-wide: 0.05em;\n  --radius-small: 3px;\n  --radius-medium: 9px;\n  --radius-large: 12px;\n  --radius-button: 8px;\n  --radius-card: 12px;\n  --radius-pill: 999px;\n}\n"
+}

@@ -1,0 +1,81 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "subline": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "role-1": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "role-place-1": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "role-2": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "role-place-2": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "role-3": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "role-place-3": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "badge": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "place": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "detail": {
+      "maxLines": 2,
+      "minScale": 0.85
+    }
+  },
+  "art": {
+    "art-mascot": {
+      "about": "Archy for this message: the face and pose carry the mood. Any 2D render, the flat mascot or an agent; an illustration later."
+    }
+  },
+  "designs": {
+    "one-role": {
+      "art": {
+        "art-mascot": {
+          "group": "expr",
+          "about": "A small space: Archy's half-body face, or one sticker illustration (a single object that says the message: a trophy, a gift, the tool of the role). Not on the Royal theme.",
+          "accepts": [
+            "mascot",
+            "mascot-2d",
+            "illustration",
+            "image"
+          ],
+          "illustration": [
+            "sticker"
+          ]
+        }
+      }
+    }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
+  }
+}

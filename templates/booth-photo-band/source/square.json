@@ -201,7 +201,7 @@
     },
     "HOO-0": {
       "id": "HOO-0",
-      "name": "Mascot",
+      "name": "slot-art-mascot",
       "component": "SVG",
       "visible": true,
       "text": null,

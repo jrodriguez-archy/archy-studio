@@ -9,11 +9,12 @@ import { LEFT_OUT, type Edits, type Preset } from '@/lib/canvas-shared';
 import { humanize } from '@/lib/gallery-shared';
 import type { Comp } from './model';
 import { PRESETS, type SlotMeta } from './properties-panel';
+import { artPreview } from './art-picker';
 
 // Content: the design as someone who is not a designer reads it. What it says (the copy from the brief),
 // its images, its look (the theme) and, folded away, its decorations. A click picks the part on the
 // design and opens its controls on the right. Every layer is still there under Advanced.
-export function ContentPanel({ comps, edits, slots, slotMeta, previews, preset, recolor = true, selected, hover, onSelect, onHover, onSlotToggle, onSlot, onHide, onPreset, onAdvanced, onLogoColors, onSlotRemove }: {
+export function ContentPanel({ comps, edits, slots, slotMeta, previews, preset, recolor = true, selected, hover, onSelect, onHover, onSlotToggle, onSlot, onHide, onPreset, onAdvanced, onLogoColors, onSlotRemove, ownPicture }: {
   comps: Comp[]; edits: Edits; slots: Record<string, string | null>; slotMeta: Record<string, SlotMeta>; previews: Record<string, string | null>;
   preset?: Preset; recolor?: boolean; selected: string[]; hover: string | null;
   onSelect: (id: string) => void; onHover: (id: string | null) => void;
@@ -26,12 +27,17 @@ export function ContentPanel({ comps, edits, slots, slotMeta, previews, preset, 
   onLogoColors: (id: string, colors: 'one' | 'original') => void;
   /** Remove an optional image for good (the eye only hides it). */
   onSlotRemove: (slot: string) => void;
+  /** The picture a layer draws now (an art slot's own graphic). */
+  ownPicture?: (id: string) => { url?: string; svg?: string } | null;
 }) {
   const [decorOpen, setDecorOpen] = useState(false);
   const texts = comps.filter((c) => (c.kind === 'text' && c.slot) || (c.kind === 'button' && c.textSlot));
-  const images = comps.filter((c) => (c.kind === 'photo' || c.kind === 'partner') && c.slot);
+  // The graphic of an art slot (the mascot, an illustration) is content too: it is chosen for the piece.
+  const isArt = (c: Comp) => c.kind === 'decoration' && !!c.slot && slotMeta[c.slot]?.type === 'art';
+  const images = comps.filter((c) => ((c.kind === 'photo' || c.kind === 'partner') && c.slot) || isArt(c));
   // An exploration has no slots: its texts and photos are its content (edited by hand, as layers).
-  const free = !Object.keys(slotMeta).length;
+  // (An exploration's graphics are art slots: it is still free.)
+  const free = Object.values(slotMeta).every((m) => m.type === 'art');
   const freeTexts = free ? comps.filter((c) => (c.kind === 'text' && !c.slot) || (c.kind === 'button' && !c.textSlot)) : [];
   const freePhotos = free ? comps.filter((c) => c.kind === 'photo' && !c.slot) : [];
   const archy = comps.find((c) => c.kind === 'archy');
@@ -41,7 +47,7 @@ export function ContentPanel({ comps, edits, slots, slotMeta, previews, preset, 
   const absent = comps.length ? Object.entries(slotMeta).filter(([k, m]) => m.optional && !drawn.has(k)) : [];
   const absentTexts = absent.filter(([, m]) => m.type === 'text').map(([k]) => k);
   const absentImages = absent.filter(([, m]) => m.type !== 'text').map(([k, m]) => [k, m.type] as const);
-  const decor = comps.filter((c) => ['decoration', 'line', 'icon'].includes(c.kind) || (!free && ((c.kind === 'text' && !c.slot) || (c.kind === 'photo' && !c.slot))));
+  const decor = comps.filter((c) => (['decoration', 'line', 'icon'].includes(c.kind) && !isArt(c)) || (!free && ((c.kind === 'text' && !c.slot) || (c.kind === 'photo' && !c.slot))));
 
   const rowClass = (id: string) => `group mx-1.5 flex min-h-8 cursor-default items-center gap-2 rounded-md px-2 py-1 text-[12px] ${
     selected.includes(id) ? 'bg-[#E6F4FF]' : hover === id ? 'bg-foreground/[0.04]' : 'hover:bg-foreground/[0.04]'}`;
@@ -114,19 +120,21 @@ export function ContentPanel({ comps, edits, slots, slotMeta, previews, preset, 
         <Group title="Images">
           {images.map((c) => {
             const value = slots[c.slot!];
-            const src = previews[c.slot!];
+            // A graphic not changed yet shows the design's own (read from the page).
+            const art = isArt(c) ? artPreview(previews[c.slot!]) ?? ownPicture?.(c.id) ?? null : null;
+            const src = isArt(c) ? art?.url ?? (art?.svg ? `data:image/svg+xml;utf8,${encodeURIComponent(art.svg)}` : null) : previews[c.slot!];
             // A partner logo hides at once (it stays loaded, and its lockup closes up), and shows again at once.
             const logo = c.kind === 'partner' && !!value;
-            const hidden = logo && !!edits[c.id]?.hidden;
+            const hidden = (logo || isArt(c)) && !!edits[c.id]?.hidden;
             return (
               <div key={c.id} {...pick(c.id)} className={rowClass(c.id)}>
                 <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-[repeating-conic-gradient(#f2f2f2_0_25%,#fff_0_50%)] bg-[length:8px_8px] ring-1 ring-foreground/[0.06]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {value && src && <img src={src} alt="" className={`size-full ${c.kind === 'partner' ? 'object-contain p-0.5' : 'object-cover'}`} />}
+                  {(value || art) && src && <img src={src} alt="" className={`size-full ${c.kind === 'partner' || art ? 'object-contain p-0.5' : 'object-cover'}`} />}
                 </span>
                 <div className={`min-w-0 flex-1 ${hidden ? 'opacity-45' : ''}`}>
-                  <p className={`truncate ${value ? '' : 'opacity-45'}`}>{c.name}</p>
-                  <p className="text-foreground/40">{hidden ? 'Hidden' : value ? 'Replace' : 'Left out'}</p>
+                  <p className={`truncate ${value || isArt(c) ? '' : 'opacity-45'}`}>{c.name}</p>
+                  <p className="text-foreground/40">{hidden ? 'Hidden' : isArt(c) ? (value ? 'Change' : 'The design’s own') : value ? 'Replace' : 'Left out'}</p>
                 </div>
                 {logo && !hidden && <LogoColors value={edits[c.id]?.colors ?? c.logoAuto ?? 'one'} onChange={(v) => onLogoColors(c.id, v)} />}
                 {logo ? (
@@ -134,7 +142,7 @@ export function ContentPanel({ comps, edits, slots, slotMeta, previews, preset, 
                     className={`flex size-5 shrink-0 items-center justify-center rounded text-foreground/40 hover:text-foreground ${hidden ? '' : 'opacity-0 group-hover:opacity-100'}`}>
                     <HugeiconsIcon icon={hidden ? ViewOffSlashIcon : ViewIcon} className="size-3.5" strokeWidth={1.6} />
                   </button>
-                ) : slotEye(c.slot!, !value)}
+                ) : isArt(c) ? eye(c.id, hidden) : slotEye(c.slot!, !value)}
                 {value && slotMeta[c.slot!]?.optional && bin(c.slot!)}
               </div>
             );

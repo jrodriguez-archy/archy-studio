@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import { CopyText } from '@/components/copy-text';
 import { RELEASES } from '@/lib/whats-new';
-import { Callout, H2, H3, Kbd, Rows, Step, Steps, Ui } from '../ui';
+import { Callout, H2, H3, Kbd, Rows, Shot, Step, Steps, Ui } from '../ui';
 
 export function ConnectClaude() {
   return (
     <>
       <p>
         Archy Studio works inside Claude as a plugin. You add it once; after that, any conversation can make designs, and they land in
-        your Studio gallery with your name.
+        your Studio library with your name.
       </p>
 
       <H2 id="claude-app">In the Claude app</H2>
@@ -18,9 +18,10 @@ export function ConnectClaude() {
         <Step>Install <Ui>Archy - Studio</Ui>.</Step>
         <Step>Start a new session in <strong>Local</strong> mode (the selector at the bottom left, not a cloud environment) and send any message, so the session starts.</Step>
         <Step>Connect your account. Type <CopyText text="/mcp" /> and send it. Find <strong>archy-studio</strong> (it says <em>needs auth</em>) and click <Ui>Sign in</Ui>.</Step>
-        <Step>Your browser opens Archy Studio. Sign in with your Archy email and click <Ui>Allow</Ui>. Then go back to Claude.</Step>
+        <Step>Your browser opens Archy Studio. Click <Ui>Continue with Google</Ui> and choose your Archy account. The first time, Google asks to let Studio use the Drive files it creates for you (your Docs and decks): allow it. Then click <Ui>Allow</Ui> to connect Claude, and go back to Claude.</Step>
         <Step>Ask for a design in your own words. That is it.</Step>
       </Steps>
+      <Shot src="/docs/sign-in.webp" alt="The Archy Studio sign-in page with the Continue with Google button" caption="Sign in with your Archy Google account: there is no password, and the first time you join on your own." />
       <Callout kind="note">On a team account, Cowork and the <strong>Connectors</strong> page need an organization owner to add Archy Studio first. The Code tab does not: the plugin brings its own connection. If <Ui>Connect</Ui> is greyed out, see <a href="#connect-greyed">If Connect is greyed out</a>.</Callout>
       <Callout kind="tip">Right after installing, <a href="#auto-update">turn on auto-update</a>. It is off for this marketplace until you turn it on.</Callout>
 
@@ -38,12 +39,13 @@ export function ConnectClaude() {
       <p>When you click <Ui>Allow</Ui>, Claude can do these things in Studio, always as you:</p>
       <Rows rows={[
         ['Templates', 'List them, read what each needs and its length limits, and pick the best one for your brief.'],
-        ['Designs', 'Make designs in every format and save them to the gallery, in a set.'],
-        ['Images', 'Read the team’s images in Assets, and send you a link to upload photos.'],
+        ['Designs', 'Make designs in every format and save them to the library, in a set. Find the ones you made before and share them with the team when you ask.'],
+        ['Docs and decks', 'Make Google Docs and Slides in your Google Drive, and PDF documents. In your Drive it only reaches the files it creates.'],
+        ['Images', 'Read the team’s images in Assets, send you a link to upload photos, make Archy Style photos and illustrations, and treat a photo (cutout, pixel effects). New images start private.'],
         ['Projects', 'List projects and create one when you ask to file designs in it.'],
         ['Canvas', 'See the design you have open and edit it live, as you watch. You can undo every change.'],
       ]} />
-      <p>Claude cannot change templates, delete anything, or touch your account.</p>
+      <p>Claude cannot change templates, delete your designs, or touch your account.</p>
 
       <H2 id="update">Update the plugin</H2>
       <p>
@@ -99,7 +101,7 @@ export function ConnectClaude() {
       <ul>
         <li>Start a <strong>new conversation</strong>: tools added during a conversation may not appear in it.</li>
         <li>Check the plugin is installed and enabled under <Ui>Plugins</Ui>. If it is not, <a href="#reinstall">install it again</a>.</li>
-        <li>Your email must be on the Studio team list. If sign-in says it is not, ask an admin (<Link href="/docs/admin">For admins</Link>).</li>
+        <li>Sign in with your <strong>@archy.com</strong> Google account: other accounts cannot join. If sign-in says your access is paused, ask an admin.</li>
       </ul>
 
       <H2 id="connect-greyed">If Connect is greyed out</H2>
@@ -116,7 +118,7 @@ export function ConnectClaude() {
         <Step>Open the <strong>Code</strong> tab and start a session in <strong>Local</strong> mode, in any folder on your computer.</Step>
         <Step>Send any message so the session starts.</Step>
         <Step>Type <CopyText text="/mcp" />, find <strong>archy-studio</strong> (<em>needs auth</em>) and click <Ui>Sign in</Ui>.</Step>
-        <Step>Sign in with your Archy email, click <Ui>Allow</Ui>, and ask for your design in that same session.</Step>
+        <Step>Continue with your Archy Google account, click <Ui>Allow</Ui>, and ask for your design in that same session.</Step>
       </Steps>
       <Callout kind="note">For Cowork, an organization owner adds Archy Studio once for everyone, as a custom connector with the address <CopyText text="https://archystudio.vercel.app/mcp" />. After that, each person only clicks <Ui>Connect</Ui>.</Callout>
       <H3>“Open a Code session that loads this connector, then try again”</H3>

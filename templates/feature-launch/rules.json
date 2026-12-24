@@ -1,0 +1,87 @@
+{
+  "_comment": "First rules from scripts/phase3-slots.mjs (by slot name); tune by hand after Template review.",
+  "slots": {
+    "badge-tag": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "badge": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "headline": {
+      "maxLines": 3,
+      "minScale": 0.75
+    },
+    "subline": {
+      "maxLines": 2,
+      "minScale": 0.85
+    },
+    "cta": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "eyebrow": {
+      "maxLines": 1,
+      "minScale": 0.85
+    },
+    "quote": {
+      "maxLines": 4,
+      "minScale": 0.8
+    },
+    "quote-name": {
+      "maxLines": 1,
+      "minScale": 0.85
+    }
+  },
+  "art": {
+    "art-mascot": {
+      "about": "Archy for this message, or an illustration of the scene (ink: people at the practice, the team, the event) when the message is about people rather than Archy. Not on the Royal theme.",
+      "accepts": [
+        "mascot",
+        "mascot-2d",
+        "illustration",
+        "image"
+      ],
+      "illustration": [
+        "ink"
+      ]
+    }
+  },
+  "designs": {
+    "agent-product": {
+      "art": {
+        "art-mascot": {
+          "group": "expr",
+          "about": "Archy in a small space: a half-body face (2D) or the flat head; choose the face for the message."
+        }
+      }
+    },
+    "agent-peek": {
+      "art": {
+        "art-mascot": {
+          "accepts": [
+            "mascot"
+          ],
+          "form": "head",
+          "about": "Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral)."
+        }
+      }
+    },
+    "agent-quote-peek": {
+      "art": {
+        "art-mascot": {
+          "accepts": [
+            "mascot"
+          ],
+          "form": "head",
+          "about": "Archy peeks in off the edge: choose his face for the message (happy, joyful, love, neutral)."
+        }
+      }
+    }
+  },
+  "fill": {
+    "slot": "headline",
+    "maxScale": 1.15
+  }
+}

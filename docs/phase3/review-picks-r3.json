@@ -1,0 +1,72 @@
+[
+ {
+  "template": "myth-vs-fact",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "patient-survey",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "demo-reminder",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "integration",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "feature-launch",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "photo-testimonial",
+  "format": "post",
+  "case": "realistic"
+ },
+ {
+  "template": "comparison",
+  "format": "stories--strike-stack--white",
+  "case": "realistic"
+ },
+ {
+  "template": "stat-hero",
+  "format": "square--stat-product--royal",
+  "case": "realistic"
+ },
+ {
+  "template": "pricing",
+  "format": "post--all-in--navy",
+  "case": "realistic"
+ },
+ {
+  "template": "social-quote",
+  "format": "post",
+  "case": "short"
+ },
+ {
+  "template": "integration",
+  "format": "stories",
+  "case": "short"
+ },
+ {
+  "template": "hiring",
+  "format": "post--one-role--royal",
+  "case": "realistic"
+ },
+ {
+  "template": "event-thanks",
+  "format": "post--peek-mascot-2d--navy",
+  "case": "realistic"
+ },
+ {
+  "template": "workshop",
+  "format": "post--agent--royal",
+  "case": "realistic"
+ }
+]

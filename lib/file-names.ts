@@ -12,6 +12,7 @@ type Piece = { design?: string | null; theme?: string | null; format: string; wi
 const base = ({ project, title }: Base) => [project, title].filter(Boolean).map((s) => slug(s!)).filter(Boolean).join('-') || 'archy';
 
 export const zipName = (b: Base) => `${base(b)}.zip`;
+export const pdfName = (title: string) => `${base({ title })}.pdf`;
 
 export function pngName(b: Base, p: Piece) {
   const combo = slug([p.design, p.theme].filter(Boolean).join('-'));

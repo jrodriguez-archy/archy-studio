@@ -24,8 +24,11 @@ export type Manifest = {
   default?: { design: string; theme: string };
   /** Every other design × theme, keyed `<design>--<theme>`. */
   combos?: Record<string, { design: string; theme: string; formats: Record<string, { label: string; width: number; height: number; html: string }> }>;
-  slots: Record<string, { type: 'text' | 'image' | 'logo'; default: string; perFormat?: Record<string, unknown>; limits?: Record<string, SlotLimits> }>;
+  slots: Record<string, { type: 'text' | 'image' | 'logo' | 'art' | 'icon'; default: string; perFormat?: Record<string, unknown>; limits?: Record<string, SlotLimits> }>;
   optionals: Record<string, { contains: string[] }>;
+  /** Share of the room inside the margins each format leaves empty with its sample copy, keyed like limits
+   *  (scripts/render.mjs --holes): the design's own air, never reported as a hole. */
+  holes?: Record<string, number>;
 };
 
 export type Rules = Record<string, unknown> & {
@@ -63,10 +66,14 @@ export function comboFormats(manifest: Manifest, combo: Combo | null) {
 const SAFE_ID = /^[a-z0-9-]+$/;
 
 // Every template, or only one brand's (a template without a brand is Archy's).
-export async function listTemplates(brand?: Brand): Promise<Manifest[]> {
+// Templates in preview (config.preview) only with `preview` (people with Studio 2.0).
+export async function listTemplates(brand?: Brand, preview = false): Promise<Manifest[]> {
   const dir = path.join(ROOT, 'templates');
-  let ids = (await fs.readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
-  if (brand) ids = (await Promise.all(ids.map(async (id) => ((await templateBrand(id)) === brand ? id : null)))).filter((id): id is string => !!id);
+  let ids = (await fs.readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name);
+  ids = (await Promise.all(ids.map(async (id) => {
+    const c = await loadConfig(id);
+    return !c.retired && (!brand || brandOf(c.brand) === brand) && (preview || !c.preview) ? id : null;
+  }))).filter((id): id is string => !!id);
   return Promise.all(ids.map((id) => loadManifest(id)));
 }
 
@@ -104,6 +111,12 @@ export type TemplateConfig = {
   id: string;
   /** The brand it belongs to (missing: Archy). Studio shows it only in that brand. */
   brand?: Brand;
+  /** A new template still in review: listed only for people with Studio 2.0 (Juan first) until it is approved. */
+  preview?: boolean;
+  /** Replaced by another (its id): never listed or matched again, but designs made with it still open and render. */
+  retired?: string;
+  /** Slots a redesign took away (Offer Product's boxed photo): values saved with older designs are ignored, not refused. */
+  retiredSlots?: string[];
   title: string;
   description: string;
   useWhen?: string;
@@ -125,9 +138,25 @@ export type TemplateConfig = {
   variants?: Record<string, { label: string; when?: { empty?: string[] } }>;
   /** An optional photo that gets a placeholder when the slot it belongs to is given (photo → that slot). */
   photoWith?: Record<string, string>;
+  /** Photos that make a pair (Split's After from its Before): a placeholder for the key is made from the value's. */
+  photoPairs?: Record<string, string>;
   /** Image slots that take the person cut out (transparent PNG): a photo sent through a photo link is cut out. */
   cutout?: string[];
+  /** Designs and themes with what each is best for (Juan's criteria), and the rule for choosing between them. */
+  designs?: Record<string, { label: string; bestFor?: string }>;
+  themes?: Record<string, { label: string; bestFor?: string }>;
+  choosing?: string;
 };
+
+/** The designs and themes a template offers with what each is best for, for Claude to choose by the
+ *  content, not by habit. Null when the template has a single look. */
+export function choicesOf(c: TemplateConfig) {
+  const many = Object.keys(c.designs ?? {}).length > 1 || Object.keys(c.themes ?? {}).length > 1;
+  if (!many) return null;
+  const list = (r?: Record<string, { label: string; bestFor?: string }>) =>
+    r && Object.keys(r).length > 1 ? Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v.bestFor ? `${v.label}: ${v.bestFor}` : v.label])) : undefined;
+  return { designs: list(c.designs), themes: list(c.themes), choosing: c.choosing };
+}
 
 export async function loadConfig(id: string): Promise<TemplateConfig> {
   if (!SAFE_ID.test(id)) throw new Error(`Unknown template: ${id}`);

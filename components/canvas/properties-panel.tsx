@@ -15,10 +15,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { Crop, Edits, NodeEdit, Preset } from '@/lib/canvas-shared';
 import { IconPicker } from './icon-picker';
+import { ArtPicker, type ArtContext, type ArtImage } from './art-picker';
 import { startReframe } from './stage';
 import type { Comp, LayerInfo, Token } from './model';
 
-export type SlotMeta = { type: 'text' | 'image' | 'logo'; optional: boolean; fontSize?: { min: number; max: number } };
+export type SlotMeta = { type: 'text' | 'image' | 'logo' | 'art' | 'icon'; optional: boolean; fontSize?: { min: number; max: number } };
 /** An image from the team's Assets, offered when replacing a photo. */
 export type LibraryItem = { value: string; title: string; url: string };
 export type Align = 'left' | 'center' | 'right' | 'top' | 'middle' | 'bottom';
@@ -59,13 +60,21 @@ type Props = {
   onOutpaint?: (id: string) => Promise<void>;
   /** The framing that scales a photo from its frame's centre (null: keep its position as it is). */
   scaled?: (id: string, zoom: number) => Crop | null;
+  /** The template, design, theme and format drawn: what an art slot offers depends on them. */
+  artCtx?: ArtContext;
+  /** Draw the design again with the same slots (a shape of its art was just made). */
+  onArtRefresh?: () => void;
+  /** The picture a layer draws now (an art slot's own graphic). */
+  ownPicture?: (id: string) => { url?: string; svg?: string } | null;
+  /** Images (and illustrations made in Studio) from Assets, for an art slot. */
+  artImages?: ArtImage[];
 };
 
 const NUDGE = 8;
 
 // Right column: what the selected component lets you change, inside the brand (palette colours, the
 // template's weights, sizes within the slot's limits).
-export function PropertiesPanel({ comp, alignIn, preset, onPreset, recolor = true, info, edits, slots, slotMeta, previews, tokens, library, onEdit, onSlot, onReset, onAlign, essential, designFontSize, advanced, onAdvanced, onOutpaint, scaled }: Props) {
+export function PropertiesPanel({ comp, alignIn, preset, onPreset, recolor = true, info, edits, slots, slotMeta, previews, tokens, library, onEdit, onSlot, onReset, onAlign, essential, designFontSize, advanced, onAdvanced, onOutpaint, scaled, artCtx, artImages = [], onArtRefresh, ownPicture }: Props) {
   const edit = edits[comp.id];
   const [extending, setExtending] = useState(false);
   const box = edit?.box ?? {};
@@ -132,6 +141,12 @@ export function PropertiesPanel({ comp, alignIn, preset, onPreset, recolor = tru
             </Section>
           )}
         </>
+      )}
+
+      {comp.kind === 'decoration' && comp.slot && slot?.meta?.type === 'art' && artCtx && (
+        <Section title="Graphic">
+          <ArtPicker ctx={artCtx} slot={comp.slot} value={slot.value} resolved={slot.preview} own={ownPicture?.(comp.id) ?? (me?.image ? { url: me.image } : null)} images={artImages} onPick={(v) => onSlot(comp.slot!, v)} onRefresh={onArtRefresh} />
+        </Section>
       )}
 
       {comp.kind === 'icon' && (
@@ -204,7 +219,7 @@ export function PropertiesPanel({ comp, alignIn, preset, onPreset, recolor = tru
       )}
 
       {(comp.kind === 'tag' || comp.kind === 'line' || comp.kind === 'background') && (
-        <Section title={comp.kind === 'background' ? 'Fill' : 'Colour'}>
+        <Section title={comp.kind === 'background' ? 'Fill' : 'Color'}>
           <ColorField tokens={tokens} current={me?.backgroundColor ?? ''} onPick={(v) => onEdit(comp.id, { style: { backgroundColor: v } })} />
           {comp.kind === 'background' && edit?.style?.backgroundColor && (
             <button type="button" onClick={() => onEdit(comp.id, { style: { backgroundColor: undefined } })} className="text-[12px] text-foreground/50 underline-offset-4 hover:text-foreground hover:underline">
@@ -388,7 +403,7 @@ function Panel({ comp, onReset, children }: { comp: Comp; onReset?: () => void; 
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate text-[13px] font-medium">{comp.name}</p>
-          <p className="text-foreground/40">{KIND_LABEL[comp.kind]}{comp.slot || comp.textSlot ? ' · from the brief' : ''}</p>
+          <p className="text-foreground/40">{comp.kind === 'decoration' && comp.slot ? 'Graphic · chosen for this piece' : `${KIND_LABEL[comp.kind]}${comp.slot || comp.textSlot ? ' · from the brief' : ''}`}</p>
         </div>
         {onReset && (
           <button type="button" onClick={onReset} title="Undo every change on this part" className="flex h-6 shrink-0 items-center gap-1 rounded-md bg-foreground/[0.05] px-2 text-foreground/60 hover:bg-foreground/[0.09] hover:text-foreground">
@@ -588,7 +603,7 @@ function ColorField({ tokens, current, onPick }: { tokens: Token[]; current: str
         <span className="min-w-0 flex-1 truncate">{t?.name ?? (current || 'None')}</span>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[248px] p-3">
-        <p className="pb-2.5 text-[12px]"><span className="font-medium">{t?.name ?? 'Colour'}</span> <span className="text-foreground/40">{current}</span></p>
+        <p className="pb-2.5 text-[12px]"><span className="font-medium">{t?.name ?? 'Color'}</span> <span className="text-foreground/40">{current}</span></p>
         <Swatches tokens={tokens} current={current} onPick={onPick} />
       </PopoverContent>
     </Popover>

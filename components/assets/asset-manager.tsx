@@ -20,10 +20,10 @@ type Design = { id: string; title: string; format: string; thumb: string | null;
 
 // Assets (Create → Assets): the team's images, wide. Folders on the left, the images in the middle,
 // the one picked on the right with everything that can be done with it. The same library as Canvas.
-export function AssetManager({ assets, folders, designs }: { assets: Lists; folders: Folder[]; designs: { mine: Design[]; team: Design[] } }) {
+export function AssetManager({ assets, folders, designs, canPrivate = false }: { assets: Lists; folders: Folder[]; designs: { mine: Design[]; team: Design[] }; canPrivate?: boolean }) {
   const router = useRouter();
   const [using, setUsing] = useState<Asset | null>(null);
-  const lib = useAssetLibrary({ assets, folders, start: 'all', onUseInDesign: setUsing });
+  const lib = useAssetLibrary({ assets, folders, start: 'all', onUseInDesign: setUsing, canPrivate });
   const [focus, setFocus] = useState<string | null>(null);
   const focused = focus ? lib.find(focus) : null;
   // A result made from the image open on the right takes its place there; a removed image closes it.

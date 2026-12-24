@@ -980,5 +980,22 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0,
+    "square": 0,
+    "stories": 0,
+    "post--object-photo--startup": 0,
+    "square--object-photo--startup": 0,
+    "stories--object-photo--startup": 0,
+    "post--object-photo--acquisition": 0,
+    "square--object-photo--acquisition": 0,
+    "stories--object-photo--acquisition": 0,
+    "post--object-photo--dark": 0,
+    "square--object-photo--dark": 0,
+    "stories--object-photo--dark": 0,
+    "post--object-photo--light": 0,
+    "square--object-photo--light": 0,
+    "stories--object-photo--light": 0
   }
 }

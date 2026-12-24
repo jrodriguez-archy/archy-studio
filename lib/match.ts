@@ -8,11 +8,22 @@ export const FACTS = [
   'person', 'person-title', 'person-photo', 'ad-photo', 'stat', 'object-photo',
 ] as const;
 
-export const PURPOSES = ['booth-invite', 'reminder', 'hosted-evening', 'speaker-invite', 'event-cover', 'spotlight', 'photo-claim', 'claim', 'stat', 'list', 'explainer', 'scroll-stopper', 'faculty', 'event'] as const;
+// Every template's config.purpose must be here, or match_templates can never be asked for it
+// (scripts/check-purposes.mjs checks it).
+export const PURPOSES = [
+  // Events
+  'booth-invite', 'reminder', 'hosted-evening', 'speaker-invite', 'event-cover', 'workshop', 'event-thanks',
+  // Ads
+  'spotlight', 'photo-claim', 'stat', 'testimonial', 'offer', 'pricing', 'case-study', 'feature-launch', 'features',
+  'product-update', 'comparison', 'checklist', 'tip', 'myth-fact', 'social-quote', 'poll', 'messaging', 'demo-reminder',
+  'patient-survey', 'referral', 'integration', 'milestone', 'holiday', 'hiring', 'team',
+  // DOC
+  'claim', 'list', 'explainer', 'scroll-stopper', 'faculty', 'event',
+] as const;
 
 // Facts and purposes only DOC templates use: people without DOC never see them.
 const DOC_FACTS: readonly string[] = ['stat', 'object-photo'];
-const DOC_PURPOSES: readonly string[] = ['claim', 'stat', 'list', 'explainer', 'scroll-stopper', 'faculty', 'event'];
+const DOC_PURPOSES: readonly string[] = ['claim', 'list', 'explainer', 'scroll-stopper', 'faculty', 'event'];
 export const factsFor = (withDoc: boolean) => (withDoc ? FACTS : FACTS.filter((f) => !DOC_FACTS.includes(f))) as unknown as typeof FACTS;
 export const purposesFor = (withDoc: boolean) => (withDoc ? PURPOSES : PURPOSES.filter((p) => !DOC_PURPOSES.includes(p))) as unknown as typeof PURPOSES;
 
@@ -35,11 +46,11 @@ export type Match = {
 // Only within one brand: an Archy brief never gets a DOC template, and the other way round.
 // `formats`: the ones that will be rendered (default as render: the cover alone for `event-cover`, else
 // every social format); the photos to ask for are the ones those formats draw.
-export async function matchTemplates(provided: string[], purpose?: string, brand: Brand = 'archy', formats?: string[]): Promise<Match[]> {
+export async function matchTemplates(provided: string[], purpose?: string, brand: Brand = 'archy', formats?: string[], preview = false): Promise<Match[]> {
   const have = new Set(provided);
   const has = (fact: string) => (SATISFIES[fact] ?? [fact]).some((f) => have.has(f));
   const out: Match[] = [];
-  for (const m of await listTemplates(brand)) {
+  for (const m of await listTemplates(brand, preview)) {
     const c = await loadConfig(m.id);
     const cover = purpose === 'event-cover';
     if (cover ? !m.formats.cover : purpose && c.purpose !== purpose) continue;

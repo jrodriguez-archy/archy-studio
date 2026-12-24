@@ -19,7 +19,7 @@ import { createProjectAction, deleteProjectAction, renameProjectAction, sharePro
 export type ProjectLink = { id: string; name: string; shared: boolean; count: number; owner_id?: string };
 
 // Sidebar section: the projects this person can see (team ones and their own), and a + to make one.
-export function ProjectsNav({ projects, me, onNavigate }: { projects: ProjectLink[]; me?: { id: string; is_admin: boolean }; onNavigate?: () => void }) {
+export function ProjectsNav({ projects, me, onNavigate }: { projects: ProjectLink[]; me?: { id: string; is_admin: boolean; v2?: boolean }; onNavigate?: () => void }) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<ProjectLink | null>(null);
   const [deleting, setDeleting] = useState<ProjectLink | null>(null);
@@ -110,6 +110,7 @@ export function ProjectsNav({ projects, me, onNavigate }: { projects: ProjectLin
         onOpenChange={setOpen}
         title="New project"
         action="Create project"
+        initial={me?.v2 ? { name: '', shared: false } : undefined}
         onSubmit={async (name, shared) => {
           const res = await createProjectAction(name, shared);
           if (!res.ok) { toast.error(res.error); return false; }

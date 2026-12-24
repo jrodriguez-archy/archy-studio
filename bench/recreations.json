@@ -1,0 +1,80 @@
+{
+  "_comment": "Fixed benchmark: eight posts the team made with Studio 1.x (v1) and their 2.0 recreations (Dec 2026). scripts/benchmark.ts renders each 2.0 template design again with the current engine, next to v1 and to what 2.0 delivered then. also: the same copy in other designs of the template. Read-only: nothing is saved in Studio.",
+  "cases": [
+    {
+      "name": "Insurance posting stat",
+      "v1": "55dc2d25-e22c-4743-9791-59b7d3ecf752",
+      "v2": "b5ea344e-0766-484a-9fb2-4577ea42d166",
+      "also": [
+        "three-stats-stacked"
+      ]
+    },
+    {
+      "name": "Dentist testimonials",
+      "v1": "0acc29f5-a3c0-4571-8677-2bd4ffd94eac",
+      "v2": "5f9c5d69-bd74-46c9-8bb6-9d3010e4c9b5",
+      "template": "1b2af853-c166-4a32-8d21-f948ae6ea20f",
+      "also": [
+        "cards"
+      ]
+    },
+    {
+      "name": "Holiday AirPods demo offer",
+      "v1": "cafa7c3c-c41c-4b7b-a909-87f215bc324c",
+      "v2": "de154479-9652-4324-bf54-c7629f332005",
+      "slotsFor": {
+        "panel": {
+          "art-product": "illustration:asset:6cc94c3f"
+        }
+      }
+    },
+    {
+      "name": "Holiday: time with family",
+      "v1": "c3acd02e-bd53-41c6-8035-929a171cbae8",
+      "v2": "34b44257-f5c0-4a85-804a-c37e19134b14"
+    },
+    {
+      "name": "Scribe: the visit in Mandarin",
+      "v1": "3cd87868-3d85-43ff-a883-ea959d312d88",
+      "v2": "ce9ebea0-fab4-4e73-a4ee-9a048aec70d4",
+      "template": "6743720b-49df-4a6d-9c43-4b762186f26e",
+      "also": [
+        "agent-quote",
+        "agent-quote-peek"
+      ],
+      "slotsFor": {
+        "agent-quote": {
+          "subline": null,
+          "quote": "\"I conducted the entire visit in Mandarin, and Archy Scribe posted a perfectly detailed SOAP note.\"",
+          "quote-name": "Archy Scribe user"
+        },
+        "agent-quote-peek": {
+          "subline": null,
+          "quote": "\"I conducted the entire visit in Mandarin, and Archy Scribe posted a perfectly detailed SOAP note.\"",
+          "quote-name": "Archy Scribe user"
+        }
+      }
+    },
+    {
+      "name": "Practice Makeover Sweepstakes",
+      "v1": "b8238c02-0942-4b7d-ad86-840162546367",
+      "v2": "d241e00a-ae05-42ab-aad6-70daf0f4c9f4"
+    },
+    {
+      "name": "FIGS team offer",
+      "v1": "025fef2f-52e1-4d74-87c3-25989d251c6f",
+      "v2": "635d3a3e-27a8-49ad-8221-9439ac84f585",
+      "slotsFor": {
+        "panel": {
+          "art-product": "illustration:asset:a6d8778b"
+        }
+      },
+      "theme": "navy"
+    },
+    {
+      "name": "Same-day treatment speaker",
+      "v1": "f19b63a6-a3be-4850-b617-a7ffc4a5ce05",
+      "v2": "595581a8-bf8f-4862-b6ad-bc681b0a9772"
+    }
+  ]
+}

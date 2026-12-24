@@ -1,0 +1,317 @@
+{
+  "rootId": "IPB-0",
+  "nodes": {
+    "IPB-0": {
+      "id": "IPB-0",
+      "name": "TPL · Night Out Scene · Stories 1080×1920",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "IPC-0",
+        "IQE-0"
+      ]
+    },
+    "IPC-0": {
+      "id": "IPC-0",
+      "name": "optional-illustration",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "IQE-0": {
+      "id": "IQE-0",
+      "name": "Content",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "IQF-0",
+        "IQM-0",
+        "KWH-0",
+        "IRT-0"
+      ]
+    },
+    "IQF-0": {
+      "id": "IQF-0",
+      "name": "Logo Archy",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "IQM-0": {
+      "id": "IQM-0",
+      "name": "slot-text-headline",
+      "component": "Text",
+      "visible": true,
+      "text": "Strike up a conversation.",
+      "children": []
+    },
+    "KWH-0": {
+      "id": "KWH-0",
+      "name": "slot-art-scene",
+      "component": "Rectangle",
+      "visible": true,
+      "text": null,
+      "children": []
+    },
+    "IRT-0": {
+      "id": "IRT-0",
+      "name": "Footer",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "IRU-0",
+        "IS1-0"
+      ]
+    },
+    "IRU-0": {
+      "id": "IRU-0",
+      "name": "Details",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "IRV-0",
+        "IRY-0"
+      ]
+    },
+    "IRV-0": {
+      "id": "IRV-0",
+      "name": "optional-location",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "IRW-0",
+        "IRX-0"
+      ]
+    },
+    "IRW-0": {
+      "id": "IRW-0",
+      "name": "slot-text-venue",
+      "component": "Text",
+      "visible": true,
+      "text": "Punch Bowl Social",
+      "children": []
+    },
+    "IRX-0": {
+      "id": "IRX-0",
+      "name": "slot-text-city",
+      "component": "Text",
+      "visible": true,
+      "text": "Rancho Cucamonga, CA",
+      "children": []
+    },
+    "IRY-0": {
+      "id": "IRY-0",
+      "name": "optional-date",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "IRZ-0",
+        "IS0-0"
+      ]
+    },
+    "IRZ-0": {
+      "id": "IRZ-0",
+      "name": "slot-text-date",
+      "component": "Text",
+      "visible": true,
+      "text": "Thursday, November 12",
+      "children": []
+    },
+    "IS0-0": {
+      "id": "IS0-0",
+      "name": "slot-text-time",
+      "component": "Text",
+      "visible": true,
+      "text": "6:00 – 9:00 PM",
+      "children": []
+    },
+    "IS1-0": {
+      "id": "IS1-0",
+      "name": "Button",
+      "component": "Frame",
+      "visible": true,
+      "text": null,
+      "children": [
+        "IS2-0",
+        "IS3-0"
+      ]
+    },
+    "IS2-0": {
+      "id": "IS2-0",
+      "name": "slot-text-cta",
+      "component": "Text",
+      "visible": true,
+      "text": "Claim your spot",
+      "children": []
+    },
+    "IS3-0": {
+      "id": "IS3-0",
+      "name": "Icon Arrow",
+      "component": "SVG",
+      "visible": true,
+      "text": null,
+      "children": []
+    }
+  },
+  "styles": {
+    "IPB-0": {
+      "overflow": "clip",
+      "width": "1080px",
+      "height": "1920px",
+      "left": 1160,
+      "top": "24960px",
+      "position": "absolute",
+      "backgroundColor": "var(--color-dark-background)",
+      "backgroundImage": "url(https://app.paper.design/file-assets/01M1F9VXX1S3JJETTVWG2H2PCD/3HQ1ZXCHAW4FXAJM0QDVYS9EYJ.png)",
+      "backgroundSize": "cover",
+      "backgroundPosition": "50%"
+    },
+    "IPC-0": {
+      "position": "absolute",
+      "left": "0px",
+      "top": "0px",
+      "width": "1080px",
+      "height": "1920px",
+      "overflow": "visible"
+    },
+    "IQE-0": {
+      "position": "absolute",
+      "left": 105,
+      "top": "50%",
+      "width": "870px",
+      "height": "fit-content",
+      "display": "flex",
+      "flexDirection": "column",
+      "justifyContent": "start",
+      "alignItems": "start",
+      "gap": "96px",
+      "translate": "0px -50%"
+    },
+    "IQF-0": {
+      "display": "inline-block",
+      "flexShrink": 0
+    },
+    "IQM-0": {
+      "fontFamily": "var(--font-heading)",
+      "fontSize": "116px",
+      "fontWeight": "var(--font-weight-semibold)",
+      "letterSpacing": "var(--tracking-tight)",
+      "lineHeight": "118px",
+      "width": "100%",
+      "flexShrink": "0",
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "KWH-0": {
+      "width": "870px",
+      "height": "482px",
+      "flexShrink": "0",
+      "backgroundImage": "url(https://app.paper.design/file-assets/01M1F9VXX1S3JJETTVWG2H2PCD/1BTBWWG5XYPPJ06AJHC37QC3BW.png)",
+      "backgroundSize": "contain",
+      "backgroundPosition": "50%",
+      "backgroundRepeat": "no-repeat"
+    },
+    "IRT-0": {
+      "display": "flex",
+      "flexDirection": "column",
+      "width": "100%",
+      "gap": "40px"
+    },
+    "IRU-0": {
+      "display": "flex",
+      "width": "100%",
+      "gap": "56px"
+    },
+    "IRV-0": {
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4px",
+      "flexBasis": "0px",
+      "flexGrow": "1",
+      "minWidth": "0px"
+    },
+    "IRW-0": {
+      "fontFamily": "var(--font-heading)",
+      "fontSize": "36px",
+      "fontWeight": "var(--font-weight-semibold)",
+      "lineHeight": "44px",
+      "width": "max-content",
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "IRX-0": {
+      "fontFamily": "var(--font-heading)",
+      "fontSize": "32px",
+      "fontWeight": "var(--font-weight-regular)",
+      "lineHeight": "40px",
+      "width": "max-content",
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-blue-tint-100)"
+    },
+    "IRY-0": {
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4px",
+      "flexBasis": "0px",
+      "flexGrow": "1",
+      "minWidth": "0px"
+    },
+    "IRZ-0": {
+      "fontFamily": "var(--font-heading)",
+      "fontSize": "36px",
+      "fontWeight": "var(--font-weight-semibold)",
+      "lineHeight": "44px",
+      "width": "max-content",
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "IS0-0": {
+      "fontFamily": "var(--font-heading)",
+      "fontSize": "32px",
+      "fontWeight": "var(--font-weight-regular)",
+      "lineHeight": "40px",
+      "width": "max-content",
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-blue-tint-100)"
+    },
+    "IS1-0": {
+      "display": "flex",
+      "alignItems": "center",
+      "width": "fit-content",
+      "paddingBlock": "24px",
+      "paddingInline": "40px",
+      "borderRadius": "16px",
+      "gap": "20px",
+      "backgroundColor": "var(--color-royal-blue-500)"
+    },
+    "IS2-0": {
+      "fontFamily": "var(--font-body)",
+      "fontSize": "34px",
+      "fontWeight": "var(--font-weight-medium)",
+      "lineHeight": "40px",
+      "width": "max-content",
+      "minWidth": "max-content",
+      "whiteSpace": "pre-wrap",
+      "color": "var(--color-white)"
+    },
+    "IS3-0": {
+      "flexShrink": "0",
+      "width": "32px",
+      "height": "32px",
+      "display": "inline-block"
+    }
+  },
+  "svgs": {
+    "IQF-0": "(\n    <svg width=\"295\" height=\"114.72321808349031\" viewBox=\"0 0 422.837 162.743\" xmlns=\"http://www.w3.org/2000/svg\" id=\"IQF-0\" style={{ display: 'inline-block', flexShrink: 0 }}>\n      <path d=\"M136.873 114.184C136.873 114.184 116.257 114.184 116.257 114.184 116.257 114.184 116.257 67.754 116.257 67.754 116.257 47.376 132.893 30.797 153.343 30.797 153.343 30.797 159.472 30.797 159.472 30.797 159.472 30.797 159.472 51.341 159.472 51.341 159.472 51.341 153.343 51.341 153.343 51.341 144.259 51.341 136.873 58.701 136.873 67.754 136.873 67.754 136.873 114.184 136.873 114.184Z\" fill=\"var(--color-white)\" />\n      <path d=\"M292.774 35.428C285.452 35.428 278.59 37.448 272.643 40.966 272.643 40.966 272.643 0.365 272.643 0.365 272.643 0.365 251.991 0.365 251.991 0.365 251.991 0.365 251.991 114.184 251.991 114.184 251.991 114.184 272.643 114.184 272.643 114.184 272.643 114.184 272.643 77.729 272.643 77.729 272.643 65.756 281.677 56.01 292.774 56.01 303.87 56.01 312.903 65.756 312.903 77.729 312.903 77.729 312.903 114.184 312.903 114.184 312.903 114.184 333.553 114.184 333.553 114.184 333.553 114.184 333.553 77.729 333.553 77.729 333.553 54.409 315.262 35.435 292.774 35.435 292.774 35.435 292.774 35.428 292.774 35.428Z\" fill=\"var(--color-white)\" />\n      <path d=\"M403.595 41.146C403.595 41.146 403.595 73.216 403.595 73.216 403.595 85.643 394.561 95.749 383.465 95.749 372.37 95.749 363.334 85.643 363.334 73.216 363.334 73.216 363.334 41.146 363.334 41.146 363.334 41.146 342.684 41.146 342.684 41.146 342.684 41.146 342.684 73.216 342.684 73.216 342.684 96.982 360.977 116.316 383.465 116.316 390.785 116.316 397.652 114.256 403.595 110.675 403.595 110.675 403.595 121.222 403.595 121.222 403.595 133.187 394.561 142.926 383.465 142.926 372.37 142.926 363.334 133.196 363.334 121.222 363.334 121.222 342.684 121.222 342.684 121.222 342.684 144.526 360.977 163.487 383.465 163.487 405.953 163.487 424.247 144.526 424.247 121.222 424.247 121.222 424.247 41.146 424.247 41.146 424.247 41.146 403.595 41.146 403.595 41.146Z\" fill=\"var(--color-white)\" />\n      <path d=\"M202.727 95.338C190.957 95.338 181.379 85.356 181.379 73.093 181.379 60.831 190.957 50.849 202.727 50.849 211.922 50.849 219.784 56.944 222.776 65.463 222.776 65.463 244.079 65.463 244.079 65.463 240.544 45.433 223.348 30.19 202.727 30.19 179.546 30.19 160.691 49.438 160.691 73.099 160.691 96.764 179.546 116.011 202.727 116.011 223.348 116.011 240.544 100.767 244.079 80.737 244.079 80.737 222.776 80.737 222.776 80.737 219.784 89.257 211.922 95.352 202.727 95.352 202.727 95.352 202.727 95.338 202.727 95.338Z\" fill=\"var(--color-white)\" />\n      <path fillRule=\"evenodd\" d=\"M20.68 107.194C20.68 89.799 34.884 75.651 52.347 75.651 69.811 75.651 84.013 89.799 84.013 107.194 84.013 107.194 84.013 114.184 84.013 114.184 84.013 114.184 104.692 114.184 104.692 114.184 104.692 114.184 104.692 52.498 104.692 52.498 104.692 43.878 102.535 35.32 98.442 27.775 89.271 10.87 71.613 0.365 52.339 0.365 51.362 0.365 50.375 0.395 49.399 0.444 31.732 1.426 15.892 11.137 7.012 26.424 6.41 27.456 5.839 28.524 5.31 29.6 1.79 36.771 0 44.476 0 52.498 0 52.498 0 114.184 0 114.184 0 114.184 20.68 114.184 20.68 114.184 20.68 114.184 20.68 107.194 20.68 107.194ZM20.68 52.498C20.68 47.637 21.759 42.983 23.882 38.654 24.199 38.004 24.548 37.356 24.909 36.735 30.285 27.479 39.874 21.597 50.55 21.006 51.144 20.97 51.752 20.957 52.347 20.957 64.008 20.957 74.691 27.313 80.241 37.55 82.71 42.11 84.013 47.276 84.013 52.498 84.013 52.498 84.013 65.716 84.013 65.716 75.214 59.035 64.24 55.059 52.347 55.059 40.454 55.059 29.481 59.035 20.68 65.716 20.68 65.716 20.68 52.498 20.68 52.498Z\" fill=\"var(--color-white)\" />\n    </svg>\n  )",
+    "IS3-0": "(\n    <svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" id=\"IS3-0\" style={{ flexShrink: '0', width: '32px', height: '32px', display: 'inline-block' }}>\n      <path d=\"M18.5 12L5 12\" fill=\"none\" stroke=\"var(--color-white)\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n      <path d=\"M13 18C13 18 19 13.581 19 12C19 10.419 13 6 13 6\" fill=\"none\" stroke=\"var(--color-white)\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n    </svg>\n  )"
+  },
+  "tokensCss": ":root {\n  --color-royal-blue-500: #013DF5;\n  --color-primary-blue-600: #0000C9;\n  --color-sky-blue-400: #0095FF;\n  --color-blue-tint-800: #00004E;\n  --color-blue-tint-700: #000484;\n  --color-blue-tint-300: #66BFFF;\n  --color-blue-tint-200: #CCEAFF;\n  --color-blue-tint-100: #E6F4FF;\n  --color-blue-tint-50: #F3F9FF;\n  --color-blue-tint-25: #F9FDFF;\n  --color-mint-bright: #00FFA4;\n  --color-mint: #00E291;\n  --color-mint-light: #6FFFCB;\n  --color-mint-dark: #003C26;\n  --color-red: #E23B7B;\n  --color-black: #000000;\n  --color-white: #FFFFFF;\n  --color-neutral-darker: #222222;\n  --color-neutral-dark: #444444;\n  --color-neutral: #666666;\n  --color-neutral-light: #AAAAAA;\n  --color-neutral-lighter: #CCCCCC;\n  --color-neutral-lightest: #EEEEEE;\n  --color-neutral-super-light: #F7F7F7;\n  --color-success-100: #DEF2E6;\n  --color-success-300: #05C168;\n  --color-success-400: #11845B;\n  --color-error-400: #DC2B2B;\n  --color-info-100: #EAF4FF;\n  --color-light-background: #FFFFFF;\n  --color-light-foreground: #F7F7F7;\n  --color-light-text: #00004E;\n  --color-light-accent: #013DF5;\n  --color-light-border: #EEEEEE;\n  --color-dark-background: #00004E;\n  --color-dark-foreground: #000484;\n  --color-dark-text: #FFFFFF;\n  --color-dark-accent: #0095FF;\n  --color-dark-border: #0000C9;\n  --font-heading: \"Onest\";\n  --font-body: \"Inter\";\n  --text-h1: 60px;\n  --text-h2: 48px;\n  --text-h3: 40px;\n  --text-h4: 32px;\n  --text-h5: 24px;\n  --text-large: 20px;\n  --text-medium: 18px;\n  --text-regular: 16px;\n  --text-small: 14px;\n  --text-tiny: 12px;\n  --text-tagline: 13.6px;\n  --font-weight-light: 300;\n  --font-weight-regular: 400;\n  --font-weight-medium: 500;\n  --font-weight-semibold: 600;\n  --font-weight-bold: 700;\n  --tracking-tight: -0.02em;\n  --tracking-snug: -0.01em;\n  --tracking-normal: 0em;\n  --tracking-wide: 0.05em;\n  --leading-h1: 63px;\n  --leading-h2: 58px;\n  --leading-h3: 48px;\n  --leading-h4: 38px;\n  --leading-h5: 29px;\n  --leading-body: 24px;\n  --leading-small: 21px;\n  --leading-tiny: 18px;\n  --breakpoint-mobile: 479px;\n  --breakpoint-mobile-landscape: 767px;\n  --breakpoint-tablet: 991px;\n  --breakpoint-desktop: 1440px;\n  --container-small: 768px;\n  --container-medium: 1024px;\n  --container-large: 1280px;\n  --spacing-tiny: 4px;\n  --spacing-xxsmall: 8px;\n  --spacing-xsmall: 16px;\n  --spacing-small: 24px;\n  --spacing-medium: 32px;\n  --spacing-large: 48px;\n  --spacing-xlarge: 64px;\n  --spacing-xxlarge: 80px;\n  --spacing-huge: 96px;\n  --spacing-xhuge: 112px;\n  --section-small: 48px;\n  --section-medium: 80px;\n  --section-large: 112px;\n  --radius-small: 3px;\n  --radius-medium: 9px;\n  --radius-large: 12px;\n  --radius-button: 8px;\n  --radius-tag: 4px;\n  --radius-card: 12px;\n  --radius-pill: 999px;\n}\n"
+}

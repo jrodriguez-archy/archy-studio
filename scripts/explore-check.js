@@ -24,7 +24,8 @@
     for (let t = walker.nextNode(); t; t = walker.nextNode()) {
       if (!t.textContent.trim()) continue;
       const el = t.parentElement;
-      if (!el || el.closest('svg')) continue;
+      // Product drawn as layers (a chat) is the product's own type, judged as product, not as copy.
+      if (!el || el.closest('svg') || el.closest('[data-kind="product"]')) continue;
       const cs = getComputedStyle(el);
       if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
       const range = document.createRange();
@@ -74,7 +75,13 @@
 
   // The mascot as drawn: the box of each of his shapes (his own box is a rectangle around transparency,
   // and his objects reach past it).
-  const mascotShapes = (m) => [...m.querySelectorAll('svg path, svg circle, svg rect, svg polygon')].map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0.5 && b.height > 0.5);
+  // The flat mascot is drawn with shapes; the 2D one is a render (its box, inset to the figure's outline).
+  const mascotShapes = (m) => {
+    const shapes = [...m.querySelectorAll('svg path, svg circle, svg rect, svg polygon')].map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0.5 && b.height > 0.5);
+    if (shapes.length || !m.hasAttribute('data-figure')) return shapes;
+    const b = m.getBoundingClientRect(), ix = b.width * 0.12, iy = b.height * 0.08;
+    return [{ left: b.left + ix, top: b.top + iy, right: b.right - ix, bottom: b.bottom - iy, width: b.width - 2 * ix, height: b.height - 2 * iy }];
+  };
 
   window.__hideText = function hideText(on) {
     let s = document.getElementById('__hide-text');
@@ -89,6 +96,8 @@
     const warn = (el, code, message) => warnings.push({ layer: el ? nameOf(el) : null, code, message });
     const safe = { left: R.left + opts.safe.x, top: R.top + opts.safe.y, right: R.left + opts.safe.x + opts.safe.w, bottom: R.top + opts.safe.y + opts.safe.h };
     const runs = textRuns();
+    // Runs with letters or digits: a decorative quotation mark or a bullet never counts as the biggest copy.
+    const wordy = runs.filter((t) => /[\p{L}\p{N}]/u.test(t.text));
     if (!runs.length) warn(null, 'no-text', 'The design has no text.');
 
     for (const t of runs) {
@@ -145,15 +154,18 @@
         const meet = down.find((d) => up.some((u) => u.rc.left < d.rc.right && u.rc.right > d.rc.left));
         if (!meet) continue;
         const other = up.find((u) => u.rc.left < meet.rc.right && u.rc.right > meet.rc.left);
-        const msg = `In "${t.text.slice(0, 30)}" the "${meet.ch}" nearly touches the "${other.ch}" on the next line (leading ${ratio.toFixed(2)}): open the line height to about 1.05–1.1 of the size.`;
-        if (ratio < 1.0) err(t.el, 'leading', msg); else if (ratio < 1.04) warn(t.el, 'leading', msg);
+        // The templates set display type at 0.92–1.0 and a descender clears the capital below there; only
+        // tighter than that do they meet. One band with the loose-leading note below: 0.92 to 1.12.
+        const msg = `In "${t.text.slice(0, 30)}" the "${meet.ch}" meets the "${other.ch}" on the next line (leading ${ratio.toFixed(2)}): open the line height to about 0.96–1.0 of the size (never past 1.04).`;
+        if (ratio < 0.9) err(t.el, 'leading', msg); else if (ratio < 0.92) warn(t.el, 'leading', msg);
         break;
       }
     }
 
     // The logo: the real one, once, whole, not tiny.
     const logos = [...r.querySelectorAll('[data-piece="logo"]')];
-    if (!logos.length) err(null, 'logo', 'The Archy logo is missing: add <div data-piece="logo" style="width: 234px"></div>.');
+    // Document pages after the first may go without it (the page system puts it on the cover).
+    if (!logos.length && !opts.logoOptional) err(null, 'logo', 'The Archy logo is missing: add <div data-piece="logo" style="width: 234px"></div>.');
     if (logos.length > 1) warn(logos[1], 'logo', `The Archy logo appears ${logos.length} times; once is the rule.`);
     for (const l of logos) {
       const b = l.getBoundingClientRect();
@@ -167,8 +179,12 @@
         if (e === l || l.contains(e) || e.contains(l) || e.closest('svg') || (!product && e.closest('[data-piece]'))) return false;
         const eb = e.getBoundingClientRect();
         if (!eb.width || !eb.height || (!product && (eb.width * eb.height) / (R.width * R.height) > 0.5) || e.getAttribute('data-kind') === 'cutout') return false;
+        // A block the logo sits on, its air included (a cover band behind it), is its ground, not a neighbour.
+        if (!product && eb.left <= clear.left && eb.top <= clear.top && eb.right >= clear.right && eb.bottom >= clear.bottom) return false;
         const cs = getComputedStyle(e);
         if (e.getAttribute('data-kind') === 'mascot') return mascotShapes(e).some((b) => area(b, clear) > 4);
+        // A chat is its bubbles and chips (the space between them is the ground).
+        if (e.getAttribute('data-tone') === 'chat') return [...e.querySelectorAll('[data-name="Bubble"], [data-name^="Chip"]')].some((b) => area(b.getBoundingClientRect(), clear) > 4);
         const solid = (rgb(cs.backgroundColor)?.[3] ?? 0) > 0.5 || e.hasAttribute('data-image') || e.tagName === 'IMG' || e.hasAttribute('data-icon');
         return solid && area(eb, clear) > 4;
       });
@@ -211,7 +227,7 @@
       return k !== 'tone' && k !== 'cutout' && !p.closest('[data-piece]') && b.left <= R.left + 2 && b.top <= R.top + 2 && b.right >= R.right - 2 && b.bottom >= R.bottom - 2;
     });
     if (R.height >= R.width * 0.8 && !imageLed) {
-      const blocks = [...runs.map((t) => t.box), ...logos.map((l) => l.getBoundingClientRect()), ...[...r.querySelectorAll('[data-icon], [data-image], img, [data-kind="product"], [data-kind="mascot"]')].map((e) => e.getBoundingClientRect())]
+      const blocks = [...runs.map((t) => t.box), ...logos.map((l) => l.getBoundingClientRect()), ...[...r.querySelectorAll('[data-icon], [data-image], img, [data-kind="product"], [data-kind="mascot"], [data-kind="illustration"]')].map((e) => e.getBoundingClientRect())]
         // What shows of each block (a window bleeding off the artboard counts for its visible part).
         .map((b) => ({ left: Math.max(b.left, R.left), top: Math.max(b.top, R.top), right: Math.min(b.right, R.right), bottom: Math.min(b.bottom, R.bottom) }))
         .map((b) => ({ ...b, width: Math.max(0, b.right - b.left), height: Math.max(0, b.bottom - b.top) }))
@@ -226,9 +242,53 @@
       else if (gap > Math.max(opts.maxGap, room * opts.holeWarn)) warn(null, 'empty', hole);
     }
 
+    // Document pages read calm when blocks keep even air: a picture never touches a block above or below it,
+    // never covers text, and the content starts close under a heading (not a band of white).
+    if (opts.document) {
+      const pics = [...r.querySelectorAll('[data-kind="illustration"], [data-kind="product"], [data-image], img')].filter((e) => !e.closest('[data-piece="logo"]') && !(e.closest('[data-kind]') && e.closest('[data-kind]') !== e && e.tagName === 'IMG'));
+      const visible = (e) => { const b = e.getBoundingClientRect(); return b.width > 4 && b.height > 4 && b.width * b.height < R.width * R.height * 0.6 ? b : null; };
+      const blocks = [...runs.map((t) => ({ el: t.el, b: t.box, name: `"${t.text.slice(0, 30)}"` })),
+        ...[...r.querySelectorAll('*')].filter((e) => !e.closest('[data-kind]') && (rgb(getComputedStyle(e).backgroundColor)?.[3] ?? 0) > 0.5).map((e) => ({ el: e, b: visible(e), name: nameOf(e) })).filter((x) => x.b)];
+      let said = 0;
+      for (const pe of pics) {
+        const pb = visible(pe); if (!pb || said > 2) continue;
+        // A drawing's box carries some white of its own; measure from what it draws, roughly 4% in.
+        const inset = pe.getAttribute('data-kind') === 'illustration' ? pb.height * 0.04 : 0;
+        const p = { left: pb.left, right: pb.right, top: pb.top + inset, bottom: pb.bottom - inset };
+        for (const x of blocks) {
+          if (pe.contains(x.el) || x.el.contains(pe)) continue;
+          const across = Math.min(p.right, x.b.right) - Math.max(p.left, x.b.left);
+          if (across < 20) continue;
+          const below = x.b.top - p.bottom, above = p.top - x.b.bottom;
+          const overlap = below < -6 && above < -6;
+          const gap = below >= -6 ? below : above >= -6 ? above : -1;
+          if (overlap) { warn(pe, 'picture-overlap', `${nameOf(pe)} covers ${x.name}: move one of them so each has its own room.`); said++; break; }
+          if (gap >= -6 && gap < 24 * (opts.minText / 16)) { warn(pe, 'picture-air', `${nameOf(pe)} sits ${Math.max(0, Math.round(gap))} px from ${x.name}: give it about ${Math.round(40 * (opts.minText / 16))} px of air above and below.`); said++; break; }
+        }
+      }
+      const h1 = runs.filter((t) => parseFloat(t.cs.fontSize) >= 44 * (opts.minText / 16)).sort((a, b) => a.box.top - b.box.top)[0];
+      if (h1) {
+        const next = [...runs.filter((t) => t !== h1 && t.box.top > h1.box.bottom && parseFloat(t.cs.fontSize) < parseFloat(h1.cs.fontSize)).map((t) => t.box), ...pics.map(visible).filter(Boolean).filter((b) => b.top > h1.box.bottom)].sort((a, b) => a.top - b.top)[0];
+        const gap = next ? next.top - h1.box.bottom : 0;
+        if (gap > 110 * (opts.minText / 16) && h1.box.top < R.top + R.height * 0.4) warn(h1.el, 'heading-gap', `About ${Math.round(gap)} px of white under "${h1.text.slice(0, 30)}": start the content closer (about ${Math.round(48 * (opts.minText / 16))} px), or use the page-body piece.`);
+      }
+    }
+
+    // A document page ends where its content ends: the band above the folio left empty reads unfinished
+    // (the last page may end short). Grounds and bands count only for what they carry.
+    if (opts.document && !opts.lastPage) {
+      const folio = r.querySelector('[data-name="Folio"]');
+      const floor = folio ? folio.getBoundingClientRect().top : safe.bottom;
+      const things = [...runs.filter((t) => !(folio && folio.contains(t.el))).map((t) => t.box), ...[...r.querySelectorAll('[data-icon], [data-image], img, [data-kind="product"], [data-kind="mascot"], [data-kind="illustration"]')].map((e) => e.getBoundingClientRect()),
+        ...[...r.querySelectorAll('*')].filter((e) => !e.closest('[data-piece], [data-kind]') && (rgb(getComputedStyle(e).backgroundColor)?.[3] ?? 0) > 0.5).map((e) => e.getBoundingClientRect()).filter((b) => b.width * b.height < R.width * R.height * 0.85)];
+      const end = Math.max(R.top, ...things.filter((b) => b.width && b.height && b.top < floor - 4).map((b) => Math.min(b.bottom, R.bottom)));
+      const empty = floor - end;
+      if (empty > R.height * 0.15) warn(null, 'page-bottom', `The bottom of this page is empty: about ${Math.round(empty)} px from y ${Math.round(end - R.top)} to the folio. Let the sections take the page (bigger pictures, more air between sections, a callout or table that belongs here) or bring the next section up. Only the last page may end short.`);
+    }
+
     // The headline (the biggest text) runs big: bigger than feels safe, and bigger still when it has room.
-    if (runs.length) {
-      const head = runs.reduce((a, t) => (parseFloat(t.cs.fontSize) > parseFloat(a.cs.fontSize) ? t : a));
+    if (wordy.length) {
+      const head = wordy.reduce((a, t) => (parseFloat(t.cs.fontSize) > parseFloat(a.cs.fontSize) ? t : a));
       const size = parseFloat(head.cs.fontSize);
       const wide = Math.max(...head.lines.map((ln) => ln.width));
       // A quiet headline is a choice (a paragraph or a quote as the hero): said, never refused.
@@ -237,6 +297,110 @@
         // Its column: the block it sits in, never wider than the safe area.
         const col = Math.min(safe.right - safe.left, head.el.parentElement && head.el.parentElement !== r ? head.el.parentElement.getBoundingClientRect().width : Infinity);
         if (size < opts.roomHeadline && wide < col * 0.75) warn(head.el, 'headline-room', `The headline has room to grow: it is ${Math.round(size)} px and uses ${Math.round((wide / col) * 100)}% of its column. Make it bigger.`);
+      }
+    }
+
+    // Hierarchy (feed pieces, not document pages): the Headline leads, few sizes, a CTA that reads with
+    // nothing small beside it, copy short enough for a feed, and copy that reads finished.
+    if (!opts.document && wordy.length) {
+      const sizeOf = (t) => parseFloat(t.cs.fontSize);
+      const level = (t) => (t.el.closest('[data-name]')?.getAttribute('data-name') || '').toLowerCase();
+      const isCta = (t) => /\bcta\b|button/.test(level(t));
+      const copy = wordy.filter((t) => !isCta(t));
+      const headline = wordy.find((t) => /^headline\b/.test(level(t)));
+      const biggest = copy.reduce((a, t) => (sizeOf(t) > sizeOf(a) ? t : a), copy[0] || wordy[0]);
+      // A quote or a tweet may be the hero and run larger, but the Headline (the Archy message) still reads
+      // almost as one: at least about two thirds of it.
+      if (headline && biggest !== headline && sizeOf(headline) < sizeOf(biggest) * 0.66)
+        warn(biggest.el, 'hierarchy', `${nameOf(biggest.el)} ("${biggest.text.slice(0, 30)}") is ${Math.round(sizeOf(biggest))} px and the Headline only ${Math.round(sizeOf(headline))} px: make the Headline lead, or, when the quote is the hero on purpose, bring the Headline up to about two thirds of it so the Archy message still reads as a headline. Not a matter of intent: the message must not read as small print.`);
+      const lead = headline && sizeOf(headline) >= sizeOf(biggest) ? headline : biggest;
+      const second = copy.filter((t) => t !== lead && sizeOf(t) < sizeOf(lead) && t.text.split(/\s+/).length > 2).reduce((a, t) => (!a || sizeOf(t) > sizeOf(a) ? t : a), null);
+      if (second && sizeOf(lead) < sizeOf(second) * 1.35)
+        warn(second.el, 'hierarchy-flat', `The headline (${Math.round(sizeOf(lead))} px) is barely bigger than ${nameOf(second.el)} (${Math.round(sizeOf(second))} px): make the headline clearly lead, or the supporting line clearly quieter.`);
+      // Display headlines run tight (about 0.92–1.0 of the size, as in the templates).
+      { const lh = parseFloat(lead.cs.lineHeight), sz = sizeOf(lead);
+        if (sz >= 72 && lh && lead.lines.length > 1 && lh > sz * 1.12) warn(lead.el, 'leading', `The headline's leading is ${(lh / sz).toFixed(2)} of its size: set display headlines at about 1.03–1.1 (${Math.round(sz * 1.06)} px for ${Math.round(sz)} px type), as the templates do.`); }
+      // Distinct sizes, sizes within 8% counted as one.
+      const sizes = [...new Set(copy.map(sizeOf))].sort((a, b) => b - a).filter((v, i, a) => i === 0 || v < a[i - 1] * 0.92);
+      if (sizes.length > 4) warn(null, 'levels', `The copy uses ${sizes.length} type sizes (${sizes.map((v) => Math.round(v)).join(', ')} px): a feed piece reads best with three or four levels (headline, support, body, CTA).`);
+      // The CTA: legible, and no small print beside it.
+      const ctas = [...r.querySelectorAll('[data-name]')].filter((e) => /\bcta\b|button/i.test(e.getAttribute('data-name')));
+      for (const c of ctas) {
+        const cb = c.getBoundingClientRect();
+        if (!cb.width) continue;
+        const own = runs.filter((t) => c.contains(t.el));
+        if (own.length && Math.max(...own.map(sizeOf)) < opts.smallText) warn(c, 'cta-small', `The CTA label is ${Math.round(Math.max(...own.map(sizeOf)))} px: give it at least ${Math.ceil(opts.smallText)} px so it reads at phone size.`);
+        const reach = Math.max(cb.height * 1.5, 40);
+        for (const t of copy) {
+          if (c.contains(t.el) || sizeOf(t) >= opts.smallText * 0.95) continue;
+          const b = t.box;
+          const dx = Math.max(0, cb.left - b.right, b.left - cb.right), dy = Math.max(0, cb.top - b.bottom, b.top - cb.bottom);
+          if (dx < reach && dy < reach) { warn(t.el, 'cta-crowd', `Small print ("${t.text.slice(0, 30)}") beside the CTA reads as a fourth level: cut it, or move what matters into the subline.`); break; }
+        }
+      }
+      // Length.
+      const words = copy.reduce((n, t) => n + t.text.split(/\s+/).filter(Boolean).length, 0);
+      if (opts.maxWords && words > opts.maxWords) warn(null, 'long-copy', `About ${words} words of copy: a feed piece carries about ${opts.maxWords}. Shorten it (same facts, fewer words) so the headline and the visual get the room. Quotes and testimonials are verbatim: never cut them yourself; give them a clear hierarchy and offer the requester a shorter cut to approve.`);
+      // Copy that reads finished.
+      for (const t of runs) if (/\[[^\]]{2,}\]/.test(t.text)) err(t.el, 'placeholder', `"${t.text.slice(0, 40)}" shows a bracketed placeholder: leave the line out or ask for the fact.`);
+      // Read by named block, so the second colour of a two-tone headline is not a sentence of its own.
+      const blocks = new Map();
+      for (const t of runs) { const b = t.el.closest('[data-name]') || t.el; if (!blocks.has(b)) blocks.set(b, b.textContent.replace(/\s+/g, ' ').trim()); }
+      const lower = [...blocks].filter(([, txt]) => txt.split(' ').length >= 3 && (/^[a-z]/.test(txt) || /[.!?]\s+[a-z]/.test(txt) || /(^|\s)i(\s|['’])/.test(txt)));
+      if (lower.length) warn(lower[0][0], 'case', `${lower.length === 1 ? `${nameOf(lower[0][0])} starts` : `${lower.length} blocks (${lower.slice(0, 3).map(([b]) => nameOf(b)).join(', ')}) start`} sentences in lowercase ("${lower[0][1].slice(0, 36)}"): capitalise the start of every sentence and I, keeping every word, also when the brief wrote it in lowercase or asked for lowercase on purpose (all-lowercase is not an Archy voice; say you fixed it).`);
+      // A quote reads as said by someone: quotation marks on a layer named as a quote, tweet or testimonial.
+      const unquoted = [...blocks].filter(([b, txt]) => /quote|tweet|testimonial/i.test(b.getAttribute?.('data-name') || '') && txt.split(' ').length >= 4 && !/["“”«»]/.test(txt) && !b.querySelector('[data-name*="mark" i]'));
+      if (unquoted.length) warn(unquoted[0][0], 'quote-marks', `${nameOf(unquoted[0][0])} reads as a quote but has no quotation marks: open and close it with them (or frame it as the post it imitates, with who said it), so it reads as someone speaking.`);
+      // The two quotation marks of a quote are one pair: the same glyph family (typographic “ ”), size and colour.
+      const marks = runs.filter((t) => /^[\s"“”„‟″〃«»]+$/.test(t.text));
+      const straight = runs.find((t) => /["″]/.test(t.text) && /[\p{L}]/u.test(t.text)) || marks.find((t) => /["″]/.test(t.text));
+      if (straight) warn(straight.el, 'quote-pair', `${nameOf(straight.el)} uses a straight quotation mark (" or ″): use the typographic pair “ ”.`);
+      else if (marks.length === 1) {
+        const other = wordy.find((t) => /[“”]/.test(t.text));
+        if (other && other.cs.color !== marks[0].cs.color) warn(marks[0].el, 'quote-pair', `The hanging quotation mark and the one inside the text are different colours: set the pair alike, both hanging or both in the text.`);
+      } else if (marks.length >= 2) {
+        const [a, b] = [marks[0], marks[marks.length - 1]];
+        if (a.cs.color !== b.cs.color || Math.abs(sizeOf(a) - sizeOf(b)) > sizeOf(a) * 0.1) warn(b.el, 'quote-pair', `The opening and closing quotation marks differ (${Math.round(sizeOf(a))} px and ${Math.round(sizeOf(b))} px${a.cs.color !== b.cs.color ? ', different colours' : ''}): set them as one pair, same size and colour.`);
+      }
+      // The product against its ground: light product UI (white and pale surfaces) is lost on a light
+      // ground and dark text on transparency on a dark one. The ground is what lies under the piece.
+      const TEX = { ice: 0.86, 'pure-white': 0.97, white: 0.97, mist: 0.9, navy: 0.03, 'deep-blue': 0.05, primary: 0.08, 'royal-blue': 0.12 };
+      const lumOf = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+      for (const p of r.querySelectorAll('[data-kind="product"][data-tone]')) {
+        const tone = p.getAttribute('data-tone');
+        if (tone === 'dark') continue;
+        const b = p.getBoundingClientRect();
+        const cx = Math.min(Math.max(b.left + b.width / 2, R.left + 1), R.right - 1), cy = Math.min(Math.max(b.top + b.height / 2, R.top + 1), R.bottom - 1);
+        const stack = document.elementsFromPoint(cx, cy).filter((e) => e !== p && !p.contains(e));
+        let lum = null;
+        for (const e of stack) {
+          if (e.closest('[data-kind="product"]')) continue;
+          if (e.hasAttribute('data-image') || e.tagName === 'IMG') break; // a photo: not judged here
+          const t = e.getAttribute('data-texture');
+          if (t && TEX[t] != null) { lum = TEX[t]; break; }
+          const c = rgb(getComputedStyle(e).backgroundColor);
+          if (c && c[3] > 0.5) { lum = lumOf(c); break; }
+          if (e === r) { lum = 1; break; }
+        }
+        if (lum == null) continue;
+        if (tone === 'light' && lum > 0.6) warn(p, 'product-contrast', `${nameOf(p)} is light product UI on a light ground: it gets lost. Set it on a ground that contrasts (Navy, Royal Blue, a deep pixel texture or a photo), or give the piece a darker panel behind it.`);
+        if (tone === 'text' && lum < 0.3) warn(p, 'product-contrast', `${nameOf(p)} is dark text on transparency over a dark ground: set it on white or a light panel.`);
+      }
+      // Content centred in its container: a chip, a pill or a row with its own fill or border.
+      const boxes = [...r.querySelectorAll('*')].filter((e) => {
+        if (e === r || e.closest('svg') || e.closest('[data-kind]')) return false;
+        const s = getComputedStyle(e), b = e.getBoundingClientRect();
+        const filled = (rgb(s.backgroundColor) || [0, 0, 0, 0])[3] > 0.05 || parseFloat(s.borderTopWidth) > 0;
+        return filled && b.height > 0 && b.height < 260 * (opts.smallText / 24) && runs.some((t) => e.contains(t.el));
+      });
+      for (const e of boxes.slice(0, 40)) {
+        const b = e.getBoundingClientRect();
+        let top = Infinity, bottom = -Infinity;
+        for (const t of runs) if (e.contains(t.el)) for (const ln of t.lines) { const k = body(ln, t.cs); top = Math.min(top, k.top); bottom = Math.max(bottom, k.bottom); }
+        for (const g of e.querySelectorAll('svg')) { const k = g.getBoundingClientRect(); if (k.height) { top = Math.min(top, k.top); bottom = Math.max(bottom, k.bottom); } }
+        if (!(bottom > top) || bottom - top > b.height * 0.7) continue;
+        const above = top - b.top, below = b.bottom - bottom;
+        if (Math.abs(above - below) > Math.max(4, b.height * 0.15)) { warn(e, 'off-centre', `The content of ${nameOf(e)} is not centred in it (${Math.round(above)} px above, ${Math.round(below)} px below): centre it vertically.`); }
       }
     }
 
@@ -278,12 +442,39 @@
       if (isSky(bg) || skyGradient || e.getAttribute('data-texture') === 'sky') { err(e, 'sky-ground', `${nameOf(e)} uses Sky as a ground: Sky is never a ground. Use royal, primary, navy, ice or a light ground; Sky stays an accent (an icon, a label on dark).`); break; }
     }
 
+    // The mascot is drawn for one ground (his edge and antenna follow it): the ground he sits on.
+    const GROUNDS = { royal: [1, 61, 245], primary: [0, 0, 201], navy: [0, 0, 78], white: [255, 255, 255], ice: [243, 249, 255], 'tint-300': [102, 191, 255] };
+    for (const mm of r.querySelectorAll('[data-kind="mascot"][data-ground]')) {
+      const said = mm.getAttribute('data-ground');
+      const mb = mm.getBoundingClientRect();
+      const box = { left: Math.max(mb.left, R.left), top: Math.max(mb.top, R.top), right: Math.min(mb.right, R.right), bottom: Math.min(mb.bottom, R.bottom) };
+      if (box.right <= box.left || box.bottom <= box.top) continue;
+      // Just outside his visible part, on the inward side, is what he sits on.
+      const cx = (box.left + box.right) / 2, cy = (box.top + box.bottom) / 2;
+      const probes = [[box.left - 6, cy], [cx, box.top - 6], [cx, box.bottom + 6], [box.right + 6, cy]].filter(([x, y]) => x > R.left && x < R.right && y > R.top && y < R.bottom);
+      let under = null;
+      for (const [x, y] of probes) {
+        for (const e of document.elementsFromPoint(x, y)) {
+          if (!r.contains(e) || mm.contains(e)) continue;
+          const c = rgb(getComputedStyle(e).backgroundColor);
+          if (c && c[3] > 0.5) { under = c; break; }
+        }
+        if (under) break;
+      }
+      if (!under) under = [255, 255, 255, 1];
+      const near = Object.entries(GROUNDS).sort((a, b) => a[1].reduce((s, v, i) => s + (v - under[i]) ** 2, 0) - b[1].reduce((s, v, i) => s + (v - under[i]) ** 2, 0))[0][0];
+      const light = (g) => g === 'white' || g === 'ice';
+      if (near !== said && !(light(near) && light(said))) warn(mm, 'mascot-ground', `The mascot is drawn for a ${said} ground but sits on ${near}: set data-ground="${near}", or move him onto the ${said} block.`);
+    }
+
     // The product (a screen or a card of it) is shown, never written over: no copy on it.
     for (const p of r.querySelectorAll('[data-kind="product"]')) {
       const pb = p.getBoundingClientRect();
       // Its UI (about 14 px in the screen) has to read on the piece: drawn at least ~1.3× on a 1080 post.
       const k = +p.getAttribute('data-scale'), want = 1.3 * (opts.minText / 18);
-      if (k && k < want) warn(p, 'product-small', `${nameOf(p)} is drawn at ${Math.round(k * 100)}% of the screen: its UI reads too small. Show less of it, bigger: a wider window bleeding further off the edges, or a crop as a card (about ${Math.round(want * 100)}% or more).`);
+      // On a page read at arm's length its type (about 14 px in the screen) needs about 9 pt: 1.4× on a letter page.
+      if (opts.document && k && k < 1.4 * (opts.minText / 16)) { warn(p, 'product-small', `${nameOf(p)} is drawn at ${Math.round(k * 100)}% of the screen: its type reads under 9 pt on the page. Give it more width (the full text column, or bleeding off the page edge as a window), or show a smaller piece of it (a crop or a single element) at about ${Math.round(140 * (opts.minText / 16))}% or more.`); }
+      else if (!opts.document && k && k < want) warn(p, 'product-small', `${nameOf(p)} is drawn at ${Math.round(k * 100)}% of the screen: its UI reads too small. Show less of it, bigger: a wider window bleeding further off the edges, or a crop as a card (about ${Math.round(want * 100)}% or more).`);
       const box = { left: Math.max(pb.left, R.left), top: Math.max(pb.top, R.top), right: Math.min(pb.right, R.right), bottom: Math.min(pb.bottom, R.bottom) };
       for (const t of runs) if (!p.contains(t.el) && t.lines.some((ln) => area(body(ln, t.cs), box) > 8)) err(t.el, 'product-text', `"${t.text.slice(0, 30)}" sits on ${nameOf(p)}: copy never goes over the product. Keep the headline above it (or beside it) and let the product show.`);
     }

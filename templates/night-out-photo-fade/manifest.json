@@ -627,5 +627,12 @@
         "cover-subhead"
       ]
     }
+  },
+  "holes": {
+    "post": 0,
+    "square": 0,
+    "stories": 0,
+    "og": 0,
+    "cover": 0
   }
 }

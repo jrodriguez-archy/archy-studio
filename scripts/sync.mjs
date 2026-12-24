@@ -176,15 +176,34 @@ async function build(key, label, d) {
 
   function render(id, depth) {
     const n = d.nodes[id];
-    if (!n.visible) return '';
+    // A hidden layer is left out, except a spare optional block (a fifth table row, a sixth list item):
+    // it ships hidden and fit.js shows it when its slot is given.
+    const spare = !n.visible && /^optional-/.test(n.name);
+    if (!n.visible && !spare) return '';
     const st = { ...(d.styles[id] ?? {}) };
+    // Its own display is kept (flex, block), so it shows as designed when filled.
+    if (spare) { st.spareDisplay = st.display ?? 'block'; st.display = 'none'; }
     const u = urlOf(st.backgroundImage);
     if (u) st.backgroundImage = `url(${assetMap[u]})`;
     const attrs = [`data-node="${id}"`, `data-name="${esc(n.name)}"`];
+    if (st.spareDisplay) { attrs.push(`data-spare-display="${st.spareDisplay}"`); delete st.spareDisplay; }
     let m;
     if ((m = n.name.match(/^slot-text-([\w-]+)/))) {
       attrs.push(`data-slot="${m[1]}"`, 'data-slot-type="text"');
       slots[m[1]] = { type: 'text', default: n.text, style: pick(st, ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']) };
+    }
+    // An art slot: the graphic the piece shows (the mascot, an illustration), chosen per piece (lib/art.ts).
+    // What the design shows is its sample; it stays when nothing is chosen.
+    if ((m = n.name.match(/^slot-art-([\w-]+)/))) {
+      const role = `art-${m[1]}`;
+      attrs.push(`data-slot="${role}"`, 'data-slot-type="art"');
+      slots[role] ??= { type: 'art', default: null };
+    }
+    // An icon slot: the Hugeicons icon of an item (a feature), chosen per piece; empty keeps the design's.
+    if ((m = n.name.match(/^slot-icon-([\w-]+)/))) {
+      const role = `icon-${m[1]}`;
+      attrs.push(`data-slot="${role}"`, 'data-slot-type="icon"');
+      slots[role] ??= { type: 'icon', default: null };
     }
     if ((m = n.name.match(/^slot-logo-([\w-]+)/))) {
       const role = `logo-${m[1]}`;
@@ -303,7 +322,8 @@ for (const [i, { key, format, variant, combo, nodeId, label }] of jobs.entries()
     // A format whose own sample differs (the cover's "Booth #1039" next to the post's "#1039") keeps it.
     if (s.type === 'text' && s.default != null && s.default !== manifest.slots[role].default) manifest.slots[role].perFormat[key].sample = s.default;
   }
-  Object.assign(manifest.optionals, r.optionals);
+  // Designs of one template may name their optional blocks alike (row-1 in two tables): what each holds adds up.
+  for (const [k, o] of Object.entries(r.optionals)) manifest.optionals[k] = { contains: [...new Set([...(manifest.optionals[k]?.contains ?? []), ...o.contains])] };
   console.log(`${key}: ${r.width}×${r.height}, slots: ${Object.keys(r.slots).join(', ')}`);
 }
 // The length limits measured by `render.mjs --calibrate` are kept for the slots and formats that are still

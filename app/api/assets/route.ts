@@ -11,5 +11,5 @@ export async function GET(req: Request) {
   const folder = q.get('folder') ?? undefined;
   // ?search=<text>: by name, in every image of the team.
   const search = q.get('search') ?? undefined;
-  return Response.json({ assets: await listAssets({ ...(mine ? { ownerId: me.id } : {}), ...(folder ? { folderId: folder, limit: 1000 } : {}), ...(search ? { search, limit: 200 } : {}) }) });
+  return Response.json({ assets: await listAssets({ ...(mine ? { ownerId: me.id } : {}), ...(folder ? { folderId: folder, limit: 1000 } : {}), ...(search ? { search, limit: 200 } : {}), viewer: me }) });
 }

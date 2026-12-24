@@ -40,10 +40,12 @@
   },
   "themes": {
     "navy": {
-      "label": "Navy"
+      "label": "Navy",
+      "bestFor": "When the city photo is a sunset or a night view."
     },
     "royal": {
-      "label": "Royal Blue"
+      "label": "Royal Blue",
+      "bestFor": "When the city photo is in daylight."
     }
   },
   "default": {
@@ -114,5 +116,6 @@
     "image-venue": {
       "from": "image-photo"
     }
-  }
+  },
+  "choosing": "Pick the design and theme that best fit the content (bestFor), not the default by habit; the default only when nothing points elsewhere. Within one event or campaign, every piece keeps the same theme. Respect a design or theme the requester asks for."
 }

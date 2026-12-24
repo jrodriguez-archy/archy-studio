@@ -912,5 +912,17 @@
         }
       }
     }
+  },
+  "holes": {
+    "post": 0.06,
+    "square": 0.06,
+    "stories": 0.21,
+    "og": 0,
+    "cover": 0,
+    "post--photo--royal": 0.06,
+    "square--photo--royal": 0.04,
+    "stories--photo--royal": 0.09,
+    "og--photo--royal": 0,
+    "cover--photo--royal": 0
   }
 }

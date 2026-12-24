@@ -125,7 +125,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const el = root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
     if (!el) continue;
     const block = r.block ? byName(pick(r.block)) : el;
-    const bounds = byName(pick(r.within) ?? '@artboard');
+    const bounds = (byName(pick(r.within) ?? '@artboard') ?? root);
     const b = rectOf(block), w = rectOf(bounds);
     const cs = getComputedStyle(block);
     const anchoredRight = block.style.right !== '' && block.style.left === '';
@@ -135,6 +135,10 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       if (x === root || x.contains(el) || el.contains(x) || getComputedStyle(x).position !== 'absolute') return false;
       const xr = x.getBoundingClientRect();
       if (xr.width < 2 || xr.height < 2) return false;
+      // A ground (texture, gradient) under everything is never something copy keeps clear of, even when the
+      // text was empty in the design and touched nothing.
+      const rr = root.getBoundingClientRect();
+      if (xr.width * xr.height > rr.width * rr.height * 0.5) return false;
       // Sparkles never push copy: one under a text is hidden (clearIllustrations).
       if (x.matches('svg[data-name="Star"], svg[data-name^="Stars"], svg[data-name^="Stars"] *')) return false;
       return !textRects.some((t) => intersects(t, xr, 0));
@@ -223,13 +227,99 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     if (!nodes.length) continue; // slot not present in this variant
     const empty = value == null || value === '';
     const touched = new Set();
+    // A spare optional block the design keeps hidden (a fifth table row) shows when its slot is given;
+    // left empty it is pruned with the others below.
+    if (!empty) for (const n of nodes) {
+      for (let a = n.parentElement; a && a !== root; a = a.parentElement) {
+        if (a.dataset.optional && a.style.display === 'none') {
+          // A spare row hidden with display:none in Paper lost its layout there: it takes its sibling row's.
+          const twin = [a.previousElementSibling, a.nextElementSibling].find((x) => x?.dataset.optional && x.style.display !== 'none');
+          if (twin) for (const k of ['alignItems', 'justifyContent', 'flexDirection', 'gap']) if (!a.style[k] && twin.style[k]) a.style[k] = twin.style[k];
+          a.style.display = (a.dataset.spareDisplay && a.dataset.spareDisplay !== 'none' ? a.dataset.spareDisplay : null) ?? twin?.style.display ?? (a.style.alignItems || a.style.justifyContent || a.style.flexDirection || a.style.gap ? 'flex' : '');
+          touchedParents.push(a.parentElement);
+        }
+      }
+    }
     for (const n of nodes) {
       const type = n.dataset.slotType;
+      // An icon chosen for this item: the Hugeicons drawing in the design's icon (its size and stroke colour).
+      if (type === 'icon') {
+        if (empty) continue;
+        const svg = n.tagName.toLowerCase() === 'svg' ? n : n.querySelector('svg');
+        if (!svg) continue;
+        const was = svg.querySelector('[stroke]:not([stroke="none"])');
+        const colour = was ? getComputedStyle(was).stroke : getComputedStyle(svg).color;
+        const width = was?.getAttribute('stroke-width') || '1.5';
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.innerHTML = value;
+        for (const p of svg.querySelectorAll('path, circle, rect, line, polyline, polygon, ellipse')) {
+          if (p.getAttribute('stroke') !== 'none') p.setAttribute('stroke', colour);
+          p.setAttribute('stroke-width', width);
+          if (!p.getAttribute('fill') || p.getAttribute('fill') === 'currentColor') p.setAttribute('fill', 'none');
+        }
+        continue;
+      }
+      // Art (lib/art.ts): the graphic chosen for this piece, drawn in the box the design gives it. Nothing
+      // chosen keeps the design's own graphic.
+      if (type === 'art') {
+        if (empty) continue;
+        let art;
+        try { art = JSON.parse(value); } catch { continue; }
+        if (art.kind === 'svg') {
+          // The flat mascot: the new drawing in the same frame (its rotation and bleed stay the design's).
+          const tmp = document.createElement('div');
+          tmp.innerHTML = art.svg;
+          const drawn = tmp.querySelector('svg');
+          if (n.tagName.toLowerCase() === 'svg' && drawn) {
+            // The design's head may be turned (upside down off the top, 90° off a side): its first shape
+            // carries that turn; the new drawing takes the same one, in the design's own frame.
+            const turn = n.querySelector('path, circle, rect')?.getAttribute('transform') ?? '';
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            if (/^matrix\(/.test(turn)) g.setAttribute('transform', turn);
+            else {
+              // A whole figure: the new drawing's own frame, standing on the box's bottom.
+              n.setAttribute('viewBox', art.viewBox);
+              n.setAttribute('preserveAspectRatio', 'xMidYMax meet');
+              keepFigureInside(n);
+            }
+            g.append(...drawn.childNodes);
+            n.replaceChildren(g);
+          } else if (drawn) {
+            // The design's own graphic may be the frame's picture: it goes, so only the new one shows.
+            n.style.backgroundImage = 'none';
+            drawn.setAttribute('width', '100%'); drawn.setAttribute('height', '100%');
+            drawn.setAttribute('preserveAspectRatio', 'xMidYMax meet');
+            n.replaceChildren(drawn);
+            if (!art.head) keepFigureInside(n); // a head peeks off its edge on purpose
+          }
+          n.dataset.artKind = 'svg';
+          continue;
+        }
+        // An image (a 2D render, an illustration): contained in the box, its feet on the box's bottom.
+        let el = n;
+        if (n.tagName.toLowerCase() === 'svg') {
+          el = document.createElement('div');
+          for (const a of Array.from(n.attributes)) if (a.name.startsWith('data-')) el.setAttribute(a.name, a.value);
+          el.setAttribute('style', n.getAttribute('style') || '');
+          n.replaceWith(el);
+        } else el.replaceChildren();
+        Object.assign(el.style, { backgroundImage: `url("${art.url}")`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', backgroundPosition: art.anchor === 'center' ? 'center' : art.anchor === 'corner' ? 'right bottom' : 'center bottom', backgroundColor: 'transparent' });
+        el.dataset.artKind = 'image';
+        if (art.figure) el.dataset.figure = art.figure;
+        if (!art.head && !art.stay) keepFigureInside(el);
+        try { await decoded(art.url); } catch {}
+        continue;
+      }
       // An image left empty is removed (photo band, portrait) and the ground closes the gap.
       if (type === 'image') {
         if (empty) { touched.add(n.parentElement); n.remove(); continue; }
+        // The design's own sample photo keeps the framing the designer gave it.
+        const own = (n.getAttribute('style') || '').match(/background-image:\s*url\(["']?([^"')]+)/)?.[1];
+        const sample = own && value.split('?')[0].endsWith(own.replace(/^\.?\/?/, ''));
         n.style.backgroundImage = `url("${value}")`;
-        try { await framePhoto(n, value, role, format, rules.coverTone); } catch {}
+        // A dashed edge marks an empty placeholder in the design: a filled one (a QR, a photo) loses it.
+        if (/dashed/.test(getComputedStyle(n).borderStyle)) n.style.borderStyle = 'none';
+        if (!sample) try { await framePhoto(n, value, role, format, rules.coverTone, rules.subjects?.[role]); } catch {}
         // A placeholder photo (lib/placeholders.ts), remembered as drawn: a Pixel Tone ground no longer shows
         // its address, and a photo swapped in later no longer matches.
         if (/\/placeholders\//.test(value)) n.dataset.placeholder = n.style.backgroundImage;
@@ -245,6 +335,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
         touched.add(n.parentElement); n.remove(); continue;
       }
       if (type === 'logo') {
+        if (/dashed/.test(getComputedStyle(n).borderStyle)) n.style.borderStyle = 'none';
         // A partner mark is one colour on the piece (the colour of the template's sample mark) and is
         // sized optically: same visible ink as the sample the designer balanced against the Archy
         // wordmark, measured without the file's transparent margins, then centred in the slot.
@@ -270,6 +361,11 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
           if (w > maxW) { w = maxW; h = w / aspect; }
           (report.logos ??= {})[role] = { ref: archy ? 'archy' : 'sample', refH: Math.round(sample.h), refInk: Math.round(sample.ink), density: +mark.density.toFixed(3), aspect: +aspect.toFixed(2), boxH: Math.round(box.height), w: Math.round(w), h: Math.round(h) };
         }
+        // Inside a tile (a white card for the partner): never past the tile's own padding, whatever set the size.
+        {
+          const tile = cardOf(n);
+          if (tile) { const tr = rectOf(tile), tcs = getComputedStyle(tile); const room = tr.width - 2 * Math.max(parseFloat(tcs.paddingLeft) || 0, 24); if (w > room) { h = h * (room / w); w = room; } }
+        }
         const k = mark ? h / mark.bh : 1;
         n.style.width = 'auto';
         n.style.display = 'flex';
@@ -294,7 +390,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
           const dy = Math.round(body - (m0.top + m0.height / 2));
           if (Math.abs(dy) > 1 && Math.abs(dy) < box.height * 0.3) { shiftBy(el, 0, dy); (report.logos[role] ??= {}).dy = dy; }
         }
-      } else n.textContent = value;
+      } else n.textContent = value.replace(/\b(Dr|Mr|Mrs|Ms|Mx|Prof|Sr|Jr|St)\. (?=\S)/g, "$1.\u00a0"); // "Dr." stays with the name
     }
     if (empty) report.slots[role] = { status: 'removed' };
     touchedParents.push(...touched);
@@ -316,6 +412,18 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
         break;
       }
     }
+  }
+  // A frame left with nothing in it once its text went (the "New" tag of a badge whose tag was left out)
+  // goes too: an empty filled box reads as a mistake (benchmark: Feature Launch Agent with no badge-tag).
+  for (const parent of new Set(touchedParents)) {
+    if (!parent?.isConnected || parent === root || parent.children.length || parent.textContent.trim() || parent.dataset.slot) continue;
+    const pc = getComputedStyle(parent), fill = pc.backgroundColor.match(/[\d.]+/g);
+    const shows = (fill && (fill[3] === undefined || +fill[3] > 0.05)) || parseFloat(pc.borderTopWidth) > 0 || pc.backgroundImage !== 'none';
+    if (!shows) continue;
+    const grand = parent.parentElement;
+    parent.remove();
+    touchedParents.push(grand);
+    report.removedBlocks = [...(report.removedBlocks ?? []), parent.dataset.name];
   }
   // Separators (Ruler / Divider) left at the start, the end or doubled in a stack that lost items go too.
   for (const parent of new Set(touchedParents)) {
@@ -350,6 +458,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     return true;
   }
   function noOrphan(el) {
+    if (turnedLines(el)) return true; // on a tilted card words cannot be told apart by line from the screen
     const tn = [...el.childNodes].filter((n) => n.nodeType === 3);
     const byLine = new Map();
     for (const node of tn) {
@@ -376,23 +485,128 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     return kids.reduce((a, k) => a + k.getBoundingClientRect().height + (k.style.marginTop === 'auto' ? 0 : parseFloat(getComputedStyle(k).marginTop) || 0), 0)
       + gap * (kids.length - 1) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
   }
+  // A whole figure (the mascot standing, an agent with its props) keeps to the piece's margins and keeps
+  // its distance from the copy; only a head peeks off an edge (Template review: an agent ran to the
+  // bottom edge and over the padding; a figure sat right on the text under it).
+  function keepFigureInside(n) {
+    n.dataset.figureWhole = '1';
+    if (getComputedStyle(n).position !== 'absolute') return;
+    // A box placed with translate (Paper writes it when a rotated frame is moved): folded into left and top
+    // first, or the box would be moved by it twice once it is placed below.
+    const tr = getComputedStyle(n).translate;
+    if (tr && tr !== 'none') {
+      const [tx = 0, ty = 0] = tr.split(' ').map((v) => parseFloat(v) || 0);
+      const cs = getComputedStyle(n);
+      Object.assign(n.style, { left: `${(parseFloat(cs.left) || 0) + tx}px`, top: `${(parseFloat(cs.top) || 0) + ty}px`, translate: 'none' });
+    }
+    const R = root.getBoundingClientRect(), k = R.width / 1080;
+    const content = root.querySelector('[data-name="Content"]');
+    const M = content ? Math.max(40 * k, Math.min(content.getBoundingClientRect().left - R.left, 120 * k)) : 72 * k;
+    const f = n.getBoundingClientRect(), G = 40 * k;
+    const t = { left: Math.max(f.left, R.left + M), right: Math.min(f.right, R.right - M), top: Math.max(f.top, R.top + M), bottom: Math.min(f.bottom, R.bottom - M) };
+    for (const el of root.querySelectorAll('[data-slot-type="text"]')) {
+      if (!el.isConnected || n.contains(el) || !el.textContent.trim()) continue;
+      // A text in a button or pill counts as the whole button.
+      let holder = null;
+      for (let a = el.parentElement, i = 0; a && a !== root && i < 3; a = a.parentElement, i++) {
+        const bg = getComputedStyle(a).backgroundColor;
+        if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { holder = a; break; }
+      }
+      if (holder && holder.getBoundingClientRect().width > R.width * 0.6) holder = null; // a card or band, not a button
+      const rg = document.createRange(); rg.selectNodeContents(el);
+      const rects = holder ? [holder.getBoundingClientRect()] : [...rg.getClientRects()];
+      const cx = (f.left + f.right) / 2, cy = (f.top + f.bottom) / 2;
+      for (const x of rects) {
+        if (x.width < 1) continue;
+        const overX = x.right > t.left && x.left < t.right, overY = x.bottom > t.top && x.top < t.bottom;
+        if (!overX || !overY) continue;
+        // Out of the way on the side where it has the most room left.
+        const cut = { bottom: t.bottom - (x.top - G), top: (x.bottom + G) - t.top, left: (x.right + G) - t.left, right: t.right - (x.left - G) };
+        const keep = { bottom: x.top >= cy ? (x.top - G) - t.top : -1, top: x.bottom <= cy ? t.bottom - (x.bottom + G) : -1, left: x.right <= cx ? t.right - (x.right + G) : -1, right: x.left >= cx ? (x.left - G) - t.left : -1 };
+        const side = Object.keys(keep).filter((k0) => keep[k0] > 0).sort((a, b) => keep[b] - keep[a])[0];
+        if (side === 'bottom') t.bottom -= cut.bottom; else if (side === 'top') t.top += cut.top; else if (side === 'left') t.left += cut.left; else if (side === 'right') t.right -= cut.right;
+      }
+    }
+    const w = t.right - t.left, h = t.bottom - t.top;
+    if (w < f.width * 0.3 || h < f.height * 0.3) return; // no room to keep it: the design's own box stays
+    const parent = n.offsetParent?.getBoundingClientRect() ?? R;
+    const place = (x, y, bw, bh) => Object.assign(n.style, { left: `${(x - parent.left).toFixed(1)}px`, top: `${(y - parent.top).toFixed(1)}px`, width: `${bw.toFixed(1)}px`, height: `${bh.toFixed(1)}px`, right: '', bottom: '' });
+    // What is really drawn: an agent's props can reach past the drawing's own frame.
+    const drawn = () => {
+      const parts = [...n.querySelectorAll('path, circle, rect, ellipse, polygon, line, image')].map((x) => x.getBoundingClientRect()).filter((x) => x.width > 0 && x.height > 0);
+      if (!parts.length) return n.getBoundingClientRect();
+      const d = { left: Math.min(...parts.map((x) => x.left)), top: Math.min(...parts.map((x) => x.top)), right: Math.max(...parts.map((x) => x.right)), bottom: Math.max(...parts.map((x) => x.bottom)) };
+      return { ...d, width: d.right - d.left, height: d.bottom - d.top };
+    };
+    let bx = t.left, by = t.top, bw = w, bh = h;
+    if (Math.abs(w - f.width) >= 1 || Math.abs(h - f.height) >= 1) place(bx, by, bw, bh);
+    for (let i = 0; i < 4; i++) {
+      const d = drawn();
+      if (d.left >= t.left - 1 && d.right <= t.right + 1 && d.top >= t.top - 1 && d.bottom <= t.bottom + 1) break;
+      const k = Math.min(1, w / d.width, h / d.height) * 0.99;
+      if (k < 0.999) { bw *= k; bh *= k; place(bx, by, bw, bh); }
+      const d2 = drawn();
+      // Back inside: shifted by what still pokes out (the bottom first: it stands on its ground).
+      const dx = d2.left < t.left ? t.left - d2.left : d2.right > t.right ? t.right - d2.right : 0;
+      const dy = d2.bottom > t.bottom ? t.bottom - d2.bottom : d2.top < t.top ? t.top - d2.top : 0;
+      bx += dx; by += dy; place(bx, by, bw, bh);
+    }
+    // Room to spare across: the figure leans to the side the design put it on (a mascot set off to the
+    // right sits by the right margin, not floating mid-way; Template review).
+    const d3 = drawn(), lean = (f.left + f.right) / 2 - (R.left + R.right) / 2;
+    if (Math.abs(lean) > R.width * 0.05 && d3.left >= t.left - 1 && d3.right <= t.right + 1) {
+      bx += lean > 0 ? t.right - d3.right : t.left - d3.left; place(bx, by, bw, bh);
+    }
+    n.dataset.keptInside = '1';
+  }
+  // A tilted card (a sticker, a quote card turned a few degrees): every word sits at its own height on
+  // screen, so lines are counted in the card's own space.
+  const turnedLines = (el) => { for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n), t = cs.transform, rot = cs.rotate; if ((rot && rot !== 'none' && Math.abs(parseFloat(rot)) > 0.01) || (t && t !== 'none' && /^matrix\(/.test(t) && Math.abs(parseFloat(t.split(',')[1])) > 0.001)) { const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.2; return Math.max(1, Math.round(el.offsetHeight / lh)); } } return 0; };
   function lines(el) {
+    const turned = turnedLines(el); if (turned) return turned;
     const range = document.createRange();
     range.selectNodeContents(el);
     const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
     return tops.size;
   }
+  // The nearest box with its own fill or border around a text (a card), not the artboard's ground.
+  function cardOf(el) {
+    const cards = (cardOf.cache ??= new Map());
+    if (cards.has(el)) return cards.get(el);
+    const R = rectOf(root);
+    let found = null;
+    for (let p = el.parentElement; p && p !== root; p = p.parentElement) {
+      const cs = getComputedStyle(p), r = rectOf(p);
+      if (r.width >= R.width * 0.95) break;
+      const filled = cs.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor);
+      const bordered = ['Top', 'Right', 'Bottom', 'Left'].some((k) => parseFloat(cs[`border${k}Width`]) > 0);
+      if (filled || bordered) { found = p; break; }
+    }
+    cards.set(el, found);
+    return found;
+  }
   function overflow(role, r, el) {
     const base = baseline.get(role);
     const block = r.block ? byName(pick(r.block)) : el;
     if (!block?.isConnected) return 0;
-    const b = rectOf(block), w = rectOf(byName(pick(r.within) ?? '@artboard'));
+    const b = rectOf(block), w = rectOf((byName(pick(r.within) ?? '@artboard') ?? root));
     let over = 0;
     const bump = (px, why, box = null) => { if (px > over) { over = px; overflow.reason = why; overflow.box = box; } };
     overflow.reason = null;
     overflow.box = null;
     if (base.anchoredRight) bump(w.left + base.inset - b.left, 'width');
     else bump(b.right - (w.right - base.inset), 'width');
+    // Text inside a card (a row, a panel, a tile) keeps to the card's padding (Template review: copy ran
+    // to a card's edge instead of taking a second line).
+    const card = cardOf(el);
+    if (card) {
+      const c = rectOf(card), cs = getComputedStyle(card);
+      // The padding that holds the text can sit on a column inside the card (a calendar card's details).
+      let limit = c.right - Math.max(parseFloat(cs.paddingRight) || 0, 16);
+      // (measured from the card's edge: a column grows with a text that runs long).
+      for (let a = el.parentElement; a && a !== card; a = a.parentElement) limit = Math.min(limit, c.right - (parseFloat(getComputedStyle(a).paddingRight) || 0));
+      if (b.left >= c.left - 1 && b.left < c.right) bump(b.right - limit, 'card');
+    }
     if (r.checkBottom !== false && base.position === 'absolute') bump(b.bottom - (w.bottom - base.inset), 'bottom');
     if (base.clear?.length) {
       const rg = document.createRange(); rg.selectNodeContents(el);
@@ -410,6 +624,12 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       if (intersects(b, x, gap)) bump(x.right + gap - b.left, `collides with ${a.node}`);
     }
     return Math.max(0, Math.ceil(over) - (base.tol ?? 0));
+  }
+  // One-line text wider than its own fixed box (a number column) spills over its neighbour without
+  // moving the box: measured on the text itself, for the slot being fitted only (8 recreations:
+  // "10–20%" over its label).
+  function spill(el) {
+    return /^(pre|nowrap)$/.test(getComputedStyle(el).whiteSpace) && el.clientWidth > 0 ? Math.max(0, el.scrollWidth - el.clientWidth - 2) : 0;
   }
   function intersects(b, x, gap = 0) {
     return b.left < x.right + gap && b.right > x.left - gap && b.top < x.bottom + gap && b.bottom > x.top - gap;
@@ -475,7 +695,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const roomy = () => lines(el) <= (r.sampleLines ?? maxLines)
       || (lines(el) <= (r.sampleLines ?? maxLines) + 1 && !(frame?.el.isConnected && frame.el.contains(el) && usedOf(frame.el) > frame.area + 0.5)
         && below().every(([k, r2, e]) => overflow(k, r2, e) <= (baseline.get(k)?.tol ?? 0) + 0.5));
-    const fits = () => overflow(role, r, el) === 0 && lines(el) <= maxLines && containersFine() && wordsWhole(el) && noOrphan(el) && roomy();
+    const fits = () => overflow(role, r, el) === 0 && spill(el) === 0 && lines(el) <= maxLines && containersFine() && wordsWhole(el) && noOrphan(el) && roomy();
     const state = { status: 'fit', scale: 1, wrapped: false };
 
     // scaleGroup: every text node in that layer scales with the slot, so a headline stays one unit
@@ -506,7 +726,9 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       const over = overflow(role, r, el);
       if (!over) return false;
       el.style.whiteSpace = 'pre-line'; // keeps the copy's own line breaks
-      el.style.textWrapStyle = 'balance';
+      // Balanced lines suit a headline; a quote or several sentences read as running text (Template
+      // review: balancing broke a quote into one short line per sentence).
+      el.style.textWrapStyle = role === 'quote' || /[.!?][”"’]?\s+\S/.test(el.textContent) ? 'pretty' : 'balance';
       el.style.width = `${Math.floor(el.getBoundingClientRect().width - over)}px`;
       return true;
     };
@@ -558,8 +780,8 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       let lo = 0, hi = text.length - 1;
       while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (tryFit(text.slice(0, mid))) lo = mid; else hi = mid - 1; }
       tryFit(text); // leave the full copy at the smallest size for the preview
-      const over = overflow(role, r, el);
-      const reason = lines(el) > maxLines ? 'lines' : overflow.reason;
+      const over = Math.max(overflow(role, r, el), spill(el));
+      const reason = lines(el) > maxLines ? 'lines' : overflow.reason ?? (spill(el) ? 'width' : null);
       Object.assign(state, { status: 'overflow', scale: minScale });
       report.ok = false;
       report.errors.push({
@@ -581,7 +803,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
   function sameSizeData() {
     // Values the design set at the same size read as one set (city and date; venue and time): they stay
     // equal. Grouped by their designed size, so a secondary line never matches a primary one.
-    const DATA = ['city', 'date', 'time', 'datetime', 'location', 'venue'];
+    const DATA = ['city', 'date', 'time', 'datetime', 'location', 'venue', 'host'];
     const groups = new Map();
     for (const role of DATA) {
       const el = root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
@@ -687,17 +909,122 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
 
   balance();
   keepLinesTidy();
+  matchSiblings();
   clearIllustrations();
   centerLoneLogo();
   breathe();
+  // The copy has its final place now: whole figures keep their distance from it.
+  for (const n of root.querySelectorAll('[data-figure-whole]')) keepFigureInside(n);
+  // An icon beside a value (a clock by the time, a person by the host) keeps its size to the text's:
+  // a value set smaller takes its icon down with it (Template review: icons stayed big next to smaller copy).
+  for (const [role, b] of baseline) {
+    const el = root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
+    if (!el?.isConnected || !b?.fontSize) continue;
+    const k = parseFloat(getComputedStyle(el).fontSize) / b.fontSize;
+    if (Math.abs(k - 1) < 0.01) continue;
+    const row = el.parentElement;
+    if (!row || getComputedStyle(row).display !== 'flex' || getComputedStyle(row).flexDirection.startsWith('column')) continue;
+    for (const ic of row.children) {
+      if (ic.tagName.toLowerCase() !== 'svg' || ic.dataset.scaledWithText) continue;
+      const r = ic.getBoundingClientRect();
+      Object.assign(ic.style, { width: `${(r.width * k).toFixed(1)}px`, height: `${(r.height * k).toFixed(1)}px` });
+      ic.dataset.scaledWithText = '1';
+    }
+  }
 
   for (const c of containersOk()) {
     report.ok = false;
     report.errors.push({ code: 'container_overflow', ...c, message: `${c.node} ${c.reason ?? 'overflows'} by ${c.overflowPx}px. Shorten the longest slot inside it.` });
   }
   if (isExploration(root)) await sizeExplorationPhotos(root);
+  if (!isExploration(root)) report.hole = measureHole();
   if (report.errors.length) report.ok = false;
   return report;
+
+  // Numbered copy designed at one size (quote-1/2/3, stat-1/2/3, label-1/2/3) stays at one size: one set
+  // smaller takes its siblings down with it (8 recreations: three reviews at three sizes read as a mistake).
+  function matchSiblings() {
+    const groups = new Map();
+    for (const [role, b] of baseline) {
+      const m = role.match(/^(.+)-(\d+)$/);
+      const el = m && root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
+      if (!el?.isConnected || !b.fontSize || getComputedStyle(el).display === 'none' || !el.textContent.trim()) continue;
+      if (!groups.has(m[1])) groups.set(m[1], []);
+      groups.get(m[1]).push({ role, el, b });
+    }
+    for (const list of groups.values()) {
+      const sizes = list.map((x) => x.b.fontSize);
+      if (list.length < 2 || Math.max(...sizes) - Math.min(...sizes) > 0.5) continue;
+      const k = (x) => parseFloat(getComputedStyle(x.el).fontSize) / x.b.fontSize;
+      const min = Math.min(...list.map(k));
+      for (const x of list) {
+        if (k(x) - min < 0.02) continue;
+        x.el.style.fontSize = `${(x.b.fontSize * min).toFixed(2)}px`;
+        x.el.style.lineHeight = `${Math.round(x.b.lineHeight * min)}px`;
+        const s = report.slots[x.role];
+        if (s) Object.assign(s, { scale: Math.round(min * 100) / 100, fontSize: Math.round(x.b.fontSize * min * 10) / 10, matched: true });
+      }
+    }
+  }
+
+  // The largest empty rectangle inside the margins (80 px on a 1080 piece), as a share of that area:
+  // a long empty side reads as a design with something missing (8 recreations: Big Offer with half the
+  // piece empty). Ground textures do not count as content; a photo or art does.
+  function measureHole() {
+    const R = rectOf(root), m = 80 * (R.width / 1080), cell = 12;
+    const S = { l: R.left + m, t: R.top + m, r: R.right - m, b: R.bottom - m };
+    const cols = Math.floor((S.r - S.l) / cell), rows = Math.floor((S.b - S.t) / cell);
+    if (cols < 4 || rows < 4) return null;
+    const full = Array.from({ length: rows }, () => new Uint8Array(cols));
+    const mark = (b) => {
+      const x0 = Math.max(0, Math.floor((b.left - S.l) / cell)), x1 = Math.min(cols, Math.ceil((b.right - S.l) / cell));
+      const y0 = Math.max(0, Math.floor((b.top - S.t) / cell)), y1 = Math.min(rows, Math.ceil((b.bottom - S.t) / cell));
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) full[y][x] = 1;
+    };
+    const big = R.width * R.height * 0.5;
+    const shown = (el) => { for (let n = el; n && n !== root; n = n.parentElement) { const c = getComputedStyle(n); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0) return false; } return true; };
+    for (const el of root.querySelectorAll('*')) {
+      if (!shown(el) || (el.closest('svg') && el.tagName.toLowerCase() !== 'svg')) continue;
+      const b = el.getBoundingClientRect();
+      if (!b.width || !b.height) continue;
+      const cs = getComputedStyle(el);
+      const name = el.dataset.name || '';
+      if (el.tagName.toLowerCase() === 'svg' || el.tagName.toLowerCase() === 'img') { if (b.width * b.height < big) mark(b); continue; }
+      if (cs.backgroundImage !== 'none' && !/ground|texture/i.test(name)) { mark(b); continue; }
+      const bg = cs.backgroundColor.match(/[\d.]+/g);
+      if (bg && (bg[3] === undefined || +bg[3] > 0.05) && b.width * b.height < big && el !== root) { mark(b); continue; }
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        for (const g of rg.getClientRects()) if (g.width) mark(g);
+      }
+    }
+    // Largest all-empty rectangle (histogram method).
+    const h = new Array(cols).fill(0);
+    let best = { area: 0 };
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) h[x] = full[y][x] ? 0 : h[x] + 1;
+      const st = [];
+      for (let x = 0; x <= cols; x++) {
+        const hx = x < cols ? h[x] : 0;
+        let start = x;
+        while (st.length && st[st.length - 1][1] >= hx) {
+          const [s0, hh] = st.pop();
+          const area = hh * (x - s0);
+          if (area > best.area) best = { area, x: s0, y: y - hh + 1, w: x - s0, h: hh };
+          start = s0;
+        }
+        st.push([start, hx]);
+      }
+    }
+    if (!best.area) return { share: 0 };
+    return {
+      share: Math.round((best.area / (cols * rows)) * 100) / 100,
+      x: Math.round(S.l - R.left + best.x * cell), y: Math.round(S.t - R.top + best.y * cell),
+      width: best.w * cell, height: best.h * cell,
+      across: Math.round((best.w / cols) * 100) / 100, down: Math.round((best.h / rows) * 100) / 100,
+    };
+  }
 
   // A detail left out at the top of the column (a kicker pill) pulls the copy up into a decoration it
   // stayed clear of in the design (a mascot in the corner). The column starts lower instead, by just
@@ -785,7 +1112,8 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     const texts = Object.keys(rules.slots)
       .map((role) => ({ role, el: root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`) }))
       .filter((x) => x.el?.isConnected && box.contains(x.el) && report.slots[x.role]?.status === 'fit' && !rules.slots[x.role].scaleGroup);
-    const lead = texts.find((x) => x.role === pick(opts.slot)) ?? texts.sort((a, b) => parseFloat(getComputedStyle(b.el).fontSize) - parseFloat(getComputedStyle(a.el).fontSize))[0];
+    // A named lead (rules.fill.slot) is the only one that grows: never a card's text or the CTA instead.
+    const lead = pick(opts.slot) ? texts.find((x) => x.role === pick(opts.slot)) : texts.sort((a, b) => parseFloat(getComputedStyle(b.el).fontSize) - parseFloat(getComputedStyle(a.el).fontSize))[0];
     if (lead) {
       const r = rules.slots[lead.role], st = report.slots[lead.role], base = baseline.get(lead.role);
       // Copy much shorter than the design's sample: the column's gaps were made for more text. They may
@@ -826,8 +1154,9 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
       const parts = /^headline-\d$/.test(lead.role)
         ? texts.filter((x) => /^headline-\d$/.test(x.role)).map((x) => [x.el, baseline.get(x.role), x.role, parseFloat(getComputedStyle(x.el).fontSize) / baseline.get(x.role).fontSize])
         : [[lead.el, base, lead.role, st.scale]];
-      // A headline grown big reads as one block: its leading closes in (to about the type size).
-      const lhAt = (b, kk) => { const lh = b.lineHeight * kk, fs = b.fontSize * kk; return kk > 1.2 ? Math.min(lh, fs * (kk > 1.6 ? 0.98 : 1.02)) : lh; };
+      // A headline grown big keeps its leading in proportion (about 1.06 of the size, the kit's 1.03–1.1);
+      // only a giant one (past 160%) closes to the type size.
+      const lhAt = (b, kk) => { const lh = b.lineHeight * kk, fs = b.fontSize * kk; return kk > 1.2 ? Math.min(lh, fs * (kk > 1.6 ? 1.0 : 1.06)) : lh; };
       const at = (k) => { for (const [el, b, , s0] of parts) { const kk = (k / st.scale) * s0; el.style.fontSize = `${(b.fontSize * kk).toFixed(2)}px`; el.style.lineHeight = `${Math.round(lhAt(b, kk))}px`; } };
       const partsOk = () => parts.every(([el, , role]) => el === lead.el || (overflow(role, rules.slots[role], el) === 0 && wordsWhole(el) && noOrphan(el)));
       const ok = () => partsOk() && overflow(lead.role, r, lead.el) === 0 && wordsWhole(lead.el) && noOrphan(lead.el) && lines(lead.el) <= had && spill() <= before + 0.5 && othersFit() && (spreads ? box.scrollHeight - box.clientHeight <= Math.max(1, sh0) + 1 : used() <= target + 0.5) && !near(apart).length && close.every(([x, h0]) => halo(x) >= Math.min(h0, 24) - 1);
@@ -862,7 +1191,7 @@ window.__fill = async function fill({ format, formats, values, rules, limits }) 
     }
     // 1b. Still a lot of room: the event's data (location, date, time) and the subhead grow, together.
     if (spreads || used() < target * 0.82) {
-      const data = ['city', 'date', 'time', 'datetime', 'venue', 'location', 'subhead']
+      const data = ['city', 'date', 'time', 'datetime', 'venue', 'location', 'host', 'subhead', 'subline']
         .map((role) => [role, root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`), baseline.get(role)])
         .filter(([role, el, b]) => el?.isConnected && box.contains(el) && b && report.slots[role]?.status === 'fit');
       if (data.length) {
@@ -1093,7 +1422,7 @@ window.__calibrate = function calibrate({ format, formats, rules }) {
     const el = root.querySelector(`[data-slot="${role}"][data-slot-type="text"]`);
     if (!el) continue;
     const block = r.block ? byName(pick(r.block)) : el;
-    const w = byName(pick(r.within) ?? '@artboard').getBoundingClientRect();
+    const w = (byName(pick(r.within) ?? '@artboard') ?? root).getBoundingClientRect();
     const b = block.getBoundingClientRect();
     const t = el.getBoundingClientRect();
     const anchoredRight = block.style.right !== '' && block.style.left === '';
@@ -1128,12 +1457,19 @@ window.__calibrate = function calibrate({ format, formats, rules }) {
 // the outer Content frame must not overflow nor run past its mirrored bottom margin.
 const HEADLINE_LINES = 6;
 function withDefaults(root, rules) {
+  const turnedLines = (el) => { for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n), t = cs.transform, rot = cs.rotate; if ((rot && rot !== 'none' && Math.abs(parseFloat(rot)) > 0.01) || (t && t !== 'none' && /^matrix\(/.test(t) && Math.abs(parseFloat(t.split(',')[1])) > 0.001)) { const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.2; return Math.max(1, Math.round(el.offsetHeight / lh)); } } return 0; };
   const lines = (el) => {
+    const turned = turnedLines(el); if (turned) return turned;
     const range = document.createRange();
     range.selectNodeContents(el);
     return new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
   };
   rules = { ...rules, slots: { ...rules.slots } };
+  // Equal columns (flex-grow on a 0 basis, in a row) keep their share: a one-line text set to its
+  // full width would otherwise stretch its own column and crush the next one (Poll This or That).
+  const column = (n) => n.style.flexBasis && parseFloat(n.style.flexBasis) === 0 && parseFloat(n.style.flexGrow) > 0
+    && n.parentElement && getComputedStyle(n.parentElement).flexDirection === 'row';
+  for (const n of root.querySelectorAll('[style*="flex-basis"]')) if (column(n)) n.style.minWidth = '0px';
   for (const el of root.querySelectorAll('[data-slot][data-slot-type="text"]')) {
     const role = el.dataset.slot;
     // A rules.json entry that only adds an option (drop, maxScale…) keeps the defaults under it.
@@ -1141,7 +1477,7 @@ function withDefaults(root, rules) {
     // The box that really holds it: the nearest ancestor with a fixed width (a badge, a pill, a column),
     // else the Content frame, else the artboard.
     let box = el.parentElement;
-    while (box && box !== root && !/^\d+(\.\d+)?px$/.test(box.style.width)) box = box.parentElement;
+    while (box && box !== root && !/^\d+(\.\d+)?px$/.test(box.style.width) && !column(box)) box = box.parentElement;
     const content = el.parentElement.closest('[data-name="Content"]');
     // The headline is not held to the sample's line count: it stays as big as it can and takes the lines
     // its room allows (three big lines read better than two small ones). Its room still limits it.
@@ -1230,7 +1566,28 @@ async function sampleInk(frame) {
 // above it, centred across, a little closer than "cover" so water and ground take less room. Photos of
 // people are left as the designer framed them. On event covers the place photo carries Pixel Tone (the
 // brand's tool, the archy plugin's pixel: the photo dithered on the Royal Blue gradient's two tones).
-async function framePhoto(n, src, role, format, coverTone = 'royal') {
+// The band of a photo's window (top and bottom, px from the window's top) that nothing painted covers,
+// read down the middle of the window: a pixel fade, a headline, the logo or a CTA over the photo cut it.
+function cleanBand(n, V) {
+  const h = V.bottom - V.top, x = (V.left + V.right) / 2, N = 40;
+  const covered = (y) => {
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el === n || n.contains(el) || el.contains(n)) return false;
+      const cs = getComputedStyle(el);
+      if (cs.pointerEvents === 'none' && !el.dataset.name) continue;
+      const img = cs.backgroundImage !== 'none' && !/^(linear|radial)-gradient/.test(cs.backgroundImage);
+      const fill = !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor);
+      const text = [...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim());
+      if (img || fill || text || /^(svg|img|canvas|path|g)$/i.test(el.tagName)) return true;
+    }
+    return false;
+  };
+  const rows = Array.from({ length: N }, (_, j) => !covered(V.top + ((j + 0.5) / N) * h));
+  let best = [0, N], start = -1, len = 0;
+  rows.forEach((ok, k) => { if (ok) { if (start < 0) start = k; if (k - start + 1 > len) { len = k - start + 1; best = [start, k + 1]; } } else start = -1; });
+  return len ? [(best[0] / N) * h, (best[1] / N) * h] : [0, h];
+}
+async function framePhoto(n, src, role, format, coverTone = 'royal', subject = null) {
   const root = document.querySelector('body > [data-node]');
   if (/speaker|person|portrait|ae\b|^image-ae/i.test(role)) return;
   const E = n.getBoundingClientRect(), R = root.getBoundingClientRect();
@@ -1248,13 +1605,45 @@ async function framePhoto(n, src, role, format, coverTone = 'royal') {
   const img = await decoded(src);
   const iw = img.naturalWidth, ih = img.naturalHeight;
   if (!iw || !ih) return;
+  // A photo made for this frame (an archyphoto crop: the frame's shape and size, faces already placed
+  // where the design shows clean) is shown as it is, never reframed.
+  if (Math.abs(iw / ih - E.width / E.height) < 0.01 && iw >= E.width * 0.95) {
+    n.style.backgroundSize = 'cover';
+    n.style.backgroundPosition = '50% 50%';
+    n.style.backgroundRepeat = 'no-repeat';
+    return;
+  }
+  // Where the subject is: found once per photo by a vision model (lib/subject.ts) as boxes on 0..1;
+  // the photo covers the window and the subject sits in its middle (a tall person keeps the face in).
+  // Photos of places (no face: a skyline, a venue) keep the skyline guess below (detail per row and column).
+  let s, ox, oy;
+  if (subject?.box && subject.face) {
+    s = Math.max(vw / iw, vh / ih);
+    const W = iw * s, H = ih * s, [l, t, r, b] = subject.box, f = subject.face;
+    // The whole subject centred when it fits; when it does not (a person and the machine beside them),
+    // centred as far as the face allows: the face always stays well inside the window.
+    ox = vw / 2 - ((l + r) / 2) * W;
+    if (f) {
+      const m = vw * 0.1;
+      ox = Math.max(ox, m - f[0] * W);
+      ox = Math.min(ox, vw - m - f[2] * W);
+    }
+    // The part of the window nothing covers (a pixel fade, a label, the logo): the subject sits in it.
+    const [ct, cb] = cleanBand(n, V);
+    const ch = cb - ct;
+    if (f && (b - t) * H > ch) oy = ct + Math.max(ch * 0.3, (f[3] - f[1]) * H * 0.9) - ((f[1] + f[3]) / 2) * H;
+    else oy = (b - t) * H <= ch ? ct + ch / 2 - ((t + b) / 2) * H : ct + ch * 0.04 - t * H;
+    ox = Math.min(0, Math.max(vw - W, ox));
+    oy = Math.min(0, Math.max(vh - H, oy));
+  } else {
+  const guess = () => {
   // Where the subject starts and where it sits across: detail (luminance edges) per row and column.
   const sw = 160, sh = Math.max(1, Math.round((ih / iw) * sw));
   const cv = document.createElement('canvas'); cv.width = sw; cv.height = sh;
   const cx = cv.getContext('2d', { willReadFrequently: true });
   cx.drawImage(img, 0, 0, sw, sh);
   let data;
-  try { data = cx.getImageData(0, 0, sw, sh).data; } catch { return; }
+  try { data = cx.getImageData(0, 0, sw, sh).data; } catch { return null; }
   const L = (x, y) => { const i = (y * sw + x) * 4; return 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]; };
   const rows = new Array(sh).fill(0), cols = new Array(sw).fill(0);
   for (let y = 1; y < sh - 1; y++) for (let x = 1; x < sw - 1; x++) {
@@ -1284,6 +1673,12 @@ async function framePhoto(n, src, role, format, coverTone = 'royal') {
   const s = Math.max(vw / iw, vh / ih, Math.min((vh * 0.8) / Math.max(1, bandH), (Math.max(vw / iw, vh / ih)) * 2.2));
   const ox = Math.min(0, Math.max(vw - iw * s, vw / 2 - (cxs / sw) * iw * s));
   const oy = Math.min(0, Math.max(vh - ih * s, vh * 0.1 - (top / sh) * ih * s));
+  return [s, ox, oy];
+  };
+  const g = guess();
+  if (!g) return;
+  [s, ox, oy] = g;
+  }
   const tone = format === 'cover' && role === 'image-venue';
   if (!tone) {
     n.style.backgroundSize = `${Math.round(iw * s)}px ${Math.round(ih * s)}px`;

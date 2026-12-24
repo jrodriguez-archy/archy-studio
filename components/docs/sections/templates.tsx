@@ -9,7 +9,7 @@ export function Templates({ doc }: { doc: boolean }) {
         Templates are the approved designs Studio builds from, prepared by the design team in Paper. Each one exists for a kind of message
         (a booth invite, a reminder, a person spotlight…) and comes in several formats. The catalog groups them by category and purpose:
         for Archy, <strong>Events</strong> (booth invites, day-before reminders, hosted evenings, speaker invites) and <strong>Ads</strong>{' '}
-        (spotlights, photo ads){doc ? '; for DOC, its ads by purpose (claims, numbers, lists, explainers, scroll stoppers, faculty, events)' : ''}.
+        (spotlights, photo ads, feature launches, stats, comparisons, pricing, testimonials and case studies, tips and checklists, hiring, milestones, holidays, referrals and more){doc ? '; for DOC, its ads by purpose (claims, numbers, lists, explainers, scroll stoppers, faculty, events)' : ''}.
       </p>
       <Shot src="/docs/templates.webp" alt="The templates catalog" caption="The catalog: each card stacks a template’s formats." />
 
@@ -25,10 +25,19 @@ export function Templates({ doc }: { doc: boolean }) {
 
       <H2 id="designs-themes">Designs and themes</H2>
       <p>
-        Some templates offer several <strong>designs</strong> (layouts) and <strong>themes</strong> (colour grounds) with the same content.
+        Some templates offer several <strong>designs</strong> (layouts) and <strong>themes</strong> (color grounds) with the same content.
         AE Spotlight, for example, has five designs (Meet Name, The Arch, Grid Card, Mosaic, Forum) in White, Royal Blue and Navy.
         {doc && ' Every DOC template comes in Foundations, Startup, Acquisition, Dark and Light.'}
       </p>
+
+      <H2 id="per-piece">Chosen for each piece</H2>
+      <p>Some parts of a template are picked for your message every time, so two pieces from the same template never look alike:</p>
+      <Rows rows={[
+        ['The graphic', 'The mascot, the 2D mascot or an illustration, chosen for what the piece says (a bowling scene for a bowling night). Change it in Canvas, or ask Claude.'],
+        ['Icons', 'Templates with a list (Feature Grid, Checklist…) take an icon per item, chosen for its topic.'],
+        ['Design and theme', 'Claude picks the layout and colors that suit the content; name one to choose it yourself.'],
+      ]} />
+      <p><Link href="/docs/mascot-illustrations">Mascot and illustrations</Link></p>
 
       <H2 id="template-page">A template’s page</H2>
       <p>Click a card to see its details, or open its full page:</p>

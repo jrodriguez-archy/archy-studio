@@ -14,7 +14,7 @@ import { PAGE, canManageSet, groupSets, type Piece, type PieceFilter } from '@/l
 // `selectable` (Archive) lets the person pick several sets and restore or delete them together.
 export function GalleryFeed({ initial, filter, leadFormats, manageOnly, selectable, projects, me, showProject, empty }: {
   initial: Piece[]; filter: PieceFilter; leadFormats?: string[]; manageOnly?: boolean; selectable?: boolean;
-  projects: ProjectLink[]; me: { id: string; is_admin: boolean }; showProject?: boolean; empty: React.ReactNode;
+  projects: ProjectLink[]; me: { id: string; is_admin: boolean; v2?: boolean }; showProject?: boolean; empty: React.ReactNode;
 }) {
   const [pieces, setPieces] = useState(initial);
   const [more, setMore] = useState(initial.length >= PAGE);

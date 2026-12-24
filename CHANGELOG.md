@@ -1,6 +1,6 @@
 # Changelog
 
-## archy-studio 2.0.0 (unreleased)
+## archy-studio 2.0.0 (2026-12-24)
 
 Launch video (2.0)
 - The Studio 2.0 launch video (`public/launch/studio-2.mp4`, a 1080p web encode of the 62 s v3) opens once, over any page, on a person's first visit with 2.0; closing it saves `profiles.onboarding.video_at` and it does not open again. It stays at the top of What's new. `?preview=video` opens it without saving.

@@ -12,9 +12,8 @@ export type Release = { version: string; date: string; title: string; intro?: st
 export const LAUNCH_VIDEO = { src: '/launch/studio-2.mp4', poster: '/launch/studio-2.jpg' };
 
 export const RELEASES: Release[] = [
-  // Draft, not published yet: the date is set on the day it goes out.
   {
-    version: '2.0.0', date: '2026-12-09', title: 'Studio 2.0: the Archy brand, everywhere you work',
+    version: '2.0.0', date: '2026-12-24', title: 'Studio 2.0: the Archy brand, everywhere you work',
     video: LAUNCH_VIDEO,
     intro: 'Our biggest update yet. Studio becomes your library, Claude makes Google Docs, decks and documents in the Archy brand, edits anything you ask from the chat, and your designs get 28 new templates, the 2D mascot, an illustration library and photos made for Archy.',
     notes: [],

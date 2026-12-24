@@ -12,8 +12,8 @@
       "name": "archy-studio",
       "displayName": "Archy - Studio",
       "source": "./plugins/archy-studio",
-      "description": "Make finished Archy marketing designs (PNG) from approved templates by just asking. No design tool needed.",
-      "version": "2.0.0"
+      "description": "Make finished Archy marketing work by just asking: designs from approved templates, Google Docs, Google Slides and PDF documents, illustrations, Archy Style photos and brand files. No design tool needed.",
+      "version": "2.0.1"
     }
   ]
 }

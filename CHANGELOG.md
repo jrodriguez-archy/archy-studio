@@ -1,5 +1,10 @@
 # Changelog
 
+## archy-studio 2.0.1 (2026-12-24)
+
+Plugin
+- The studio skill's description now covers all of 2.0 (Google Docs, Google Slides and PDF documents, illustrations, Archy Style photos, Archy in a photo, photo edits, brand files, finding, saving and sharing designs), so Claude loads it for those asks too; its one-call tool list names all 33 tools. Plugin and marketplace descriptions and keywords to match.
+
 ## archy-studio 2.0.0 (2026-12-24)
 
 Launch video (2.0)

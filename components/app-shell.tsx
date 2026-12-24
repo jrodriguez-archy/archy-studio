@@ -9,6 +9,8 @@ import { BRAND_IDS } from '@/lib/brands';
 import { listProjects } from '@/lib/projects';
 import { displayName } from '@/lib/names';
 import { currentUser } from '@/lib/team';
+import { launchVideoPending } from '@/lib/onboarding';
+import { LaunchVideo } from '@/components/launch-video';
 
 export type NavItem = { href: string; label: string; icon: NavIcon };
 export type NavSection = { label: string; items: NavItem[] };
@@ -27,7 +29,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   // Less used, at the bottom of the rail: Install, Admin (admins only, in a menu) and the account.
   const admin: NavItem[] | null = me?.is_admin ? [{ href: '/admin', label: 'Team', icon: 'team' }, { href: '/admin/review', label: 'Review', icon: 'review' }, { href: '/admin/lessons', label: 'Lessons', icon: 'lessons' }, { href: '/admin/usage', label: 'AI usage', icon: 'usage' }, { href: '/admin/missing', label: 'Missing templates', icon: 'missing' }, { href: '/admin/proposals', label: 'Template proposals', icon: 'proposals' }] : null;
   const name = me ? displayName(me.full_name, me.email) : '';
-  const [list, jar] = await Promise.all([me ? listProjects(me).catch(() => []) : [], cookies()]);
+  const [list, jar, video] = await Promise.all([me ? listProjects(me).catch(() => []) : [], cookies(), me?.v2 ? launchVideoPending(me).catch(() => false) : false]);
   const projects: ProjectLink[] = list.map(({ id, name, shared, count, owner_id }) => ({ id, name, shared, count, owner_id }));
   const who = me ? { id: me.id, is_admin: me.is_admin, v2: me.v2 } : undefined;
   const collapsed = jar.get('sidebar')?.value === 'collapsed';
@@ -39,6 +41,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
     <ShellFrame initialCollapsed={collapsed} initialWidth={width} sidebar={<Sidebar sections={sections} admin={admin} projects={projects} me={who} email={me?.email ?? ''} name={name} brand={brand} brands={brands} />}>
       <MobileNav sections={sections} admin={admin} projects={projects} me={who} email={me?.email ?? ''} brand={brand} brands={brands} />
       {/* Full-screen tools (Canvas) mark themselves data-fullbleed and take the whole content area. */}
+      <LaunchVideo show={video} />
       <main className="min-w-0 px-4 pt-5 pb-16 sm:px-6 md:pt-8 lg:px-10 has-[[data-fullbleed]]:p-0">{children}</main>
     </ShellFrame>
   );

@@ -14,6 +14,7 @@ export function WhatsNew() {
         <section key={r.version}>
           <H2 id={releaseId(r.version)}>{r.version} · {r.title}</H2>
           <p className="text-foreground/50">{day(r.date)}</p>
+          {r.video && <video src={r.video.src} poster={r.video.poster} controls playsInline preload="none" className="my-4 aspect-video w-full rounded-lg bg-foreground/[0.04]" />}
           {r.intro && <p>{r.intro}</p>}
           {r.notes.length > 0 && <ul>{r.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
           {r.groups?.map((g) => (

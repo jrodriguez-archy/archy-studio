@@ -2,6 +2,9 @@
 
 ## archy-studio 2.0.0 (unreleased)
 
+Launch video (2.0)
+- The Studio 2.0 launch video (`public/launch/studio-2.mp4`, a 1080p web encode of the 62 s v3) opens once, over any page, on a person's first visit with 2.0; closing it saves `profiles.onboarding.video_at` and it does not open again. It stays at the top of What's new. `?preview=video` opens it without saving.
+
 Brand files (everyone)
 - Library › Brand: the logo (Archy's wordmark and symbol in Royal Blue and white; DOC's lockup and symbol in its allowed colourways, for people with DOC), the palette, the type, the flat and 2D mascot, the illustrations, product pieces and screens, and the pixel gradients, to download as SVG, PNG, JPG or WebP at several sizes, with a ZIP of all logos. Files are drawn or converted from the brand's masters when asked (`lib/brand-files.ts`, `/api/brand/*`; DOC's lockup master in `brand-kit/doc/lockup.svg`). Docs › Brand files.
 

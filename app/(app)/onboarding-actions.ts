@@ -8,3 +8,9 @@ export async function dismissOnboardingAction() {
   const me = await currentUser();
   if (me) await markOnboarding(me, 'dismissed_at');
 }
+
+// The launch video closed: it does not open again (it stays in What's new).
+export async function seenLaunchVideoAction() {
+  const me = await currentUser();
+  if (me) await markOnboarding(me, 'video_at');
+}

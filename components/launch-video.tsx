@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { seenLaunchVideoAction } from '@/app/(app)/onboarding-actions';
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Cancel01Icon } from '@hugeicons/core-free-icons';
+import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { LAUNCH_VIDEO } from '@/lib/whats-new';
 
 // The Studio 2.0 launch video, once: it opens on the first visit with 2.0 and, once closed, stays in
@@ -34,9 +36,13 @@ export function LaunchVideo({ show }: { show: boolean }) {
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-[880px]">
+      <DialogContent showCloseButton={false} className="gap-0 overflow-hidden p-0 sm:max-w-[880px]">
         <DialogTitle className="sr-only">Introducing Studio 2.0</DialogTitle>
         <video ref={play} src={LAUNCH_VIDEO.src} poster={LAUNCH_VIDEO.poster} controls playsInline className="aspect-video w-full bg-[#E6F4FF]" />
+        {/* Over the video: a white disc so it reads on any frame. */}
+        <DialogClose aria-label="Close" className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full bg-white/90 text-foreground/70 shadow-sm hover:bg-white hover:text-foreground">
+          <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
+        </DialogClose>
         <p className="px-4 py-3 text-[13px] text-foreground/50">
           Watch it again anytime in <Link href="/docs/whats-new" onClick={() => close(false)} className="text-foreground/75 underline underline-offset-2 hover:text-foreground">What’s new</Link>.
         </p>

@@ -29,7 +29,7 @@ export function MascotIllustrations() {
 
       <H2 id="mascot-2d">The 2D mascot</H2>
       <p>
-        Archy rendered in 3D: 18 poses, 7 faces and 7 camera angles, each made for its background (White, Ice, Royal or Navy). He always
+        Archy rendered in 3D: 19 poses, 7 faces and 7 camera angles, each made for its background (White, Ice, Royal or Navy). He always
         stands whole inside the piece, never cut by an edge.
       </p>
 

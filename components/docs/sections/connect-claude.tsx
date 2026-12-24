@@ -39,12 +39,13 @@ export function ConnectClaude() {
       <p>When you click <Ui>Allow</Ui>, Claude can do these things in Studio, always as you:</p>
       <Rows rows={[
         ['Templates', 'List them, read what each needs and its length limits, and pick the best one for your brief.'],
-        ['Designs', 'Make designs in every format and save them to the library, in a set.'],
-        ['Images', 'Read the team’s images in Assets, and send you a link to upload photos.'],
+        ['Designs', 'Make designs in every format and save them to the library, in a set. Find the ones you made before and share them with the team when you ask.'],
+        ['Docs and decks', 'Make Google Docs and Slides in your Google Drive, and PDF documents. In your Drive it only reaches the files it creates.'],
+        ['Images', 'Read the team’s images in Assets, send you a link to upload photos, make Archy Style photos and illustrations, and treat a photo (cutout, pixel effects). New images start private.'],
         ['Projects', 'List projects and create one when you ask to file designs in it.'],
         ['Canvas', 'See the design you have open and edit it live, as you watch. You can undo every change.'],
       ]} />
-      <p>Claude cannot change templates, delete anything, or touch your account.</p>
+      <p>Claude cannot change templates, delete your designs, or touch your account.</p>
 
       <H2 id="update">Update the plugin</H2>
       <p>

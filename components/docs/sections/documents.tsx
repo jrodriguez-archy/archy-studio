@@ -26,7 +26,7 @@ export function Documents() {
       <ul>
         <li>The Doc comes in the Archy design: a cover, sections, tables, callouts, stats, quotes and real checklists, in the brand’s type and colors.</li>
         <li>Studio checks the pages Google lays out (a blank page, a heading alone at the bottom, a line spilled onto its own page) and fixes them before handing it over.</li>
-        <li>Need changes? Ask for them: Claude makes the new version and the old one goes to your Drive’s trash, so you never end up with two.</li>
+        <li>Need changes? Ask for them: Claude rewrites the same Doc, so the link and its sharing stay the same. If someone edited it by hand in Google Docs, Claude asks you first, so those edits are not lost.</li>
       </ul>
 
       <H2 id="google-slides">Google Slides</H2>
@@ -35,7 +35,7 @@ export function Documents() {
       <ul>
         <li>Claude picks a layout for each slide from 77 Archy layouts, by what the slide says.</li>
         <li>Studio fits your copy to each layout, removes what the slide does not use, adds an icon per topic and places your photos (send them as links).</li>
-        <li>Every slide is checked for text that runs over. Changes work like Docs: the new version replaces the old one.</li>
+        <li>Every slide is checked for text that runs over. Changes work like Docs: the same deck is updated, with the same link.</li>
       </ul>
 
       <H2 id="pdf">PDF documents</H2>
